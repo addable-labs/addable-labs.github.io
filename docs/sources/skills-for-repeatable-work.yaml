@@ -897,8 +897,8 @@
     sv: "I Claude Code och VS Code gör den här raden högst upp i SKILL.md, under beskrivningen, att bara du kan starta skillen:"
     en: "In Claude Code and VS Code, this line at the top of the SKILL.md, under the description, lets only you start the skill:"
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "Set to true to require manual invocation through the / slash command only."
   retrieved: 2026-10-30
   last_checked: 2026-10-30
@@ -995,9 +995,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
-  quote: "Model to use when this skill is active."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Model for the turn when you run this skill with /name."
+  retrieved: 2026-12-05
+  last_checked: 2026-12-05
 
 - id: P4-adv-cc-effort
   article: skills-for-repeatable-work
@@ -1017,8 +1017,8 @@
     sv: "VS Code lägger till argument-hint, user-invocable och disable-model-invocation."
     en: "VS Code adds argument-hint, user-invocable and disable-model-invocation."
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "argument-hint No Hint text shown in the chat input field … user-invocable No Controls whether the skill appears as a slash command in the chat menu. … disable-model-invocation No Controls whether the agent can automatically load the skill based on relevance."
   retrieved: 2026-10-30
   last_checked: 2026-10-30
@@ -1038,38 +1038,50 @@
 - id: P4-adv-model
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Claude Code kan den det: model anger modellen för resten av svaret där skillen används."
-    en: "In Claude Code it can: model sets the model for the rest of the answer in which the skill is used."
+    sv: "I Claude Code kan den det när du själv startar skillen, till exempel genom att skriva /release: då anger model modellen för det svaret och din egen modell är tillbaka vid ditt nästa meddelande."
+    en: "In Claude Code it can, when you start the skill yourself, for example by typing /release: model then sets the model for that answer, and your own model returns with your next message."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
-  quote: "Model to use when this skill is active. The override applies for the rest of the current turn"
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Model for the turn when you run this skill with /name."
+  retrieved: 2026-12-05
+  last_checked: 2026-12-05
+
+- id: P4-adv-model-claude
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "När Claude läser in skillen själv behåller sessionen sin modell. Det kan också hända i plan mode, i auto mode eller när modellvalet är begränsat."
+    en: "When Claude loads the skill by itself, the session keeps its model, and the same can happen in plan mode, in auto mode or under model restrictions."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in auto mode, or under model restrictions."
+  retrieved: 2026-12-05
+  last_checked: 2026-12-05
 
 - id: P4-adv-resume
   article: skills-for-repeatable-work
   sentence:
-    sv: "Din egen modell är tillbaka vid ditt nästa meddelande."
-    en: "Your own model returns with your next message."
+    sv: "I Claude Code kan den det när du själv startar skillen, till exempel genom att skriva /release: då anger model modellen för det svaret och din egen modell är tillbaka vid ditt nästa meddelande."
+    en: "In Claude Code it can, when you start the skill yourself, for example by typing /release: model then sets the model for that answer, and your own model returns with your next message."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
-  quote: "The session model resumes when you send your next prompt."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Model for the turn when you run this skill with /name."
+  retrieved: 2026-12-05
+  last_checked: 2026-12-05
 
 - id: P4-adv-effort
   article: skills-for-repeatable-work
   sentence:
-    sv: "effort gör samma sak för ansträngningsnivån."
-    en: "effort does the same for the effort level."
+    sv: "effort anger ansträngningsnivån för resten av svaret."
+    en: "effort sets the effort level for the rest of the answer."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
   quote: "Effort level for the rest of the current turn."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-05
 
 - id: P4-adv-nomodel-spec
   article: skills-for-repeatable-work
@@ -1101,8 +1113,8 @@
     sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inget sådant fält."
     en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such field."
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "The header is formatted as YAML frontmatter with the following fields:"
   retrieved: 2026-10-30
   last_checked: 2026-10-30

@@ -813,9 +813,9 @@
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/concepts/agents
   final_url: https://code.visualstudio.com/docs/agents/concepts/agents
-  quote: "Subagents make their own model requests, so a smaller main context doesn't necessarily mean lower total token usage or cost."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "subagents still make their own model requests and add to AI credit usage"
+  retrieved: 2026-12-05
+  last_checked: 2026-12-05
 - id: P3-by-name
   article: agents-with-a-scope-each
   sentence:
