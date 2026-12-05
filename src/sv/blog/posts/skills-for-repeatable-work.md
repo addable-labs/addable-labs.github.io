@@ -329,9 +329,12 @@ skillen i en subagent och `model` och `effort`. VS Code lägger till
 sina extra inställningar i den valfria filen `agents/openai.yaml`.
 `disable-model-invocation` och den filen används under Felsökning.
 
-Kan en skill välja modell? I Claude Code kan den det: `model` anger modellen för
-resten av svaret där skillen används. Din egen modell är tillbaka vid ditt nästa
-meddelande. `effort` gör samma sak för ansträngningsnivån. Specifikationen,
+Kan en skill välja modell? I Claude Code kan den det när du själv startar
+skillen, till exempel genom att skriva `/release`: då anger `model` modellen för
+det svaret och din egen modell är tillbaka vid ditt nästa meddelande. När Claude
+läser in skillen själv behåller sessionen sin modell. Det kan också hända i plan
+mode, i auto mode eller när modellvalet är begränsat. `effort` anger
+ansträngningsnivån för resten av svaret. Specifikationen,
 sidorna för Codex och VS Code och GitHubs sida om
 [att lägga till skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 listar inget sådant fält. Del 3 gav en tumregel för att välja modell och

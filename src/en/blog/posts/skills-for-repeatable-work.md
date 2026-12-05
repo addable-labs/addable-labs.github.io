@@ -324,10 +324,12 @@ a subagent and `model` and `effort`. VS Code adds `argument-hint`,
 in the optional file `agents/openai.yaml`. `disable-model-invocation` and that
 file are used under Troubleshooting.
 
-Can a skill choose the model? In Claude Code it can: `model` sets the model for
-the rest of the answer in which the skill is used. Your own model returns with
-your next message. `effort` does the same for the effort level. The
-specification, the pages of Codex and VS Code, and GitHub's page on
+Can a skill choose the model? In Claude Code it can, when you start the skill
+yourself, for example by typing `/release`: `model` then sets the model for that
+answer, and your own model returns with your next message. When Claude loads the
+skill by itself, the session keeps its model, and the same can happen in plan
+mode, in auto mode or under model restrictions. `effort` sets the effort level
+for the rest of the answer. The specification, the pages of Codex and VS Code, and GitHub's page on
 [adding skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 list no such field. Part 3 gave a rule of thumb for choosing the model and the
 effort level.
