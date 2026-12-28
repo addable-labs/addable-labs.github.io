@@ -3,13 +3,17 @@
 # tools in package.json. The workflow pins each action to a full commit SHA,
 # and Dependabot's pull requests keep that form. Every package is a
 # development dependency, so the npm version updates come as one grouped
-# pull request.
+# pull request. Major versions are not proposed here (founder's choice, 28 Dec
+# 2026): they come as separate, reviewed proposals.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: "/"
@@ -19,3 +23,6 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
