@@ -15,8 +15,11 @@
 // the cleanup loaded again, the focus left with the old frame and the keys
 // scrolled the article, until keepFocus in game-page-before.js had the page
 // take the focus itself after the blur. Chrome's cases are in
-// games.test.mjs. The cases skip when Playwright's WebKit is not installed,
-// as in CI; `pnpm exec playwright-core install webkit` installs it.
+// games.test.mjs. The cases skip when the WebKit build this playwright-core
+// wants is not installed, as in CI, each counted as skipped with the build
+// it looked for (si-kwgs); `PLAYWRIGHT_SKIP_BROWSER_GC=1 pnpm exec
+// playwright-core install webkit` installs it and keeps the builds of other
+// versions, which other projects on the machine may use.
 
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -37,14 +40,22 @@ const GAME_PAGES = [...gamePagePaths(SRC)].filter((url) => url.startsWith(`/blog
  */
 const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "PageUp", "PageDown", "Home", "End"];
 
-const noWebKit = existsSync(webkit.executablePath()) ? false : "Playwright's WebKit is not installed";
+// The WebKit build playwright-core wants, by the name of its directory in
+// Playwright's browser cache ("webkit-2413"): a new playwright-core wants a
+// new build, which a machine that ran the old one does not have yet. Each
+// case skips by itself, not the suite as a whole, so that node:test counts
+// it as skipped: a skipped suite counts as no test at all.
+const WEBKIT = webkit.executablePath();
+const WEBKIT_BUILD = WEBKIT.split(/[\\/]/).find((part) => /^webkit-\d+$/.test(part)) ?? "WebKit";
+const noWebKit = existsSync(WEBKIT) ? false : `Playwright's WebKit build ${WEBKIT_BUILD} is not installed (no ${WEBKIT}); PLAYWRIGHT_SKIP_BROWSER_GC=1 pnpm exec playwright-core install webkit installs it`;
 
-describe("the games of the Gaimer article take the keys in WebKit, after Play, after the window changes size and after a click (si-wusy)", { skip: noWebKit }, () => {
+describe("the games of the Gaimer article take the keys in WebKit, after Play, after the window changes size and after a click (si-wusy)", () => {
   let tmp;
   let server;
   let browser;
   let context;
   before(async () => {
+    if (noWebKit) return;
     tmp = await tempDir("games-webkit-");
     server = await serve(buildSite(path.join(tmp.dir, "site")));
     browser = await webkit.launch({ headless: true });
@@ -120,7 +131,7 @@ describe("the games of the Gaimer article take the keys in WebKit, after Play, a
 
   for (const url of GAME_PAGES) {
     const id = url.split("/").at(-2);
-    it(`${id}: every key reaches the game and none scrolls the article, after Play, after the window changes size and after a click into the game`, async () => {
+    it(`${id}: every key reaches the game and none scrolls the article, after Play, after the window changes size and after a click into the game`, { skip: noWebKit }, async () => {
       const page = await context.newPage();
       try {
         await page.setViewportSize({ width: 1280, height: 900 });

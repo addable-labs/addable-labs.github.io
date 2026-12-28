@@ -704,8 +704,10 @@ the same way: each key reaches the game, pressed and let go, and none
 scrolls the article, after Play, after the window changes size and after a
 click into the game. The Chrome cases of the first two files skip when no
 Chrome is found unless `CHECK_REQUIRE_CHROME=1`, as in CI; the WebKit cases
-skip when Playwright's WebKit is not installed, as in CI (`pnpm exec
-playwright-core install webkit` installs it).
+skip when the WebKit build `playwright-core` wants is not installed, as in
+CI, each counted as skipped with the build it looked for
+(`PLAYWRIGHT_SKIP_BROWSER_GC=1 pnpm exec playwright-core install webkit`
+installs it and keeps the builds other projects on the machine may use).
 
 The REQ- and AC- ids in this README and in comments, test names and gate
 messages label requirements and acceptance criteria of the two factory runs

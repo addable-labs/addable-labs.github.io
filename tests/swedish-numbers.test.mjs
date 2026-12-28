@@ -4,18 +4,29 @@
 
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { createRequire, findPackageJSON } from "node:module";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
+import { pathToFileURL } from "node:url";
 import { NO_BREAK_SPACE, numbersOnOneLine, swedishNumbersOnOneLine } from "../scripts/lib/swedish-numbers.mjs";
 import { buildSite, copyProject, IMAGE_FRONT_MATTER, tempDir, writeArticleImage } from "./helpers.mjs";
 
 // U+00A0, built here rather than typed, so that it cannot be lost on the way.
 const N = String.fromCharCode(0xa0);
 
-// posthtml as the build runs it: the copy Eleventy's HTML transformer loads.
-const posthtml = createRequire(import.meta.resolve("@11ty/eleventy"))("posthtml");
-const transform = async (html) => (await posthtml([swedishNumbersOnOneLine]).process(html)).html;
+// The parser as the build runs it: Eleventy's HTML transformer parses each
+// page with @11ty/posthtml-core and its htmlparser2 parser (Eleventy 3.2.0,
+// src/Util/HtmlTransformer.js). Both are resolved from Eleventy's own
+// package, so the copy is the one Eleventy imports. A bare "posthtml" from
+// there found, through pnpm's hoisting, the posthtml 0.16.7 of
+// eleventy-plugin-rss, which the build never runs (si-kwgs). Should Eleventy
+// change parser again, the first case below fails rather than the others
+// testing a parser the build no longer uses.
+const ELEVENTY = import.meta.resolve("@11ty/eleventy");
+const PARSER = "@11ty/posthtml-core";
+const eleventyPackage = JSON.parse(await readFile(findPackageJSON(ELEVENTY), "utf8"));
+const { default: posthtml } = await import(pathToFileURL(createRequire(ELEVENTY).resolve(PARSER)));
+const transform = async (html) => (await posthtml({ parser: "htmlparser2" }).use(swedishNumbersOnOneLine).process(html)).html;
 
 describe("numbersOnOneLine", () => {
   it("is U+00A0 it joins with", () => {
@@ -61,7 +72,7 @@ describe("numbersOnOneLine", () => {
   });
 });
 
-describe("swedishNumbersOnOneLine (posthtml, as Eleventy's HTML transformer runs it)", () => {
+describe("swedishNumbersOnOneLine (in the parser Eleventy's HTML transformer runs)", () => {
   const head = [
     "<head>",
     "<title>25 387 tokens, 36 %</title>",
@@ -86,6 +97,13 @@ describe("swedishNumbersOnOneLine (posthtml, as Eleventy's HTML transformer runs
       '<script>const tokens = "25 387, 36 %";</script>',
       "<!-- 25 387 tokens, 36 % -->",
     ].join("\n");
+
+  it(`runs in the parser Eleventy depends on, ${PARSER} with htmlparser2`, () => {
+    assert.equal(eleventyPackage.name, "@11ty/eleventy");
+    for (const dependency of [PARSER, "htmlparser2"]) {
+      assert.ok(Object.hasOwn(eleventyPackage.dependencies ?? {}, dependency), `Eleventy ${eleventyPackage.version} no longer depends on ${dependency}: load the parser its HTML transformer uses now`);
+    }
+  });
 
   it("joins the numbers in a Swedish page's text, its tables and its links' text, and changes nothing else", async () => {
     assert.equal(await transform(page("sv", body(" "))), page("sv", body(N)));
