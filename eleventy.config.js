@@ -2,7 +2,8 @@ import { readFileSync, statSync } from "node:fs";
 import { IdAttributePlugin } from "@11ty/eleventy";
 import rssPlugin from "@11ty/eleventy-plugin-rss";
 import { isOmitted, isScheduled, parseFrontMatter, siteNow, validateArticle, validateArticleDate } from "./scripts/lib/frontmatter.mjs";
-import { articleIsBuilt, gamePages, gameProblems, MEDIA_DIR, mediaSlugs, readGames, renderGames } from "./scripts/lib/games.mjs";
+import { gamePagePolicy, sitePolicy } from "./scripts/lib/csp.mjs";
+import { articleIsBuilt, gamePages, gameProblems, jsonScript, MEDIA_DIR, mediaSlugs, readGames, renderGames } from "./scripts/lib/games.mjs";
 import { highlight } from "./scripts/lib/highlight.mjs";
 import { articleImage, DEFAULT_IMAGE, IMAGE_HEIGHT, IMAGE_WIDTH, imageProblems } from "./scripts/lib/images.mjs";
 import { swedishNumbersOnOneLine } from "./scripts/lib/swedish-numbers.mjs";
@@ -344,11 +345,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("withoutGames", (html) => String(html).replace(GAMES_HTML, ""));
 
   // A value as JSON inside a <script type="application/json"> element, for
-  // the game pages (src/game-pages.njk): every "<" is written as its JSON
-  // escape, so no "</script" or "<!--" in a game's code ends or bends the
-  // element. JSON.parse reads the same string back.
-  const LESS_THAN_ESCAPE = `${String.fromCharCode(92)}u003c`;
-  eleventyConfig.addFilter("jsonScript", (value) => JSON.stringify(value).replace(/</g, LESS_THAN_ESCAPE));
+  // the game pages (src/game-pages.njk; jsonScript in scripts/lib/games.mjs).
+  eleventyConfig.addFilter("jsonScript", jsonScript);
+
+  // The Content Security Policy of every page (security review S5,
+  // si-p64q; scripts/lib/csp.mjs), in a meta right after the charset.
+  // `sitePolicy` takes the theme script as head.njk inlines it and allows it
+  // by the hash of that text, so the hash is made at each build from the
+  // bytes the page carries; `gamePolicy` takes a game page's game and its
+  // own <style>, and allows what the game's frame runs.
+  eleventyConfig.addFilter("sitePolicy", (theme) => sitePolicy(String(theme)));
+  eleventyConfig.addFilter("gamePolicy", (game, pageStyle) => gamePagePolicy(SRC, game, [String(pageStyle)]));
 
   // The article page's "More from the blog" band lists the other articles of
   // its language: the posts collection without the page itself, by URL

@@ -6,6 +6,7 @@ import { after, before, describe, it } from "node:test";
 import { gzipSync } from "node:zlib";
 import { parse } from "node-html-parser";
 import { COMPRESSED_BUDGET, compressedSize, fontFaceSources, formatBytes, gzipBytes, inlineParts } from "../scripts/lib/budget.mjs";
+import { cspHash, sitePolicy, themeScript } from "../scripts/lib/csp.mjs";
 import { gamePages } from "../scripts/lib/games.mjs";
 import { fileToUrl, walk } from "../scripts/lib/site.mjs";
 import { buildSite, copyDir, fixture, makePng, runGate, SRC, tempDir } from "./helpers.mjs";
@@ -18,6 +19,23 @@ const SIZE_LINE = (url) => new RegExp(`^ok {4}pages: ${url.replaceAll("/", "\\/"
 
 async function assets(out, urls) {
   return Promise.all(urls.map(async (name) => ({ name, text: await readFile(path.join(out, name), "utf8") })));
+}
+
+// The committed fixtures carry a one-line stand-in for the theme script and
+// no policy, while the gate allows only the real theme script and wants on
+// every page the policy that allows it (S5, si-p64q). A case runs the gate on
+// a copy of the fixture that carries both, made from src/assets/js/theme.js,
+// so no fixture goes stale when theme.js changes.
+const STAND_IN = '<script>document.documentElement.classList.add("js");</script>';
+async function withTheme(name, dir) {
+  const copy = await copyDir(fixture(name, "site"), path.join(dir, name));
+  const file = path.join(copy, "index.html");
+  const html = await readFile(file, "utf8");
+  assert.ok(html.includes(STAND_IN), `${name} carries the stand-in for the theme script`);
+  const theme = themeScript(SRC);
+  const policy = `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${sitePolicy(theme)}">`;
+  await writeFile(file, html.replace(STAND_IN, () => `<script>${theme}</script>`).replace('<meta charset="utf-8">', () => policy));
+  return copy;
 }
 
 async function measure(out, page) {
@@ -209,8 +227,15 @@ describe("pages gate", () => {
     }
   });
 
-  it("fails a cross-origin script[src], module preload, font preload and @font-face src, each once, and not the same-origin or inline scripts (REQ-024, REQ-020, REQ-004)", () => {
-    const { status, output } = runGate("pages", fixture("pages-off-origin", "site"));
+  it("fails a cross-origin script[src], module preload, font preload and @font-face src, each once, and not the same-origin scripts or the inline theme script (REQ-024, REQ-020, REQ-004, S5)", async () => {
+    const scratch = await tempDir("pages-off-origin-");
+    let result;
+    try {
+      result = runGate("pages", await withTheme("pages-off-origin", scratch.dir));
+    } finally {
+      await scratch.cleanup();
+    }
+    const { status, output } = result;
     assert.equal(status, 1);
     assert.match(output, /^FAIL {2}index\.html: cross-origin script\[src\] https:\/\/cdn\.example\.com\/lib\.js$/m);
     assert.match(output, /^FAIL {2}index\.html: cross-origin link\[rel~=modulepreload\] \/\/cdn\.example\.com\/module\.js$/m);
@@ -218,15 +243,89 @@ describe("pages gate", () => {
     assert.match(output, /^FAIL {2}index\.html: @font-face src https:\/\/fonts\.gstatic\.com\/s\/jetbrainsmono\/v1\/Light\.woff2 in \/assets\/css\/fonts\.css is not on the site's origin$/m);
     assert.match(output, /FAIL pages \(4 problems\)/);
     assert.doesNotMatch(output, /app\.js/, "the same-origin script is not reported");
-    assert.doesNotMatch(output, /<script>/, "inline scripts are allowed");
+    assert.doesNotMatch(output, /<script>/, "the inline theme script is allowed");
     assert.doesNotMatch(output, /Regular\.woff2/, "the same-origin @font-face src is not reported");
   });
 
-  it("passes a same-origin script[src], an inline script, same-origin module and font preloads and same-origin @font-face sources", () => {
-    const { status, output } = runGate("pages", fixture("pages-scripts", "site"));
+  it("passes a same-origin script[src], the inline theme script, same-origin module and font preloads and same-origin @font-face sources", async () => {
+    const scratch = await tempDir("pages-scripts-");
+    let result;
+    try {
+      result = runGate("pages", await withTheme("pages-scripts", scratch.dir));
+    } finally {
+      await scratch.cleanup();
+    }
+    const { status, output } = result;
     assert.equal(status, 0, output);
     assert.match(output, /PASS pages/);
     assert.match(output, SIZE_LINE("/"));
+  });
+
+  it("fails an inline script it does not know, an event handler, a javascript: URL, a srcdoc, an SVG script from another origin, and a page without its policy, with two, too late or another, or with a style the policy does not allow (S5, si-p64q)", async () => {
+    const broken = await tempDir("pages-csp-");
+    try {
+      const copy = await copyDir(tmp.dir, path.join(broken.dir, "site"));
+      const theme = themeScript(SRC);
+      const policy = sitePolicy(theme);
+      const meta = `\n  <meta http-equiv="Content-Security-Policy" content="${policy}">`;
+      const tampered = theme.replace('"dark"', '"dork"');
+      const gamePolicy = (html) => /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/.exec(html)[1];
+      let afterPolicy;
+      const edits = {
+        // A script hidden in a page, and the theme script changed by a byte
+        "about/index.html": (html) => html.replace("</main>", "<script>alert(1)</script>\n</main>"),
+        "404.html": (html) => html.replace(`<script>${theme}</script>`, () => `<script>${tampered}</script>`),
+        // Event handlers, in any case
+        "blog/index.html": (html) => html.replace('<button type="button" class="theme-toggle"', '<button type="button" onclick="alert(1)" class="theme-toggle"').replace("<main ", '<main ONMOUSEOVER="alert(2)" '),
+        // javascript: URLs, with spaces, a tab, an entity and capitals
+        "sv/index.html": (html) => html.replace("</main>", '<a href=" JaVa&#x09;Script:alert(1)">x</a><form action="javascript:alert(2)"><button formaction="\njavascript:alert(3)">Go</button></form>\n</main>'),
+        // A document of its own in a frame, and an SVG script from elsewhere
+        "sv/about/index.html": (html) => html.replace("</main>", '<iframe title="x" srcdoc="&lt;script&gt;alert(1)&lt;/script&gt;"></iframe><svg><script href="https://example.com/x.js"></script></svg>\n</main>'),
+        // No policy, two, one after the first link, and another
+        "index.html": (html) => html.replace(meta, ""),
+        "sv/blog/index.html": (html) => html.replace(meta, () => `${meta}${meta}`),
+        "blog/how-this-site-was-built-by-agents/index.html": (html) => html.replace(meta, "").replace("</head>", () => `${meta.trim()}\n</head>`),
+        "blog/where-the-agent-runs/index.html": (html) => html.replace(meta, () => meta.replace(cspHash(theme), cspHash(tampered))),
+        // A game page's policy without data:, which its frame's scripts need
+        "blog/cleaning-up-gaimer/tetris-after/index.html": (html) => {
+          afterPolicy = gamePolicy(html);
+          return html.replace(" data:;", ";");
+        },
+        // An inline style on a page whose policy allows none
+        "blog/the-instruction-file/index.html": (html) => html.replace("</head>", "<style>.x { color: red }</style>\n</head>"),
+      };
+      for (const [rel, edit] of Object.entries(edits)) {
+        const file = path.join(copy, rel);
+        const html = await readFile(file, "utf8");
+        const edited = edit(html);
+        assert.notEqual(edited, html, `the edit must change ${rel}`);
+        await writeFile(file, edited);
+      }
+      const { status, output } = runGate("pages", copy);
+      assert.equal(status, 1, output);
+      const failures = output.split("\n").filter((line) => line.startsWith("FAIL  "));
+      const themeOnly = "the only one this page may carry is the theme script (src/assets/js/theme.js)";
+      assert.deepEqual(failures, [
+        `FAIL  404.html: inline <script> not allowed (${cspHash(tampered)}, ${JSON.stringify(tampered.replace(/\s+/g, " ").trim().slice(0, 60))}): ${themeOnly}`,
+        `FAIL  about/index.html: inline <script> not allowed (${cspHash("alert(1)")}, "alert(1)"): ${themeOnly}`,
+        "FAIL  blog/cleaning-up-gaimer/tetris-after/index.html: Content-Security-Policy is " + JSON.stringify(afterPolicy.replace(" data:;", ";")) + ", expected " + JSON.stringify(afterPolicy),
+        "FAIL  blog/how-this-site-was-built-by-agents/index.html: the Content-Security-Policy meta comes after a <link>, which it then does not govern",
+        'FAIL  blog/index.html: <button> carries an event-handler attribute onclick="alert(1)"',
+        'FAIL  blog/index.html: <main> carries an event-handler attribute ONMOUSEOVER="alert(2)"',
+        `FAIL  blog/the-instruction-file/index.html: inline <style> ".x { color: red }" is not allowed by the Content-Security-Policy (${cspHash(".x { color: red }")})`,
+        "FAIL  blog/where-the-agent-runs/index.html: Content-Security-Policy is " + JSON.stringify(policy.replace(cspHash(theme), cspHash(tampered))) + ", expected " + JSON.stringify(policy),
+        "FAIL  index.html: 0 Content-Security-Policy meta(s), expected 1",
+        'FAIL  sv/about/index.html: cross-origin script href https://example.com/x.js',
+        'FAIL  sv/about/index.html: <iframe> carries a srcdoc document ("<script>alert(1)</script>")',
+        "FAIL  sv/blog/index.html: 2 Content-Security-Policy meta(s), expected 1",
+        'FAIL  sv/index.html: <a> href is a javascript: URL (" JaVa\\tScript:alert(1)")',
+        'FAIL  sv/index.html: <form> action is a javascript: URL ("javascript:alert(2)")',
+        'FAIL  sv/index.html: <button> formaction is a javascript: URL ("\\njavascript:alert(3)")',
+      ]);
+      assert.match(output, /FAIL pages \(15 problems\)/);
+    } finally {
+      await broken.cleanup();
+    }
   });
 
   it("fails on two h1 elements and an image without alt, naming the page", () => {
