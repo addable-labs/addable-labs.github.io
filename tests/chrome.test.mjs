@@ -13,8 +13,11 @@ import { buildSite, fixture, runGate, SRC, tempDir } from "./helpers.mjs";
 
 // The Chrome gates when Chrome is lost (si-828d). launchChrome kills a Chrome
 // that never opens its DevTools port and names the port it waited for (the
-// connection refused on CI run 35903450397); a stand-in for Chrome plays that
-// part, so the case needs no browser. The gate cases kill a real Chrome by its
+// connection refused on CI run 35903450397). Chrome picks that port and says
+// which on stderr, where chrome-launcher reads it (since 1.2.2, si-pbn8), so a
+// Chrome that never says has no number to name, and the rejection says it was
+// the debugging port that was waited for. A stand-in for Chrome plays both
+// parts, so the cases need no browser. The gate cases kill a real Chrome by its
 // own pid mid-measure, as it loads the page (tests/fixtures/kill-chrome.mjs):
 // killed once, the page is measured again in a new Chrome; killed twice, the
 // gate fails with one line naming the page and the cause, and measures nothing
@@ -105,24 +108,41 @@ describe("launchChrome with a Chrome that never opens its DevTools port (si-828d
   });
   after(() => tmp.cleanup());
 
-  it("kills that Chrome, removes its profile and rejects naming the port it waited for", async () => {
-    // A stand-in for Chrome: writes its pid and arguments, then waits without
-    // listening. The launch polls its port for 2 s, time enough for a first
-    // exec of a new script (macOS can take over 100 ms).
-    const chromePath = path.join(tmp.dir, "chrome");
-    const record = path.join(tmp.dir, "chrome.txt");
-    await writeFile(chromePath, `#!/bin/sh\necho "$$ $*" > "${record}"\nexec sleep 30\n`, { mode: 0o755 });
+  /**
+   * Launch a stand-in for Chrome: it writes its pid and arguments, prints
+   * `stderr` where Chrome says which port it opens, and waits without
+   * listening. Asserts that the launch rejects, that the stand-in is dead and
+   * that its profile is gone; returns the rejection's message.
+   */
+  async function failedLaunch(name, stderr) {
+    const chromePath = path.join(tmp.dir, name);
+    const record = path.join(tmp.dir, `${name}.txt`);
+    await writeFile(chromePath, `#!/bin/sh\necho "$$ $*" > "${record}"\necho "${stderr}" >&2\nexec sleep 30\n`, { mode: 0o755 });
+    // The launch polls for 2 s, time enough for a first exec of a new script
+    // (macOS can take over 100 ms).
     const error = await launchChrome({ chromePath, maxConnectionRetries: 20, connectionPollInterval: 100 }).then(
       () => null,
       (rejection) => rejection,
     );
     assert.ok(error, "the launch did not reject");
     const [pid, ...args] = (await readFile(record, "utf8")).trim().split(" ");
-    assert.equal(error.message, `Chrome did not start: connect ECONNREFUSED 127.0.0.1:${flag(args, "remote-debugging-port")}`);
     assert.ok(await groupGone(Number(pid)), `the stand-in Chrome ${pid} is still running`);
     const profile = flag(args, "user-data-dir");
     assert.match(profile, /addable-chrome-/);
     assert.equal(existsSync(profile), false, `its profile ${profile} is left`);
+    return error.message;
+  }
+
+  it("kills that Chrome, removes its profile and rejects naming the port it waited for", async () => {
+    // Port 1 is reserved (tcpmux) and nothing listens on it, so no other
+    // process can open the port meanwhile, as it could a free one picked here.
+    const message = await failedLaunch("chrome-port", "DevTools listening on ws://127.0.0.1:1/devtools/browser/stand-in");
+    assert.match(message, /^Chrome did not start: .*\bECONNREFUSED 127\.0\.0\.1:1$/);
+  });
+
+  it("kills a Chrome that never says which port it opens, removes its profile and rejects naming the debugging port as what it waited for", async () => {
+    const message = await failedLaunch("chrome-silent", "no port here");
+    assert.match(message, /^Chrome did not start: .*\bdebugging port\b/);
   });
 });
 
