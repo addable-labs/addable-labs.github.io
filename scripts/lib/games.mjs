@@ -131,6 +131,17 @@ export function gameProblems(srcDir) {
   return problems;
 }
 
+/**
+ * A value as JSON inside a <script type="application/json"> element, for the
+ * game pages (src/game-pages.njk, through the `jsonScript` filter): every "<"
+ * is written as its JSON escape, so no "</script" or "<!--" in a game's code
+ * ends or bends the element. JSON.parse reads the same string back. The
+ * pages gate hashes the same text to know a game page's data block (S5).
+ */
+export function jsonScript(value) {
+  return JSON.stringify(value).replace(/</g, `${String.fromCharCode(92)}u003c`);
+}
+
 const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 
 function escapeHtml(text) {

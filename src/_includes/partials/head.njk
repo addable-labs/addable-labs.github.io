@@ -9,6 +9,14 @@
 {%- endif -%}
 <head>
   <meta charset="utf-8">
+{#- Content Security Policy (security review S5, si-p64q; scripts/lib/csp.mjs):
+    first after the charset, before anything it governs. Of inline scripts
+    it allows only the theme script below, by the hash of its text: the
+    include is captured here once, hashed by `sitePolicy`, and written into
+    the <script> element below, so the hash is always that of the bytes the
+    page carries, made at each build. The pages gate holds every page to it. #}
+  {%- set themeScript %}{% include "src/assets/js/theme.js" %}{% endset %}
+  <meta http-equiv="Content-Security-Policy" content="{{ themeScript | sitePolicy | safe }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description }}">
@@ -54,13 +62,14 @@
     so the theme is set before first paint on every page, including the
     language switch. The theme logic is scripts/lib/theme-logic.mjs, whose
     resolve() text the script must contain verbatim (tests/theme.test.mjs).
-    The include is a Nunjucks include, so theme.js is rendered as a template:
-    it must never contain "{{" or "{%" (the passthrough copy of the file under
-    _site/assets/js/ is never referenced). #}
+    The include (captured at the top, for the policy) is a Nunjucks include,
+    so theme.js is rendered as a template: it must never contain "{{" or "{%"
+    (the passthrough copy of the file under _site/assets/js/ is never
+    referenced). #}
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0B0E10">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <script>{% include "src/assets/js/theme.js" %}</script>
+  <script>{{ themeScript | safe }}</script>
 {#- Fonts (REQ-004, REQ-005): only the two weights above the fold
     are preloaded — Light for the h1, Medium for eyebrow, nav and buttons;
     Regular loads on demand with font-display: swap. Same-origin hrefs. #}

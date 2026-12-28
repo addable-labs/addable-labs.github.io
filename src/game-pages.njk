@@ -28,6 +28,25 @@ humanReviewed: false
 <html lang="en">
 <head>
   <meta charset="utf-8">
+{#- Content Security Policy (security review S5, si-p64q; gamePagePolicy in
+    scripts/lib/csp.mjs), first after the charset like on every page. The
+    page runs no inline script of its own, but its game's frame is a srcdoc
+    document, which takes a copy of this policy: the policy allows the
+    scripts and styles that frame holds, by hash, and data: scripts when the
+    frame loads its scripts from data: URLs (the "after" version), all found
+    from the page script and the game's code at build time; and this page's
+    own <style>, captured here and hashed. #}
+  {%- set pageStyle %}
+    html, body { height: 100%; margin: 0; background: #1a1a1a; }
+    .game-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+{%- if game.version == "before" %}
+    .game-canvas-wrapper { width: 100%; height: 100%; overflow: hidden; background: #1a1a1a; display: flex; justify-content: center; align-items: center; }
+    .game-canvas-wrapper iframe { max-width: 100%; max-height: 100%; }
+{%- else %}
+    .game-canvas-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1a1a1a; }
+{%- endif %}
+  {% endset %}
+  <meta http-equiv="Content-Security-Policy" content="{{ game | gamePolicy(pageStyle) | safe }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ game.title }} — {{ strings.en.site.name }}</title>
   <meta name="description" content="{{ game.description }}">
@@ -47,16 +66,7 @@ humanReviewed: false
   <meta name="twitter:image:alt" content="{{ strings.en.site.imageAlt }}">
   <link rel="alternate" type="application/rss+xml" title="{{ strings.en.feed.title }}" href="{{ feedUrl | absoluteUrl(site.url) }}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    html, body { height: 100%; margin: 0; background: #1a1a1a; }
-    .game-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-{%- if game.version == "before" %}
-    .game-canvas-wrapper { width: 100%; height: 100%; overflow: hidden; background: #1a1a1a; display: flex; justify-content: center; align-items: center; }
-    .game-canvas-wrapper iframe { max-width: 100%; max-height: 100%; }
-{%- else %}
-    .game-canvas-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1a1a1a; }
-{%- endif %}
-  </style>
+  <style>{{ pageStyle | safe }}</style>
 </head>
 <body>
   <main id="game" class="game-canvas-wrapper">

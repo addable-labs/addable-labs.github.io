@@ -18,11 +18,23 @@
 //     counterpart and is exempt from the alternates and the switch)
 //   - the language switch targets the same path in the other language with
 //     hreflang/lang and the target language's name
-//   - every script[src] resolves on the site's origin and inline scripts are
-//     allowed (the first release's "no <script> at all" rule, re-targeted by
-//     the redesign's REQ-024); no cross-origin subresource: stylesheets,
-//     scripts, images, icons, preloads (fonts, modules) and the @font-face
-//     src URLs of every same-origin stylesheet (REQ-004, REQ-020)
+//   - every script[src] resolves on the site's origin (the first release's
+//     "no <script> at all" rule, re-targeted by the redesign's REQ-024); no
+//     cross-origin subresource: stylesheets, scripts, images, icons, preloads
+//     (fonts, modules) and the @font-face src URLs of every same-origin
+//     stylesheet (REQ-004, REQ-020)
+//   - only the known inline scripts (security review S5, si-p64q;
+//     scripts/lib/csp.mjs): an inline <script> passes only if the sha256 of
+//     its text is that of the theme script (src/assets/js/theme.js), or on a
+//     game page that of its game's code as the page's JSON data block; no
+//     element has an event-handler attribute (on…), no href, src, action or
+//     formaction is a javascript: URL, no iframe carries a srcdoc, and an
+//     SVG script's href is on the site's origin like any script's src
+//   - one Content-Security-Policy meta, in the head before every script,
+//     style and link, that is the policy scripts/lib/csp.mjs gives the page,
+//     worked out here from the sources (theme.js, or a game page's script
+//     and game) and the page's own inline styles; and every inline <style>
+//     is allowed by it
 //   - HTML + same-origin CSS ≤ 150 KB; on the two landing pages the gzip size
 //     of the same-origin CSS + JS plus inline <style>/<script> content is
 //     ≤ 61,440 B and is printed per page (REQ-020, AC-21), and so it is on
@@ -40,7 +52,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { COMPRESSED_BUDGET, compressedSize, fontFaceSources, formatBytes } from "../lib/budget.mjs";
-import { gamePagePaths } from "../lib/games.mjs";
+import { cspHash, directiveSources, gameCode, gamePagePolicy, sitePolicy, THEME_SCRIPT, themeScript } from "../lib/csp.mjs";
+import { gamePagePath, jsonScript, readGames } from "../lib/games.mjs";
 import { attr, focusables, headings, loadPage, text } from "../lib/html.mjs";
 import { IMAGE_HEIGHT, IMAGE_WIDTH, pngProblems } from "../lib/images.mjs";
 import { candidatesForPath, exists, internalPath, langPrefix, loadSite, loadStrings, reporter, resolveDirs, walk } from "../lib/site.mjs";
@@ -52,7 +65,30 @@ const report = reporter("pages");
 const origin = site.url.replace(/\/$/, "");
 const SIZE_BUDGET = 150 * 1024;
 const NOT_FOUND = "404.html";
-const GAME_PAGES = gamePagePaths(src);
+const GAME_PAGES = new Map(readGames(src).map((entry) => [gamePagePath(entry), entry]));
+
+// S5 (si-p64q): what a page may hold inline, by the hash of the text, from
+// the sources at the time of the check — the theme script on every page but
+// a game page, and on a game page its game's code as the JSON data block
+// (jsonScript), which no browser runs. The policy every page but a game page
+// must carry follows from the theme script.
+const THEME = themeScript(src);
+const SITE_POLICY = sitePolicy(THEME);
+const THEME_KNOWN = new Map([[cspHash(THEME), `the theme script (src/${THEME_SCRIPT})`]]);
+function knownScripts(entry) {
+  return entry ? new Map([[cspHash(jsonScript(gameCode(src, entry))), `the game's code (src/media/${entry.article}/${entry.game}-${entry.version}/game.js)`]]) : THEME_KNOWN;
+}
+
+// A URL as the browser reads it to find its scheme: entities decoded (the
+// parser does that), every ASCII whitespace and control character dropped
+// (the URL parser drops tabs and newlines anywhere and trims the rest), and
+// in lower case.
+const isJavascriptUrl = (value) => value.replace(/[\u0000-\u0020]/g, "").toLowerCase().startsWith("javascript:");
+const URL_ATTRIBUTES = new Set(["href", "xlink:href", "src", "action", "formaction"]);
+// A script's or style's text, and an attribute's value, as a failure quotes
+// them: the text on one line, the value as it is; at most 60 characters.
+const snippet = (text) => JSON.stringify(text.replace(/\s+/g, " ").trim().slice(0, 60));
+const quoted = (value) => JSON.stringify(value.slice(0, 60));
 
 const other = (lang) => site.languages.codes.find((code) => code !== lang);
 function counterpartPath(urlPath, lang) {
@@ -111,6 +147,7 @@ for (const file of files) {
   const { doc, relPath } = page;
   const isNotFound = relPath === NOT_FOUND;
   const isGamePage = GAME_PAGES.has(page.url);
+  const game = GAME_PAGES.get(page.url);
   const problems = [];
   const expect = (condition, message) => {
     if (!condition) problems.push(message);
@@ -227,6 +264,50 @@ for (const file of files) {
       const value = attr(el, attribute) ?? "";
       expect(internalPath(value, site) !== null, `cross-origin ${selector} ${value}`);
     }
+  }
+
+  // S5 (si-p64q): only the known inline scripts run. A script with a URL
+  // (src, or an SVG script's href) is held to the site's origin; any other
+  // is inline, and passes only if its text is one the page is known to
+  // carry. No element may carry an event handler, no URL may run script, and
+  // no iframe may carry a document of its own (srcdoc) that this check
+  // cannot read.
+  const known = knownScripts(game);
+  for (const script of doc.querySelectorAll("script")) {
+    const hrefs = ["href", "xlink:href"].map((name) => attr(script, name)).filter((value) => value !== undefined);
+    for (const href of hrefs) expect(internalPath(href, site) !== null, `cross-origin script href ${href}`);
+    if (attr(script, "src") !== undefined || hrefs.length > 0) continue;
+    const hash = cspHash(script.rawText);
+    expect(known.has(hash), `inline <script> not allowed (${hash}, ${snippet(script.rawText)}): the only one this page may carry is ${[...known.values()].join(", ")}`);
+  }
+  for (const element of doc.querySelectorAll("*")) {
+    const tag = element.tagName.toLowerCase();
+    for (const [name, value] of Object.entries(element.attributes)) {
+      const lower = name.toLowerCase();
+      expect(!lower.startsWith("on"), `<${tag}> carries an event-handler attribute ${name}=${quoted(value)}`);
+      expect(!(URL_ATTRIBUTES.has(lower) && isJavascriptUrl(value)), `<${tag}> ${name} is a javascript: URL (${quoted(value)})`);
+      expect(lower !== "srcdoc", `<${tag}> carries a srcdoc document (${quoted(value)})`);
+    }
+  }
+
+  // S5 (si-p64q): the Content Security Policy, a meta in the head before
+  // anything it governs, as scripts/lib/csp.mjs gives it for this page — the
+  // build makes it from the bytes it inlines, this check from the sources, so
+  // the two agree only when the page carries what the sources hold. Inline
+  // styles are the page's own (a game page's); each must be allowed by it.
+  const policies = doc.querySelectorAll("meta[http-equiv]").filter((meta) => attr(meta, "http-equiv").toLowerCase() === "content-security-policy");
+  expect(policies.length === 1, `${policies.length} Content-Security-Policy meta(s), expected 1`);
+  const policyMeta = policies[0];
+  if (policyMeta) {
+    expect(policyMeta.parentNode === doc.querySelector("head"), "the Content-Security-Policy meta is not in the head");
+    const first = doc.querySelectorAll("script, style, link")[0];
+    expect(!first || policyMeta.range[0] < first.range[0], `the Content-Security-Policy meta comes after a <${first?.tagName.toLowerCase()}>, which it then does not govern`);
+    const styles = doc.querySelectorAll("style").map((style) => style.rawText);
+    const want = game ? gamePagePolicy(src, game, styles) : SITE_POLICY;
+    const policy = attr(policyMeta, "content") ?? "";
+    expect(policy === want, `Content-Security-Policy is ${JSON.stringify(policy)}, expected ${JSON.stringify(want)}`);
+    const styleSources = directiveSources(policy, "style-src");
+    for (const style of styles) expect(styleSources.includes(cspHash(style)), `inline <style> ${snippet(style)} is not allowed by the Content-Security-Policy (${cspHash(style)})`);
   }
 
   // REQ-004, REQ-020 (AC-04): fonts are served from the site's own origin —
