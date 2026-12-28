@@ -832,8 +832,9 @@ someone else being able to host a site on one of your subdomains"):
    option becomes available (GitHub issues the certificate after the domain
    check; this can take up to 24 hours).
 
-Actions are pinned by SHA and updated by hand; Dependabot for GitHub Actions
-(`.github/dependabot.yml`) is not enabled.
+Actions are pinned by full commit SHA. Dependabot (`.github/dependabot.yml`)
+looks each week for newer actions, keeping the SHA pins, and for newer
+versions of the npm packages, which come grouped in one pull request.
 
 ## Design directions
 

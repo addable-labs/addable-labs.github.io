@@ -1,0 +1,21 @@
+# Dependabot (security review S7, 28 Dec 2026): a weekly look for newer
+# versions of the actions in .github/workflows and of the build and check
+# tools in package.json. The workflow pins each action to a full commit SHA,
+# and Dependabot's pull requests keep that form. Every package is a
+# development dependency, so the npm version updates come as one grouped
+# pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
