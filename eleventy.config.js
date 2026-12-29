@@ -4,6 +4,7 @@ import rssPlugin from "@11ty/eleventy-plugin-rss";
 import { isOmitted, isScheduled, parseFrontMatter, siteNow, validateArticle, validateArticleDate } from "./scripts/lib/frontmatter.mjs";
 import { gamePagePolicy, sitePolicy } from "./scripts/lib/csp.mjs";
 import { articleIsBuilt, gamePages, gameProblems, jsonScript, MEDIA_DIR, mediaSlugs, readGames, renderGames } from "./scripts/lib/games.mjs";
+import { stripStylesheets } from "./scripts/lib/css.mjs";
 import { articlePath, untranslated } from "./scripts/lib/fallback.mjs";
 import { highlight } from "./scripts/lib/highlight.mjs";
 import { articleImage, DEFAULT_IMAGE, IMAGE_HEIGHT, IMAGE_WIDTH, imageProblems } from "./scripts/lib/images.mjs";
@@ -119,6 +120,10 @@ export default function (eleventyConfig) {
   for (const path of PASSTHROUGH) {
     eleventyConfig.addPassthroughCopy(path);
   }
+
+  // A visitor downloads the stylesheets without their comments
+  // (scripts/lib/css.mjs); `pnpm dev` serves the sources as they are.
+  eleventyConfig.on("eleventy.after", ({ dir, directories }) => stripStylesheets((directories ?? dir).output));
 
   // An article's media and game pages (si-y6pp; scripts/lib/games.mjs): its
   // media directory, src/media/<slug>/, is copied to the article's URL,
