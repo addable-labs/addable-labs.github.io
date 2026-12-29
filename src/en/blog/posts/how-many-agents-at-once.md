@@ -24,16 +24,16 @@ answer on its own work. Its workers are sessions, each one conversation with a
 coding agent. A worker takes one task at a time from a list and delivers it as a
 change to a project.
 
-One worker finished a change to this site every 44 minutes. With two workers, on
-26 September 2026, a change was finished every 26 minutes. With three, on 15
-November, it took 74 minutes. The minutes are those in which at least one worker
-was running.
+In September 2026 one worker finished a change to this site every 44 minutes, and
+two workers one every 26 minutes. In November one worker needed 29 minutes per
+change, and on the day three workers ran at once it took 74. (We count only the
+time when at least one worker was running.)
 
-The three spent 41% of their time waiting. They work on the same computer, where
-only one job at a time may start a browser, and their full checks need one.
-
-These numbers come from a few days, and the tasks differed. They show where the
-time went, but not which number of workers is best.
+So two were faster than one in September, and three were slower than one in
+November. The tasks differed too much to say how much of that was due to the
+number of workers, but we can say where the time went. The three workers spent
+41% of theirs waiting. They run on the same computer, where only one job at a
+time may start a browser, and their full checks need one.
 
 ## The factory allows five workers per project and has run three
 
@@ -44,16 +44,17 @@ starts a worker only when it has a task for one.
 
 At first the mayor could run one worker per project. On 26 September the limit
 rose to two for this site and Gaimer, and on 6 October to five in each project.
-By 29 December the records showed no more than three workers at once.
+By 29 December the records showed no more than three workers at once in any
+project.
 
 ## Two workers finished a change every 26 minutes instead of every 44
 
 On 26 September the founder asked for a second worker in each project, to see how
 it affected the pace, and for the checks to take turns. A check of this site
 opens its pages in a browser, and too many browsers at once can overload the
-computer. From then on every job that starts a browser had to take a lock first:
-one such job runs at a time in the whole factory, and the others wait. Every
-wait and every run was logged.
+computer. From then on every job that starts a browser had to take a lock first.
+A lock is a file that says "busy": the job that has it runs, and the others wait
+until it is free. Every wait and every run was logged.
 
 The founder also asked for real sessions to be measured, with no staged tests.
 
@@ -65,15 +66,17 @@ The founder also asked for real sessions to be measured, with no staged tests.
 | Session minutes per change | 44 | 39 |
 | Minutes with a worker running, per change | 44 | 26 |
 
-A change is finished when its worker closes the task. The last row counts the
-minutes in which at least one worker was running, so two sessions that overlap
-count once. That row fell by 18 minutes. About 13 of them come from the two
-workers running at the same time and 5 from shorter sessions.
+A change is finished when its worker closes the task. "Session minutes" adds up
+the length of all sessions. The last row counts two sessions that overlap only
+once, so with one worker the two rows are the same. The last row fell by 18
+minutes: 5 because the sessions were shorter (44 to 39), and 13 because two of
+them ran at the same time (39 to 26).
 
 A token is the unit of text a model reads and writes. The tokens per change did
 not rise with two workers, but the tasks differed, and that can move the numbers
-as much as a second worker. The sessions of 14–20 November, which ran one at a
-time, needed 29 minutes per change.
+as much as a second worker. In the week of 14–20 November, leaving out the day
+with three workers, the sessions ran one at a time and needed 29 minutes per
+change, almost as few as the two workers in September.
 
 ## The two workers did not collide, but they queued for the lock
 
@@ -96,8 +99,9 @@ although swap, the disk space used when memory fills, rose from 2.7 to 8.1 GB.
 
 ## On 15 November three workers waited for 41% of their time
 
-On 15 November three workers ran side by side on this site for 130 minutes. Two
-added illustrations to articles and the third renamed a product across the site.
+On 15 November three workers ran side by side on this site for 130 minutes. At
+least one of them was running for about 220 minutes, and they finished three
+changes. Two added illustrations to articles and the third renamed a product across the site.
 Three had also run together for almost an hour on 11 October.
 
 Of the three workers' 14 browser jobs, 10 waited. The workers waited 59, 70 and
@@ -123,8 +127,7 @@ tasks were different, and three changes are too few to say more.
 ## A change that reached the main branch cost about 112 million tokens in November
 
 A change has landed when it reaches the project's main branch. One landed change
-can hold several finished ones: on 15 November four finished changes landed
-together. The table shows the tokens per landed change over longer periods.
+can hold several finished ones. The table shows the tokens per landed change over longer periods.
 
 | Tokens per landed change (millions) | Workers | Mayor | Article agents | Changes landed |
 | --- | ---: | ---: | ---: | ---: |
@@ -158,24 +161,37 @@ bill.
 
 ## If you run one or two agents
 
-- **Try two before you try three.** Two workers finished a change in 26 minutes
-  against 44 for one. With three, the lock took 41% of their time.
-- **Give each agent a git worktree of its own.** This makes a new folder beside
-  your project, on a branch of its own:
+- **Try two before you try three.** In September two workers finished a change in
+  26 minutes against 44 for one, though one worker needed only 29 in November.
+  With three, 41% of their time went to waiting for the lock.
+- **Give each agent a git worktree of its own.** Run this in the project's top
+  folder. It makes a new folder beside it, on a branch of its own:
 
   ```sh
   git worktree add ../my-feature -b my-feature
   ```
 
-- **Let the heavy jobs take turns.** Tell each agent to start its full test run
-  through a lock. macOS has a command for it, and the second run waits until the
-  first has ended (`npm test` stands for your own test command):
+  Open the new folder in a second terminal, install the project's dependencies
+  there and start the second agent. When its work is merged, `git worktree remove
+  ../my-feature` takes the folder away.
+- **Let the heavy jobs take turns.** If only one of them can use something at a
+  time, such as a test database or a port, tell each agent to start its full test
+  run through a lock. macOS has a command for it, and the second run waits until
+  the first has ended (`npm test` stands for your own test command):
 
   ```sh
-  lockf /tmp/full-tests.lock npm test
+  lockf -k /tmp/full-tests.lock npm test
   ```
 
-  On Linux, `flock` does the same.
+  On Linux, `flock /tmp/full-tests.lock npm test` does the same. Ask the agent to
+  run the command in the background, because the wait can be longer than the time
+  it allows a command.
+
+  If the runs only compete for the computer's power, try both ways. We did, with
+  two copies of [Gaimer](https://github.com/addable-labs/gaimer) and three rounds
+  of each. Some tests ran past their time limit both with the lock and without
+  it, while other work also loaded the computer, so our trial does not show which
+  is better.
 - **Look at your longest job.** One check run of 48 minutes held up three
   workers. A shorter one, or one that runs when nobody else is working, helps
   them all.

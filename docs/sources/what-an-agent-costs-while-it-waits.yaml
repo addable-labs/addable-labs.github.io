@@ -169,3 +169,25 @@
   quote: "2.1.330 November 20, 2026 … Changed recurring scheduled tasks and /loop to run up to 30 days instead of 7 while their session keeps running"
   retrieved: 2026-12-29
   last_checked: 2026-12-29
+- id: V9-print
+  article: what-an-agent-costs-while-it-waits
+  sentence:
+    sv: "Det gällde också borgmästarens schemalagda kontroller. Claude Codes sida om att hantera kostnader säger att en schemalagd uppgift som hör till en session körs enligt sitt intervall även när sessionen är inaktiv och att varje körning skickar hela kontexten."
+    en: "only if they fail does it start Claude Code, in a new session that answers once and ends"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cli-reference
+  final_url: https://code.claude.com/docs/en/cli-reference
+  quote: "Query via SDK, then exit"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: V8-list
+  article: what-an-agent-costs-while-it-waits
+  sentence:
+    sv: "Det gällde också borgmästarens schemalagda kontroller. Claude Codes sida om att hantera kostnader säger att en schemalagd uppgift som hör till en session körs enligt sitt intervall även när sessionen är inaktiv och att varje körning skickar hela kontexten."
+    en: "A recurring one stops after 30 days"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/scheduled-tasks
+  final_url: https://code.claude.com/docs/en/scheduled-tasks
+  quote: "what scheduled tasks do I have?"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
