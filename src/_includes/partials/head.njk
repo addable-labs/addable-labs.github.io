@@ -10,6 +10,8 @@
   {%- set pageTitle = siteName + " — " + strings[lang].site.tagline -%}
 {%- else -%}
   {%- set pageTitle = title + " — " + siteName -%}
+  {#- A long title goes without the site's name: 80 characters at most (.htmlvalidate.json). -#}
+  {%- if pageTitle | length > 80 -%}{%- set pageTitle = title -%}{%- endif -%}
 {%- endif -%}
 <head>
   <meta charset="utf-8">
