@@ -41,6 +41,9 @@ the project's top folder (the root):
 - Ask before you add a new package.
 ```
 
+[Our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md)
+has a small app with a file like this one, to read or to try an agent on.
+
 The lines under "Build and test" are commands the agent could not guess: how
 to install the dependencies and how to test it. The rules are the few things that
 cannot be read out of the code. One keeps the agent out of the `migrations/`

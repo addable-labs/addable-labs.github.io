@@ -41,6 +41,9 @@ inget mer. Resultatet är en markdown-fil som heter AGENTS.md, i projektets
 - Ask before you add a new package.
 ```
 
+[Vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md)
+har en liten app med en sådan fil, att läsa eller prova en agent på.
+
 Raderna under "Build and test" är kommandon som agenten inte kan gissa: hur
 beroendena installeras och hur testerna körs. Reglerna är de få saker som inte
 går att läsa ut ur koden. En av dem håller agenten borta från mappen

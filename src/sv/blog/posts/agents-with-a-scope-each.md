@@ -33,6 +33,10 @@ AI-agenten lägga till ett telefonnummer i registreringsformuläret. Agenten
 ändrar formuläret, lägger till en ny migrering (en fil som ändrar databasen)
 för kolumnen och kör testerna, som går igenom.
 
+Appen och granskaren nedan finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/3-a-reviewer.md),
+med det granskaren svarade när vi körde den.
+
 Utvecklaren vill ha en andra åsikt innan ändringen går in. Det som ligger
 närmast till hands är att be samma agent granska sitt eget arbete. Det är det
 svagare alternativet: agenten har hela samtalet framför sig, med varje val den

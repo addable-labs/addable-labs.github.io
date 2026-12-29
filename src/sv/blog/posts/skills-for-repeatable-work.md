@@ -35,6 +35,9 @@ Utvecklaren ber agenten: "Gör en release." Agenten gör jobbet men aldrig
 likadant två gånger. En gång glömmer den posten i ändringsloggen. En annan gång
 står det 1.4.0 i ändringsloggen medan `package.json` säger 1.3.1.
 
+Appen och en färdig skill för releaser finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/4-two-skills.md).
+
 Varje gång rättar utvecklaren agenten i chatten och skriver samma påminnelser
 som sist.
 [Anthropics dokumentation](https://code.claude.com/docs/en/skills) säger att

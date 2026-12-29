@@ -42,6 +42,10 @@ while permission rules "are enforced by Claude Code, not by the model".
 A limit is a rule that something outside the instruction file checks. Part 2
 named two ways to get one: a test in the project and a setting in the tool.
 
+The limits we set below are in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/7-limits.md),
+in a practice folder.
+
 ## Start strict
 
 OpenAI's [best practices](https://learn.chatgpt.com/docs/learn/best-practices)

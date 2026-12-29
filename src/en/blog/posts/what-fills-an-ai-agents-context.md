@@ -31,7 +31,8 @@ draws on the documentation of three harnesses, Claude Code, Codex and GitHub
 Copilot in VS Code. We checked the facts in December 2026. The worked example is the
 factory behind this site, described in [Why we run an agent-run software
 factory](/blog/why-we-run-an-agent-run-factory/). What an agent keeps from one
-session to the next is memory, a separate subject for a later article.
+session to the next is memory, covered in [Memory that outlives an AI agent's
+session](/blog/memory-that-outlives-an-ai-agents-session/).
 
 ## The context holds more than your conversation
 

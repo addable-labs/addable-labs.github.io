@@ -32,6 +32,10 @@ add a phone number to the sign-up form. The agent changes the form, adds a new
 migration (a file that changes the database) for the column and runs the
 tests, which pass.
 
+The app and the reviewer below are in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/3-a-reviewer.md),
+with what the reviewer answered when we ran it.
+
 The developer wants a second opinion before the change goes in. Asking the same
 agent to review its own work is the obvious route. It is the weaker one: the
 agent has the whole conversation in front of it, with every choice it made along

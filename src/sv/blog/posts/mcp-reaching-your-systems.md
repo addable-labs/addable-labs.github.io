@@ -31,6 +31,9 @@ appens ärenden (issues) i GitHub. Ett av dem lyder "Lägg till ett telefonnumme
 i registreringsformuläret", med en lång tråd av kommentarer under. Agenten ser
 inget av det, så utvecklaren kopierar texten till chatten varje gång.
 
+Appen och de två konfigurationsfilerna från den här delen finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/5-github-issues.md).
+
 Att kopiera fungerar för ett ärende. Det fungerar inte när agenten behöver
 kommentarerna, de länkade ärendena eller de andra ärendena som nämner
 formuläret. Agenten behöver ett sätt att koppla sig till GitHubs

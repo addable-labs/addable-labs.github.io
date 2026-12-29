@@ -37,6 +37,9 @@ few lines, which makes it a safe first job to move out of the editor. The
 developer will run it as a CI job that starts on a schedule. The summary will
 wait on a GitHub page. Sending it on to the team's chat is a later step.
 
+The workflow files from this part are in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/6-a-daily-summary.md).
+
 ## The same agent in five places
 
 A fifth place belongs with the four from part 1: the vendor's own cloud, where

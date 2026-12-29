@@ -26,6 +26,8 @@ arbete.
 ## Samma bugg, två sätt att rätta den
 
 Ett påhittat exempel: ett datumfält i ett formulär godtar 31 februari.
+Prova själv i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/1-a-bug-to-fix.md).
 
 Så här går det till i en AI-chatt: man klistrar in koden och beskriver buggen. Man kopierar förslaget
 till editorn, kör testerna och ser ett annat test gå sönder. Man klistrar in

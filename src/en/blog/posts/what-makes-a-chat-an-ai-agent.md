@@ -26,6 +26,8 @@ work.
 ## One bug, two ways to fix it
 
 A made-up example: a date field in a form accepts 31 February.
+Try it yourself in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/1-a-bug-to-fix.md).
 
 This is how it goes in an AI chat: you paste in the code and describe the bug. You copy the
 suggestion into the editor, run the tests and see another test break. You

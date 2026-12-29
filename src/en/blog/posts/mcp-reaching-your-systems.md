@@ -32,6 +32,9 @@ app's issues in GitHub. One of them says "Add a phone number to the sign-up
 form", with a long thread of comments below it. The agent cannot see any of
 that, so the developer copies the text into the chat each time.
 
+The app and the two configuration files from this part are in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/5-github-issues.md).
+
 Copying works for one issue. It does not work when the agent needs the comments,
 the linked issues or the other issues that mention the form. The agent needs a
 way to connect to GitHub's issue tracker, and that is what an MCP connection

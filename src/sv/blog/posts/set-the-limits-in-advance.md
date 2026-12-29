@@ -45,6 +45,10 @@ modellen" (vår översättning).
 En gräns är en regel som kontrolleras utanför instruktionsfilen. Del 2 nämnde
 två sätt att få en: ett test i projektet och en inställning i verktyget.
 
+Gränserna som vi sätter nedan finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/7-limits.md),
+i en övningsmapp.
+
 ## Börja strikt
 
 OpenAIs [best practices](https://learn.chatgpt.com/docs/learn/best-practices)

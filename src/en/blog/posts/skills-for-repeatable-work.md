@@ -34,6 +34,9 @@ The developer asks the agent: "Make a release." The agent does the work, but
 not the same way twice. One time it leaves out the changelog entry. Another
 time the changelog says 1.4.0 while `package.json` says 1.3.1.
 
+The app and a finished release skill are in
+[our example repository](https://github.com/addable-labs/agent-examples/blob/main/articles/4-two-skills.md).
+
 Each time the developer corrects the agent in the chat and writes down the
 same reminders as the time before.
 [Anthropic's documentation](https://code.claude.com/docs/en/skills) names that

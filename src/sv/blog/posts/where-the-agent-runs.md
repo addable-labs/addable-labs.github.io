@@ -38,6 +38,9 @@ Utvecklaren kör det som ett CI-jobb som startar på schema. Sammanfattningen f�
 vänta på en sida i GitHub. Att skicka den vidare till teamets chatt är ett
 senare steg.
 
+Workflow-filerna från den här delen finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples/blob/main/articles/6-a-daily-summary.md).
+
 ## Samma agent på fem ställen
 
 Ett femte ställe hör ihop med de fyra från del 1: leverantörens eget moln, där
