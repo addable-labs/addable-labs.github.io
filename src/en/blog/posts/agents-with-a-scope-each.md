@@ -171,8 +171,7 @@ of the series comes back to.
 
 ## Claude Code, Codex and GitHub Copilot
 
-We describe the tools as their documentation stood on 30 October 2026. What we
-say may have changed since.
+We checked the facts on 30 October 2026, and some of them may have changed since.
 
 In **Claude Code** a subagent is a markdown file in `.claude/agents/` in the
 project, or in `~/.claude/agents/` for all your projects.

@@ -174,8 +174,8 @@ modellen, av det slag som del 1 beskrev. Behörigheter avgör vad en agent får
 
 ## Claude Code, Codex och GitHub Copilot
 
-Verktygen beskriver vi så som dokumentationen såg ut den 30 oktober 2026. Det
-vi skriver kan ha ändrats sedan dess.
+Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
+dess.
 
 I **Claude Code** är en subagent en markdown-fil i `.claude/agents/` i
 projektet, eller i `~/.claude/agents/` för alla dina projekt.

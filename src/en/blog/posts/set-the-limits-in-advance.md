@@ -19,8 +19,7 @@ can do only what was allowed before it started.
 
 A job that has to do more needs its limits set in advance. Permission rules, a
 hook and a sandbox can each answer for you when the agent is about to run a
-command or change a file. We describe the tools as their documentation stood on
-15 November 2026.
+command or change a file. We checked the facts on 15 November 2026.
 
 ## A request and a limit
 

@@ -96,8 +96,8 @@ svara åt dig.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi beskriver verktygen så som deras dokumentation såg ut den 30 oktober 2026.
-Det vi skriver kan ha ändrats sedan dess.
+Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
+dess.
 
 Alla tre kan köras i
 [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions).

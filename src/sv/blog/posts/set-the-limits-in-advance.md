@@ -19,8 +19,8 @@ bara göra det som tillåtits innan det startade.
 
 Ett jobb som ska göra mer behöver sina gränser satta i förväg.
 Behörighetsregler, en hook och en sandbox kan var och en svara ja eller nej åt
-dig när agenten är på väg att köra ett kommando eller ändra en fil. Vi beskriver
-verktygen så som deras dokumentation såg ut den 15 november 2026.
+dig när agenten är på väg att köra ett kommando eller ändra en fil. Vi
+kontrollerade uppgifterna den 15 november 2026.
 
 ## En begäran och en gräns
 

@@ -211,7 +211,7 @@ agent does. [Part 7](#part-7) covers how to decide what may run without asking.
 
 ## Claude Code, Codex and GitHub Copilot
 
-The descriptions below follow the documentation as it stood on 30 October 2026.
+We checked the facts below on 30 October 2026.
 
 In **Claude Code** you add the MCP server with one command, run in the project's
 top folder. The command adds an MCP server called github. It is reached over the
@@ -345,8 +345,8 @@ With GitHub as the example, the steps in order are:
 
 ## Advanced
 
-Four things are worth knowing once the first connection works. The descriptions
-follow the documentation as it stood on 5 November 2026.
+Four things are worth knowing once the first connection works. We checked
+them on 5 November 2026.
 
 ### Host and client
 

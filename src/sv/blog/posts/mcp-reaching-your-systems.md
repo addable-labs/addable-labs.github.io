@@ -220,7 +220,7 @@ fråga.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Beskrivningarna nedan följer dokumentationen den 30 oktober 2026.
+Vi kontrollerade uppgifterna nedan den 30 oktober 2026.
 
 I **Claude Code** lägger du till MCP-servern med ett kommando som körs i
 projektets toppmapp. Kommandot lägger till en MCP-server som heter github. Den
@@ -357,7 +357,7 @@ Med GitHub som exempel är stegen i ordning:
 ## Avancerat
 
 Fyra saker är bra att känna till när den första kopplingen fungerar.
-Beskrivningarna följer dokumentationen den 5 november 2026.
+Vi kontrollerade dem den 5 november 2026.
 
 ### Host och client
 
