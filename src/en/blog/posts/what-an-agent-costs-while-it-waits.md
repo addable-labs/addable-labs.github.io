@@ -1,6 +1,6 @@
 ---
 title: What an agent costs while it waits
-description: "What the mayor, the agent that coordinates the factory behind this site, spent while it waited from September to December 2026: the same number of tokens cost about $0.08 at list price while its cache was warm and about $0.96 after more than an hour of quiet."
+description: "An agent sends its whole conversation to the model each time it wakes. For the agent that coordinates our factory, the same wake-up cost about $0.08 at list price within an hour of the last one and about $0.96 after a longer quiet. Why, and what to do about it."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: "Two lanes over the same span of a quiet day. Beside a stopwatch, the upper lane holds sixteen evenly spaced orange marks: a watch started again every 30 minutes. Beside a bell, the lower lane holds five green marks at uneven intervals: an agent woken only when something happens. The marks are the same size in both lanes."
 date: 2026-12-29
@@ -11,62 +11,54 @@ aiGenerated: true                # AI produced this text
 humanReviewed: false             # nobody has read it yet
 ---
 
-An agent that waits costs something each time it is woken. A timer runs out or
-an event arrives, such as a mail, and the harness, the program around the model,
-sends the model the agent's whole conversation again. That conversation is the
-agent's [context](/blog/what-fills-an-ai-agents-context/), counted in tokens,
-the units of text a model reads and writes. What the model has just read stays
-in a [prompt cache](https://code.claude.com/docs/en/prompt-caching) for a
-limited time, one hour for Claude Code's main conversation on a Claude
-subscription and five minutes with an API key, which is billed per token, and
-reading it from the cache costs far less than reading it afresh. A cache that
-has not yet expired is warm, and one that has is cold.
+An agent that waits costs nothing as long as nobody wakes it. When something does
+wake it, such as a timer or a mail, it sends its whole conversation to the model
+again, even if there turns out to be nothing to do.
 
-The mayor, the agent that coordinates the factory behind this site, stays open
-between tasks and is woken again and again, so for it these costs are daily
-life. From 25 November to 28 December 2026 it was woken 321 times, and 282 of
-those wake-ups ended with no outward action: no reply, mail, dispatched task or
-commit. A script sorted them; nobody read them by hand. The 282 used about the
-same number of tokens, a median of 319,000 while the cache was warm and 338,000
-after more than an hour of quiet. At the vendor's list price the first kind cost
-a median of $0.08 and the second $0.96. The factory runs on a subscription, so
-the dollars in this article are a yardstick at list price.
+What that costs depends on how long the agent has been quiet. The mayor, the
+agent that coordinates the factory behind this site, was woken 321 times from 25
+November to 28 December 2026. In 282 of those cases it took no outward action: it
+sent no reply or mail, handed out no task and saved no change. Such a wake-up used
+about 320,000 to 340,000 tokens, the units of text a model reads and writes. At
+list price it typically cost $0.08 if the mayor had been active within the last
+hour, and $0.96 if it had not.
 
-That changes what an earlier comparison seemed to show. Until 9 October the
-mayor waited in a watch, a command that Claude Code runs in the background, and
-had to start it again each time it ran out. Those restarts took 36% of its
-tokens on ten complete days. From 9 October the mayor was woken only when
-something happened or a scheduled check was due: on 10 October it used about 20%
-fewer tokens per hour that its computer was awake than on 8 October, a day of
-restarts, but at list price an hour cost about twice as much.
+The difference is the [prompt
+cache](https://code.claude.com/docs/en/prompt-caching). What the model has just
+read is kept for a limited time: one hour for Claude Code's main conversation on
+a Claude subscription and five minutes with an API key. Within that time,
+reading it from the cache costs far less than reading it afresh.
 
-The numbers come from the transcripts of the mayor's own sessions, which log
-every call it made to the model, measured on 9 and 11 October, on 21 November
-and on 29 December. Dollar figures apply the vendor's [list
-prices](https://platform.claude.com/docs/en/about-claude/pricing) of 29 December
-2026 for the model the mayor used in December to every period: $4 per million
-tokens of input, $8 to write it to the one-hour cache, $0.20 to read it from the
-cache and $20 for output.
+In October the factory changed how the mayor waits. The tokens went down by
+about 20% an hour, but at list price an hour cost about twice as much.
 
-## A watch ran out every 30 minutes, and each restart kept the cache warm
+The dollars are a yardstick, because the factory runs on a subscription. They
+apply the [list prices](https://platform.claude.com/docs/en/about-claude/pricing)
+of 29 December 2026 for the model the mayor used in December to every period: $4
+per million tokens of input, $8 to write it to the one-hour cache, $0.20 to read
+it from the cache and $20 for output.
 
-Between tasks the mayor waited for a message from the founder, a mail from
-another agent, a merged pull request or a new commit on a main branch; from 22
-September one watch covered all four. A watch has a deadline of at most 30
+## Until October the mayor restarted its watch every 30 minutes
+
+Between tasks the mayor waits for a message from the founder, a mail from another
+agent or a change to a project. Until 9 October it waited in a watch, a command
+that Claude Code runs in the background. A watch has a deadline of at most 30
 minutes ([Claude Code's tools
-reference](https://code.claude.com/docs/en/tools-reference)), after which it
-ends and the agent is told once, so that it can start it again.
+reference](https://code.claude.com/docs/en/tools-reference)). When it ends, the
+agent is told so and can start it again.
 
-The mayor's watch ran to its deadline whenever nothing happened, and the mayor
-started it again, from 27 September about every 30 minutes, day and night. Of
-the 626 such restarts from 20 September to 8 October, 565 took two calls to the
-model: one to start the watch again and one more to say a line before waiting.
-Each call sent the whole context again, as [A study of the mayor's
-context](/blog/what-the-mayors-context-costs/) explains, so a restart cost twice
-the context in tokens, nearly all of them read from the cache. Each call that
-reads the cache starts the hour again, so the restarts kept it warm. At list
-price a restart cost about $0.07: on 30 September, when 89 of the day's 91 calls
-were restarts, the whole day cost about $3.14.
+From 27 September the mayor started its watch again about every 30 minutes, day
+and night. A restart usually took two calls to the model: one to start the watch
+and one to say a line before waiting. Each call sent the whole context again, as
+[A study of the mayor's context](/blog/what-the-mayors-context-costs/) explains,
+so a restart cost twice the context in tokens. The
+[context](/blog/what-fills-an-ai-agents-context/) is everything the model reads
+when it answers, the conversation above all.
+
+Nearly all of those tokens were read from the cache. Each call that reads the
+cache starts the hour again, so the restarts also kept it from expiring. At list
+price a restart cost about $0.07. On 30 September 89 of the day's 91 calls were
+restarts, and the whole day cost about $3.14.
 
 ## On busy days the restarts were a small part of the mayor's tokens
 
@@ -81,10 +73,9 @@ million tokens a day, the same kind of restart took between 0.3% and 4% of them.
 
 ## A restart cost twice the context, an event wake-up three times
 
-The larger the context, the more a wake-up cost. The table groups the 626
-restarts of 20 September to 8 October, and the 166 event wake-ups with no
-outward action of 1 to 21 November, by the size of the context at their first
-call.
+The larger the context, the more a wake-up cost. The table shows the 626 restarts
+of 20 September to 8 October and the 166 times from 1 to 21 November when an
+event, such as a mail, woke the mayor and it took no outward action.
 
 | Context at the first call (tokens) | Tokens per restart, median | Tokens per event wake-up, median |
 | --- | ---: | ---: |
@@ -93,29 +84,24 @@ call.
 | 150,000–200,000 | 359,000 | 544,000 |
 | Over 200,000 | 487,000 | 1,002,000 |
 
-A restart cost about twice its context at every size. An event wake-up took a
-median of three calls and cost three times the context at every size, and did so
-again from 25 November to 28 December. A scheduled check that found nothing cost
-about twice.
+A restart cost about twice its context at every size. A wake-up by an event took
+a median of three calls and cost three times the context.
 
 ## The first day of events used fewer tokens and cost more
 
-On 9 October the way the mayor waited changed: it started a background command
-that ended only when something happened, and the end of that command woke it.
-Between events it made no calls unless a scheduled check was due.
+On 9 October the mayor began to wait in another way: in a background command that
+ends only when something happens. Between events it made no calls, unless one of
+its scheduled checks was due.
 
-On 10 October, the first full day after the change, there were no restarts. The
-mayor used 10.78 million tokens in 90 calls, against 11.73 million in 112 calls
-on 8 October. The computer was awake all of 10 October but only 21 hours of 8
-October, so per hour awake that is about 20% fewer tokens. At list price it was
-the other way: about $6.90 against about $3.10 for the day, $0.29 an hour
-against $0.15. The two are estimates from kept, rounded records, and 10 October
-was one day under an unusual load.
+On 10 October, the first full day, there were no restarts. The mayor used 10.78
+million tokens, against 11.73 million on 8 October, when it still restarted its
+watch. Its computer was awake for all of 10 October but only 21 hours of 8
+October, so per hour that is about 20% fewer tokens. At list price the new way
+cost more: about $6.90 against about $3.10 for the day, or $0.29 an hour against
+$0.15. Both are estimates from rounded records.
 
-The mayor was woken 22 times by events and 5 times by its scheduled checks. Of
-the 22 events, 19 needed no action: the founder's commit and 18 of the 19 alarms
-and all-clears. The 19 took 66% of the day's tokens, against 68% for the
-restarts on 8 October.
+One reason was what woke it. Of the 22 events that day, 19 needed no action,
+most of them alarm mails about a slow database.
 
 | What woke the mayor on 10 October | Wake-ups | Calls | Tokens (millions) | Share of the day |
 | --- | ---: | ---: | ---: | ---: |
@@ -126,22 +112,19 @@ restarts on 8 October.
 | Another event: a task it had just created or a commit by the founder in another repository | 2 | 7 | 0.74 | 7% |
 | Total | 27 | 90 | 10.78 | 100% |
 
-Six calls came after more than an hour of quiet. Each read only about 25,000
-tokens from the cache and wrote the rest of the context to it again, about
-475,000 tokens in all, 4% of the day's tokens. At list price those six calls
-cost $3.83, more than all of 8 October. Once the mayor had written itself a
-small script for the alarm mails, it answered most of the later ones in two
-calls, and such a wake-up cost 2.01 times the context, about what a restart had
-cost.
+The other reason was the cache. Six calls came after more than an hour of quiet,
+when it had expired, and most of the context had to be written to it again.
+Those six calls cost $3.83 at list price, more than all of 8 October.
 
-## Since 25 November a wake-up with no outward action cost $0.08 with a warm cache and $0.96 with a cold one
+## After a quiet hour the same wake-up cost eleven times as much
 
-The mayor's transcripts from 25 November to 28 December hold 1,254 calls on 31
-days: 171.84 million tokens and $154.20 at list price. Wake-ups with no outward
-action took 65% of the tokens and $120.30, 78% of the list price. The table
-splits them by the quiet before their first call.
+One day proves little, so on 29 December we measured the five weeks from 25
+November to 28 December. The mayor made 1,254 calls and used 171.84 million
+tokens, $154.20 at list price. The wake-ups with no outward action stood for
+$120.30 of that, or 78%. The table splits them by how long the mayor had been
+quiet.
 
-| 282 wake-ups with no outward action, 25 Nov–28 Dec | Cache warm | After more than an hour of quiet |
+| 282 wake-ups with no outward action, 25 Nov–28 Dec | Within an hour | After more than an hour |
 | --- | ---: | ---: |
 | Wake-ups | 178 | 104 |
 | Tokens per wake-up, median | 319,000 | 338,000 |
@@ -150,74 +133,63 @@ splits them by the quiet before their first call.
 | List price in all | $20.83 | $99.47 |
 
 The context was the same size in both groups, so its size does not explain the
-gap. The cache does. After more than an hour of quiet it had expired, and the
-first call of the wake-up wrote the whole context to it again at $8 per million
-tokens, where a warm cache read it at $0.20. The calls that came after more than
-an hour of quiet, 120 of 1,254, used 9% of the tokens and took $98.82, 64% of
-the list price. Scheduled checks came 74 times, and 65 of those 120 calls were
-in them, at a median of $0.84 a call.
+difference. The cache does. After more than an hour of quiet it had expired, and
+the first call of the wake-up wrote the whole context to it again at $8 per
+million tokens. Within the hour the same text was read from it at $0.20.
 
-This changes the comparison with the restarts. A restart every 30 minutes kept
-the cache warm and cost about $0.07, so one cold wake-up cost as much as 14
-restarts, about seven hours of waiting in a watch. Events removed the restarts,
-and a wake-up with a warm cache cost about as much as one. What they did not
-remove was the expiry: an agent that is woken less often than once an hour finds
-a cold cache each time, and the token count does not show it: 338,000 against
-319,000.
+The scheduled checks were hit hardest. In all, 120 calls came after a quiet hour,
+and 65 of them were made in the 74 scheduled checks.
+
+So the old restarts had done something useful: they kept the cache from
+expiring. One wake-up after a quiet hour cost as much as about 14 restarts, or
+about seven hours of waiting in a watch. The number of tokens shows none of
+this, because it was nearly the same in both groups.
 
 ## The scheduled checks expired, and for 95 hours nothing woke the mayor
 
-The mayor's scheduled checks cost the same way: a session-scoped scheduled task,
-one that Claude Code runs on a timer inside a session, still runs while the
-session is idle, and each run sends the whole context ([Claude Code's page on
-managing costs](https://code.claude.com/docs/en/costs)). On 8 October they took
-18% of the mayor's tokens. At the time such a task expired seven days after it
-was created, and since 20 November the limit has been 30 days ([Claude Code's
-page on scheduled
+A scheduled check runs on a timer inside the session. It still runs while the
+session is idle, and each run sends the whole context ([managing
+costs](https://code.claude.com/docs/en/costs)). At the time, a recurring check
+expired seven days after it was created. Since 20 November the limit has been 30
+days ([scheduled
 tasks](https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry)).
 
 The mayor's checks of 31 October last ran on 7 November, and no event arrived
-until 11 November. For about 95 hours nothing woke the mayor, so it made no
-calls. That was a gap, not a saving: the checks had expired unnoticed.
+until 11 November. For about 95 hours nothing woke the mayor. It cost nothing,
+but nobody had decided it: the checks had expired and no one had noticed.
 
 ## What the numbers do not show
 
-- 10 October was one unusual day, with one piece of work, no messages from the
-  founder and an unusually heavy load from other projects. The December numbers
-  cover 31 days on one computer.
-- A script decided what counts as no outward action. In the October and November
-  measurements the mayor's answers to the founder's comments on review pages did
-  not count as outward actions; in the December one they did. No outward action
-  is not the same as needing nothing.
-- The records do not say why an event wake-up took three calls and a restart
-  two.
-- Dollars are a yardstick at list price. Claude Code's page on managing costs
-  says that reading the history again still draws on the plan's usage, at the
-  rate for cached tokens, but gives no figure for the limits. The 8 October
-  estimate lies between $2.99 and $3.27, and the output tokens of 10 October
-  were not recorded.
+- 10 October was one unusual day, with an unusually heavy load from other
+  projects. All the numbers come from one agent on one computer.
+- A script decided what counts as no outward action, and nobody read the
+  wake-ups by hand. In the October and November measurements the mayor's answers
+  to comments on draft articles were not counted as outward actions; in the
+  December one they were.
+- Claude Code's page on managing costs says that reading the history again still
+  draws on the plan's usage, at the rate for cached tokens, but gives no figure
+  for the limits. So we cannot say how much of a subscription a wake-up uses.
+- The records from before late November no longer exist, so the earlier numbers
+  come from the measurements made at the time. From 1 to 20 November the mayor
+  mostly ran on a different model than in September and October.
 - Only the mayor is counted. [How many agents the factory runs at
-  once](/blog/how-many-agents-at-once/) puts its tokens beside the workers' and
-  the article agents'.
-- The transcripts from before late November no longer exist, so the numbers for
-  September, October and November come from the measurements made then. From 1
-  to 20 November the mayor mostly ran on a different model than in September and
-  October.
+  once](/blog/how-many-agents-at-once/) has the other agents' tokens.
 
-## If you run an agent that waits
+## If you leave an agent waiting
 
-For an agent that stays open and is woken again and again, the numbers above
-support four things:
-
-- Let a script deal with routine events. On 10 October 17 alarm mails and
-  all-clears took 51 calls and 60% of the day's tokens, and once the mayor had a
-  small script for them it answered most of the later ones in two calls.
-- Keep the context small. A restart cost twice its context, so a median restart
-  took 168,000 tokens at a context of 50,000 to 100,000 and 487,000 above
-  200,000.
-- Count the price as well as the tokens. Wake-ups of the same size cost $0.084
-  or $0.96 depending on the cache, and 120 calls after an hour of quiet took 64%
-  of the list price.
-- Renew scheduled checks before they expire. The mayor's expired after seven
-  days, the limit then, and for about 95 hours nothing woke it; the limit has
-  been 30 days since 20 November.
+- **An open session that nothing wakes costs nothing.** The advice below is for
+  agents with timers, scheduled checks or events that wake them.
+- **Let a script handle the routine events.** On 10 October alarm mails about a
+  slow database took 60% of the day's tokens. A script can read such a mail and
+  wake the agent only when something is wrong.
+- **Give a rare check a session of its own.** A check that runs less often than
+  once an hour finds an expired cache each time. In the mayor's long session the
+  first call of such a check typically cost $0.84 at list price. In [our example
+  with a new session](/blog/what-fills-an-ai-agents-context/) the context started
+  at 17,900 tokens, which costs about $0.14 to write to the cache.
+- **Compare the price, not only the tokens.** If something will wake the agent
+  within a few hours anyway, waking it every half hour can be cheaper than
+  letting the cache expire. For the mayor the two cost the same at about seven
+  hours.
+- **Note when your scheduled checks expire.** In Claude Code a recurring check
+  stops after 30 days, and the mayor's stopped without anyone noticing.

@@ -41,7 +41,7 @@
   article: what-an-agent-costs-while-it-waits
   sentence:
     sv: "Det gällde också borgmästarens schemalagda kontroller. Claude Codes sida om att hantera kostnader säger att en schemalagd uppgift som hör till en session körs enligt sitt intervall även när sessionen är inaktiv och att varje körning skickar hela kontexten."
-    en: "a session-scoped scheduled task, one that Claude Code runs on a timer inside a session, still runs while the session is idle, and each run sends the whole context"
+    en: "It still runs while the session is idle, and each run sends the whole context"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/costs
   final_url: https://code.claude.com/docs/en/costs
@@ -151,7 +151,7 @@
   article: what-an-agent-costs-while-it-waits
   sentence:
     sv: "En sådan uppgift löper också ut sju dagar efter att den har skapats"
-    en: "At the time such a task expired seven days after it was created, and since 20 November the limit has been 30 days"
+    en: "Since 20 November the limit has been 30 days"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
   final_url: https://code.claude.com/docs/en/scheduled-tasks
@@ -162,7 +162,7 @@
   article: what-an-agent-costs-while-it-waits
   sentence:
     sv: "En sådan uppgift löper också ut sju dagar efter att den har skapats"
-    en: "At the time such a task expired seven days after it was created, and since 20 November the limit has been 30 days"
+    en: "At the time, a recurring check expired seven days after it was created."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/changelog
   final_url: https://code.claude.com/docs/en/changelog
