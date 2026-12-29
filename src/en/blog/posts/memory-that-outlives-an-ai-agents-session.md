@@ -18,7 +18,7 @@ context goes with it:
 the amount of text the model can read in one request. Whatever the next session
 should know has to be written down where the harness will load it.
 
-So where do you write it down, and can you trust it later? In short, rules the
+Where do you write it down, and can you trust it? In short, rules the
 team relies on belong in a committed file, one saved in the repository's version
 history, that people review like code: the instruction file, CLAUDE.md in Claude
 Code. What an agent saves for
