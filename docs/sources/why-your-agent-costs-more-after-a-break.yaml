@@ -1,0 +1,125 @@
+# The sources of "Why your agent costs more after a break" (English only): one
+# entry per sentence that rests on a vendor's page, for the monthly source
+# check. Our own test of 29 December 2026 and the factory's numbers are not
+# listed. Every quote was taken from its page on 2026-12-29.
+
+- id: B1
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "If you have a subscription, it uses up more of your plan."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/costs
+  final_url: https://code.claude.com/docs/en/costs
+  quote: "your first message after a break longer than the cache lifetime misses the cache and reprocesses your full context"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B2
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "Each time you write something, the harness sends the whole conversation again: your questions, the answers and every file the agent has read."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "The model doesn't remember anything between requests, so Claude Code re-sends the full context: the system prompt, your project context, every prior message and tool result, and your new message."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B3
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "The time starts again with every question, and with every step the agent takes on its own."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "Cached prefixes expire after a period of inactivity. Each request that hits the cache resets the timer, so the cache stays warm as long as you keep working."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B4
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "One hour on a subscription. Five minutes if you pay for each use, also when you have used up your plan and pay for more."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "Unless you choose a TTL yourself, Claude Code requests the one-hour TTL only on a Claude subscription within your plan's included usage."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B5
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "You can choose one hour there too."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "If you sign in with an API key or use a cloud provider, set promptCacheTtl to 1h to give the main conversation a one-hour cache."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B6
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "For some models it can be just a few minutes."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/tutorials/optimize-ai-usage
+  final_url: https://docs.github.com/en/copilot/tutorials/optimize-ai-usage
+  quote: "Caches expire after a period of inactivity. How long depends on the model and Copilot surface, and for some models it can be just a few minutes."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B7
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "OpenAI's guide for developers says at least 30 minutes for its newer models."
+  vendor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/prompt-caching
+  final_url: https://developers.openai.com/api/docs/guides/prompt-caching
+  quote: "For GPT-5.6 and later, cache writes cost 1.25× the standard, uncached input-token rate for the default 30-minute lifetime."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B8
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "If you leave one of 200,000 tokens or more open for about an hour on a subscription, and the computer stays awake, it replaces the conversation with a summary just before the cache is emptied."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "about an hour has passed since the last request, and your computer stays awake until then"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B9
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "The agent then has to read the whole conversation from scratch to write the summary."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "After a break longer than the cache lifetime, there is no cache left to read, so the summarization request reprocesses that history as uncached input."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B10
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "In Claude Code, type /usage. The line that begins \"Prompt cache\" says whether the cache is still warm, which means that it has not been emptied."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "showing the session's hit ratio, miss count, and whether the cache is warm right now"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B11
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "It starts a new, empty conversation. You can still open the old one with /resume."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Start a new conversation with empty context."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+- id: B12
+  article: why-your-agent-costs-more-after-a-break
+  sentence:
+    en: "Reading a million tokens from the cache costs $0.20 with the model we used."
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/about-claude/pricing
+  final_url: https://platform.claude.com/docs/en/about-claude/pricing
+  quote: "| Claude Opus 5.6 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29

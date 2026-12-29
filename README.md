@@ -377,7 +377,7 @@ Brödtext i Markdown.
   (`FIGURES` names the fifty-two: `stages`, `gates`, `loop`, `assessment`,
   `team`, `harness`, `ledger`, `timeline`, `setup`, `build`, `words`,
   `bilingual`, `gauntlet`, `agents`, `critic`, `fleet`, `sources`, `merges`,
-  `logos`, `connection`, `lifecycle`, `price`, `lock`, `waiting-per-day`,
+  `logos`, `connection`, `lifecycle`, `price`, `lock`, `break-cost`, `cache-hour`,
   `chat-or-agent`, `five-parts`, `four-things`, `file-before-after`,
   `which-tool-reads-what`, `file-hierarchy`, `agent-handover`, `agent-file`, `skill-folder`, `skill-locations`, `mcp-server`,
   `read-only-limits`, `what-goes-along`, `daily-summary`, `limits-path`,

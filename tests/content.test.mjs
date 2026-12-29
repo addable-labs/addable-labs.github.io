@@ -608,6 +608,7 @@ describe("content gate", () => {
 const ARTICLES = [
   ["/blog/memory-that-outlives-an-ai-agents-session/", "2026-12-29"],
   ["/blog/what-fills-an-ai-agents-context/", "2026-12-29"],
+  ["/blog/why-your-agent-costs-more-after-a-break/", "2026-12-29"],
   ["/blog/the-pivot-to-fluentor/", "2026-11-20"],
   ["/blog/set-the-limits-in-advance/", "2026-11-15"],
   ["/blog/where-the-agent-runs/", "2026-11-15"],
@@ -616,7 +617,6 @@ const ARTICLES = [
   ["/blog/skills-for-repeatable-work/", "2026-10-31"],
   ["/blog/the-instruction-file/", "2026-10-30"],
   ["/blog/what-makes-a-chat-an-ai-agent/", "2026-10-30"],
-  ["/blog/what-an-agent-costs-while-it-waits/", "2026-10-11"],
   ["/blog/how-many-agents-at-once/", "2026-10-06"],
   ["/blog/cleaning-up-gaimer/", "2026-09-26"],
   ["/blog/what-the-mayors-context-costs/", "2026-09-25"],
