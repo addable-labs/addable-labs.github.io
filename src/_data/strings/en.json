@@ -1622,7 +1622,7 @@
       "talk": "conversation",
       "task2": "second task",
       "sent": "sent again with the next request",
-      "caption": "The same bar at four moments. Nothing leaves the bar on its own: the first task's layers are still there, and still sent, when the second task begins."
+      "caption": "The same bar at four moments. Until the tool compacts, nothing leaves the bar: the first task's layers are still there, and still sent, when the second task begins."
     },
     "context-subagent": {
       "title": "A main agent's bar and a subagent's bar. The main agent hands over a brief. The subagent fills its own bar with a large search and hands back only a thin summary. Below, a counter shows the main context staying small while the total use grows.",
@@ -1637,7 +1637,7 @@
       "caption": "The subagent's reading never enters the main bar; only a summary comes back. The counter shows the price: the main context stays small, and the total use can be larger than it would be if the same work were done in one bar."
     },
     "context-compaction": {
-      "title": "A full bar before compaction and the same bar after it. Afterwards the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recently changed files are back, and a rule that loaded only with one folder's files can be summarised away until one of those files is read again.",
+      "title": "A full bar before compaction and the same bar after it. Afterwards the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recently changed files are back, and a rule that loaded only with one folder's files can be summarised away until the agent touches one of those files again.",
       "head": "What compaction keeps",
       "before": "before",
       "after": "after",

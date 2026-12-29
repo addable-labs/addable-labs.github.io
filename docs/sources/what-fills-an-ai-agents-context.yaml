@@ -2,9 +2,9 @@
 # one entry per factual claim about a tool, a vendor or a published article of
 # ours, for the monthly check of the series' sources. Every quote was taken from
 # its page on the day under `retrieved` (2026-11-21 to 2026-11-22 for the quotes
-# the 29 December 2026 round left as they were, 2026-12-29 for the new and the
+# the rounds of 29 December 2026 left as they were, 2026-12-29 for the new and the
 # changed ones) and found there again on 2026-12-29. The English article is the
-# one the round of 29 December changed; the Swedish file was left as it stood,
+# one the rounds of 29 December changed; the Swedish file was left as it stood,
 # so `sentence.sv` is the Swedish sentence that corresponds, or, for a new
 # English sentence, the nearest one. The explanations that join the claims, the
 # habits to start with and the readings of what the sources say are the
@@ -50,7 +50,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En gammal uppgift kostar därför tokens i varje senare steg, oavsett om den spelar roll för den nya."
-    en: "A session is one conversation with the tool, and one that has collected several unrelated tasks sends all of them with every request"
+    en: "Here a session means one conversation with the tool, and one that has collected several unrelated tasks sends all of them with every request"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sessions
   final_url: https://code.claude.com/docs/en/sessions
@@ -62,7 +62,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En gammal uppgift kostar därför tokens i varje senare steg, oavsett om den spelar roll för den nya."
-    en: "A session is one conversation with the tool, and one that has collected several unrelated tasks sends all of them with every request"
+    en: "Here a session means one conversation with the tool, and one that has collected several unrelated tasks sends all of them with every request"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -74,7 +74,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Vanan att börja med är den som alla tre leverantörerna delar: en uppgift, en session."
-    en: "If you pay for the tool, a fresh session for each task is the habit that keeps the bundle small"
+    en: "If you pay for the tool, a fresh session for each task keeps the bundle small and the usage down"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -86,7 +86,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt Claude Codes dokumentation rymmer kontextfönstret allt som Claude vet om din session: dina instruktioner, filerna som Claude läser, Claudes egna svar och innehåll som aldrig syns i terminalen"
-    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, its own responses and content that never appears in your terminal, such as the tool's own instructions"
+    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, the agent's own responses and content that never appears in your terminal, such as the tool's own instructions"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -98,7 +98,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt Claude Codes dokumentation rymmer kontextfönstret allt som Claude vet om din session: dina instruktioner, filerna som Claude läser, Claudes egna svar och innehåll som aldrig syns i terminalen"
-    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, its own responses and content that never appears in your terminal, such as the tool's own instructions"
+    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, the agent's own responses and content that never appears in your terminal, such as the tool's own instructions"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -122,7 +122,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Allt räknas mot samma gräns."
-    en: "It is measured in tokens, the units of text a model works in, often a word or part of a word"
+    en: "The window is measured in tokens, the units of text a model works in, often a word or part of a word"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/about-claude/glossary
   final_url: https://platform.claude.com/docs/en/about-claude/glossary
@@ -134,7 +134,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Allt räknas mot samma gräns."
-    en: "It is measured in tokens, the units of text a model works in, often a word or part of a word"
+    en: "The window is measured in tokens, the units of text a model works in, often a word or part of a word"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/build-with-claude/context-windows
   final_url: https://platform.claude.com/docs/en/build-with-claude/context-windows
@@ -146,7 +146,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt Claude Codes dokumentation läses det här in före den första prompten: CLAUDE.md, auto memory, namnen på MCP-verktyg och beskrivningar av skills"
-    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names and skill descriptions"
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names (what your servers offer) and skill descriptions (when to use each skill)"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -158,7 +158,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt Claude Codes dokumentation läses det här in före den första prompten: CLAUDE.md, auto memory, namnen på MCP-verktyg och beskrivningar av skills"
-    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names and skill descriptions"
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names (what your servers offer) and skill descriptions (when to use each skill)"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -170,11 +170,35 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt Claude Codes dokumentation läses det här in före den första prompten: CLAUDE.md, auto memory, namnen på MCP-verktyg och beskrivningar av skills"
-    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names and skill descriptions"
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the tool writes itself), MCP tool names (what your servers offer) and skill descriptions (when to use each skill)"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "notes Claude writes itself based on your corrections and preferences"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C123
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Enligt Claude Codes dokumentation läses det här in före den första prompten: CLAUDE.md, auto memory, namnen på MCP-verktyg och beskrivningar av skills"
+    en: "MCP tool names (what your servers offer)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/mcp
+  final_url: https://code.claude.com/docs/en/mcp
+  quote: "Only tool names and server instructions load at session start"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C124
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Enligt Claude Codes dokumentation läses det här in före den första prompten: CLAUDE.md, auto memory, namnen på MCP-verktyg och beskrivningar av skills"
+    en: "skill descriptions (when to use each skill)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "What the skill does and when to use it."
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
@@ -194,7 +218,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt samma sida läggs varje läst fil till i kontexten medan Claude arbetar. Sidan säger också att antalet tokens i exempelsessionen är illustrativt och varierar med hur stor din CLAUDE.md är, vilka MCP-servrar du har och hur långa filerna är, så figurerna visar bara relativa storlekar"
-    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts that vary with the size of your CLAUDE.md, your MCP servers and your files, so the figures here show relative sizes only"
+    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts, so the figures here show relative sizes only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -206,7 +230,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Enligt samma sida läggs varje läst fil till i kontexten medan Claude arbetar. Sidan säger också att antalet tokens i exempelsessionen är illustrativt och varierar med hur stor din CLAUDE.md är, vilka MCP-servrar du har och hur långa filerna är, så figurerna visar bara relativa storlekar"
-    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts that vary with the size of your CLAUDE.md, your MCP servers and your files, so the figures here show relative sizes only"
+    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts, so the figures here show relative sizes only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -230,7 +254,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Det som blir kvar skickas igen."
-    en: "Prompt caching, which lets the tool reuse what the model has already processed, discounts that repeat while the cache is warm. The full price returns once the cache expires"
+    en: "Prompt caching, which reuses what the model has already processed, makes that repeat cheaper while the cache lasts. The first request after the cache expires pays the full price again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -242,11 +266,23 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Det som blir kvar skickas igen."
-    en: "Prompt caching, which lets the tool reuse what the model has already processed, discounts that repeat while the cache is warm. The full price returns once the cache expires"
+    en: "Prompt caching, which reuses what the model has already processed, makes that repeat cheaper while the cache lasts. The first request after the cache expires pays the full price again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/prompt-caching
   final_url: https://code.claude.com/docs/en/prompt-caching
   quote: "With caching, it reuses what it already processed, bills the re-read at the cached token rate, and fully processes only what changed."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C125
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Det som blir kvar skickas igen."
+    en: "The first request after the cache expires pays the full price again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "After a long enough gap, the next request recomputes the full input and re-establishes the cache"
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
@@ -274,28 +310,40 @@
   retrieved: 2026-11-21
   last_checked: 2026-12-29
 
-- id: C12
+- id: C126
   article: what-fills-an-ai-agents-context
   sentence:
-    sv: "Anthropics guide till context engineering drar slutsatsen att målet är den minsta möjliga uppsättningen tokens med hög informationstäthet, de som mest ökar chansen att du får det resultat du vill ha"
-    en: "Anthropic's guide concludes that the aim is the smallest set of tokens that most raise the likelihood of the outcome you want"
-  vendor: Anthropic
-  url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
-  final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
-  quote: "good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome."
-  retrieved: 2026-11-21
+    sv: "Den andra kostnaden är modellens uppmärksamhet. Anthropics ingenjörer kallar effekten context rot: när antalet tokens i kontextfönstret ökar blir modellen sämre på att hämta fram rätt information ur kontexten"
+    en: "the direction is the one Anthropic's guide and Codex's documentation describe"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  quote: "performance degrades as the chat fills up with less relevant details"
+  retrieved: 2026-12-29
   last_checked: 2026-12-29
 
 - id: C14
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En subagent är en andra agent som huvudagenten delegerar en uppgift till. Den börjar med en egen kontext. Claude Codes dokumentation rekommenderar att du använder en subagent när en sidouppgift annars skulle fylla huvudkonversationen med sökresultat, loggar eller filinnehåll som du inte kommer att titta på igen: subagenten gör det arbetet i sin egen kontext och lämnar bara tillbaka sammanfattningen"
-    en: "A subagent is a second agent that the main agent hands a task to, and it starts with a context of its own. It suits a side task that would flood the main conversation with search results, logs or file contents you will not refer to again: the subagent does that work in its own context and returns only the summary"
+    en: "A subagent is a second agent that the main agent hands a task to, and it normally starts with a context of its own. It suits a side task that would flood the main conversation with search results, logs or file contents you will not refer to again: the subagent does that work in its own context and returns only the summary"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "the subagent does that work in its own context and returns only the summary"
   retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C127
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "En subagent är en andra agent som huvudagenten delegerar en uppgift till. Den börjar med en egen kontext. Claude Codes dokumentation rekommenderar att du använder en subagent när en sidouppgift annars skulle fylla huvudkonversationen med sökresultat, loggar eller filinnehåll som du inte kommer att titta på igen: subagenten gör det arbetet i sin egen kontext och lämnar bara tillbaka sammanfattningen"
+    en: "it normally starts with a context of its own"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "The exception is a fork, which inherits the parent conversation instead of starting fresh."
+  retrieved: 2026-12-29
   last_checked: 2026-12-29
 
 - id: C16
@@ -338,7 +386,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En subagent sparar utrymme i huvudkontexten, inte tokens. Läsningen görs fortfarande – bara i en annan kontext – och enligt Claude Codes sida om bästa praxis räknas den mot samma användning som huvudkonversationen"
-    en: "A subagent saves room in the main context, not tokens. The reading still happens, only in another context, and every subagent sends requests of its own that count against the same usage as the main conversation"
+    en: "A subagent saves room in the main context, not tokens. The reading still happens, only in another context, and every subagent in Claude Code sends requests of its own that count against the same usage as the main conversation"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -382,35 +430,11 @@
   retrieved: 2026-11-21
   last_checked: 2026-12-29
 
-- id: C24
-  article: what-fills-an-ai-agents-context
-  sentence:
-    sv: "Två utvecklare har egna ord för att ge en subagent en egen kontext. Simon Willison beskriver en subagent som en separat agentloop med en ny kontext och Drew Breunig kallar det context quarantine när man isolerar kontexter i egna trådar. Det är termer från utvecklare, inte från leverantörerna"
-    en: "Two practitioners have their own words for a subagent's separate context. Simon Willison describes a subagent as a separate agent loop with a fresh token context, and Drew Breunig calls isolating contexts in their own threads \"context quarantine\""
-  vendor: Simon Willison
-  url: https://simonwillison.net/2025/Oct/11/sub-agents/
-  final_url: https://simonwillison.net/2025/Oct/11/sub-agents/
-  quote: "a separate agent loop with a fresh token context"
-  retrieved: 2026-11-21
-  last_checked: 2026-12-29
-
-- id: C25
-  article: what-fills-an-ai-agents-context
-  sentence:
-    sv: "Två utvecklare har egna ord för att ge en subagent en egen kontext. Simon Willison beskriver en subagent som en separat agentloop med en ny kontext och Drew Breunig kallar det context quarantine när man isolerar kontexter i egna trådar. Det är termer från utvecklare, inte från leverantörerna"
-    en: "Two practitioners have their own words for a subagent's separate context. Simon Willison describes a subagent as a separate agent loop with a fresh token context, and Drew Breunig calls isolating contexts in their own threads \"context quarantine\""
-  vendor: Drew Breunig
-  url: https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html
-  final_url: https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html
-  quote: "Context Quarantine is the act of isolating contexts in their own dedicated threads"
-  retrieved: 2026-11-21
-  last_checked: 2026-12-29
-
 - id: C22
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En separat kontext är inte en separat plats att arbeta på. VS Codes dokumentation sammanfattar det i en mening: att isolera kontexten är inte detsamma som att isolera koden. En egen kontext ger inte i sig en separat worktree eller sandbox, så vad subagenten får röra beror på de behörigheter den körs med. Det är ämnet för Sätt gränserna i förväg"
-    en: "VS Code's documentation draws the limit in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/concepts/context
   final_url: https://code.visualstudio.com/docs/agents/concepts/context
@@ -422,7 +446,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En separat kontext är inte en separat plats att arbeta på. VS Codes dokumentation sammanfattar det i en mening: att isolera kontexten är inte detsamma som att isolera koden. En egen kontext ger inte i sig en separat worktree eller sandbox, så vad subagenten får röra beror på de behörigheter den körs med. Det är ämnet för Sätt gränserna i förväg"
-    en: "VS Code's documentation draws the limit in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/concepts/context
   final_url: https://code.visualstudio.com/docs/agents/concepts/context
@@ -434,7 +458,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En separat kontext är inte en separat plats att arbeta på. VS Codes dokumentation sammanfattar det i en mening: att isolera kontexten är inte detsamma som att isolera koden. En egen kontext ger inte i sig en separat worktree eller sandbox, så vad subagenten får röra beror på de behörigheter den körs med. Det är ämnet för Sätt gränserna i förväg"
-    en: "VS Code's documentation draws the limit in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/concepts/context
   final_url: https://code.visualstudio.com/docs/agents/concepts/context
@@ -494,7 +518,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Priset är att något går förlorat. VS Code säger att komprimeringen frigör plats i kontextfönstret för ny information, men att detaljer från tidigare meddelanden kan sammanfattas eller utelämnas. Anthropics guide varnar för att alltför aggressiv komprimering kan ta bort små detaljer som visar sig vara avgörande"
-    en: "The price is what the summary leaves out: VS Code says that compaction makes room for new information, but that details from earlier messages might be \"summarized or omitted\", and Anthropic's guide warns that overly aggressive compaction can lose \"subtle but critical context whose importance only becomes apparent later\""
+    en: "The summary leaves things out: VS Code says that compaction makes room for new information, but that details from earlier messages might be \"summarized or omitted\""
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/concepts/context
   final_url: https://code.visualstudio.com/docs/agents/concepts/context
@@ -506,7 +530,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Priset är att något går förlorat. VS Code säger att komprimeringen frigör plats i kontextfönstret för ny information, men att detaljer från tidigare meddelanden kan sammanfattas eller utelämnas. Anthropics guide varnar för att alltför aggressiv komprimering kan ta bort små detaljer som visar sig vara avgörande"
-    en: "The price is what the summary leaves out: VS Code says that compaction makes room for new information, but that details from earlier messages might be \"summarized or omitted\", and Anthropic's guide warns that overly aggressive compaction can lose \"subtle but critical context whose importance only becomes apparent later\""
+    en: "Anthropic's guide warns that overly aggressive compaction can lose \"subtle but critical context whose importance only becomes apparent later\""
   vendor: Anthropic
   url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
   final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
@@ -518,7 +542,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Claude Codes dokumentation visar vad som kommer tillbaka efteråt. Det mesta av startinnehållet läses in igen automatiskt. Verktyget läser dessutom in igen upp till fem av de filer som Claude har läst eller redigerat i sessionen, de som ändrades senast"
-    en: "After compaction, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
+    en: "After compaction in Claude Code, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -530,7 +554,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Claude Codes dokumentation visar vad som kommer tillbaka efteråt. Det mesta av startinnehållet läses in igen automatiskt. Verktyget läser dessutom in igen upp till fem av de filer som Claude har läst eller redigerat i sessionen, de som ändrades senast"
-    en: "After compaction, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
+    en: "After compaction in Claude Code, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -554,7 +578,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Skills som har använts i sessionen kommer också tillbaka, inom en storleksgräns. Resten av konversationen finns i sammanfattningen eller är borta. Regler som gäller en viss sökväg och CLAUDE.md-filer i undermappar, som bara läses in när Claude läser en matchande fil, försvinner i sammanfattningen på samma sätt. De läses in igen först när Claude läser en sådan fil. En regel som måste finnas kvar hör därför hemma i CLAUDE.md i projektets rot"
-    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until it does so again"
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -566,7 +590,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Skills som har använts i sessionen kommer också tillbaka, inom en storleksgräns. Resten av konversationen finns i sammanfattningen eller är borta. Regler som gäller en viss sökväg och CLAUDE.md-filer i undermappar, som bara läses in när Claude läser en matchande fil, försvinner i sammanfattningen på samma sätt. De läses in igen först när Claude läser en sådan fil. En regel som måste finnas kvar hör därför hemma i CLAUDE.md i projektets rot"
-    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until it does so again"
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -578,7 +602,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Skills som har använts i sessionen kommer också tillbaka, inom en storleksgräns. Resten av konversationen finns i sammanfattningen eller är borta. Regler som gäller en viss sökväg och CLAUDE.md-filer i undermappar, som bara läses in när Claude läser en matchande fil, försvinner i sammanfattningen på samma sätt. De läses in igen först när Claude läser en sådan fil. En regel som måste finnas kvar hör därför hemma i CLAUDE.md i projektets rot"
-    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until it does so again"
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -602,7 +626,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Det som blir kvar skickas igen."
-    en: "The number starts where the first task left it, and every request of the second task carries the first one's files and output"
+    en: "What is in use starts where the first task left it, and every request of the second task carries the first one along"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -614,7 +638,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En ny session eller en rensad konversation för varje uppgift."
-    en: "Start fresh and check once more: the number falls back to the start-up layer"
+    en: "Send a short message and check once more with /context: what the two tasks added is gone"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/commands
   final_url: https://code.claude.com/docs/en/commands
@@ -622,11 +646,83 @@
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
+- id: C128
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "Open the tool in one of your own projects. If Claude Code is not installed, its quickstart shows how"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "To install Claude Code, open a terminal and run the command for your system."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C129
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "In a terminal, in the project's folder, run: claude"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "Open your terminal in any project directory and start Claude Code"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C130
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "You see the prompt, with the version and the model above it"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "The Claude Code prompt appears with the version, current model, and working directory shown above it."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C131
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "If it asks before changing a file, approve"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "If it asks before making the change"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C132
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "You see a coloured grid of the window, with a breakdown by category"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Visualize current context usage as a colored grid."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C133
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
+    en: "You see a coloured grid of the window, with a breakdown by category"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "run `/context` for a live breakdown by category with optimization suggestions"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
 - id: C99
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
-    en: "Check how full the context is /context /status the context window control in the chat input"
+    en: "Check how full the context is /context /status, which shows the token usage the context window control in the chat input, with token counts when you hover over it"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/commands
   final_url: https://code.claude.com/docs/en/commands
@@ -638,7 +734,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
-    en: "Check how full the context is /context /status the context window control in the chat input"
+    en: "Check how full the context is /context /status, which shows the token usage the context window control in the chat input, with token counts when you hover over it"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
   final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
@@ -650,11 +746,11 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
-    en: "Check how full the context is /context /status the context window control in the chat input"
+    en: "Check how full the context is /context /status, which shows the token usage the context window control in the chat input, with token counts when you hover over it"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
   final_url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
-  quote: "The context window control in the chat input shows how much context the active chat uses."
+  quote: "The context window control in the chat input shows how much context the active chat uses. Hover over it for token counts"
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
@@ -662,7 +758,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Komprimering med fokus."
-    en: "Summarise it yourself and keep working /compact /compact /compact"
+    en: "Have it summarised and keep working /compact /compact /compact"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/commands
   final_url: https://code.claude.com/docs/en/commands
@@ -674,7 +770,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Komprimering med fokus."
-    en: "Summarise it yourself and keep working /compact /compact /compact"
+    en: "Have it summarised and keep working /compact /compact /compact"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
   final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
@@ -686,7 +782,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Komprimering med fokus."
-    en: "Summarise it yourself and keep working /compact /compact /compact"
+    en: "Have it summarised and keep working /compact /compact /compact"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/concepts/context
   final_url: https://code.visualstudio.com/docs/agents/concepts/context
@@ -734,7 +830,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Rådet att hushålla hårt med fönstret är borta."
-    en: "Besides a change of task, Claude Code's best-practices page gives one more signal for starting fresh: after two failed corrections, run /clear and write a better prompt instead of a third"
+    en: "Besides a change of task, its best-practices page gives another signal for starting fresh: after two failed corrections, run /clear and write a better prompt instead of a third"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -746,7 +842,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Rådet att hushålla hårt med fönstret är borta."
-    en: "In Claude Code /clear is not final: /resume brings the old conversation back"
+    en: "In Claude Code /resume brings a cleared conversation back"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/commands
   final_url: https://code.claude.com/docs/en/commands
@@ -754,11 +850,23 @@
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
+- id: C134
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Rådet att hushålla hårt med fönstret är borta."
+    en: "Claude Code's commands page says that when the conversation gets long, /context shows what is filling the window and /compact summarises it"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "When the conversation gets long, `/context` shows what's filling the window and `/compact` summarizes it to free space."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
 - id: C36
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Tyngdpunkten har flyttats. Enligt Claude Codes sida om bästa praxis har de flesta aktuella modeller ett fönster på 1 miljon tokens och komprimeringen sker av sig själv, så det är ovanligt att kontextfönstret blir fullt. Rådet att hushålla hårt med fönstret är borta"
-    en: "Most current models have a 1,000,000-token window and compaction happens on its own, so a full window is rare"
+    en: "In Claude Code most current models have a 1,000,000-token window and compaction happens on its own, so a full window is rare there"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -770,7 +878,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Tyngdpunkten har flyttats. Enligt Claude Codes sida om bästa praxis har de flesta aktuella modeller ett fönster på 1 miljon tokens och komprimeringen sker av sig själv, så det är ovanligt att kontextfönstret blir fullt. Rådet att hushålla hårt med fönstret är borta"
-    en: "Claude Code's best-practices page lists managing the window aggressively as old advice, but clearing between tasks is still worth doing, because a focused context gets you better answers and costs less"
+    en: "Its best-practices page lists managing the window aggressively as old advice, but clearing between tasks is still worth doing, because a focused context gets you better answers and costs less"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -782,7 +890,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Det som återstår är att det fortfarande är värt att rensa mellan uppgifter, eftersom en fokuserad kontext ger bättre svar och kostar mindre. De här sidorna ger fyra vanor"
-    en: "Claude Code's best-practices page lists managing the window aggressively as old advice, but clearing between tasks is still worth doing, because a focused context gets you better answers and costs less"
+    en: "Its best-practices page lists managing the window aggressively as old advice, but clearing between tasks is still worth doing, because a focused context gets you better answers and costs less"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -818,7 +926,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Komprimering med fokus. Claude Codes sida föreslår /compact med instruktioner före en lång ny uppgift, så att sammanfattningen behåller det du väljer i stället för det som den automatiska komprimeringen gissar är viktigt"
-    en: "Compaction with a focus: /compact with instructions before a long new task, so that the summary keeps what you choose instead of what the tool would pick on its own"
+    en: "Compaction with a focus: in Claude Code and VS Code /compact takes instructions, so that before a long new task the summary keeps what you choose instead of what the tool would pick on its own"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/context-window
   final_url: https://code.claude.com/docs/en/context-window
@@ -826,11 +934,47 @@
   retrieved: 2026-11-21
   last_checked: 2026-12-29
 
+- id: C135
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Komprimering med fokus. Claude Codes sida föreslår /compact med instruktioner före en lång ny uppgift, så att sammanfattningen behåller det du väljer i stället för det som den automatiska komprimeringen gissar är viktigt"
+    en: "in Claude Code and VS Code /compact takes instructions"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  final_url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  quote: "Type /compact, optionally adding what to retain"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C136
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "En subagent är en andra agent som huvudagenten delegerar en uppgift till. Den börjar med en egen kontext. Claude Codes dokumentation rekommenderar att du använder en subagent när en sidouppgift annars skulle fylla huvudkonversationen med sökresultat, loggar eller filinnehåll som du inte kommer att titta på igen: subagenten gör det arbetet i sin egen kontext och lämnar bara tillbaka sammanfattningen"
+    en: "Claude Code's best-practices page lists protecting the window with subagents as old advice, but calls them still great for keeping noisy output out of your way"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Use subagents to protect your context window"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C137
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "En subagent är en andra agent som huvudagenten delegerar en uppgift till. Den börjar med en egen kontext. Claude Codes dokumentation rekommenderar att du använder en subagent när en sidouppgift annars skulle fylla huvudkonversationen med sökresultat, loggar eller filinnehåll som du inte kommer att titta på igen: subagenten gör det arbetet i sin egen kontext och lämnar bara tillbaka sammanfattningen"
+    en: "Claude Code's best-practices page lists protecting the window with subagents as old advice, but calls them still great for keeping noisy output out of your way"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Subagents are still great for parallel work, keeping noisy output out of your way, and independent review, but each of those costs extra tokens."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
 - id: C66
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Korta filer i startinnehållet, eftersom instruktionsfilen följer med i varje anrop. Claude Codes sida om bästa praxis och Codex guide säger båda det. Artikeln om instruktionsfilen visar hur"
-    en: "Short start-up files, since the instruction file is carried by every request, as Claude Code's and Codex's guides both say"
+    en: "Short start-up files, as Claude Code's and Codex's guides both advise, since every request carries the instruction file"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -842,7 +986,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Korta filer i startinnehållet, eftersom instruktionsfilen följer med i varje anrop. Claude Codes sida om bästa praxis och Codex guide säger båda det. Artikeln om instruktionsfilen visar hur"
-    en: "Short start-up files, since the instruction file is carried by every request, as Claude Code's and Codex's guides both say"
+    en: "Short start-up files, as Claude Code's and Codex's guides both advise, since every request carries the instruction file"
   vendor: OpenAI
   url: https://learn.chatgpt.com/guides/best-practices
   final_url: https://learn.chatgpt.com/guides/best-practices
@@ -866,7 +1010,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "En agent kan inte planera det själv, eftersom en session inte kan se hur mycket av sin kontext den har använt. Gas City, verktyget med öppen källkod som kör fabrikens agenter, har därför en hook som gör det åt agenten"
-    en: "In the factory an agent cannot plan its own hand-off, because its session cannot see its own context usage: the footer that shows it is rendered for humans only"
+    en: "In the factory an agent cannot plan its own hand-off, because its session cannot see its own context usage: the coding tool shows it in a footer rendered for humans only"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
@@ -898,23 +1042,11 @@
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
-- id: C44
-  article: what-fills-an-ai-agents-context
-  sentence:
-    sv: "Med kodens egna ord slår hooken avsiktligt till först vid vissa tröskelvärden i stället för att räkna ner hela tiden. Den läser antalet tokens i sessionens transkript och är tyst så länge antalet ligger under en första nivå. Över den nivån ber hooken agenten planera för en ren överlämningspunkt. Över en andra nivå ber den agenten utlösa den vanliga överlämningen nu"
-    en: "In the code's own words the hook is \"threshold-gated by design\" and not \"an always-on countdown\""
-  vendor: Gas City
-  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
-  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
-  quote: "THRESHOLD-GATED BY DESIGN — not an always-on countdown"
-  retrieved: 2026-11-21
-  last_checked: 2026-12-29
-
 - id: C45
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Med kodens egna ord slår hooken avsiktligt till först vid vissa tröskelvärden i stället för att räkna ner hela tiden. Den läser antalet tokens i sessionens transkript och är tyst så länge antalet ligger under en första nivå. Över den nivån ber hooken agenten planera för en ren överlämningspunkt. Över en andra nivå ber den agenten utlösa den vanliga överlämningen nu"
-    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to \"plan toward a clean handoff point\", and above an urgent level to \"trigger the canonical handoff now\""
+    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
@@ -926,7 +1058,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Med kodens egna ord slår hooken avsiktligt till först vid vissa tröskelvärden i stället för att räkna ner hela tiden. Den läser antalet tokens i sessionens transkript och är tyst så länge antalet ligger under en första nivå. Över den nivån ber hooken agenten planera för en ren överlämningspunkt. Över en andra nivå ber den agenten utlösa den vanliga överlämningen nu"
-    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to \"plan toward a clean handoff point\", and above an urgent level to \"trigger the canonical handoff now\""
+    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
@@ -938,7 +1070,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Med kodens egna ord slår hooken avsiktligt till först vid vissa tröskelvärden i stället för att räkna ner hela tiden. Den läser antalet tokens i sessionens transkript och är tyst så länge antalet ligger under en första nivå. Över den nivån ber hooken agenten planera för en ren överlämningspunkt. Över en andra nivå ber den agenten utlösa den vanliga överlämningen nu"
-    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to \"plan toward a clean handoff point\", and above an urgent level to \"trigger the canonical handoff now\""
+    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
@@ -950,7 +1082,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Med kodens egna ord slår hooken avsiktligt till först vid vissa tröskelvärden i stället för att räkna ner hela tiden. Den läser antalet tokens i sessionens transkript och är tyst så länge antalet ligger under en första nivå. Över den nivån ber hooken agenten planera för en ren överlämningspunkt. Över en andra nivå ber den agenten utlösa den vanliga överlämningen nu"
-    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to \"plan toward a clean handoff point\", and above an urgent level to \"trigger the canonical handoff now\""
+    en: "It reads the token count from the session's transcript and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
@@ -1034,7 +1166,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "När fabriken satte fönstret till 1 000 000 tokens och överlämningen till 30 % blev det 0,18 överlämningar per bead, en uppgift i fabrikens ärendehanterare, i stället för 1,46. Priset blev längre anrop: efter den första utåtriktade handlingen, till exempel ett svar eller ett utskickat uppdrag, bearbetade de i genomsnitt 187 000 tokens i stället för 142 000"
-    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per task, at the price of a longer context on every request"
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
@@ -1046,7 +1178,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "När fabriken satte fönstret till 1 000 000 tokens och överlämningen till 30 % blev det 0,18 överlämningar per bead, en uppgift i fabrikens ärendehanterare, i stället för 1,46. Priset blev längre anrop: efter den första utåtriktade handlingen, till exempel ett svar eller ett utskickat uppdrag, bearbetade de i genomsnitt 187 000 tokens i stället för 142 000"
-    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per task, at the price of a longer context on every request"
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
@@ -1058,11 +1190,11 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "När fabriken satte fönstret till 1 000 000 tokens och överlämningen till 30 % blev det 0,18 överlämningar per bead, en uppgift i fabrikens ärendehanterare, i stället för 1,46. Priset blev längre anrop: efter den första utåtriktade handlingen, till exempel ett svar eller ett utskickat uppdrag, bearbetade de i genomsnitt 187 000 tokens i stället för 142 000"
-    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per task, at the price of a longer context on every request"
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
-  quote: "The price of handing off later was a longer context on every call."
+  quote: "After the first outward action a call processed 187,000 tokens on average instead of 142,000"
   retrieved: 2026-12-29
   last_checked: 2026-12-29
 
@@ -1070,7 +1202,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "När fabriken satte fönstret till 1 000 000 tokens och överlämningen till 30 % blev det 0,18 överlämningar per bead, en uppgift i fabrikens ärendehanterare, i stället för 1,46. Priset blev längre anrop: efter den första utåtriktade handlingen, till exempel ett svar eller ett utskickat uppdrag, bearbetade de i genomsnitt 187 000 tokens i stället för 142 000"
-    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse at the later hand-off"
+    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse once hand-offs came later"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
@@ -1082,7 +1214,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "När fabriken satte fönstret till 1 000 000 tokens och överlämningen till 30 % blev det 0,18 överlämningar per bead, en uppgift i fabrikens ärendehanterare, i stället för 1,46. Priset blev längre anrop: efter den första utåtriktade handlingen, till exempel ett svar eller ett utskickat uppdrag, bearbetade de i genomsnitt 187 000 tokens i stället för 142 000"
-    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse at the later hand-off"
+    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse once hand-offs came later"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
@@ -1094,7 +1226,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Matt Pocock, som publicerar en samling skills för agenter, kommer på egen hand fram till ett liknande mönster. Pococks regler för fasgränser säger att det mitt i en fas inte finns något beslut att fatta: du fortsätter eller delar upp det som återstår på subagenter, eftersom komprimering mitt i en fas får agenten att tappa tråden"
-    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. A phase is a chunk of work inside a session, such as the implementation or the QA, and a phase boundary is the gap between two phases. Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread: continue, or split the work that is left into subagents"
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread; carry on, or split the work that is left into subagents"
   vendor: Matt Pocock
   url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
   final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
@@ -1106,7 +1238,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Matt Pocock, som publicerar en samling skills för agenter, kommer på egen hand fram till ett liknande mönster. Pococks regler för fasgränser säger att det mitt i en fas inte finns något beslut att fatta: du fortsätter eller delar upp det som återstår på subagenter, eftersom komprimering mitt i en fas får agenten att tappa tråden"
-    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. A phase is a chunk of work inside a session, such as the implementation or the QA, and a phase boundary is the gap between two phases. Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread: continue, or split the work that is left into subagents"
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread; carry on, or split the work that is left into subagents"
   vendor: Matt Pocock
   url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
   final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
@@ -1118,7 +1250,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Matt Pocock, som publicerar en samling skills för agenter, kommer på egen hand fram till ett liknande mönster. Pococks regler för fasgränser säger att det mitt i en fas inte finns något beslut att fatta: du fortsätter eller delar upp det som återstår på subagenter, eftersom komprimering mitt i en fas får agenten att tappa tråden"
-    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. A phase is a chunk of work inside a session, such as the implementation or the QA, and a phase boundary is the gap between two phases. Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread: continue, or split the work that is left into subagents"
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread; carry on, or split the work that is left into subagents"
   vendor: Matt Pocock
   url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
   final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
@@ -1166,12 +1298,36 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Det är ett mönster från en enskild utvecklare, inte leverantörsråd. Det stämmer med det som Gas Citys hook säger till agenten: planera för en ren överlämningspunkt"
-    en: "These rules point the same way as Gas City's hook"
+    en: "These rules match Gas City's hook on timing"
   vendor: Gas City
   url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
   quote: "plan toward a clean handoff point"
   retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C138
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Det är ett mönster från en enskild utvecklare, inte leverantörsråd. Det stämmer med det som Gas Citys hook säger till agenten: planera för en ren överlämningspunkt"
+    en: "but Pocock's notes prefer /compact to a hand-off note unless the work has to move to another tool, folder or person"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "You need a file only when the work has to travel: to a new harness, a new directory, a colleague, or a side task you want to fork off."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C139
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Det är ett mönster från en enskild utvecklare, inte leverantörsråd. Det stämmer med det som Gas Citys hook säger till agenten: planera för en ren överlämningspunkt"
+    en: "but Pocock's notes prefer /compact to a hand-off note unless the work has to move to another tool, folder or person"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "/compact unless something is travelling."
+  retrieved: 2026-12-29
   last_checked: 2026-12-29
 
 - id: C55
@@ -1190,7 +1346,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Anthropics guide ger tekniken ett namn, structured note-taking: agenten skriver regelbundet anteckningar som sparas utanför kontextfönstret. Den tekniken är ämnet för en senare artikel om minne"
-    en: "Anthropic's guide calls the technique structured note-taking: the agent regularly saves notes outside the context window"
+    en: "Anthropic's guide calls saving notes outside the context window structured note-taking: the agent does it regularly"
   vendor: Anthropic
   url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
   final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
@@ -1238,22 +1394,10 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Om arbetet sträcker sig över många sessioner är det bra att skriva ner läget i slutet av varje fas och låta nästa session börja med den anteckningen."
-    en: "If the work spans many sessions, write down the state at the end of each phase and start the next session from that note, as Gas City's hook and Pocock's notes do"
+    en: "If the work spans many sessions, write down the state before you end one and start the next from that note, as the factory's mayor does at each hand-off"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   quote: "ends at a hand-off: it writes down the state of its work, and a new session continues from there"
-  retrieved: 2026-12-29
-  last_checked: 2026-12-29
-
-- id: C122
-  article: what-fills-an-ai-agents-context
-  sentence:
-    sv: "Om arbetet sträcker sig över många sessioner är det bra att skriva ner läget i slutet av varje fas och låta nästa session börja med den anteckningen."
-    en: "If the work spans many sessions, write down the state at the end of each phase and start the next session from that note, as Gas City's hook and Pocock's notes do"
-  vendor: Matt Pocock
-  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
-  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
-  quote: "What it gives you is portability, not compression, so the skill is narrower than it sounds."
   retrieved: 2026-12-29
   last_checked: 2026-12-29
