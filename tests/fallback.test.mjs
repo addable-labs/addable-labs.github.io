@@ -91,8 +91,12 @@ describe("an article in English only (D206)", () => {
       assert.equal(text(card.querySelector(".post-title")), NEWEST.title, where);
       assert.equal(attr(card.querySelector(".post-title"), "lang"), "en", where);
       assert.equal(attr(card.querySelector(".post-text"), "lang"), "en", where);
-      // Only the article in English wears the label.
-      assert.equal(list.doc.querySelectorAll("main .chip-lang").length, where === "/sv/" ? 1 : 2, where);
+      // Only the articles in English wear the label: all of them in the index, those among the newest three on the landing page.
+      const labelled = list.doc.querySelectorAll("main .post").filter((item) => item.querySelector(".chip-lang")).map((item) => attr(item.querySelector(".post-title a"), "href"));
+      const inEnglish = IN_ENGLISH_ONLY.map(({ slug }) => swedish(slug));
+      const listed = list.doc.querySelectorAll("main .post .post-title a").map((link) => attr(link, "href"));
+      assert.deepEqual(labelled, listed.filter((href) => inEnglish.includes(href)), where);
+      if (where === "/sv/blog/") assert.deepEqual([...labelled].sort(), [...inEnglish].sort(), where);
     }
     // The landing page's newest three start with it, as they would with a Swedish file.
     const landing = await page(dev, "/sv/");

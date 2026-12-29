@@ -363,8 +363,9 @@ Brödtext i Markdown.
   2,100), which he allowed in his reviews of
   29–31 October and 3–5 November 2026 (parts 2, 3 and 4 as a 5–10 minute
   read; for part 5 a longer read is fine when a topic needs it; parts 6 and 7
-  get 2,150 and 2,100, each the article's own length, 15 November 2026; the deep dive
-  `what-fills-an-ai-agents-context`, outside the series, gets 3,000, 21 and 22 November and 29 December 2026). The Swedish
+  get 2,150 and 2,100, each the article's own length, 15 November 2026; the deep dives
+  `what-fills-an-ai-agents-context` and `memory-that-outlives-an-ai-agents-session`,
+  outside the series, get 3,000 each, 21 and 22 November and 29 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
   labels) or the tables' cells: they are not prose.
 - **Figures.** An article can carry custom SVG illustrations (REQ-008): put
@@ -373,7 +374,7 @@ Brödtext i Markdown.
   reading measure with its caption beside it from 48 rem, under it below),
   or `{% figure "<id>", "wide" %}` for one that spans the whole container
   with its caption centred underneath. A figure is drawn by `src/_includes/figures/figures.mjs`
-  (`FIGURES` names the forty-six: `stages`, `gates`, `loop`, `assessment`,
+  (`FIGURES` names the fifty-two: `stages`, `gates`, `loop`, `assessment`,
   `team`, `harness`, `ledger`, `timeline`, `setup`, `build`, `words`,
   `bilingual`, `gauntlet`, `agents`, `critic`, `fleet`, `sources`, `merges`,
   `logos`, `connection`, `lifecycle`, `price`, `lock`, `waiting-per-day`,
@@ -382,7 +383,9 @@ Brödtext i Markdown.
   `read-only-limits`, `what-goes-along`, `daily-summary`, `limits-path`,
   `limits-attempts`, `reading-and-route`, `context-before-you-type`,
   `context-as-it-fills`, `context-subagent`, `context-compaction`,
-  `context-handoff`, `context-choices`) and
+  `context-handoff`, `context-choices`, `memory-written-and-loaded`, `memory-file-or-memory`,
+  `memory-where-it-lives`, `memory-runner-starts-empty`,
+  `memory-poisoned-entry`, `memory-five-setups`) and
   every word it shows — panel titles, labels, notes, the caption — comes
   from `figures.<id>` in the two strings files, so one drawing serves both
   languages; a label too long for its slot fails the
@@ -393,8 +396,9 @@ Brödtext i Markdown.
   past a margin. Adding a figure means one drawing function, its
   strings under `figures.<id>` in `en.json` and `sv.json`, and the two
   shortcode lines. A drawing can come in two views (`mcp-server`,
-  `read-only-limits`, si-05r9, and the four wide figures of the deep dive on
-  an agent's context, si-cmjr): a flow panel, `FLOW_WIDTH` (800) units wide
+  `read-only-limits`, si-05r9, the four wide figures of the deep dive on
+  an agent's context, si-cmjr, and three of the five of the deep dive on
+  memory, si-rtd7): a flow panel, `FLOW_WIDTH` (800) units wide
   and drawn left to right, shown from 51 rem (`FLOW_FROM_REM`, the smallest
   whole rem at which a 13-unit label reaches 12 px with a little to spare)
   at most 55 rem wide, and the stacked 320-unit panel below that, so a

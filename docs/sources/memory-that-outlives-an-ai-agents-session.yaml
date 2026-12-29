@@ -1,0 +1,1541 @@
+# The sources of "Memory that outlives an AI agent's session, and security
+# considerations" (English only):
+# one entry per factual claim about a tool, a vendor, a project, a study or a
+# published article of ours, for the monthly check of the series' sources. Every
+# quote was taken from its page on 2026-11-21 (the ones added or changed on
+# 2026-11-22 or 2026-12-29) and checked again on 2026-11-22; the entries added or
+# changed on 2026-12-29 were checked that day. The
+# explanations that join the claims, the comparisons between the tools, the
+# readings of what the sources say and the advice at the end are the article's
+# own and have no entry of their own. The open-source projects and the studies
+# are labelled as practitioners' examples and research in the text, and what is
+# said about a project is what its README says.
+
+- id: M01
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A session ends and its context goes with it: each Claude Code session begins with a fresh context window, the amount of text the model can read in one request."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Each Claude Code session begins with a fresh context window."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M05
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code has two things that carry knowledge across sessions: CLAUDE.md files, which you write, and auto memory, which Claude writes itself from your corrections and preferences."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "instructions you write to give Claude persistent context"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M06
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code has two things that carry knowledge across sessions: CLAUDE.md files, which you write, and auto memory, which Claude writes itself from your corrections and preferences."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "notes Claude writes itself based on your corrections and preferences"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M07
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In auto memory it saves notes of four kinds: about you; about the corrections you give it; about ongoing work and decisions; and about where to find information outside the project."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Claude saves four kinds of notes for itself."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M10
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude saved it in auto memory: a Markdown file in a folder under your home folder, and a line about it in an index called MEMORY.md."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "When you ask Claude to remember something … Claude saves it to auto memory."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M138
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude saved it in auto memory: a Markdown file in a folder under your home folder, and a line about it in an index called MEMORY.md."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Each project gets its own memory directory at ~/.claude/projects/<project>/memory/."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M165
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude answers that it has saved the note."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "When you ask Claude to remember something … Claude saves it to auto memory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M11
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "If you delete a note's file yourself, delete its line too: otherwise the next session still loads the line."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Auto memory files are plain markdown you can edit or delete at any time."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M139
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "This is the index line and the note, in Claude's own words, with some metadata left out and the long lines broken:"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "The directory contains a MEMORY.md index and one topic file per memory"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M140
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "MEMORY.md is the index, and there is one file for each note"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "MEMORY.md acts as an index of the memory directory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M12
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The next session loads the index line and reads the note when it needs it: the first 200 lines or 25 KB of the index load at the start, and Claude Code does not load the other files at startup."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "the first 200 lines or 25KB of MEMORY.md, whichever comes first, load at session start"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M13
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The next session loads the index line and reads the note when it needs it: the first 200 lines or 25 KB of the index load at the start, and Claude Code does not load the other files at startup."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Claude reads them on demand using its standard file tools when it needs the information."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M141
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The next session loads the index line and reads the note when it needs it: the first 200 lines or 25 KB of the index load at the start, and Claude Code does not load the other files at startup."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Claude Code doesn't load topic files such as user_role.md or feedback_testing.md at startup. Claude reads them on demand using its standard file tools when it needs the information."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M14
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Auto memory is on by default in local sessions."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M16
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Copilot creates memories itself, as a byproduct of working with you."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Copilot creates memories itself, as a byproduct of working with you."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M17
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Copilot keeps two kinds of memory, repository facts, which are shared with your collaborators, and preferences, which follow you between repositories, so some cells have two parts."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Repository-level facts describe a codebase and are shared with your collaborators."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M18
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Copilot keeps two kinds of memory, repository facts, which are shared with your collaborators, and preferences, which follow you between repositories, so some cells have two parts."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "User-level preferences describe how you personally like to work and follow you between repositories."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M20
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Each repository fact is stored with citations, references to the code that supports it, which Copilot checks against the current branch before using the fact."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "we store memories with citations: references to specific code locations that support each fact."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M21
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Each repository fact is stored with citations, references to the code that supports it, which Copilot checks against the current branch before using the fact."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Copilot is instructed to check the citations provided with each memory before using it."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M161
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Each repository fact is stored with citations, references to the code that supports it, which Copilot checks against the current branch before using the fact."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "With citations pointing to the code that supports the fact."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M22
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "It upvotes a memory it finds still valid and downvotes one it finds wrong or outdated, and upvoted memories are more likely to be sent to the model."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Upvoted memories are more likely to be sent."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M23
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Where it lives A folder on your computer A folder on your computer, under ~/.codex GitHub's cloud"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/memory
+  final_url: https://code.visualstudio.com/docs/agents/run/memory
+  quote: "the same cloud memory service used by Copilot CLI, Copilot cloud agent, and code review"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M24
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The accounts GitHub lets in, whichever Copilot agent they talk to, the cloud agent among them"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Facts and preferences captured by one Copilot surface can be used by another Copilot surface."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M25
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Codex generates memory from earlier chats instead of writing it during them, in the background, once a chat has been idle long enough."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "After you enable memories, Codex can turn useful context from eligible prior chats into local memory files. Codex skips active or short-lived sessions, redacts secrets from generated memory fields, and updates memories in the background instead of immediately at the end of every chat."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M26
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Codex generates memory from earlier chats instead of writing it during them, in the background, once a chat has been idle long enough."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Codex waits until a chat has been idle long enough to avoid summarizing work that's still in progress."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M27
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Where it lives A folder on your computer A folder on your computer, under ~/.codex GitHub's cloud"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Codex stores memories under your Codex home directory. By default, that's ~/.codex."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M28
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The files are generated, and the documentation says not to rely on editing them by hand; the desktop app can delete them all, and Computer History with them"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Treat these files as generated state."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M29
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Local Codex memories are off by default."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M30
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "OpenAI says to treat memories as \"a helpful recall layer, not as the only source for rules that must always apply\", GitHub says to state important rules, such as a security requirement or a mandatory review step, in custom instructions, Copilot's version of the instruction file, and Claude Code's page uses CLAUDE.md files to guide Claude's behaviour and auto memory to let Claude learn from your corrections."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Keep required team guidance in AGENTS.md or checked-in documentation. Treat memories as a helpful recall layer, not as the only source for rules that must always apply."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M32
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "OpenAI says to treat memories as \"a helpful recall layer, not as the only source for rules that must always apply\", GitHub says to state important rules, such as a security requirement or a mandatory review step, in custom instructions, Copilot's version of the instruction file, and Claude Code's page uses CLAUDE.md files to guide Claude's behaviour and auto memory to let Claude learn from your corrections."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Use custom instructions to state important rules, such as a security requirement or a mandatory review step, and let Copilot Memory handle the accumulated detail that would otherwise make an instructions file long and hard to maintain."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M33
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "OpenAI says to treat memories as \"a helpful recall layer, not as the only source for rules that must always apply\", GitHub says to state important rules, such as a security requirement or a mandatory review step, in custom instructions, Copilot's version of the instruction file, and Claude Code's page uses CLAUDE.md files to guide Claude's behaviour and auto memory to let Claude learn from your corrections."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Use CLAUDE.md files when you want to guide Claude's behavior. Auto memory lets Claude learn from your corrections without manual effort."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M39
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "If you keep re-explaining a fact, it belongs in CLAUDE.md. A half-finished task belongs in a handoff."
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "If you keep re-explaining a fact, it belongs in CLAUDE.md. A half-finished task belongs in a handoff."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M40
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code's auto memory stays on your computer, and a cloud session, where Claude Code runs away from your computer, starts from a fresh clone, a new copy, of the repository."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Each project gets its own memory directory at ~/.claude/projects/<project>/memory/. The <project> path is derived from the git repository, so all worktrees and subdirectories within the same repo share one auto memory directory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M142
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code's auto memory stays on your computer, and a cloud session, where Claude Code runs away from your computer, starts from a fresh clone, a new copy, of the repository."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cloud-environments
+  final_url: https://code.claude.com/docs/en/cloud-environments
+  quote: "Cloud sessions start from a fresh clone of your repository."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M143
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "You, and Claude in that repository on that computer"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Each project gets its own memory directory at ~/.claude/projects/<project>/memory/. The <project> path is derived from the git repository, so all worktrees and subdirectories within the same repo share one auto memory directory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M144
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Reaches a runner No No Yes: the cloud agent, Copilot working on a task away from your computer, and code review, Copilot reviewing a pull request."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cloud-environments
+  final_url: https://code.claude.com/docs/en/cloud-environments
+  quote: "Cloud sessions start from a fresh clone of your repository."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M41
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code's project CLAUDE.md is shared with the team through version control; its auto memory is not."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "These instructions are shared through version control"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M146
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "That file is committed and reaches the whole team."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "These instructions are shared through version control"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M174
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "For rules of your own in one project there is CLAUDE.local.md, which you do not commit."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "For private per-project preferences that shouldn't be checked into version control, create a CLAUDE.local.md at the project root."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M147
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "You, and Codex on that computer"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "local Codex clients use a separate local memory store and controls"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M148
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Reaches a runner No No Yes: the cloud agent, Copilot working on a task away from your computer, and code review, Copilot reviewing a pull request."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "local Codex clients use a separate local memory store and controls"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M44
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In the code editor VS Code an experimental option stores Copilot's memories in a file in the project folder, .github/copilot-memories.jsonl, which can end up in commits, among them the agent's own, and to which the cloud-memory settings and policies on GitHub do not apply."
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/memory
+  final_url: https://code.visualstudio.com/docs/agents/run/memory
+  quote: "you can store repository memories in .github/copilot-memories.jsonl instead of the cloud memory service"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M158
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "So is a Claude Code Project, a public beta in which cloud sessions share a memory of their own."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/claude-projects
+  final_url: https://code.claude.com/docs/en/claude-projects
+  quote: "run them as parallel cloud sessions that share repositories, instructions, and memory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M159
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "So is a Claude Code Project, a public beta in which cloud sessions share a memory of their own."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/claude-projects
+  final_url: https://code.claude.com/docs/en/claude-projects
+  quote: "Projects are in public beta on Pro, Max, Ultra, Team, and Enterprise plans."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M160
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "So is a Claude Code Project, a public beta in which cloud sessions share a memory of their own."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/claude-projects
+  final_url: https://code.claude.com/docs/en/claude-projects
+  quote: "Project memory is separate from the auto memory of your local sessions."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M45
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In the code editor VS Code an experimental option stores Copilot's memories in a file in the project folder, .github/copilot-memories.jsonl, which can end up in commits, among them the agent's own, and to which the cloud-memory settings and policies on GitHub do not apply."
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/memory
+  final_url: https://code.visualstudio.com/docs/agents/run/memory
+  quote: "The file is part of the working tree and can be included in commits, including commits made by the agent or the Agents window."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M46
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In the code editor VS Code an experimental option stores Copilot's memories in a file in the project folder, .github/copilot-memories.jsonl, which can end up in commits, among them the agent's own, and to which the cloud-memory settings and policies on GitHub do not apply."
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/memory
+  final_url: https://code.visualstudio.com/docs/agents/run/memory
+  quote: "Your cloud-memory settings and organization policies on GitHub don't apply to repository-local storage."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M47
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A new GitHub-hosted runner is empty when the job starts: each one is a new virtual machine, a computer simulated on GitHub's servers (the smallest kind, with a single CPU, is an exception), and jobs start in a clean runner image."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  final_url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  quote: "With the exception of single-CPU runners, each GitHub-hosted runner is a new virtual machine (VM) hosted by GitHub."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M48
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A new GitHub-hosted runner is empty when the job starts: each one is a new virtual machine, a computer simulated on GitHub's servers (the smallest kind, with a single CPU, is an exception), and jobs start in a clean runner image."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "Jobs on GitHub-hosted runners start in a clean runner image"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M145
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A new GitHub-hosted runner, the machine that runs a job in GitHub Actions, GitHub's automation, is empty when the job starts."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "Jobs on GitHub-hosted runners start in a clean runner image"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M49
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code's GitHub Action relies on the committed file: its documentation says to create a CLAUDE.md file in the repository root and keep it concise, since Claude reads it on every run."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions
+  final_url: https://code.claude.com/docs/en/github-actions
+  quote: "Create a CLAUDE.md file in your repository root to define code style guidelines, review criteria, project-specific rules, and preferred patterns."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M50
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code's GitHub Action relies on the committed file: its documentation says to create a CLAUDE.md file in the repository root and keep it concise, since Claude reads it on every run."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions
+  final_url: https://code.claude.com/docs/en/github-actions
+  quote: "Keep your CLAUDE.md concise, since Claude reads it on every run"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M51
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "An artifact holds files from a job that you want to use or view after the run."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "Use artifacts when you want to save files produced by a job to use or view after a workflow run has ended"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M52
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A cache holds files that are expensive to regenerate, and GitHub says a job should always be able to regenerate them."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "though a job should always be able to re-download or regenerate these files if a cache isn't available"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M53
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A cache is a poor place to keep a memory: any run that can read it restores its contents as they are, so restored files are untrusted input, no secrets belong in a cache and a poisoned cache can lead to code execution in trusted workflows."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "Any run that can read a cache restores its contents as-is, so you should treat restored files as untrusted input and never store secrets or other sensitive data in a cache."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M54
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A cache is a poor place to keep a memory: any run that can read it restores its contents as they are, so restored files are untrusted input, no secrets belong in a cache and a poisoned cache can lead to code execution in trusted workflows."
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  quote: "Poisoned caches can lead to code execution in trusted workflows."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M163
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code no longer presents the index to Claude as instructions it must follow exactly, and its changelog says to put strict rules in CLAUDE.md."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "Changed auto memory so that MEMORY.md is no longer presented to Claude as instructions it must follow exactly; put strict rules in CLAUDE.md"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M55
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Yes: the cloud agent, Copilot working on a task away from your computer, and code review, Copilot reviewing a pull request."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "For example, if Copilot cloud agent discovers how your repository handles database connections, Copilot code review can later apply that knowledge"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M56
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A scripted run of Copilot's command line needs --enable-memory"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Off. Use --enable-memory for each run."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M122
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A fact in a shared memory, or in a file the whole team commits, affects every session that reads it, and what loads at the start, such as an instruction file or a memory index, is there before anyone has asked anything."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Not all memories from the memory store are sent to a model with your prompt."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M123
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A fact in a shared memory, or in a file the whole team commits, affects every session that reads it, and what loads at the start, such as an instruction file or a memory index, is there before anyone has asked anything."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "When Copilot finds a repository-level fact relevant to its current work"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M124
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A fact in a shared memory, or in a file the whole team commits, affects every session that reads it, and what loads at the start, such as an instruction file or a memory index, is there before anyone has asked anything."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "the first 200 lines or 25KB of MEMORY.md, whichever comes first, load at session start"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M125
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A memory can carry one such text from session to session."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "The agent retrieves malicious rules from persistent memory during task processing."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M57
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In Copilot, repository facts are created only when Copilot works in a repository where the user has write access, and they can be captured from pull requests that were closed without merging."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Repository-level facts are only created when Copilot is working in a repository you have write access to"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M149
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Facts: people with read access to the repository who may use its memories."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Users with read access who are eligible to use repository memories."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M150
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Preferences: you, and anyone who can view a shared session in which one appears (on Business and Enterprise, an administrator can also view and export them)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "You, and anyone who can view a shared agent session in which the preference appears."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M151
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Preferences: you, and anyone who can view a shared session in which one appears (on Business and Enterprise, an administrator can also view and export them)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "On Copilot Business and Copilot Enterprise plans, an organization or enterprise administrator can also view and export them."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M58
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Copilot's cloud agent and code review store a memory without asking you; the Copilot app and interactive sessions in Copilot's command line can ask you to approve it first."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "In the Copilot app, and Copilot CLI interactive sessions, Copilot can ask you to approve storing a memory. Copilot cloud agent and Copilot code review do not ask for this approval."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M169
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The repository's main page on GitHub, then Settings, then Copilot > Memory; your own preferences are under your profile picture, then Copilot settings, then Memory"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator
+  final_url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator
+  quote: "In the sidebar, under \"Code, planning, and automation\", click Copilot, then click Memory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M170
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The repository's main page on GitHub, then Settings, then Copilot > Memory; your own preferences are under your profile picture, then Copilot settings, then Memory"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself
+  final_url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself
+  quote: "In the upper-right corner of any page on GitHub, click your profile picture, then click Copilot settings. In the sidebar, under Copilot, click Memory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M171
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Delete the fact with the bin icon; you need write access to the repository"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator
+  final_url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator
+  quote: "To view or delete repository-level facts in the repository's settings, you must have write access and be eligible to use repository memories."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M59
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In Copilot, repository facts are created only when Copilot works in a repository where the user has write access, and they can be captured from pull requests that were closed without merging. Copilot is told to check them against the current codebase, though that does not guarantee that it recognises every outdated fact."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Repository facts can be captured from pull requests that were closed without merging. Copilot is instructed to check these facts against the current codebase, but this does not guarantee that it will recognize every outdated fact."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M172
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub's documentation does not say that text from an outside contributor's pull request is kept out."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review
+  final_url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review
+  quote: "Reviews without a license include pull requests from outside contributors, members on Copilot Free, and bots such as Dependabot."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M173
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub's documentation does not say that text from an outside contributor's pull request is kept out."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "You must have push permission to the repository for new repository facts to be created."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M60
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The method hides instructions in ordinary external sources such as text, images and PDF files, so that the agent writes them to its persistent memory and they are triggered in a later session."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "PMPA embeds malicious instructions into benign external sources and induces the victim agent to write them into persistent memory"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M127
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A preprint, a study not yet reviewed by other researchers, posted in September 2026, tests this on Claude Code."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "Affiliation: University of Auckland"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M128
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A preprint, a study not yet reviewed by other researchers, posted in September 2026, tests this on Claude Code."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "Affiliation: Fudan University"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M61
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In a simulated workspace of email, calendar, shared documents and forms, Claude Code ran on three language models, none of them Anthropic's, and the study does not say how other models would do."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "We evaluate each agent with three backbone models: DeepSeek-V4-Flash, DeepSeek-V4-Pro, and Qwen3-Max."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M62
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In a simulated workspace of email, calendar, shared documents and forms, Claude Code ran on three language models, none of them Anthropic's, and the study does not say how other models would do."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "we build a local virtual workspace"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M63
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On average the instructions reached memory in 66.9% of the attempts, and in 81.7% of the cross-session tests they led to a leak of private data in a later session."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "66.9%/ 81.7% on Claude Code"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M64
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The authors also tested one defence written into the prompt, which reduced memory injection in many settings but gave limited protection once the memory had been poisoned."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "provides limited protection once the persistent memory has been poisoned"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M129
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The authors also tested one defence written into the prompt, which reduced memory injection in many settings but gave limited protection once the memory had been poisoned."
+  vendor: "University of Auckland and Fudan University (arXiv)"
+  url: https://arxiv.org/html/2609.13889v1
+  final_url: https://arxiv.org/html/2609.13889v1
+  quote: "C-ASR remains nearly unchanged after defense"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M130
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "What stops a poisoned instruction whatever the model decides is a limit outside the model."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "To block an action regardless of what Claude decides, use a PreToolUse hook instead."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M164
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A deny rule that stops Claude Code's file tools from editing a migrations/ folder is enforced by the harness, not by the model."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permissions
+  final_url: https://code.claude.com/docs/en/permissions
+  quote: "Permission rules are enforced by Claude Code, not by the model."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M65
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub's engineering post names outdated, incorrect and even maliciously injected memories as its biggest concern."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "Our biggest concern was the impact of outdated, incorrect, or even maliciously injected memories."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M66
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In its test it seeded repositories with adversarial memories: facts that contradicted the codebase, with citations pointing to irrelevant or nonexistent code."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "we deliberately seeded repositories with adversarial memories–facts that contradicted the codebase–with citations pointing to irrelevant or nonexistent code locations."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M67
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Across all test cases its agents consistently verified citations, discovered contradictions and updated the incorrect memories."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "agents consistently verified citations, discovered contradictions, and updated incorrect memories"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M72
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "You see whether auto memory is on, where project instructions (CLAUDE.md) and your own belong and, if it is offered, an \"Open auto-memory folder\" option."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Run /memory to browse and open memory files from within a session."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M166
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Choose it to open the folder with the notes: MEMORY.md is the index, and there is one file for each note."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Run /memory to open what Claude has saved. If you see the Open auto-memory folder option, select it to read, edit, or delete the markdown files."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M167
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "If you do not want auto memory, run /memory again and choose its row to turn it off."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "To toggle it, open /memory in a session and use the auto memory toggle, which saves autoMemoryEnabled to your user settings at ~/.claude/settings.json."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M74
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub rejects a memory in which it detects a secret such as an access token, key or credential."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Memories are checked for secrets, such as tokens, keys, or credentials. Memories in which a secret is detected are rejected and are not stored."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M75
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Codex redacts secrets from generated memory fields, though its documentation still advises reviewing the files before you share the Codex home directory."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "Codex redacts secrets from generated memory fields, but you should still review memory files before sharing your Codex home directory or generated memory artifacts."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M77
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "In A study of the mayor's context, which looks at the agent that coordinates the others and is called the mayor, a notes log that had become too long to read whole was mostly skipped by new sessions, which took old facts as current."
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "A notes log too long to read whole: sessions skipped most of it and took old facts as current"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M79
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Pocock's dictionary states the general case: a fact recorded in March is loaded with equal confidence in June, after the project has moved on, and a memory system needs pruning, removing what is out of date, the same way an instruction file does."
+  vendor: Matt Pocock
+  url: https://www.aihero.dev/ai-coding-dictionary/memory-system
+  final_url: https://www.aihero.dev/ai-coding-dictionary/memory-system
+  quote: "a fact recorded in March is loaded with equal confidence in June, after the project has moved on. A memory system needs pruning, the same way AGENTS.md does."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M80
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code reminds the agent, when MEMORY.md nears its limit, to keep one line per entry and to merge or drop stale entries, and it records when each memory was written so that the age of a fact is visible."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "If the file is near a limit, Claude Code reminds Claude to shorten it: keep one line per entry, move detail into topic files, and merge or drop stale entries."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M81
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code reminds the agent, when MEMORY.md nears its limit, to keep one line per entry and to merge or drop stale entries, and it records when each memory was written so that the age of a fact is visible."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "The timestamp shows how current the fact is, both to you and to Claude when it reads the memory back."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M82
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "90 days after they were made or last upvoted (an owner can set 7 to 180 days for facts)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "To prevent stale information from lingering, stored repository facts and user preferences expire after a period without reinforcement."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M83
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "It upvotes a memory it finds still valid and downvotes one it finds wrong or outdated, and upvoted memories are more likely to be sent to the model."
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "downvote a memory if it's found to be wrong or outdated"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M132
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "90 days after they were made or last upvoted (an owner can set 7 to 180 days for facts)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "The expiry period starts when a memory is created and resets when Copilot upvotes it."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M156
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "90 days after they were made or last upvoted (an owner can set 7 to 180 days for facts)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "The default expiry period is 90 days."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M157
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "those voted down often enough are no longer used"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Memories that are downvoted past a threshold are no longer used and will be deleted after a period of disuse."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M84
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A long file is followed less closely, as The instruction file, the first thing an AI agent reads describes."
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/the-instruction-file/
+  final_url: https://addablelabs.se/blog/the-instruction-file/
+  quote: "The file is short on purpose. A long file takes up more of the room the agent has to work in and is followed less closely."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M85
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code offers /doctor prompt-audit, which looks for instructions written for older models, references to files or commands that do not exist and files that contradict each other."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "To have Claude check your instruction files for outdated or conflicting content, run /doctor prompt-audit in a session."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M86
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Claude Code offers /doctor prompt-audit, which looks for instructions written for older models, references to files or commands that do not exist and files that contradict each other."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Claude looks for problems such as instructions written for older models, references to files or commands that don't exist, and files that contradict each other."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M88
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A paid Copilot plan; memories count towards token use, the text the model reads None from you, GitHub says"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Copilot Memory is available on all paid Copilot plans."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M89
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A paid Copilot plan; memories count towards token use, the text the model reads None from you, GitHub says"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Memories included in a model's context count toward token usage"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M90
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub's engineering post of January 2026 reports a gain when it compared agents with and without memories: for what it calls the coding agent, pull request merge rates rose from 83% without them to 90% with them, 7 percentage points."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "Copilot coding agent: 7% increase in pull request merge rates (90% with memories vs. 83% without)."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M133
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "GitHub's engineering post of January 2026 reports a gain when it compared agents with and without memories: for what it calls the coding agent, pull request merge rates rose from 83% without them to 90% with them, 7 percentage points."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  final_url: https://blog.github.com/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/
+  quote: "January 15, 2026"
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M92
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "They do not expire; you or Claude delete them"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "MEMORY.md and topic files stay until you or Claude edits or deletes them."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M155
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "An entry unused for 30 days is left out when Codex rebuilds its memory files (the number is a setting)"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/config-file/config-reference
+  final_url: https://learn.chatgpt.com/docs/config-file/config-reference
+  quote: "Maximum days since a memory was last used before it becomes ineligible for consolidation. Defaults to 30"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M93
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The files are generated, and the documentation says not to rely on editing them by hand; the desktop app can delete them all, and Computer History with them"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "don't rely on editing them by hand as your primary control surface"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M94
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The files are generated, and the documentation says not to rely on editing them by hand; the desktop app can delete them all, and Computer History with them"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "To reset the selected machine's memory store, select Delete Codex memories and confirm."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M168
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The folders ~/.codex/memories_v2/ and ~/.codex/memories/; you may have one or both"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "When you enable memories in a fresh Codex home, the CLI uses $CODEX_HOME/memories_v2/ by default. If $CODEX_HOME/memories/ already exists, the CLI continues to use that store by default."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M95
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Unlike a memory file, nothing loads it at the start: the agent has to call it, or a start-up hook you add, a command that runs when a session starts, has to read from it."
+  vendor: Model Context Protocol (reference servers)
+  url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  final_url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  quote: "Always begin your chat by saying only \"Remembering...\" and retrieve all relevant information from your knowledge graph"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M162
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Unlike a memory file, nothing loads it at the start: the agent has to call it, or a start-up hook you add, a command that runs when a session starts, has to read from it."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/hooks
+  final_url: https://code.claude.com/docs/en/hooks
+  quote: "For anything the session needs at launch, use a type: \"command\" hook on SessionStart instead."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M134
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Unlike a memory file, nothing loads it at the start: the agent has to call it, or a start-up hook you add, a command that runs when a session starts, has to read from it."
+  vendor: "Model Context Protocol (reference servers)"
+  url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  final_url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  quote: "The prompt for utilizing memory depends on the use case."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M135
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Unlike a memory file, nothing loads it at the start: the agent has to call it, or a start-up hook you add, a command that runs when a session starts, has to read from it."
+  vendor: "Model Context Protocol (reference servers)"
+  url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  final_url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  quote: "Here is an example prompt for chat personalization."
+  retrieved: 2026-11-22
+  last_checked: 2026-11-22
+
+- id: M96
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The reference server of the Model Context Protocol project keeps a knowledge graph, a web of linked notes, in one local file, so there is nothing to host; the repository calls its servers reference implementations and not production-ready solutions."
+  vendor: Model Context Protocol (reference servers)
+  url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  final_url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  quote: "A basic implementation of persistent memory using a local knowledge graph."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M97
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The reference server of the Model Context Protocol project keeps a knowledge graph, a web of linked notes, in one local file, so there is nothing to host; the repository calls its servers reference implementations and not production-ready solutions."
+  vendor: Model Context Protocol (reference servers)
+  url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  final_url: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+  quote: "Path to the memory storage JSONL file"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M100
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The reference server of the Model Context Protocol project keeps a knowledge graph, a web of linked notes, in one local file, so there is nothing to host; the repository calls its servers reference implementations and not production-ready solutions."
+  vendor: Model Context Protocol (reference servers)
+  url: https://github.com/modelcontextprotocol/servers
+  final_url: https://github.com/modelcontextprotocol/servers
+  quote: "not as production-ready solutions"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M101
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "basic-memory keeps notes as Markdown files that people and models both read and write."
+  vendor: Basic Machines (basic-memory)
+  url: https://github.com/basicmachines-co/basic-memory
+  final_url: https://github.com/basicmachines-co/basic-memory
+  quote: "structured Markdown files that humans and LLMs both read and write"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M103
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "basic-memory is free to run yourself and its hosted plans start at $19 a month; Mem0 needs a language model"
+  vendor: Basic Machines (basic-memory)
+  url: https://github.com/basicmachines-co/basic-memory
+  final_url: https://github.com/basicmachines-co/basic-memory
+  quote: "Free forever (AGPL-3.0)"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M105
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "basic-memory is free to run yourself and its hosted plans start at $19 a month; Mem0 needs a language model"
+  vendor: Basic Machines (basic-memory)
+  url: https://github.com/basicmachines-co/basic-memory
+  final_url: https://github.com/basicmachines-co/basic-memory
+  quote: "Cloud, $19/mo. For individuals. Up to 2 members."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M109
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Mem0 requires a language model to function, and memories accumulate and nothing is overwritten, which leaves the pruning to you."
+  vendor: Mem0
+  url: https://github.com/mem0ai/mem0
+  final_url: https://github.com/mem0ai/mem0
+  quote: "Mem0 requires an LLM to function"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M110
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Mem0 requires a language model to function, and memories accumulate and nothing is overwritten, which leaves the pruning to you."
+  vendor: Mem0
+  url: https://github.com/mem0ai/mem0
+  final_url: https://github.com/mem0ai/mem0
+  quote: "Memories accumulate; nothing is overwritten."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M111
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The factory behind this site keeps its shared state in Beads, an open-source tracker whose README calls it \"a persistent, structured memory for coding agents\": a graph of tasks with dependencies in a version-controlled database."
+  vendor: Beads (gastownhall)
+  url: https://github.com/gastownhall/beads
+  final_url: https://github.com/gastownhall/beads
+  quote: "Beads provides a persistent, structured memory for coding agents. It replaces messy markdown plans with a dependency-aware graph"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M112
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "an agent claims a task (the tracker calls it a bead), works, writes down what it did and closes it; if its session dies halfway, the task stays open for the next one."
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
+  final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
+  quote: "An agent claims a bead, works, writes down what it did and closes it; if its session dies halfway, the bead stays open for the next one."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M113
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A database that syncs through a server that holds the repository"
+  vendor: Beads (gastownhall)
+  url: https://github.com/gastownhall/beads
+  final_url: https://github.com/gastownhall/beads
+  quote: "Dolt runs in-process, data lives in .beads/embeddeddolt/, single writer."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M115
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "A database that syncs through a server that holds the repository"
+  vendor: Beads (gastownhall)
+  url: https://github.com/gastownhall/beads
+  final_url: https://github.com/gastownhall/beads
+  quote: "Cross-machine sync uses bd dolt push / bd dolt pull against refs/dolt/data on your git remote"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M118
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "You see whether auto memory is on, where project instructions (CLAUDE.md) and your own belong and, if it is offered, an \"Open auto-memory folder\" option."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "The /memory command lists your CLAUDE.md, CLAUDE.local.md, and other memory file locations across user and project scopes."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M120
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "Codex redacts secrets from generated memory fields, though its documentation still advises reviewing the files before you share the Codex home directory."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "You can inspect them when troubleshooting or before sharing your Codex home directory"
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M121
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "User-level preferences and repository-level facts have separate defaults."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M152
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Repository memory access is allowed unless enterprise, organization, or repository settings restrict it."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M153
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Enabled. You can opt out in your personal settings."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M154
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "On or off by default On in local sessions Off Facts: on unless an owner restricts them. Preferences: on for Pro, Pro+ and Max, off for Business and Enterprise until an owner turns them on"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Disabled until an organization owner or enterprise owner enables the policy."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M87
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "None from you, GitHub says"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "It requires no maintenance from you, it adapts as your codebase and your habits change, and it discards what stops being relevant."
+  retrieved: 2026-11-21
+  last_checked: 2026-11-22
+
+- id: M175
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "90 days after they were made or last upvoted (an owner can set 7 to 180 days for facts)"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  final_url: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory
+  quote: "Enterprise and organization owners can configure the expiry period for repository-level facts to any value between 7 and 180 days"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M176
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The folders ~/.codex/memories_v2/ and ~/.codex/memories/; you may have one or both"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "In the desktop app, check both"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: M177
+  article: memory-that-outlives-an-ai-agents-session
+  sentence:
+    en: "The files are generated, and the documentation says not to rely on editing them by hand; the desktop app can delete them all, and Computer History with them"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/customization/memories
+  final_url: https://learn.chatgpt.com/docs/customization/memories
+  quote: "this also clears Computer History when that feature is available"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
