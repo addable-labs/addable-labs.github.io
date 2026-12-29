@@ -1287,7 +1287,7 @@
       },
       "ifNone": "om det inte finns någon CLAUDE.md",
       "ifClaude": "om projektet har en CLAUDE.md",
-      "caption": "Vilka av projektets filer varje verktyg läser, så som dokumentationen såg ut den 30 oktober 2026."
+      "caption": "Vilka av projektets filer varje verktyg läser. Kontrollerat den 30 oktober 2026."
     },
     "file-hierarchy": {
       "title": "Ett projekt som ett mappträd och de verktyg som läser varje fil. Översta mappen har AGENTS.md, som Codex och GitHub Copilot läser och som Claude Code läser när det inte finns någon CLAUDE.md; en valfri CLAUDE.md, som Claude Code läser och vars enda rad, @AGENTS.md, hämtar in AGENTS.md; och en mapp .github med copilot-instructions.md, som GitHub Copilot läser. Mappen web har en egen AGENTS.md, som läses när verktyget arbetar i den mappen, av Codex, av GitHub Copilot i VS Code och av Claude Code när det inte finns någon CLAUDE.md. Den närmaste filen har sista ordet.",
@@ -1313,7 +1313,7 @@
       "lastWord": "sista ordet",
       "ifNoClaude": "om CLAUDE.md saknas",
       "inVsCode": "i VS Code",
-      "caption": "Vilket verktyg som läser vilken fil i ett projekts mappar, så som dokumentationen såg ut den 30 oktober 2026. Den närmaste filen har sista ordet."
+      "caption": "Vilket verktyg som läser vilken fil i ett projekts mappar. Den närmaste filen har sista ordet. Kontrollerat den 30 oktober 2026."
     },
     "agent-handover": {
       "title": "En huvudagent som har skrivit en ändring lämnar en granskningsuppgift till en granskare, en subagent. Granskaren har ett eget sammanhang och får läsa och söka men inte ändra filer eller köra kommandon. Den lämnar tillbaka synpunkter. Utvecklaren läser dem och bestämmer.",
@@ -1398,7 +1398,7 @@
         "copilot": "Copilot"
       },
       "same": "Skillens mapp och dess SKILL.md är likadana i alla tre.",
-      "caption": "Projektmapparna där varje verktyg letar efter skills, så som deras dokumentation såg ut den 30 oktober 2026."
+      "caption": "Projektmapparna där varje verktyg letar efter skills. Kontrollerat den 30 oktober 2026."
     },
     "mcp-server": {
       "title": "Tre sätt för AI-programmet, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, att nå ett system, här GitHub. Alla tre slutar i GitHubs API. Via en MCP-server anropar AI-programmet de verktyg som MCP-servern erbjuder: lista ärenden och läsa ett ärende, som bara läser, samt skapa ett ärende, som ändrar saker. En lokal MCP-server körs på din dator, startas av AI-programmet och nås via stdio. En MCP-server på distans körs någon annanstans och nås via HTTP på en webbadress, med tokenen i en header. Via CLI-verktyget kör AI-programmet kommandoradsverktyget, här gh, i terminalen. Direkt anropar AI-programmet API:et självt med ett HTTP-anrop och en token.",
@@ -1506,7 +1506,7 @@
         "note": "utgår från en kopia"
       },
       "staysBehind": "blir kvar",
-      "caption": "Det en molnsession i Claude Code utgår från, så som dokumentationen listade det den 30 oktober 2026: de tre filerna som är committade till repositoryt följer med (MCP-filen i en session med ett repository), det som bara finns på din dator blir kvar."
+      "caption": "Det en molnsession i Claude Code utgår från: de tre filerna som är committade till repositoryt följer med (MCP-filen i en session med ett repository), det som bara finns på din dator blir kvar. Kontrollerat den 30 oktober 2026."
     },
     "daily-summary": {
       "title": "Fyra steg, uppifrån och ned, med en pil från varje steg till nästa. Ett schema startar ett CI-jobb i GitHub Actions klockan 09:30 UTC varje dag. Jobbet kör en AI-agent som bara får läsa historiken över commits. Agenten skriver en sammanfattning som väntar på en sida i GitHub tills någon läser den. Under stegen: ingen är med och kan svara på frågor.",

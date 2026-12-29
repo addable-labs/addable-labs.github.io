@@ -1287,7 +1287,7 @@
       },
       "ifNone": "if there is no CLAUDE.md",
       "ifClaude": "if the project has a CLAUDE.md",
-      "caption": "Which of the project's files each tool reads, as their documentation stood on 30 October 2026."
+      "caption": "Which of the project's files each tool reads. Checked on 30 October 2026."
     },
     "file-hierarchy": {
       "title": "A project as a folder tree, and the tools that read each file. The top folder holds AGENTS.md, which Codex and GitHub Copilot read, and Claude Code reads when there is no CLAUDE.md; an optional CLAUDE.md, which Claude Code reads and whose one line, @AGENTS.md, pulls in the AGENTS.md; and a .github folder with copilot-instructions.md, which GitHub Copilot reads. The web folder has an AGENTS.md of its own, read when the tool works in that folder, by Codex, by GitHub Copilot in VS Code and by Claude Code when there is no CLAUDE.md. The closest file has the last word.",
@@ -1313,7 +1313,7 @@
       "lastWord": "last word",
       "ifNoClaude": "if no CLAUDE.md",
       "inVsCode": "in VS Code",
-      "caption": "Which tool reads which file in a project's folders, as their documentation stood on 30 October 2026. The closest file has the last word."
+      "caption": "Which tool reads which file in a project's folders. The closest file has the last word. Checked on 30 October 2026."
     },
     "agent-handover": {
       "title": "A main agent that has written a change hands a review task to a reviewer subagent. The reviewer has a context of its own and may read and search, but may not edit files or run commands. It hands comments back, and the developer reads them and decides.",
@@ -1398,7 +1398,7 @@
         "copilot": "Copilot"
       },
       "same": "The skill's folder and its SKILL.md are the same in all three.",
-      "caption": "The project folders in which each tool looks for skills, as their documentation stood on 30 October 2026."
+      "caption": "The project folders in which each tool looks for skills. Checked on 30 October 2026."
     },
     "mcp-server": {
       "title": "Three ways for the agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, to reach a system, here GitHub. All three end at GitHub's API. Through an MCP server, the agent app calls the tools that the MCP server offers: list issues and read an issue, which only read, and create an issue, which changes things. A local MCP server runs on your computer, started by the agent app, and is spoken to over stdio. A remote MCP server runs somewhere else and is reached over HTTP at a web address, with the token in a header. Through the CLI, the agent app runs the command-line tool, here gh, in the terminal. Directly, the agent app calls the API itself with an HTTP request and a token.",
@@ -1506,7 +1506,7 @@
         "note": "starts from a copy"
       },
       "staysBehind": "stays behind",
-      "caption": "What a Claude Code cloud session starts from, as its documentation listed it on 30 October 2026: the three files committed to the repository go along (the MCP file in a session with one repository), what is only on your computer stays behind."
+      "caption": "What a Claude Code cloud session starts from: the three files committed to the repository go along (the MCP file in a session with one repository), what is only on your computer stays behind. Checked on 30 October 2026."
     },
     "daily-summary": {
       "title": "Four steps, top to bottom, each with an arrow to the next. A schedule starts a CI job on GitHub Actions at 09:30 UTC every day. The job runs an AI agent that has read-only access to the commit history. The agent writes a summary that waits on a GitHub page to be read later. Under the steps: nobody is there to answer questions.",
