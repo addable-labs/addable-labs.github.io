@@ -1622,7 +1622,7 @@
       "talk": "conversation",
       "task2": "second task",
       "sent": "sent again with the next request",
-      "caption": "The same bar at four moments. Until the tool compacts, nothing leaves the bar: the first task's layers are still there, and still sent, when the second task begins."
+      "caption": "The same bar at four moments. A new task takes nothing out of the bar: the first task's layers are still there, and still sent, when the second task begins."
     },
     "context-subagent": {
       "title": "A main agent's bar and a subagent's bar. The main agent hands over a brief. The subagent fills its own bar with a large search and hands back only a thin summary. Below, a counter shows the main context staying small while the total use grows.",
@@ -1637,17 +1637,17 @@
       "caption": "The subagent's reading never enters the main bar; only a summary comes back. The counter shows the price: the main context stays small, and the total use can be larger than it would be if the same work were done in one bar."
     },
     "context-compaction": {
-      "title": "A full bar before compaction and the same bar after it. Afterwards the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recently changed files are back, and a rule that loaded only with one folder's files can be summarised away until the agent touches one of those files again.",
+      "title": "A full bar before compaction and the same bar after it. Afterwards most of the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recently changed files are back, and a rule that loaded only with one folder's files can be summarised away until the agent touches one of those files again.",
       "head": "What compaction keeps",
       "before": "before",
       "after": "after",
       "arrow": "compaction",
-      "startup": "start-up layer, back from disk",
+      "startup": "start-up, mostly back from disk",
       "summary": "summary of the conversation",
       "files": "paths of a few recent files",
       "rule": "a rule that loaded with one folder's files",
       "lost": "summarised away",
-      "caption": "What loads at start comes back from disk, with the paths of a few recently changed files. The rest is summarised, and a detail can go with it."
+      "caption": "In Claude Code, most of what loads at start comes back from disk, with the paths of a few recently changed files. The rest is summarised, and a detail can go with it."
     },
     "context-handoff": {
       "title": "One session's bar rising past a dotted advisory line, where the agent plans the hand-off. At the hand-off the agent writes a note, and a new session starts with a new bar holding the start-up layer and that note.",

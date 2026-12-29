@@ -22,7 +22,9 @@ is the context, and in a long session it keeps growing.
 Here a [session](https://code.claude.com/docs/en/sessions) means one
 conversation with the tool, and one that has collected several unrelated tasks
 sends all of them with every request. If you pay for the tool, a fresh session
-for each task keeps the bundle small and the usage down.
+for each task keeps the bundle small and the usage down. On a Pro, Max or Ultra
+plan, Claude Code can show, when you resume a long conversation after a long
+break, what share of your 5-hour usage limit it alone would use.
 
 This article follows one session from its first prompt to the point where the
 tool has to summarise it, and shows how to watch that in your own session. It
@@ -50,9 +52,10 @@ units of text a model works in, often a word or part of a word.
 
 Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you
 write), [auto memory](https://code.claude.com/docs/en/memory) (notes the tool
-writes itself), MCP tool names (what your servers offer) and skill descriptions
-(when to use each skill). The instruction file, skills and MCP servers each have
-an article on this site:
+writes itself), MCP tool names (MCP is how the agent reaches other systems, such
+as an issue tracker) and skill descriptions (a skill is a folder of instructions
+for one kind of job, and its description says when to use it). The instruction
+file, skills and MCP servers each have an article on this site:
 [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
 [Skills, for work that must be done the same way every time](/blog/skills-for-repeatable-work/)
 and
@@ -84,7 +87,8 @@ fourth." An old task therefore costs tokens in every later request, whether or
 not it matters to the new one.
 [Prompt caching](https://code.claude.com/docs/en/prompt-caching), which reuses
 what the model has already processed, makes that repeat cheaper while the cache
-lasts. The first request after the cache expires pays the full price again, and
+lasts, in Claude Code about an hour on a subscription and five minutes on an API
+key. The first request after the cache expires pays the full price again, and
 the old task still takes room in the window.
 
 The second cost is the model's attention.
@@ -139,9 +143,9 @@ by default near 400,000 tokens on current models with a 1,000,000-token window.
 VS Code automatically compacts older parts of the conversation into a summary
 and Codex also compacts chats automatically, as
 [its best-practices guide](https://learn.chatgpt.com/guides/best-practices)
-says. The summary leaves things out: VS Code says that compaction makes room for
-new information, but that details from earlier messages might be "summarized or
-omitted". Anthropic's guide warns that overly aggressive compaction can lose
+says. The summary can leave things out: VS Code says that compaction makes room
+for new information, but that details from earlier messages might be "summarized
+or omitted". Anthropic's guide warns that overly aggressive compaction can lose
 "subtle but critical context whose importance only becomes apparent later".
 
 {% figure "context-compaction", "wide" %}
@@ -158,27 +162,29 @@ rule that must persist belongs in the project's top-level CLAUDE.md.
 ## You can watch the context grow in your own session
 
 Try it on a real task. The steps use Claude Code; the table gives the commands
-for the other two tools.
+of all three tools.
 
-1. Open the tool in one of your own projects. If Claude Code is not installed,
-   its [quickstart](https://code.claude.com/docs/en/quickstart) shows how. In a
-   terminal, in the project's folder, run:
+1. The [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
+   install Claude Code and sign in. Then, in a terminal, in the folder of one of
+   your projects, run:
 
    ```text
    claude
    ```
 
-   You see the prompt, with the version and the model above it.
+   Choose Yes if it asks whether you trust the folder. You see the prompt, with
+   the version and the model above it.
 
 2. Give the agent a task, for example fixing a small bug, and let it finish. If
-   it asks before changing a file, approve. Then check how full the context is:
+   it asks before changing a file, select Yes to approve. Then check how full
+   the context is:
 
    ```text
    /context
    ```
 
-   You see a coloured grid of the window, with a breakdown by category. Note how
-   full it is.
+   You see a coloured grid of the window, the tokens in use and a breakdown by
+   category. Note the number.
 
 3. Give it an unrelated task in the same session, for example changing the label
    of a button, and check again:
@@ -187,8 +193,8 @@ for the other two tools.
    /context
    ```
 
-   What is in use starts where the first task left it, and every request of the
-   second task carries the first one along.
+   The number starts where the first task left it, and every request of the
+   second task carries the first task along.
 
 4. Start fresh:
 
@@ -196,21 +202,22 @@ for the other two tools.
    /clear
    ```
 
-   Send a short message and check once more with `/context`: what the two tasks
-   added is gone.
+   Check once more with `/context`: what the two tasks added to the context is
+   gone; your file changes stay.
 
 | Step | [Claude Code](https://code.claude.com/docs/en/commands) | [Codex (terminal)](https://learn.chatgpt.com/docs/developer-commands?surface=cli) | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions) |
 | --- | --- | --- | --- |
-| Check how full the context is | `/context` | `/status`, which shows the token usage | the context window control in the chat input, with token counts when you hover over it |
+| Check how full the context is | `/context` | `/status`, which shows the remaining context capacity | the context window control in the chat input, with token counts when you hover over it |
 | Start fresh | `/clear` | `/new` | `/clear` in the Chat view, or a new session |
 | Have it summarised and keep working | `/compact` | `/compact` | `/compact` |
 
-None of the pages linked here names a fill level to act at. Claude Code's
-commands page says that when the conversation gets long, `/context` shows what
-is filling the window and `/compact` summarises it. Besides a change of task,
-its best-practices page gives another signal for starting fresh: after two
-failed corrections, run `/clear` and write a better prompt instead of a third.
-In Claude Code `/resume` brings a cleared conversation back.
+None of the tools' pages linked here says at what fill level you should clear or
+compact yourself. Claude Code's commands page says that when the conversation
+gets long, `/context` shows what is filling the window and `/compact` summarises
+it. Besides a change of task, Claude Code's best-practices page gives another
+signal for starting fresh: after two failed corrections, run `/clear` and write
+a better prompt instead of a third. In Claude Code `/resume` brings a cleared
+conversation back.
 
 ## In December 2026 the three tools advise clearing between tasks
 
@@ -223,12 +230,12 @@ costs less. Four habits follow:
 - A new session or a cleared conversation for each task. VS Code advises a new
   session for an unrelated task or a different project, and Codex one chat per
   coherent unit of work.
-- Compaction with a focus: in Claude Code and VS Code `/compact` takes
+- Compaction with a focus: in Claude Code and VS Code, `/compact` takes
   instructions, so that before a long new task the summary keeps what you choose
   instead of what the tool would pick on its own.
 - Large reads in a subagent, at the cost of extra tokens. Claude Code's
-  best-practices page lists protecting the window with subagents as old advice,
-  but calls them still great for keeping noisy output out of your way.
+  best-practices page calls protecting the window with subagents old advice, but
+  says they still help keep noisy output out of the main conversation.
 - Short start-up files, as Claude Code's and Codex's guides both advise, since
   every request carries the instruction file. The article on the instruction
   file shows how.
@@ -251,15 +258,15 @@ an urgent level to hand off now.
 
 {% figure "context-handoff", "wide" %}
 
-In compaction the tool decides what survives, because it writes the summary. In
-a planned hand-off the agent decides: it writes down what the next session needs
-while it still can. Without such a signal, the code says, agents run into
-compaction by default and lose "the deliberate wrap-up" that a hand-off exists
-to provide. The hook's two levels are shares of the window that Gas City assumes
-for the model, so that number has to be right. On 22 and 23 September 2026 Gas
-City assumed a window of 200,000 tokens and called a hand-off at 160,000. From
-24 September the factory set the window to 1,000,000 tokens and the hand-off to
-30% of it, 300,000 tokens.
+In automatic compaction the tool decides what survives, because it writes the
+summary. In a planned hand-off the agent decides: it writes down what the next
+session needs while it still can. Without the hook's warning, the code says,
+agents run into compaction by default and lose "the deliberate wrap-up" that a
+hand-off exists to provide. The hook's two levels are shares of the window that
+Gas City assumes for the model, so that number has to be right. On 22 and 23
+September 2026 Gas City assumed a window of 200,000 tokens and called a hand-off
+at 160,000. From 24 September the factory set the window to 1,000,000 tokens and
+the hand-off to 30% of it, 300,000 tokens.
 [A study of the mayor's context](/blog/what-the-mayors-context-costs/) found
 that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer
 requests on average. The study counts tokens, requests and hand-offs. It has no
@@ -272,8 +279,10 @@ decide at the end of each phase what carries over. In Pocock's words, a phase is
 "a chunk of work inside a session", such as the implementation, and a phase
 boundary is "the gap between two phases".
 [Pocock's rules for phase boundaries](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md)
-say not to compact mid-phase, because that makes the agent lose the thread;
-carry on, or split the work that is left into subagents.
+say not to compact mid-phase, because that makes the agent lose the thread, and
+to carry on or split the work that is left into subagents. The same rules give a
+number: one reason to continue in the same session is that the next phase still
+fits below about 150,000 tokens.
 [Pocock's notes on hand-offs](https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md)
 compare options at a phase boundary, among them `/compact`, which "preserves
 your intent", `/clear`, which "preserves nothing", and `/handoff`, which
