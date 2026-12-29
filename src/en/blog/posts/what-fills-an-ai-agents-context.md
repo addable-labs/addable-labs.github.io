@@ -23,10 +23,7 @@ That bundle is the context, and in a long session it keeps growing.
 Here a [session](https://code.claude.com/docs/en/sessions) means one
 conversation with the agent, and one that has collected several unrelated tasks
 sends all of them with every request. If you pay for the agent, a fresh session
-for each task keeps the bundle small and the usage down. On Claude's Pro and Max
-subscriptions, Claude Code can estimate, when you resume a long conversation
-after a long break, what share of your 5-hour usage limit that conversation
-alone would use.
+for each task keeps the bundle small and the usage down.
 
 This article follows one session from its first prompt to the point where the
 harness has to summarise it, and shows how to watch that in your own session. It
@@ -80,17 +77,17 @@ relative sizes only.
 
 {% figure "context-as-it-fills", "wide" %}
 
-What stays is sent again.
-[Claude Code's best-practices page](https://code.claude.com/docs/en/best-practices)
-puts it this way: "Every request sends the whole conversation, so a session
-that's collected three unrelated tasks re-reads all three on every turn of the
-fourth." An old task therefore costs tokens in every later request, whether or
-not it matters to the new one.
-[Prompt caching](https://code.claude.com/docs/en/prompt-caching), which reuses
-what the model has already processed, makes that repeat cheaper while the cache
-lasts, in Claude Code about an hour after the last request on a subscription and
-five minutes on an API key. The first request after the cache expires pays the
-full price again, and the old task still takes room in the window.
+What stays is sent again. [Claude Code's best-practices
+page](https://code.claude.com/docs/en/best-practices) puts it this way: "Every
+request sends the whole conversation, so a session that's collected three
+unrelated tasks re-reads all three on every turn of the fourth." An old task
+therefore costs tokens in every later request, whether or not it matters to the
+new one. [Prompt caching](https://code.claude.com/docs/en/prompt-caching), which
+reuses what the model has already processed, makes that repeat cheaper while the
+cache lasts, in Claude Code about an hour after the last request in the main
+conversation on a subscription, and five minutes in a subagent or on an API key.
+The first request after the cache expires pays the full price again, and the old
+task still takes room in the window.
 
 The second cost is the model's attention.
 [Anthropic's guide to context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
@@ -160,6 +157,17 @@ in the summary, or gone. Rules that apply only to certain files, and CLAUDE.md
 files in subfolders, load only when the agent touches a matching file, so
 compaction can summarise them away until the agent touches such a file again. A
 rule that must persist belongs in the project's top-level CLAUDE.md.
+
+Claude Code can also [compact a conversation you have stepped away
+from](https://code.claude.com/docs/en/settings-reference#idlecompaction). On a
+subscription it does so by default when the conversation holds 200,000 tokens or
+more and about an hour has passed since the last request, provided the session
+is still open and the computer is awake. It happens just before the cache
+expires, so your next message sends the summary instead of the whole
+conversation. A shorter conversation is left as it is, and the first message
+after the hour sends all of it again at the full price. [A task scheduled in the
+session](https://code.claude.com/docs/en/costs) also sends the full context each
+time it runs, even while you are away.
 
 ## You can watch the context grow in your own session
 
