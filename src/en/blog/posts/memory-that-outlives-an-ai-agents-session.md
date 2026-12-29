@@ -18,9 +18,10 @@ context goes with it:
 the amount of text the model can read in one request. Whatever the next session
 should know has to be written down where the harness will load it.
 
-The short answer has three parts. Rules the team relies on belong in a committed
-file, one saved in the repository's version history, that people review like
-code: the instruction file, CLAUDE.md in Claude Code. What an agent saves for
+So where do you write it down, and can you trust it later? In short, rules the
+team relies on belong in a committed file, one saved in the repository's version
+history, that people review like code: the instruction file, CLAUDE.md in Claude
+Code. What an agent saves for
 itself is a memory aid, which can be old or wrong and usually stays on one
 computer. And what many agents read can go stale or be planted with hostile
 text. If you work alone, use your agent's built-in memory (in Codex you have to
@@ -29,9 +30,9 @@ put a rule you need followed in the instruction file.
 
 [What fills an AI agent's context](/blog/what-fills-an-ai-agents-context/)
 covers what is in the window during a session. This article covers what is kept
-outside it, in three harnesses, Claude Code, Codex and GitHub Copilot, as their
-documentation stood in December 2026: who writes it, where it is stored, who can
-read it and what can go wrong in a team.
+outside it in three harnesses, Claude Code, Codex and GitHub Copilot: who writes
+it, where it is stored, who can read it and what can go wrong in a team. We
+checked the facts in December 2026.
 
 ## A saved note and where it goes
 
