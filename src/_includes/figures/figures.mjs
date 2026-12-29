@@ -3251,6 +3251,73 @@ function contextHandoffView(t, id, pid, view) {
   return { body: parts.join(""), height: next.bottom + 34 };
 }
 
+// (44) Matt Pocock's choice at a phase boundary — wide, two views. Four
+// questions down the left, asked from the top; a "no" goes on to the next
+// question and a "yes" goes across to one of the choices, each with the words
+// for what it keeps. After four times no the way ends at the last choice,
+// /compact. Below 51rem each choice stands under its question,
+// beside the way down.
+const PHASE_CHOICES = ["1", "2", "3", "4"];
+
+function contextChoices(t, id, figureId) {
+  return ctxViews(t, id, figureId, contextChoicesView);
+}
+
+function contextChoicesView(t, id, pid, view) {
+  const wide = view === "flow";
+  const X = 16;
+  const Q = { w: wide ? 380 : WIDTH - 32, h: 44 };
+  const STEP = wide ? 72 : 112;
+  const TOP = 48;
+  const SPINE = X + 24; // the way down, from question to question
+  const CX = wide ? X + Q.w + 76 : SPINE + 58; // the choices
+  const SLOT = (wide ? FLOW_WIDTH : WIDTH) - 16 - CX;
+  const parts = [];
+  // The boxes, the ways and their arrowheads are one path each: with an element
+  // for each of them the page is over its size budget (check:pages).
+  const boxes = [];
+  const ways = [];
+  const heads = [];
+  const down = (x, y1, y2) => (ways.push(`M${x} ${y1}V${y2 - 6}`), heads.push(`M${x - 4} ${y2 - 7}l4 8 4-8z`));
+  const across = (x1, x2, y) => (ways.push(`M${x1} ${y}H${x2 - 6}`), heads.push(`M${x2 - 7} ${y - 4}l8 4-8 4z`));
+  const node = (x, y, w, h) => boxes.push(`M${x + 8} ${y}h${round(w - 16)}a8 8 0 0 1 8 8v${h - 16}a8 8 0 0 1-8 8h${round(16 - w)}a8 8 0 0 1-8-8v${16 - h}a8 8 0 0 1 8-8z`);
+  // A choice and what it keeps, its two or three lines centred on y.
+  const choice = (n, y) => {
+    const lines = wrap(`${id}.keeps${n}`, t[`keeps${n}`], SLOT, "note", 2);
+    const first = y - 2 - (lines.length - 1) * 6.5;
+    parts.push(text(CX, first, fit(`${id}.choice${n}`, t[`choice${n}`], SLOT, "label"), "fig-label fig-strong"), ...lines.map((line, i) => text(CX, first + 15 + i * 13, line, "fig-note")));
+  };
+  PHASE_CHOICES.forEach((n, i) => {
+    const y = TOP + i * STEP;
+    const lines = wrap(`${id}.ask${n}`, `${n}. ${t[`ask${n}`]}`, Q.w - 24, "note", 2, 3);
+    node(X, y, Q.w, Q.h);
+    down(SPINE, y + Q.h + 2, y + STEP - 4);
+    parts.push(
+      ...lines.map((line, k) => text(X + 12 + (k > 0 ? 3 * ADVANCE.note : 0), y + Q.h / 2 + NOTE_MID - (lines.length - 1) * 6.5 + k * 13, line, "fig-note")),
+      text(SPINE - 8, y + (Q.h + STEP) / 2 + NOTE_MID, fit(`${id}.no`, t.no, 22), "fig-note", "end"),
+    );
+    // The way across: level from the question, or out of the way down.
+    const cy = wide ? y + Q.h / 2 : y + (Q.h + STEP) / 2;
+    const from = wide ? X + Q.w + 4 : SPINE + 8;
+    across(from, CX - 8, cy);
+    parts.push(text((from + CX - 12) / 2, cy - 6, fit(`${id}.yes`, t.yes, CX - 12 - from), "fig-note", "middle"));
+    choice(n, cy);
+  });
+  // Four times no: the last choice, at the foot of the way down.
+  const end = TOP + PHASE_CHOICES.length * STEP;
+  const last = fit(`${id}.choice5`, t.choice5, 90, "label");
+  const LAST_W = last.length * ADVANCE.label + 24;
+  const keepsX = X + LAST_W + 12;
+  const keeps = wrap(`${id}.keeps5`, t.keeps5, (wide ? FLOW_WIDTH : WIDTH) - 16 - keepsX, "note", 2);
+  node(X, end, LAST_W, 32);
+  parts.unshift(`<path d="${boxes.join("")}" class="fig-node"/><path d="${ways.join("")}" class="fig-line"/><path d="${heads.join("")}" class="fig-arrowhead"/>`);
+  parts.push(
+    text(X + LAST_W / 2, end + 20.5, last, "fig-label fig-strong", "middle"),
+    ...keeps.map((line, i) => text(keepsX, end + 16 + NOTE_MID - (keeps.length - 1) * 6.5 + i * 13, line, "fig-note")),
+  );
+  return { body: parts.join(""), height: end + 48 };
+}
+
 // The torch lights up: the hero of the article on Fluentor's name and logo,
 // drawn in the page in its image's place (renderHero, below). It is the
 // article's cover, the whole 1200 x 630 picture, drawn from its parts (COVER
@@ -3369,7 +3436,7 @@ function round6(value) {
   return Math.round(value * 1e6) / 1e6;
 }
 
-export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "waiting-per-day": waitingPerDay, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff };
+export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "waiting-per-day": waitingPerDay, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices };
 
 /**
  * Render one figure as HTML: `<figure class="figure figure-inline|figure-wide">`

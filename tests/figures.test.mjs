@@ -242,9 +242,9 @@ describe("a drawing in two views (si-05r9)", () => {
     }
   });
 
-  it("draws every text of the four wide figures of the deep dive on an agent's context inside its panel, in both views and both languages (si-cmjr)", () => {
+  it("draws every text of the five wide figures of the deep dive on an agent's context inside its panel, in both views and both languages (si-cmjr)", () => {
     for (const lang of ["en", "sv"]) {
-      for (const id of ["context-as-it-fills", "context-subagent", "context-compaction", "context-handoff"]) {
+      for (const id of ["context-as-it-fills", "context-subagent", "context-compaction", "context-handoff", "context-choices"]) {
         const { panels } = FIGURES[id](STRINGS[lang].figures[id], id, `fig-${id}`);
         assert.deepEqual(panels.map((panel) => panel.view), ["flow", "stack"], `${lang}: ${id}`);
         for (const { view, width = WIDTH, body } of panels) {

@@ -1660,6 +1660,27 @@
       "next": "nästa session",
       "startup": "startinnehåll",
       "caption": "Hooken säger ingenting förrän stapeln har passerat den första linjen. Agenten skriver anteckningen innan kontexten är full, så nästa session börjar från det agenten valde att behålla och inte från en sammanfattning som verktyget skrev åt den."
+    },
+    "context-choices": {
+      "title": "Fyra frågor i ordning. Det första ja-svaret avgör: fortsätt, /clear, /handoff eller en subagent. Efter fyra nej: /compact.",
+      "head": "När en fas är klar: första ja avgör",
+      "yes": "ja",
+      "no": "nej",
+      "ask1": "Behöver nästa fas hela konversationen, eller får den plats här?",
+      "choice1": "Fortsätt",
+      "keeps1": "allt finns kvar",
+      "ask2": "Saknar allt i sessionen betydelse för det som kommer sedan?",
+      "choice2": "/clear",
+      "keeps2": "inget finns kvar",
+      "ask3": "Flyttar arbetet till en annan agent, mapp eller person?",
+      "choice3": "/handoff",
+      "keeps3": "en anteckning som kan följa med",
+      "ask4": "Kan uppgiften göras utan att du är med?",
+      "choice4": "Subagent",
+      "keeps4": "arbetar i sin egen kontext och rapporterar",
+      "choice5": "/compact",
+      "keeps5": "en sammanfattning finns kvar och du fortsätter",
+      "caption": "Pococks ordning när en fas är klar. /compact står sist eftersom de fyra valen ovanför är billigare eller mer precisa. /handoff är en av Pococks egna skills."
     }
   },
   "games": {

@@ -136,8 +136,9 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
 // si-yakv), and the deep dive on what fills an agent's context, outside the
-// series, 2,750, after the founder's comments (29 December 2026: what happens to an idle
-// session, and a study of 2026 beside each marked one of 2025); 2,520 earlier that day (agent
+// series, 3,000, after the founder's comments (29 December 2026: what happens to an idle
+// session, a study of 2026 beside each marked one of 2025, a real example in place of a made-up
+// one and what has changed since 2025); 2,520 earlier that day (agent
 // and harness explained, not "tool"); 2,450, above its 2,446, earlier that day, we-pkiws, after the fourth fact check and
 // the beginner's walk-through, which now measures before the first task; the founder said on
 // 5 November 2026 that a word limit is a guide and no topic should be left hanging, and the
@@ -160,7 +161,7 @@ const WORD_CEILING = new Map([
   ["mcp-reaching-your-systems", 3820],
   ["where-the-agent-runs", 2150],
   ["set-the-limits-in-advance", 2100],
-  ["what-fills-an-ai-agents-context", 2750],
+  ["what-fills-an-ai-agents-context", 3000],
 ]);
 
 async function page(relPath) {

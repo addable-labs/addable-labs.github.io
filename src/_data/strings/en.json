@@ -1660,6 +1660,27 @@
       "next": "next session",
       "startup": "start-up layer",
       "caption": "The hook speaks only above the advisory level. The note is written by the agent before the context is full, so the next session starts from what the agent chose to keep, not from a summary the harness wrote for it."
+    },
+    "context-choices": {
+      "title": "Four questions in order. The first yes decides: continue, /clear, /handoff or a subagent. After four times no: /compact.",
+      "head": "When a phase ends: the first yes decides",
+      "yes": "yes",
+      "no": "no",
+      "ask1": "Does the next phase need the full conversation, or fit in here?",
+      "choice1": "Continue",
+      "keeps1": "keeps everything",
+      "ask2": "Is everything in the session irrelevant to what comes next?",
+      "choice2": "/clear",
+      "keeps2": "keeps nothing",
+      "ask3": "Does the work move to another harness, folder or person?",
+      "choice3": "/handoff",
+      "keeps3": "a note that can travel",
+      "ask4": "Can the task be done without you there?",
+      "choice4": "Subagent",
+      "keeps4": "works in its own context and reports back",
+      "choice5": "/compact",
+      "keeps5": "keeps a summary, and you go on in the session",
+      "caption": "Pocock's order at a phase boundary. /compact stands last because the four choices above it are cheaper or more precise. /handoff is one of Pocock's own skills."
     }
   },
   "games": {

@@ -23,7 +23,7 @@ That bundle is the context, and in a long session it keeps growing.
 Here a [session](https://code.claude.com/docs/en/sessions) means one
 conversation with the agent, and one that has collected several unrelated tasks
 sends all of them with every request. If you pay for the agent, a fresh session
-for each task keeps the bundle small and the usage down.
+for each task keeps the bundle small, so each request has less to send.
 
 This article follows one session from its first prompt to the point where the
 harness has to summarise it, and shows how to watch that in your own session. It
@@ -97,9 +97,9 @@ context decreases." [Chroma](https://www.trychroma.com/research/context-rot)
 tested 18 models in a technical report of July 2025 and found that performance
 became less reliable as the input got longer. Newer models still show the
 effect. In [a study of May 2026](https://arxiv.org/html/2605.12366v1), Opus 4.6,
-GPT 5.4 and Gemini 3.1 were asked to spot a subtly dangerous action in the log
-of a coding agent. They missed it 2 to 30 times more often when it came after
-800,000 tokens of harmless activity than when it stood alone. [Codex's
+GPT 5.4 and Gemini 3.1 read logs of a coding agent's work and looked for a
+dangerous action. With 800,000 tokens of harmless work logged before that
+action, they missed it 2 to 30 times more often than without it. [Codex's
 documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 describes the same effect in a long chat.
 
@@ -176,65 +176,72 @@ after the hour sends all of it again at the full price. [A task scheduled in the
 session](https://code.claude.com/docs/en/costs) also sends the full context each
 time it runs, even while you are away.
 
-## You can watch the context grow in your own session
+## Two real tasks show how the context grows
 
-Try it on a real task. The steps use Claude Code; the table gives the commands
-of all three harnesses.
+On 29 December 2026 we gave Claude Code (version 2.1.358, model Opus 5.6) two
+small tasks in this site's public code. To repeat it you need Git and Claude
+Code; the [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
+install Claude Code and sign in. Then run this in a terminal:
 
-1. The [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
-   install Claude Code and sign in. Then, in a terminal, in the folder of one of
-   your projects, run:
+```text
+git clone https://github.com/addable-labs/addable-labs.github.io
+cd addable-labs.github.io
+claude
+```
 
-   ```text
-   claude
-   ```
+Choose Yes if it asks whether you trust the folder. The command `/context` shows
+how many tokens are in use and what they went to. Run it before the first task
+and again after each one.
 
-   Choose Yes if it asks whether you trust the folder. You see the prompt, with
-   the version and the model above it. Before the first task, check how full the
-   context is:
+The first task is about the page shown for an address that does not exist. The
+prompt:
 
-   ```text
-   /context
-   ```
+```text
+The 404 page only links to the two home pages. Add a link to the
+blog as well, in English and in Swedish, in the same style as the
+links that are there.
+```
 
-   You see a coloured grid of the window, the tokens in use and a breakdown by
-   category. Note the number of tokens in use: this is the start-up layer.
+The second task has nothing to do with the first:
 
-2. Type a task at the prompt, for example fixing a small bug, and let the agent
-   finish. If it asks before changing a file, select Yes to approve. Then check
-   again:
+```text
+In the footer, change the word "Contact" to "Contact us", and
+change the Swedish footer to match.
+```
 
-   ```text
-   /context
-   ```
+If the agent asks before changing a file, select Yes to approve. We ran the
+second task in two ways: straight after the first in the same session, and in a
+new session. Then we repeated it all twice. A script gave the prompts, with no
+personal settings loaded. This is how many tokens the context held:
 
-   Expect a higher number than before the task.
+| When | Run 1 | Run 2 | Run 3 |
+| --- | --- | --- | --- |
+| New session, before the first prompt | 17,900 | 17,900 | 17,900 |
+| After the first task | 108,700 | 46,200 | 36,400 |
+| After the second task, in the same session | 112,700 | 53,500 | 44,300 |
+| After the second task, in a new session instead | 27,200 | 31,700 | 27,100 |
 
-3. Give it an unrelated task in the same session, for example changing the label
-   of a button, and check again:
+The prompt was the same each time, but what the agent read was not. The site
+keeps all its English text in one file and all its Swedish text in another. In
+the first run the agent read both files from beginning to end, to add one line
+to each. In the other two it searched for the lines it needed. That explains
+most of the difference.
 
-   ```text
-   /context
-   ```
+Whatever the first task had read was sent again with every request of the
+second. In the first run those requests added up to 334,000 tokens in the old
+session and 120,000 in the new one, and the old session sent more in the other
+two runs as well.
 
-   The number starts where the first task left it, and every request of the
-   second task carries the first task along.
+The old session was still cheaper each time, for example $0.12 against $0.18 in
+the first run at Anthropic's list prices, because nearly all of what it sent
+again was read from the cache. After an hour's break the cache is gone, and the
+next request processes the whole conversation at the full price.
 
-4. Start fresh:
+To start fresh in the same window, run `/clear`. The count falls back to about
+where it began, and your file changes stay. CLAUDE.md and the other start-up
+content load again.
 
-   ```text
-   /clear
-   ```
-
-   Then check once more:
-
-   ```text
-   /context
-   ```
-
-   The number is back near the first one. What the two tasks added to the
-   context is gone; your file changes stay. CLAUDE.md and the other start-up
-   content load again.
+The other two harnesses have the same steps under other names:
 
 | Step | [Claude Code](https://code.claude.com/docs/en/commands) | [Codex (terminal)](https://learn.chatgpt.com/docs/developer-commands?surface=cli) | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions) |
 | --- | --- | --- | --- |
@@ -243,20 +250,40 @@ of all three harnesses.
 | Have it summarised and keep working | `/compact` | `/compact` | `/compact` |
 
 None of the pages linked here says at what fill level you should clear or
-compact yourself. Claude Code's commands page says that when the conversation
-gets long, `/context` shows what is filling the window and `/compact` summarises
-it. Besides a change of task, Claude Code's best-practices page gives another
-signal for starting fresh: after two failed corrections, run `/clear` and write
-a better prompt instead of a third. In Claude Code `/resume` brings a cleared
-conversation back.
+compact yourself. Besides a change of task, Claude Code's best-practices page
+gives another signal for starting fresh: after two failed corrections, run
+`/clear` and write a better prompt instead of a third. In Claude Code `/resume`
+brings a cleared conversation back.
 
-## In December 2026 the advice is still to clear between tasks
+## What has changed since 2025
 
-In Claude Code most current models have a 1,000,000-token window and compaction
-happens on its own, so a full window is rare there. Its best-practices page
-lists managing the window aggressively as old advice, but clearing between tasks
-is still worth doing, because a focused context gets you better answers and
-costs less. Four habits follow:
+In 2025 the window was something to ration. The advice was to keep it from
+filling up, and to send reading to subagents so that it lasted longer. [Claude
+Code's best-practices page](https://code.claude.com/docs/en/best-practices) now
+lists both as old advice. In Claude Code most current models have a
+1,000,000-token window and compaction happens on its own, so a full window is
+rare there. [Claude Code's changelog](https://code.claude.com/docs/en/changelog)
+shows the steps on the way:
+
+| When | What changed in Claude Code |
+| --- | --- |
+| By April 2025 | Compaction happens automatically |
+| July and August 2025 | You can create your own subagents, and `/context` shows what fills the window |
+| January 2026 | Long descriptions of MCP actions load only when the agent looks for them |
+| March 2026 | Opus 4.6 gets a 1,000,000-token window by default on the Max, Team and Enterprise plans |
+| October 2026 | A long conversation that is left idle is compacted before its cache expires |
+| December 2026 | Compaction starts near 400,000 tokens on most current models with a 1,000,000-token window |
+
+VS Code moved the same way in early 2026. [One
+release](https://code.visualstudio.com/updates/v1_109) added an indicator of how
+full the context is and subagents that run in parallel, and [the
+next](https://code.visualstudio.com/updates/v1_110) let you start compaction
+yourself.
+
+So the large window is not there to be filled. Claude Code compacts long before
+the limit because later requests are then smaller and long sessions use fewer
+tokens. Clearing between tasks is still worth doing, because a focused context
+gets you better answers and costs less. Four habits follow:
 
 - A new session or a cleared conversation for each task. VS Code advises a new
   session for an unrelated task or a different project, and Codex one chat per
@@ -267,9 +294,9 @@ costs less. Four habits follow:
   would pick on its own.
 - Large reads in a subagent, at the cost of extra tokens. Claude Code may start
   one by itself, or you can ask for it in your prompt, for example: use a
-  subagent to read the logs and report what failed. Claude Code's best-practices
-  page calls protecting the window with subagents old advice, but says they
-  still help keep noisy output out of the main conversation.
+  subagent to read the logs and report what failed. The window rarely runs out
+  any more, but subagents still help keep noisy output out of the main
+  conversation.
 - Short start-up files, as Claude Code's and Codex's guides both advise, since
   every request carries the instruction file. The article on the instruction
   file shows how.
@@ -320,10 +347,10 @@ below about 150,000 tokens with the next phase included. [Pocock's notes on
 hand-offs](https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md)
 compare options at a phase boundary, among them `/compact`, which "preserves
 your intent", `/clear`, which "preserves nothing", and `/handoff`, which
-"preserves the work's ability to move". `/handoff` is one of Pocock's skills,
-not a command built into the harness. These rules match Gas City's hook on
-timing, but Pocock's notes prefer `/compact` to a hand-off note unless the work
-has to move to another harness, folder or person.
+"preserves the work's ability to move". The figure shows the order in which the
+rules ask.
+
+{% figure "context-choices", "wide" %}
 
 In July 2025
 [Armin Ronacher](https://lucumr.pocoo.org/2025/7/30/things-that-didnt-work/)
@@ -338,3 +365,9 @@ The habit to start with is the one the documentation of all three gives: one
 task, one session. The other three habits can follow once that one is in place.
 If the work spans many sessions, write down the state before you end one and
 start the next from that note, as the factory's mayor does at each hand-off.
+
+When one task is long enough to fill a session by itself, let the main agent
+delegate. Ask it to hand the wide searches, the test runs and the log reading to
+subagents and to keep only their reports. Its own context then stays free for
+the plan and the decisions. It costs more tokens in total, so save it for long
+work.
