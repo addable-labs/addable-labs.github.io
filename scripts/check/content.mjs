@@ -136,10 +136,11 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
 // si-yakv), and the deep dive on what fills an agent's context, outside the
-// series, 2,250, above its 2,237 (22 November 2026, we-ldb50, after the fact check and the
-// Swedish editor's report added what they asked for; first 2,100, above 2,082, on 21
-// November, we-meawo; the founder asked for it "to clarity", not to a length); every
-// other article keeps 1,500.
+// series, 2,250, above its 2,186 (29 December 2026, we-8isv7, after the fact check,
+// the English read and the reader panel; 2,237 on 22 November, we-ldb50, after the fact
+// check and the Swedish editor's report added what they asked for; first 2,100, above
+// 2,082, on 21 November, we-meawo; the founder asked for it "to clarity", not to a
+// length); every other article keeps 1,500.
 const SEED_ARTICLES = new Set([ARTICLE_SLUG, "lessons-from-building-niva"]);
 const WORD_RANGE = { seed: [300, 600], other: [300, 1500] };
 const WORD_CEILING = new Map([
