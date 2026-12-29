@@ -490,7 +490,7 @@ describe("content gate", () => {
     assert.equal(partSeven?.max, 2100, real.output);
     assert.ok(partSeven.words > 1500, `part 7 has ${partSeven.words} words`);
     const deepDive = measured.get("what-fills-an-ai-agents-context");
-    assert.equal(deepDive?.max, 2450, real.output);
+    assert.equal(deepDive?.max, 2520, real.output);
     assert.ok(deepDive.words > 1500, `the deep dive has ${deepDive.words} words`);
     const seeds = ["how-this-site-was-built-by-agents", "lessons-from-building-niva"];
     const later = [...measured].filter(([slug]) => slug !== "cleaning-up-gaimer" && slug !== "what-makes-a-chat-an-ai-agent" && slug !== "the-instruction-file" && slug !== "agents-with-a-scope-each" && slug !== "skills-for-repeatable-work" && slug !== "mcp-reaching-your-systems" && slug !== "where-the-agent-runs" && slug !== "set-the-limits-in-advance" && slug !== "what-fills-an-ai-agents-context" && !seeds.includes(slug));
@@ -499,7 +499,7 @@ describe("content gate", () => {
     // Each padded to its ceiling passes, and one word more fails: the Gaimer
     // article at 1,850, part 1 at 1,600, part 2 at 2,030, part 3 at 2,320, part 4 at 3,000, part 5 at 3,820, part 6 at 2,150, part 7 at 2,100, the deep dive at 2,450, every other later article at 1,500.
     const filler = (count) => (html) => html.replace('<div class="article-body">', `<div class="article-body"><p>${"filler ".repeat(count).trim()}</p>`);
-    const padded = (extra) => Object.fromEntries([["cleaning-up-gaimer", 1850], ["what-makes-a-chat-an-ai-agent", 1600], ["the-instruction-file", 2030], ["agents-with-a-scope-each", 2320], ["skills-for-repeatable-work", 3000], ["mcp-reaching-your-systems", 3820], ["where-the-agent-runs", 2150], ["set-the-limits-in-advance", 2100], ["what-fills-an-ai-agents-context", 2450], ...later.map(([slug]) => [slug, 1500])].map(([slug, ceiling]) => [`blog/${slug}/index.html`, filler(ceiling + extra - measured.get(slug).words)]));
+    const padded = (extra) => Object.fromEntries([["cleaning-up-gaimer", 1850], ["what-makes-a-chat-an-ai-agent", 1600], ["the-instruction-file", 2030], ["agents-with-a-scope-each", 2320], ["skills-for-repeatable-work", 3000], ["mcp-reaching-your-systems", 3820], ["where-the-agent-runs", 2150], ["set-the-limits-in-advance", 2100], ["what-fills-an-ai-agents-context", 2520], ...later.map(([slug]) => [slug, 1500])].map(([slug, ceiling]) => [`blog/${slug}/index.html`, filler(ceiling + extra - measured.get(slug).words)]));
     const atCeiling = runGate("content", await withPageEdits("ceilings-at", padded(0)), undefined, { CHECK_QUIET: "0" });
     assert.equal(atCeiling.status, 0, atCeiling.output);
     assert.match(atCeiling.output, /^ok {4}blog\/cleaning-up-gaimer\/index\.html: 1850 words \(300–1850\)$/m);
@@ -510,7 +510,7 @@ describe("content gate", () => {
     assert.match(atCeiling.output, /^ok {4}blog\/mcp-reaching-your-systems\/index\.html: 3820 words \(300–3820\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/where-the-agent-runs\/index\.html: 2150 words \(300–2150\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/set-the-limits-in-advance\/index\.html: 2100 words \(300–2100\)$/m);
-    assert.match(atCeiling.output, /^ok {4}blog\/what-fills-an-ai-agents-context\/index\.html: 2450 words \(300–2450\)$/m);
+    assert.match(atCeiling.output, /^ok {4}blog\/what-fills-an-ai-agents-context\/index\.html: 2520 words \(300–2520\)$/m);
     for (const [slug] of later) assert.match(atCeiling.output, new RegExp(`^ok {4}blog/${slug}/index\\.html: 1500 words \\(300–1500\\)$`, "m"));
     const past = runGate("content", await withPageEdits("ceilings-past", padded(1)));
     assert.equal(past.status, 1);
@@ -522,7 +522,7 @@ describe("content gate", () => {
     assert.match(past.output, /^FAIL {2}blog\/mcp-reaching-your-systems\/index\.html: 3821 words \(300–3820\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/where-the-agent-runs\/index\.html: 2151 words \(300–2150\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/set-the-limits-in-advance\/index\.html: 2101 words \(300–2100\)$/m);
-    assert.match(past.output, /^FAIL {2}blog\/what-fills-an-ai-agents-context\/index\.html: 2451 words \(300–2450\)$/m);
+    assert.match(past.output, /^FAIL {2}blog\/what-fills-an-ai-agents-context\/index\.html: 2521 words \(300–2520\)$/m);
     for (const [slug] of later) assert.match(past.output, new RegExp(`^FAIL {2}blog/${slug}/index\\.html: 1501 words \\(300–1500\\)$`, "m"));
     assert.match(past.output, new RegExp(`^FAIL content \\(${later.length + 9} problems\\)$`, "m"));
   });

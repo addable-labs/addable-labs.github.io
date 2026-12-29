@@ -1,6 +1,6 @@
 ---
 title: What fills an AI agent's context
-description: "Why an AI agent can get worse and dearer in a long session, and what you can do about it. What a coding agent sends the model with every request, what a subagent keeps out of the context and what compaction loses, as three coding tools described it in December 2026, with the factory behind this site as the worked example."
+description: "Why an AI agent can get worse and dearer in a long session, and what you can do about it. What a coding agent sends the model with every request, what a subagent keeps out of the context and what compaction loses, as the documentation of Claude Code, Codex and GitHub Copilot described it in December 2026, with the factory behind this site as the worked example."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: "A tall bar, the context window, with a dashed line for its top, fills from the bottom in layers. A thin grey start-up layer of four bands sits at the foot. A green, an orange and a white layer sit on top of it, and a faint green layer is on its way in. Beside it stands a small empty bar, a subagent's own context."
 date: 2026-11-21
@@ -12,37 +12,38 @@ humanReviewed: false             # nobody has read it yet
 ---
 
 The longer an AI coding agent works in one session, the more its answers can
-cost and the worse they can get. The reason is how the tool talks to the
-language model behind it, which does not remember your conversation from one
-message to the next. Each time the tool asks the model what to do, it sends
-along everything the model should see: the instructions, the files it has read,
-the output of the commands it has run and the conversation so far. That bundle
-is the context, and in a long session it keeps growing.
+cost and the worse they can get. The reason lies in how an agent is built: it is
+a language model with a program around it. The program is called the harness,
+and Claude Code is one example. The model does not remember your conversation
+from one message to the next, so each time the harness asks the model what to
+do, it sends along everything the model should see: the instructions, the files
+it has read, the output of the commands it has run and the conversation so far.
+That bundle is the context, and in a long session it keeps growing.
 
 Here a [session](https://code.claude.com/docs/en/sessions) means one
-conversation with the tool, and one that has collected several unrelated tasks
-sends all of them with every request. If you pay for the tool, a fresh session
-for each task keeps the bundle small and the usage down. On a Pro or Max plan,
-Claude Code can estimate, when you resume a long conversation after a long
-break, what share of your 5-hour usage limit that conversation alone would use.
+conversation with the agent, and one that has collected several unrelated tasks
+sends all of them with every request. If you pay for the agent, a fresh session
+for each task keeps the bundle small and the usage down. On Claude's Pro and Max
+subscriptions, Claude Code can estimate, when you resume a long conversation
+after a long break, what share of your 5-hour usage limit that conversation
+alone would use.
 
 This article follows one session from its first prompt to the point where the
-tool has to summarise it, and shows how to watch that in your own session. It
-draws on the documentation of three coding tools, Claude Code, Codex and GitHub
+harness has to summarise it, and shows how to watch that in your own session. It
+draws on the documentation of three harnesses, Claude Code, Codex and GitHub
 Copilot in VS Code, as it stood in December 2026. The worked example is the
-factory behind this site, described in
-[Why we run an agent-run software factory](/blog/why-we-run-an-agent-run-factory/).
-What an agent keeps from one session to the next is memory, a separate subject
-for a later article.
+factory behind this site, described in [Why we run an agent-run software
+factory](/blog/why-we-run-an-agent-run-factory/). What an agent keeps from one
+session to the next is memory, a separate subject for a later article.
 
 ## The context holds more than your conversation
 
 Everything the agent knows about your session counts against one limit, the
 [context window](https://code.claude.com/docs/en/context-window). In Claude Code
 it holds your instructions, the files the agent reads, the agent's own responses
-and content that never appears in your terminal, such as the tool's own
-instructions.
-[VS Code's documentation](https://code.visualstudio.com/docs/agents/concepts/context)
+and content that never appears in your terminal, such as the harness's own
+instructions. [VS Code's
+documentation](https://code.visualstudio.com/docs/agents/concepts/context)
 defines the window as the maximum amount of information a language model can
 process in one request. The window is measured in
 [tokens](https://platform.claude.com/docs/en/about-claude/glossary#tokens), the
@@ -51,23 +52,23 @@ units of text a model works in, often a word or part of a word.
 ## Part of the context is there before you type
 
 Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you
-write), [auto memory](https://code.claude.com/docs/en/memory) (notes the tool
-writes itself), MCP tool names (MCP connects the agent to other systems, such as
-an issue tracker) and skill descriptions (a skill is a folder of instructions
-for one kind of job, and its description says when to use it). The instruction
-file, skills and MCP servers each have an article on this site:
-[The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
-[Skills, for work that must be done the same way every time](/blog/skills-for-repeatable-work/)
-and
-[MCP, how an AI agent reaches other systems](/blog/mcp-reaching-your-systems/).
-The tool's own instructions come before all of them, as described in
-[From AI chat to agentic work](/blog/what-makes-a-chat-an-ai-agent/).
+write), [auto memory](https://code.claude.com/docs/en/memory) (notes the agent
+writes itself), the names of the actions the agent can take through MCP (which
+connects it to other systems, such as an issue tracker) and skill descriptions
+(a skill is a folder of instructions for one kind of job, and its description
+says when to use it). The instruction file, skills and MCP each have an article
+on this site: [The instruction file, the first thing an AI agent
+reads](/blog/the-instruction-file/), [Skills, for work that must be done the
+same way every time](/blog/skills-for-repeatable-work/) and [MCP, how an AI
+agent reaches other systems](/blog/mcp-reaching-your-systems/). The harness's
+own instructions come before all of them, as described in [From AI chat to
+agentic work](/blog/what-makes-a-chat-an-ai-agent/).
 
 {% figure "context-before-you-type" %}
 
 Every later request carries this layer too. The part that comes from your own
-setup is the part you control, and a longer instruction file or more connected
-servers make the layer thicker for the rest of the session.
+setup is the part you control, and a longer instruction file or more systems
+connected through MCP make the layer thicker for the rest of the session.
 
 ## Every step adds to the context, and every request sends all of it
 
@@ -134,19 +135,20 @@ subagent can change, so what it may touch depends on the permissions it runs
 under, the subject of
 [Set the limits in advance](/blog/set-the-limits-in-advance/).
 
-## The tool summarises the context before it is full
+## The harness summarises the context before it is full
 
-A full context does not end the session. Claude Code compacts automatically as
-you approach its
-[auto-compact window](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model),
+A full context does not end the session. Before that point the harness replaces
+the older conversation with a summary, which is called compaction. Claude Code
+does it automatically as you approach a set size, the [auto-compact
+window](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model),
 by default near 400,000 tokens on current models with a 1,000,000-token window.
 VS Code automatically compacts older parts of the conversation into a summary
-and Codex also compacts chats automatically, as
-[its best-practices guide](https://learn.chatgpt.com/guides/best-practices)
-says. The summary can leave things out: VS Code says that compaction makes room
-for new information, but that details from earlier messages might be "summarized
-or omitted". Anthropic's guide warns that overly aggressive compaction can lose
-"subtle but critical context whose importance only becomes apparent later".
+and Codex also compacts chats automatically, as [its best-practices
+guide](https://learn.chatgpt.com/guides/best-practices) says. The summary can
+leave things out: VS Code says that compaction makes room for new information,
+but that details from earlier messages might be "summarized or omitted".
+Anthropic's guide warns that overly aggressive compaction can lose "subtle but
+critical context whose importance only becomes apparent later".
 
 {% figure "context-compaction", "wide" %}
 
@@ -162,7 +164,7 @@ rule that must persist belongs in the project's top-level CLAUDE.md.
 ## You can watch the context grow in your own session
 
 Try it on a real task. The steps use Claude Code; the table gives the commands
-of all three tools.
+of all three harnesses.
 
 1. The [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
    install Claude Code and sign in. Then, in a terminal, in the folder of one of
@@ -225,7 +227,7 @@ of all three tools.
 | Start fresh | `/clear` | `/new` | `/clear` in the Chat view, or a new session |
 | Have it summarised and keep working | `/compact` | `/compact` | `/compact` |
 
-None of the tools' pages linked here says at what fill level you should clear or
+None of the pages linked here says at what fill level you should clear or
 compact yourself. Claude Code's commands page says that when the conversation
 gets long, `/context` shows what is filling the window and `/compact` summarises
 it. Besides a change of task, Claude Code's best-practices page gives another
@@ -233,7 +235,7 @@ signal for starting fresh: after two failed corrections, run `/clear` and write
 a better prompt instead of a third. In Claude Code `/resume` brings a cleared
 conversation back.
 
-## In December 2026 the three tools advise clearing between tasks
+## In December 2026 the advice is still to clear between tasks
 
 In Claude Code most current models have a 1,000,000-token window and compaction
 happens on its own, so a full window is rare there. Its best-practices page
@@ -246,7 +248,7 @@ costs less. Four habits follow:
   coherent unit of work.
 - Compaction with a focus: in Claude Code and VS Code, `/compact` takes
   instructions, for example `/compact focus on the auth bug fix`, so that before
-  a long new task the summary keeps what you choose instead of what the tool
+  a long new task the summary keeps what you choose instead of what the harness
   would pick on its own.
 - Large reads in a subagent, at the cost of extra tokens. Claude Code may start
   one by itself, or you can ask for it in your prompt, for example: use a
@@ -263,19 +265,19 @@ The factory behind this site has met the same problem. Its coordinating agent,
 the mayor, works in sessions that each end at a hand-off: the session writes
 down the state of its work, and a new session continues from there. In the
 factory an agent cannot plan its own hand-off, because its session cannot see
-its own context usage: the coding tool shows it in a footer rendered for humans
-only.
-[Gas City](https://github.com/gastownhall/gascity/blob/main/cmd/gc/context_inject.go),
-the open-source tool that runs the factory's agents, therefore has a
-[hook](https://code.claude.com/docs/en/hooks-guide) (a command the coding tool
-runs at set points) that checks how full the session is. It reads the token
-count from the session's transcript and stays silent below an advisory level.
-Above that it tells the agent to plan for a hand-off at a clean point, and above
-an urgent level to hand off now.
+its own context usage: the harness shows it in a footer rendered for humans
+only. [Gas
+City](https://github.com/gastownhall/gascity/blob/main/cmd/gc/context_inject.go),
+the open-source program that runs the factory's agents, therefore has a
+[hook](https://code.claude.com/docs/en/hooks-guide) (a command the harness runs
+at set points) that checks how full the session is. It reads the token count
+from the session's transcript, the saved record of the conversation, and stays
+silent below an advisory level. Above that it tells the agent to plan for a
+hand-off at a clean point, and above an urgent level to hand off now.
 
 {% figure "context-handoff", "wide" %}
 
-In automatic compaction the tool decides what survives, because it writes the
+In automatic compaction the harness decides what survives, because it writes the
 summary. In a planned hand-off the agent decides: it writes down what the next
 session needs while it still can. Without the hook's warning, the code says,
 agents run into compaction by default and lose "the deliberate wrap-up" that a
@@ -283,30 +285,30 @@ hand-off exists to provide. The hook's two levels are shares of the window that
 Gas City assumes for the model, so that number has to be right. On 22 and 23
 September 2026 Gas City assumed a window of 200,000 tokens and called a hand-off
 at 160,000. From 24 September the factory set the window to 1,000,000 tokens and
-the hand-off to 30% of it, 300,000 tokens.
-[A study of the mayor's context](/blog/what-the-mayors-context-costs/) found
-that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer
-requests on average. The study counts tokens, requests and hand-offs. It has no
-measure of whether the work got worse once hand-offs came later.
+the hand-off to 30% of it, 300,000 tokens. [A study of the mayor's
+context](/blog/what-the-mayors-context-costs/) found that hand-offs fell from
+1.46 to 0.18 per delivered task, at the price of longer requests on average. The
+study counts tokens, requests and hand-offs. It has no measure of whether the
+work got worse once hand-offs came later.
 
 ## How two practitioners choose what to carry over
 
 Matt Pocock, who publishes a set of agent skills, has a similar idea for people:
 decide at the end of each phase what carries over. In Pocock's words, a phase is
 "a chunk of work inside a session", such as the implementation, and a phase
-boundary is "the gap between two phases".
-[Pocock's rules for phase boundaries](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md)
+boundary is "the gap between two phases". [Pocock's rules for phase
+boundaries](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md)
 say not to compact mid-phase, because that makes the agent lose the thread, and
 to carry on or split the work that is left into subagents. The same rules give a
 number: one reason to continue in the same session is that the context stays
-below about 150,000 tokens with the next phase included.
-[Pocock's notes on hand-offs](https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md)
+below about 150,000 tokens with the next phase included. [Pocock's notes on
+hand-offs](https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md)
 compare options at a phase boundary, among them `/compact`, which "preserves
 your intent", `/clear`, which "preserves nothing", and `/handoff`, which
 "preserves the work's ability to move". `/handoff` is one of Pocock's skills,
-not a command built into the tool. These rules match Gas City's hook on timing,
-but Pocock's notes prefer `/compact` to a hand-off note unless the work has to
-move to another tool, folder or person.
+not a command built into the harness. These rules match Gas City's hook on
+timing, but Pocock's notes prefer `/compact` to a hand-off note unless the work
+has to move to another harness, folder or person.
 
 In July 2025
 [Armin Ronacher](https://lucumr.pocoo.org/2025/7/30/things-that-didnt-work/)
@@ -317,7 +319,7 @@ note-taking: the agent does it regularly.
 
 ## Where to start
 
-The habit to start with is the one all three tools' documentation gives: one
+The habit to start with is the one the documentation of all three gives: one
 task, one session. The other three habits can follow once that one is in place.
 If the work spans many sessions, write down the state before you end one and
 start the next from that note, as the factory's mayor does at each hand-off.
