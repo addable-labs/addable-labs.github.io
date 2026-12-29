@@ -1599,14 +1599,14 @@
       "caption": "A level tells you where you stood. A route shows where you can go from there."
     },
     "context-before-you-type": {
-      "title": "The context window as a bar with a thin start-up layer at the bottom and the rest empty. The layer holds the tool's instructions, the instruction file, memory, skill descriptions and tool names.",
+      "title": "The context window as a bar with a thin start-up layer at the bottom and the rest empty. The layer holds the harness's instructions, the instruction file, memory, skill descriptions and the names of MCP actions.",
       "head": "Before the first prompt",
       "limit": "the limit of the window",
       "empty": "room left",
-      "layer1": "the tool's own instructions",
+      "layer1": "the harness's own instructions",
       "layer2": "the instruction file",
       "layer3": "memory",
-      "layer4": "skill descriptions, tool names",
+      "layer4": "skill descriptions, MCP actions",
       "caption": "The context before you have typed anything. The start-up layer is small next to the whole window. The proportions in the figure are illustrative, not exact."
     },
     "context-as-it-fills": {
@@ -1659,7 +1659,7 @@
       "chosen": "the agent chooses what is written down",
       "next": "next session",
       "startup": "start-up layer",
-      "caption": "The hook speaks only above the advisory level. The note is written by the agent before the context is full, so the next session starts from what the agent chose to keep, not from a summary the tool wrote for it."
+      "caption": "The hook speaks only above the advisory level. The note is written by the agent before the context is full, so the next session starts from what the agent chose to keep, not from a summary the harness wrote for it."
     },
     "memory-written-and-loaded": {
       "title": "Two sessions as bars with a store of notes between them. The first session's bar ends. A note leaves it and is written into the store. The next session's bar starts almost empty, with the start-up layer and the note read back from the store.",
