@@ -324,7 +324,10 @@ Brödtext i Markdown.
   read; for part 5 a longer read is fine when a topic needs it; parts 6 and 7
   get 2,150 and 2,100, each the article's own length, 15 November 2026; the deep dives
   `what-fills-an-ai-agents-context` and `memory-that-outlives-an-ai-agents-session`,
-  outside the series, get 3,000 each, 21 and 22 November and 29 December 2026). The Swedish
+  outside the series, get 3,000 each, 21 and 22 November and 29 December 2026), and
+  the two factory articles (`how-many-agents-at-once`, 1,700, and
+  `what-an-agent-costs-while-it-waits`, 1,950; "about 1,500 words is a guide,
+  up to 2,000 is fine if it reads well", 29 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
   labels) or the tables' cells: they are not prose.
 - **Figures.** An article can carry custom SVG illustrations (REQ-008): put

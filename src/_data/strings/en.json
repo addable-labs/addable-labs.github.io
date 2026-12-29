@@ -1105,8 +1105,8 @@
         "held": "lock held",
         "waiting": "waiting"
       },
-      "summary": "{jobs} lock jobs, {waits} of them waited, {minutes} minutes in all; the load peaked at {peak}",
-      "caption": "This site's two workers on 26 September 2026, 10:00 to 16:00 UTC, one lane each: their sessions outlined, each job that held the browser lock as a solid bar and each wait for it in orange. The third lane holds the mayor's own jobs; beneath is the machine's one-minute load average, sampled every minute from 10:05. All 17 waits were workers' jobs."
+      "summary": "{jobs} jobs took the lock, {waits} of them waited, {minutes} minutes in all; the load peaked at {peak}",
+      "caption": "This site's two workers on 26 September 2026, 10:00 to 16:00 UTC, one lane each: their sessions outlined, each job that held the browser lock as a solid bar and each wait for it in orange. The third lane holds the mayor's own jobs; beneath is the computer's one-minute load average, how busy it was, sampled every minute from 10:05. All 17 waits were workers' jobs."
     },
     "waiting-per-day": {
       "title": "The mayor's tokens per UTC day, 27 September to 10 October 2026",

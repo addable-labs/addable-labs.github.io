@@ -1,9 +1,9 @@
 ---
 title: How many agents the factory runs at once
-description: The two limits on how much the factory behind this site does at once, what two workers per project measured on 26 September 2026, what a start of the mayor and a landed change cost then and now, and the step to five.
+description: Two coding agents at once finished a change to this site in 26 minutes against 44 for one. Three spent 41% of their time waiting for a shared lock. What we measured, and what to do if you run one or two agents.
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
-imageAlt: "Five lanes for workers, two of them busy in green and three empty, and to the right one lock that lets a single browser job through at a time: the first lane's job holds it while the second lane's waits in orange."
-date: 2026-10-06
+imageAlt: "Five lanes for workers, two of them busy in green and three empty, and to the right one lock that lets a single browser job through at a time: the first lane's job holds it while the second lane's job waits, in orange."
+date: 2026-12-29
 category: ai-journey             # app-development | ai-journey
 translationKey: how-many-agents-at-once
 draft: true                      # a draft — set false to publish it (see README)
@@ -11,58 +11,54 @@ aiGenerated: true                # AI produced this text
 humanReviewed: false             # nobody has read it yet
 ---
 
-## Summary
+Claude Code can [run several agents in
+parallel](https://code.claude.com/docs/en/agents) and Codex can [run several
+chats in one
+project](https://learn.chatgpt.com/docs/environments/git-worktrees). If you
+already work with one agent, that raises a question: do more agents get more
+done, and what stops them?
 
-Two limits decide how much [the
-factory](/blog/why-we-run-an-agent-run-factory/) behind this site does at
-once: how many tokens one agent session holds before it hands its work to a
-new one, and how many workers run in one project at a time. A worker is an
-agent session that takes one bead, a task in the factory's tracker, and
-delivers it. Gas City calls a project a rig; this article says project.
+The factory behind this site, described in [Why we run an agent-run software
+factory](/blog/why-we-run-an-agent-run-factory/), has measured part of the
+answer on its own work. Its workers are sessions, each one conversation with a
+coding agent. A worker takes one task at a time from a list and delivers it as a
+change to a project.
 
-The second limit was one worker per project until 26 September 2026, two from
-then and five since 6 October. With two came a rule: a job that starts a
-browser waits its turn for a single lock. On 26 September four pairs of
-workers ran side by side on this site and met once, in a shared note; 17 of 97
-browser jobs waited for the lock, 43 minutes in all, and while a worker ran, a
-change was finished every 26 minutes instead of every 44.
+In September 2026 one worker finished a change to this site every 44 minutes, and
+two workers one every 26 minutes. In November one worker needed 29 minutes per
+change, and on the day three workers ran at once it took 74. (We count only the
+time when at least one worker was running.)
 
-On 28 September the mayor, the agent that coordinates the factory, measured
-what a start of one of its sessions and a landed change cost. Measured again
-on 6 October, a start took 108,300 tokens instead of 30,600: the factory had
-little work and the mayor waited before acting, while the start itself hardly
-grew. Five workers have not yet run side by side.
+So two were faster than one in September, and three were slower than one in
+November. The tasks differed too much to say how much of that was due to the
+number of workers, but we can say where the time went. The three workers spent
+41% of theirs waiting. They run on the same computer, where only one job at a
+time may start a browser, and their full checks need one.
 
-## Two limits
+## The factory allows five workers per project and has run three
 
-The first limit is per session. The factory's settings give the model's
-window as 1,000,000 tokens. Gas City advises a session to hand off from 25% of
-it, 250,000 tokens, and urges it from 30%, 300,000: the founder's call on 23
-September. What the hand-off point does to a session's cost is the subject of
-[A study of the mayor's context](/blog/what-the-mayors-context-costs/).
+In December 2026 the factory has three projects on one computer with 24 GB of
+working memory: this site, [Gaimer](https://github.com/addable-labs/gaimer) and
+its own private repository. The mayor, the agent that coordinates the factory,
+starts a worker only when it has a task for one.
 
-The second limit is per project: how many implementation workers may run at
-once. It is a ceiling, not a target. A worker starts only when the mayor
-dispatches a bead to it, so on a quiet day none runs. The factory now works on
-three projects, this site, [Gaimer](https://github.com/addable-labs/gaimer)
-and its own private repository, all on one computer with 24 GB of memory.
+At first the mayor could run one worker per project. On 26 September the limit
+rose to two for this site and Gaimer, and on 6 October to five in each project.
+By 29 December the records showed no more than three workers at once in any
+project.
 
-## One worker, then two
+## Two workers finished a change every 26 minutes instead of every 44
 
-On 26 September at 09:59 UTC the founder wrote: "I think we should try adding
-another agent per rig and see how that affects performance. The verification
-jobs should be sequenced somehow so we don't run too many chrome instances".
-At 10:06 the mayor raised the ceiling to two in both projects of the time.
-Every verification job that starts Chrome or WebKit, such as a check or test
-run of the site, went through one lock: one job at a time across the factory,
-every wait and run logged. A sampler logged the machine's load, memory, swap
-and browser processes every minute from 10:05 to 16:59.
+On 26 September the founder asked for a second worker in each project, to see how
+it affected the pace, and for the checks to take turns. A check of this site
+opens its pages in a browser, and too many browsers at once can overload the
+computer. From then on every job that starts a browser had to take a lock first.
+A lock is a file that says "busy": the job that has it runs, and the others wait
+until it is free. Every wait and every run was logged.
 
-That evening the founder set the rule for judging the change: measure finished
-sessions, their tokens, time, waits and failures, and whether the workers got
-in each other's way, with no made-up tests or replays.
+The founder also asked for real sessions to be measured, with no staged tests.
 
-| This site's workers | One worker | Two workers |
+| This site's workers | One worker, 25–26 Sep | Two workers, 26 Sep |
 | --- | ---: | ---: |
 | Finished sessions | 17 | 8 |
 | Changes finished | 13 | 11 |
@@ -70,111 +66,134 @@ in each other's way, with no made-up tests or replays.
 | Session minutes per change | 44 | 39 |
 | Minutes with a worker running, per change | 44 | 26 |
 
-One worker ran from 25 September, 12:09 UTC, to 26 September, 09:50; the two
-ran in four pairs from 10:07 to 15:31, side by side for 44, 18, 63 and 13
-minutes. A session's tokens and minutes are split evenly over the changes it
-worked on. The tasks differed, so the tokens show only that a second worker
-did not make a change dearer; the gain is the pace.
+A change is finished when its worker closes the task. "Session minutes" adds up
+the length of all sessions. The last row counts two sessions that overlap only
+once, so with one worker the two rows are the same. The last row fell by 18
+minutes: 5 because the sessions were shorter (44 to 39), and 13 because two of
+them ran at the same time (39 to 26).
+
+A token is the unit of text a model reads and writes. The tokens per change did
+not rise with two workers, but the tasks differed, and that can move the numbers
+as much as a second worker. In the week of 14–20 November, leaving out the day
+with three workers, the sessions ran one at a time and needed 29 minutes per
+change, almost as few as the two workers in September.
+
+## The two workers did not collide, but they queued for the lock
+
+Each worker had a git worktree of its own, a separate working copy of the
+project. On 26 September neither touched the other's files or processes, no git
+command failed on a conflict and no push was refused. They met once, in a note
+that the workers share: one rewrote it while the other was still working, and
+the other's edit stopped because the text had changed.
+
+What held them back was the lock. The figure shows 10:00 to 16:00 UTC that day.
+Of the 97 jobs that took the lock in those hours, 17 waited, 43 minutes in all.
+All 17 were the workers' jobs, and the waiting took about 10% of their session
+time. The longest waits came while the two workers' full test and check runs
+took turns.
 
 {% figure "lock", "wide" %}
 
-The workers did not get in each other's way directly. No command of one
-touched the other's worktree or processes, no git command failed on a lock or
-a conflict, and no push was refused. They met in one file, a note the workers
-share: one rewrote it while the other, which had read it, was still working,
-and the other's own check later stopped its edit because the text had changed.
+The computer did not run out of memory. Between 33% and 68% of it was free,
+although swap, the disk space used when memory fills, rose from 2.7 to 8.1 GB.
 
-They did share the machine and the lock. Of the 97 jobs that took the lock
-from 10:09 to 15:34, 17 waited, all of them workers' jobs, 43 minutes in all.
-The three longest waits, 21 minutes together, fell between 13:55 and 14:18,
-while the two workers' full test and check runs took turns. A passing full
-test run took 441 and 467 seconds between 14:10 and 14:40, against 87 to 137
-seconds after 15:00; a failing one just before had spent 7.5 of its 8.9
-minutes in a known flaky browser test. One worker ran screenshot scripts,
-which start Chrome, nine times outside the lock in its first half hour; the
-rule now names screenshots and probes.
+## On 15 November three workers waited for 41% of their time
 
-The machine held. Swap in use rose from 2.7 to 8.1 GB, free memory stayed
-between 33% and 68%, and at most nine headless Chrome processes ran at once.
-The one-minute load had a median of 34 while a job held the lock and 6.5 while
-it was free, with a peak of 219 at 12:37. The report the founder got that
-evening covered 13:09 to 16:55 UTC. Its verdict: two workers fit, with the
-lock.
+On 15 November three workers ran side by side on this site for 130 minutes. At
+least one of them was running for about 220 minutes, and they finished three
+changes. Two added illustrations to articles and the third renamed a product across the site.
+Three had also run together for almost an hour on 11 October.
 
-## What a start and a change cost, then and now
+Of the three workers' 14 browser jobs, 10 waited. The workers waited 59, 70 and
+77 minutes, 206 minutes together. They also shared the lock with the agent that
+writes the articles: one of its check runs held the lock for 48 minutes, and all
+three workers queued for the last 30 of them.
 
-On 28 September the founder asked for two of the mayor's measurements in the
-next article: the cost of a start and of a landed change. Both were run again
-on 6 October with the same scripts, on finished sessions only. A start is the
-tokens the mayor's context grows by before its first outward action: a reply,
-a dispatch, a bead written, a mail, a commit or an edit. With an even count,
-the median is the upper of the two middle values.
-
-| Mayor's sessions that acted | 24–28 Sep | 28 Sep–5 Oct |
+| The lock | 26 Sep, two workers | 15 Nov, three workers |
 | --- | ---: | ---: |
-| Sessions | 22 | 8 |
-| Tokens added before the first action, median | 30,600 | 108,300 |
-| Start-up content at the first call, median | 42,700 | 43,300 |
-| First turn: notes, state check, watches, average | 26,300 | 27,400 |
-| Reading for the task before acting, average | 5,100 | 44,100 |
-| Acted only after their first turn | 4 | 7 |
+| Jobs that took the lock, whole day | 102 | 62 |
+| Jobs that waited, whole day | 17 | 18 |
+| Minutes waited, whole day | 43 | 245 |
+| Of those, minutes the workers waited | 43 | 206 |
+| Longest single wait (minutes) | 8.5 | 44 |
+| Who waited | Workers only | Workers and other agents |
+| Workers' waiting, share of their session time | 10% | 41% |
 
-The start itself barely changed: about 43,000 tokens of start-up content, then
-a first turn of about 27,000 in which the mayor reads its notes, checks the
-state of the factory and re-arms its watches. What changed came after. From 24
-to 28 September beads were queued, and 18 of 22 sessions acted within their
-first turn, 11 by dispatching one. From 28 September to 5 October no worker
-ran in the site or Gaimer, and one of eight first actions was a dispatch. Five
-of those sessions first waited through 3, 23, 26, 67 and 85 wake-ups from
-their watches, reading notes, checking the state and re-arming in between; the
-other three acted within 23 minutes, after reading for their task.
+Waiting does not explain the whole difference. Without it, a change still took
+about 97 session minutes, against 29 in the other November sessions, and the
+three workers used a median of 16.1 million tokens per change, against 7.9. The
+tasks were different, and three changes are too few to say more.
 
-The quiet shows in the mayor's day too. With the hand-off at 160,000 tokens on
-22–23 September it started 57 sessions a day and spent 43% of its tokens
-before each session's first outward action; on 24–28 September, at 300,000, 8
-a day and 4–5%. Since 28 September it has started one a day and spent 32%, of
-12 to 118 million tokens a day, against 204 to 470 million on 24–26 September.
+## A change that reached the main branch cost about 112 million tokens in November
 
-| Tokens per landed change (millions) | Workers | Mayor | Changes |
-| --- | ---: | ---: | ---: |
-| Gaimer, 24–26 Sep | 12.9 | 4.1 | 83 |
-| This site, 24–26 Sep | 22.3 | – | 42 |
-| The factory's own repository, 29 Sep–6 Oct | 18.3 | – | 13 |
+A change has landed when it reaches the project's main branch. One landed change
+can hold several finished ones. The table shows the tokens per landed change over longer periods.
 
-A landed change is a commit that reached a project's main branch; the workers'
-tokens are those of all worker sessions in the period. On 28 September the
-mayor put a change in Gaimer at 17 to 18 million tokens; counted again, it is
-16.9 million, 4.1 million of them the mayor's, by its calls about Gaimer.
-Neither project has landed a change since 26 September; the factory's own
-repository joined them on 29 September.
+| Tokens per landed change (millions) | Workers | Mayor | Article agents | Changes landed |
+| --- | ---: | ---: | ---: | ---: |
+| Gaimer, 24–26 Sep | 12.9 | 4.1 | not yet | 83 |
+| This site, 24–26 Sep | 22.3 | not counted | not yet | 42 |
+| This site, 1–20 Nov | 17.5 | 32.4 | 62.0 | 12 |
 
-## From two to five
+From 1 to 20 November a landed change took 111.9 million tokens in all. The
+workers used 16% of them. The rest went to the mayor and to the agents that
+write, check and edit the articles.
 
-On 6 October at 14:53 UTC the founder asked where the token and agent limits
-were; the mayor answered that both sit in the factory's settings. At 15:01 he
-wrote "Let's increase to 5 agents", and at 15:02 the ceiling was five in each
-of the three projects. The mayor told him what had not changed: browser jobs
-still run one at a time, and the machine already swaps. Each worker still
-works in a worktree of its own, never in a project's main checkout.
-
-At 15:13 the founder asked whether the factory's roles fit its work, which he
-saw as mostly articles. The mayor answered that all twelve roles were for
-software and named five gaps: a writer, a fact checker, a Swedish editor, an
-illustrator and an analyst. At 18:51 the founder added the first three; code,
-figures and images stay with the implementation workers. Whether the other
-two are needed to take load off the mayor is being watched.
-
-The first time more than two workers run side by side, the mayor measures the
-time per task and the machine's load, with the sampler running again, and
-judges the step by the founder's rule of 26 September.
+The mayor's share is an upper bound, because its tokens also cover work that
+landed no change. Part of it is waiting, the subject of [What an agent costs
+while it waits](/blog/what-an-agent-costs-while-it-waits/). The factory runs on
+a subscription, so the counts show how much the agents read and wrote, not a
+bill.
 
 ## What the numbers do not show
 
-- One day of two workers, on one machine and on tasks that differed: tokens
-  per change compare the tasks as much as the setups.
-- The mayor's tokens for this site and the factory's own repository are not
-  separated from the rest of its work.
-- The script that finds the first outward action missed those of one session
-  after 28 September, which ran its commands under a time limit. Counted, they
-  bring the share before the first action from the script's 40% to 32% and
-  leave the median at 108,300.
+- Two workers were measured on one day and three on one afternoon, on one
+  computer.
+- How often a change had a fault or was done again was not measured, and neither
+  was how much of a person's time it took. The founder does not review every
+  change, so a team in which a person reviews each one may meet another limit
+  first.
+- Nobody checked whether the three workers of 15 November got in each other's
+  way in git, and the computer's memory was not logged that day.
+- The records of the sessions from before late November no longer exist, so the
+  numbers come from the measurements made at the time. From 1 to 20 November the
+  mayor and the workers mostly ran on a different model than in September.
+
+## If you run one or two agents
+
+- **Try two before you try three.** In September two workers finished a change in
+  26 minutes against 44 for one, though one worker needed only 29 in November.
+  With three, 41% of their time went to waiting for the lock.
+- **Give each agent a git worktree of its own.** Run this in the project's top
+  folder. It makes a new folder beside it, on a branch of its own:
+
+  ```sh
+  git worktree add ../my-feature -b my-feature
+  ```
+
+  Open the new folder in a second terminal, install the project's dependencies
+  there and start the second agent. When its work is merged, `git worktree remove
+  ../my-feature` takes the folder away.
+- **Let the heavy jobs take turns.** If only one of them can use something at a
+  time, such as a test database or a port, tell each agent to start its full test
+  run through a lock. macOS has a command for it, and the second run waits until
+  the first has ended (`npm test` stands for your own test command):
+
+  ```sh
+  lockf -k /tmp/full-tests.lock npm test
+  ```
+
+  On Linux, `flock /tmp/full-tests.lock npm test` does the same. Ask the agent to
+  run the command in the background, because the wait can be longer than the time
+  it allows a command.
+
+  If the runs only compete for the computer's power, try both ways. We did, with
+  two copies of [Gaimer](https://github.com/addable-labs/gaimer) and three rounds
+  of each. Some tests ran past their time limit both with the lock and without
+  it, while other work also loaded the computer, so our trial does not show which
+  is better.
+- **Look at your longest job.** One check run of 48 minutes held up three
+  workers. A shorter one, or one that runs when nobody else is working, helps
+  them all.
+- **Count all the agents.** In November the workers used 16% of the tokens that
+  a landed change took.

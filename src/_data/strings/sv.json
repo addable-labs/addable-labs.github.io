@@ -1085,17 +1085,17 @@
       "caption": "Vad den nya systemprompten kostade i de två körningar som gjorde de sex spelen: Tetris och Pong den 25 september och Space Invaders den 26 september, på samma sätt. Ett anrop per spel och prompt, med anropets tid i skala, antalet utdata-tokens och antalet kodrader i spelet, samt vad varje spel har. De streckade linjerna visar den gräns på 300 sekunder som appen hade när den nya prompten infördes. Båda körningarna använde den gränsen och de första anropen för det nya Tetrisspelet och det nya Space Invaders-spelet drog över den. Ett spel per prompt och beskrivning, ingen systematisk jämförelse."
     },
     "lock": {
-      "title": "Två genomförandeagenter och ett lås den 26 september 2026",
+      "title": "Två byggare och ett lås den 26 september 2026",
       "heads": {
         "am": "10:00–13:00 UTC",
         "pm": "13:00–16:00 UTC"
       },
       "lanes": {
-        "worker1": "genomförandeagent 1",
-        "worker2": "genomförandeagent 2",
+        "worker1": "byggare 1",
+        "worker2": "byggare 2",
         "mayor": "borgmästaren"
       },
-      "load": "medelbelastning över en minut",
+      "load": "load average över en minut",
       "mark": "100",
       "peak": "topp {n}",
       "time": "{h}:{m}",
@@ -1105,13 +1105,13 @@
         "held": "har låset",
         "waiting": "väntar"
       },
-      "summary": "{jobs} jobb i låset, {waits} av dem väntade, {minutes} minuter sammanlagt; belastningen nådde som mest {peak}",
-      "caption": "Sajtens två genomförandeagenter den 26 september 2026, klockan 10:00 till 16:00 UTC, en rad för var och en: deras sessioner med kontur, varje jobb som höll webbläsarlåset som en fylld stapel och varje väntan på det i orange. Den tredje raden har borgmästarens egna jobb; under dem är maskinens medelbelastning över en minut, mätt varje minut från klockan 10:05. Alla 17 väntetider var genomförandeagenternas jobb."
+      "summary": "{jobs} jobb tog låset, {waits} av dem fick vänta, sammanlagt {minutes} minuter; load average nådde som mest {peak}",
+      "caption": "Sajtens två byggare den 26 september 2026, klockan 10:00 till 16:00 UTC, en rad för vardera. Sessionerna är ritade med kontur, varje jobb som höll webbläsarlåset är en fylld stapel och varje väntan på det är orange. Den tredje raden visar borgmästarens egna jobb. Nedanför syns datorns load average över en minut, mätt varje minut från klockan 10:05. Alla 17 väntetider var byggarnas jobb."
     },
     "waiting-per-day": {
       "title": "Borgmästarens tokens per dygn (UTC), 27 september till 10 oktober 2026",
       "head": "miljoner tokens per dygn (UTC)",
-      "share": "andel på omstarter",
+      "share": "andel till omstarter",
       "legend": {
         "restarts": "omstart av en bevakning utan händelser",
         "rest": "allt annat"
@@ -1128,8 +1128,8 @@
         "partial": "bara till 21:23 UTC",
         "change": "ändringen: inga fler omstarter"
       },
-      "named": "{day}: {total} miljoner tokens, {share} på omstarter",
-      "caption": "Borgmästarens tokens per dygn (UTC) från 27 september till 10 oktober 2026, i miljoner: i orange omstarter av en bevakning som inte hade rapporterat något, i grått allt annat och till höger andelen av dygnets tokens som gick till omstarter. Den 6 oktober är utelämnad – inga anrop på 1,8 timmar efter att en inloggning gått ut – och likaså den 9 oktober, dagen för ändringen, utan anrop förrän på kvällen; data för den 8 oktober slutar klockan 21:23 UTC. Från ändringen väcktes borgmästaren bara när något hände eller en schemalagd kontroll skulle köras: den 10 oktober blev det inga omstarter, men två tredjedelar av dygnets tokens gick till väckningar som inte krävde någon åtgärd."
+      "named": "{day}: {total} miljoner tokens, {share} till omstarter",
+      "caption": "Borgmästarens tokens per dygn (UTC) från 27 september till 10 oktober 2026, i miljoner. Orange visar omstarter av en bevakning som inte hade rapporterat något, grått visar allt annat och till höger syns andelen av dygnets tokens som gick till omstarter. Den 6 oktober saknas: inga anrop på 1,8 timmar efter att en inloggning hade gått ut. Den 9 oktober, dagen för ändringen, saknas också eftersom inga anrop kom förrän på kvällen. Datan för den 8 oktober slutar klockan 21:23 UTC. Efter ändringen väcktes borgmästaren bara när något hände eller en schemalagd kontroll skulle köras: den 10 oktober blev det inga omstarter, men två tredjedelar av dygnets tokens gick åt till väckningar som inte krävde någon åtgärd."
     },
     "chat-or-agent": {
       "chat": {

@@ -153,7 +153,10 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // 3,000 like its companion (29 December 2026); 2,985, above its 2,982, earlier that day (we-nl2ou, which restructured the article
 // after the fact check, the English read and the reader panel and made it shorter; 3,850,
 // above 3,842, on 22 November, we-6p0jq; 3,800, above 3,759, on 21 November, we-7bswi;
-// asked for the same way); every other article keeps 1,500.
+// asked for the same way), and the two factory articles (29 December 2026, we-spy0o;
+// "about 1,500 words is a guide, up to 2,000 is fine if it reads well"):
+// how-many-agents-at-once 1,700 and what-an-agent-costs-while-it-waits 1,950,
+// above their measured counts; every other article keeps 1,500.
 const SEED_ARTICLES = new Set([ARTICLE_SLUG, "lessons-from-building-niva"]);
 const WORD_RANGE = { seed: [300, 600], other: [300, 1500] };
 const WORD_CEILING = new Map([
@@ -167,6 +170,8 @@ const WORD_CEILING = new Map([
   ["set-the-limits-in-advance", 2100],
   ["what-fills-an-ai-agents-context", 3000],
   ["memory-that-outlives-an-ai-agents-session", 3000],
+  ["how-many-agents-at-once", 1700],
+  ["what-an-agent-costs-while-it-waits", 1950],
 ]);
 
 async function page(relPath) {
