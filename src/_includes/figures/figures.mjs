@@ -1603,92 +1603,67 @@ function lock(t, id, figureId) {
   return { caption: t.caption, panels };
 }
 
-// The figure of the article on what an agent costs while it waits (the
-// founder, 9 October 2026: "This is an important finding and should be
-// documented"): the mayor's tokens per UTC day from 27 September to 10
-// October 2026, each day's total and, of it, the tokens spent restarting a
-// watch that had reported nothing, both in millions, as the mayor measured
-// them from its own transcripts on 9 and 11 October; the rest of the day is
-// the difference. Two days have no bar: 6 October, with no calls for 1.8
-// hours after a login expired, and 9 October, the day of the change, with
-// no calls until the evening; 8 October's data end at 21:23 UTC.
-const WAITING_DAYS = [
-  // [UTC day, tokens, of them restarts, note?], or [UTC day, null, null, note]
-  ["2026-09-27", 31.08, 22.63],
-  ["2026-09-28", 40.02, 8.42],
-  ["2026-09-29", 73.75, 13.32],
-  ["2026-09-30", 12.15, 11.93],
-  ["2026-10-01", 28.62, 19.94],
-  ["2026-10-02", 15.6, 11.85],
-  ["2026-10-03", 72.31, 10.48],
-  ["2026-10-04", 35.73, 14.16],
-  ["2026-10-05", 33.09, 18.57],
-  ["2026-10-06", null, null, "login"],
-  ["2026-10-07", 56.71, 11.35],
-  ["2026-10-08", 11.73, 8.03, "partial"],
-  ["2026-10-09", null, null, "change"],
-  ["2026-10-10", 10.78, 0],
-];
-const WAITING_MONTHS = { "09": "sep", "10": "oct" };
-
-// (24) Waiting against everything else, per day — one panel, a row per UTC
-// day: a bar to one scale whose orange part, from the baseline, is the
-// restarts, then the day's total, and at the right the restarts' share of
-// it, computed from the two numbers, under its heading at the legend's
-// right. A day without a bar carries its note instead; the change's is
-// green. The panel's accessible name gives every row in words.
-function waitingPerDay(t, id, figureId) {
+// (24) The same question at once and after a break — one panel, for the
+// article on what a break costs (the founder, 29 December 2026). Two bars of
+// the same length, the same conversation: at once nearly all of it is still
+// in the cache, outlined, and only the end is read from scratch, orange;
+// after the break only the harness's own instructions, at the start, are
+// still there. Shares measured: 2,048 and 80,183 of 93,700 tokens. Under each bar what
+// is read how, at the right what the question cost.
+function breakCost(t, id) {
   const X = 16;
-  const BAR = 60;
-  const TRACK = 172;
-  const TOP = 100;
-  const PITCH = 16;
-  const right = WIDTH - 16;
-  const most = Math.max(...WAITING_DAYS.map(([, total]) => total ?? 0));
-  const length = (value) => (TRACK * value) / most;
-  const decimal = (value) => value.toFixed(1).replace(".", t.decimal);
-  const width = (value, size) => value.length * ADVANCE[size];
-  const legend = (y, cls, key) => [
-    `<rect x="${X}" y="${y - 8}" width="8" height="8" rx="1.5" class="${cls}"/>`,
-    text(30, y, fit(`${id}.legend.${key}`, t.legend[key], right - 30), "fig-note"),
-  ].join("");
-  const parts = [
-    legend(56, "fig-gate", "restarts"),
-    legend(71, "fig-bar-muted", "rest"),
-    text(right, 71, fit(`${id}.share`, t.share, right - 30 - width(t.legend.rest, "note") - 12), "fig-note fig-wait", "end"),
-    `<line x1="${X}" y1="82" x2="${right}" y2="82" class="fig-hair"/>`,
+  const W = WIDTH - 32;
+  const BAR = 26;
+  const rows = [
+    ["once", 48, 0.022],
+    ["later", 152, 0.86],
   ];
-  const named = [];
-  WAITING_DAYS.forEach(([date, total, restarts, note], i) => {
-    const y = TOP + i * PITCH;
-    const day = fit(`${id}.day`, t.day.replace("{d}", String(Number(date.slice(8)))).replace("{m}", t.months[WAITING_MONTHS[date.slice(5, 7)]]), BAR - X - 4);
-    parts.push(text(X, y, day, "fig-note"));
-    if (total === null) {
-      const value = fit(`${id}.notes.${note}`, t.notes[note], right - BAR);
-      parts.push(text(BAR, y, value, note === "change" ? "fig-note fig-ok" : "fig-note"));
-      named.push(`${day}: ${value}`);
-      return;
-    }
-    const share = t.percent.replace("{n}", String(Math.round((100 * restarts) / total)));
-    const end = BAR + length(total);
-    if (restarts > 0) parts.push(`<rect x="${BAR}" y="${y - 8}" width="${round(length(restarts))}" height="9" class="fig-gate"/>`);
-    parts.push(`<rect x="${round(BAR + length(restarts))}" y="${y - 8}" width="${round(length(total - restarts))}" height="9" class="fig-bar-muted"/>`);
-    parts.push(text(end + 5, y, decimal(total), "fig-note"));
-    parts.push(text(right, y, share, "fig-label fig-small fig-wait", "end"));
-    let line = t.named.replace("{day}", day).replace("{total}", decimal(total)).replace("{share}", share);
-    if (note) {
-      const from = end + 5 + width(decimal(total), "note") + 8;
-      const value = fit(`${id}.notes.${note}`, t.notes[note], right - width(share, "small") - 8 - from);
-      parts.push(text(from, y, value, "fig-note"));
-      line += ` (${value})`;
-    }
-    named.push(line);
+  const parts = rows.map(([key, top, share]) => {
+    const row = t[key];
+    const fresh = Math.max(6, W * share);
+    const y = top + 14;
+    return [
+      text(X, top + 4, fit(`${id}.${key}.name`, row.name, W - 70, "small"), "fig-label fig-small"),
+      text(X + W, top + 4, fit(`${id}.${key}.price`, row.price, 64, "label"), "fig-label fig-strong", "end"),
+      `<rect x="${X}" y="${y}" width="${W}" height="${BAR}" rx="4" class="fig-node"/>`,
+      `<rect x="${round(X + W - fresh)}" y="${y}" width="${round(fresh)}" height="${BAR}" rx="4" class="fig-gate"/>`,
+      ...wrap(`${id}.${key}.note`, row.note, W, "note", 2).map((line, n) => text(X, y + BAR + 17 + n * 13, line, "fig-note")),
+    ].join("");
   });
-  const height = TOP + (WAITING_DAYS.length - 1) * PITCH + 12;
-  return {
-    caption: t.caption,
-    panels: [{ title: `${t.title}: ${named.join("; ")}`, head: t.head, height, body: parts.join("") }],
-  };
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 240, body: parts.join("") }] };
+}
+
+// (25) When the cache is emptied — one panel, a time line from 10:00 to 13:00,
+// for the same article (the founder, 29 December 2026: "one more
+// illustration in the middle part"). Five questions as columns, small when
+// they come within the hour; under them the cache, green while it is kept.
+// Every question starts the hour again, so it runs out an hour after the
+// last one before lunch, and the first question after lunch, orange, reads
+// everything from scratch. The times are an example, the heights are drawn.
+function cacheHour(t, id) {
+  const x = (minutes) => 16 + minutes * 1.6;
+  const FLOOR = 122;
+  const TRACK = 132;
+  const LAST = 70;
+  const BACK = 150;
+  const note = (at, y, key, anchor, slot = 110) => text(at, y, fit(`${id}.${key}`, t[key], slot), "fig-note", anchor);
+  const body = [
+    ...[10, 40, LAST, 170].map((m) => `<rect x="${round(x(m) - 4)}" y="${FLOOR - 8}" width="8" height="8" rx="2" class="fig-bar"/>`),
+    `<rect x="${round(x(BACK) - 4)}" y="${FLOOR - 52}" width="8" height="52" rx="2" class="fig-gate"/>`,
+    note(x(40), FLOOR - 16, "cheap", "middle"),
+    note((x(LAST) + x(BACK)) / 2, FLOOR - 16, "lunch", "middle", 60),
+    ...wrap(`${id}.dear`, t.dear, 130, "note", 2).map((line, n) => text(304, 48 + n * 13, line, "fig-note", "end")),
+    `<rect x="16" y="${TRACK}" width="${round(x(LAST + 60) - 16)}" height="14" rx="3" class="fig-dot"/>`,
+    `<rect x="${round(x(LAST + 60))}" y="${TRACK}" width="${round(x(BACK) - x(LAST + 60))}" height="14" class="fig-line fig-dashed"/>`,
+    `<rect x="${round(x(BACK))}" y="${TRACK}" width="${round(304 - x(BACK))}" height="14" rx="3" class="fig-dot"/>`,
+    `<path d="M${round(x(LAST))} 153V159H${round(x(LAST + 60))}V153" class="fig-line"/>`,
+    note(16, 174, "cache", undefined, 90),
+    note(x(LAST + 30), 174, "hour", "middle", 60),
+    note((x(LAST + 60) + x(BACK)) / 2, 174, "emptied", "middle", 64),
+    '<path d="M16 192H304" class="fig-hair"/>',
+    ...["10:00", "11:00", "12:00", "13:00"].map((clock, n) => text(round(x(n * 60)), 208, clock, "fig-note", n === 0 ? undefined : n === 3 ? "end" : "middle")),
+  ];
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 222, body: body.join("") }] };
 }
 
 // The two figures of the first part of the series "From AI chat to agentic
@@ -4166,7 +4141,7 @@ function memoryFiveSetupsView(t, id, pid, view) {
   return { body: parts.join(""), height: round(bottom + 20) };
 }
 
-export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "waiting-per-day": waitingPerDay, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups };
+export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "break-cost": breakCost, "cache-hour": cacheHour, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups };
 
 /**
  * Render one figure as HTML: `<figure class="figure figure-inline|figure-wide">`

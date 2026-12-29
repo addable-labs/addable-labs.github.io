@@ -1110,28 +1110,31 @@
       "summary": "{jobs} lock jobs, {waits} of them waited, {minutes} minutes in all; the load peaked at {peak}",
       "caption": "This site's two workers on 26 September 2026, 10:00 to 16:00 UTC, one lane each: their sessions outlined, each job that held the browser lock as a solid bar and each wait for it in orange. The third lane holds the mayor's own jobs; beneath is the machine's one-minute load average, sampled every minute from 10:05. All 17 waits were workers' jobs."
     },
-    "waiting-per-day": {
-      "title": "The mayor's tokens per UTC day, 27 September to 10 October 2026",
-      "head": "millions of tokens per UTC day",
-      "share": "share on restarts",
-      "legend": {
-        "restarts": "restarting a watch that reported nothing",
-        "rest": "everything else"
+    "break-cost": {
+      "title": "One conversation of 94,000 tokens, drawn twice as a bar. When the question comes at once, nearly the whole bar is still in the cache and the question costs $0.04. After 70 minutes most of the bar is read from scratch and the same question costs $0.64.",
+      "head": "The same conversation, the same question",
+      "once": {
+        "name": "asked at once",
+        "price": "$0.04",
+        "note": "nearly all of it is still in the cache; only the end is new"
       },
-      "day": "{d} {m}",
-      "months": {
-        "sep": "Sep",
-        "oct": "Oct"
+      "later": {
+        "name": "asked after 70 minutes",
+        "price": "$0.64",
+        "note": "the cache has been emptied, so nearly all of it is read from scratch"
       },
-      "decimal": ".",
-      "percent": "{n}%",
-      "notes": {
-        "login": "left out: no calls for 1.8 hours",
-        "partial": "only until 21:23 UTC",
-        "change": "the change: no more restarts"
-      },
-      "named": "{day}: {total} million tokens, {share} on restarts",
-      "caption": "The mayor's tokens per UTC day from 27 September to 10 October 2026, in millions: in orange, restarting a watch that had reported nothing; in grey, everything else; at the right, the share of the day's tokens that went on restarts. The figure leaves out 6 October, with no calls for 1.8 hours after a login expired, and 9 October, the day of the change, with no calls until the evening; 8 October's data end at 21:23 UTC. From the change on, the mayor was woken only when something happened or a scheduled check was due: 10 October had no restarts, yet two thirds of its tokens went on wake-ups that needed no action."
+      "caption": "What the agent reads to answer one short question in a conversation of 94,000 tokens. Orange is read from scratch; the rest comes from the cache at a small part of the price."
+    },
+    "cache-hour": {
+      "title": "A time line from 10:00 to 13:00. Questions at 10:10, 10:40 and 11:10 are cheap, and each starts the hour again. The cache is emptied at 12:10, one hour after the last question. The first question after lunch, at 12:30, reads everything from scratch. The next one, at 12:50, is cheap again.",
+      "head": "One morning, five questions",
+      "cheap": "cheap",
+      "lunch": "lunch",
+      "dear": "reads everything from scratch",
+      "cache": "the cache",
+      "hour": "one hour",
+      "emptied": "emptied",
+      "caption": "Every question starts the hour again. Here lunch began after the question at 11:10, so the cache was emptied at 12:10, twenty minutes before the next one. The times are an example, for Claude Code on a subscription."
     },
     "chat-or-agent": {
       "chat": {
