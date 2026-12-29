@@ -734,7 +734,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "I Claude Code ger /context en uppdelning per kategori i realtid"
-    en: "Then run this in a terminal: git clone https://github.com/addable-labs/addable-labs.github.io cd addable-labs.github.io claude"
+    en: "Then run this in a terminal: git clone https://github.com/addable-labs/gaimer cd gaimer claude"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/quickstart
   final_url: https://code.claude.com/docs/en/quickstart

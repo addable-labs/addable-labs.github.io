@@ -179,13 +179,14 @@ time it runs, even while you are away.
 ## Two real tasks show how the context grows
 
 On 29 December 2026 we gave Claude Code (version 2.1.358, model Opus 5.6) two
-small tasks in this site's public code. To repeat it you need Git and Claude
-Code; the [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
+small tasks in the code of [Gaimer](https://github.com/addable-labs/gaimer), an
+open-source app of ours that makes small games from a description. To repeat it
+you need Git and Claude Code; the [quickstart](https://code.claude.com/docs/en/quickstart) shows how to
 install Claude Code and sign in. Then run this in a terminal:
 
 ```text
-git clone https://github.com/addable-labs/addable-labs.github.io
-cd addable-labs.github.io
+git clone https://github.com/addable-labs/gaimer
+cd gaimer
 claude
 ```
 
@@ -193,46 +194,47 @@ Choose Yes if it asks whether you trust the folder. The command `/context` shows
 how many tokens are in use and what they went to. Run it before the first task
 and again after each one.
 
-The first task is about the page shown for an address that does not exist. The
-prompt:
+The first task:
 
 ```text
-The 404 page only links to the two home pages. Add a link to the
-blog as well, in English and in Swedish, in the same style as the
-links that are there.
+When there are no games yet, the game list is empty and says nothing.
+Show the text "No games yet. Describe one below." there, and add a
+test for it.
 ```
 
 The second task has nothing to do with the first:
 
 ```text
-In the footer, change the word "Contact" to "Contact us", and
-change the Swedish footer to match.
+In the box where you describe a game, change "Describe your game..."
+to "What do you want to play?", and update the tests that check the
+old text.
 ```
 
 If the agent asks before changing a file, select Yes to approve. We ran the
 second task in two ways: straight after the first in the same session, and in a
 new session. Then we repeated it all twice. A script gave the prompts, with no
-personal settings loaded. This is how many tokens the context held:
+personal settings loaded, and let the agent change files but not run the tests.
+If it runs them, their output adds to the context. This is how
+many tokens the context held:
 
 | When | Run 1 | Run 2 | Run 3 |
 | --- | --- | --- | --- |
 | New session, before the first prompt | 17,900 | 17,900 | 17,900 |
-| After the first task | 108,700 | 46,200 | 36,400 |
-| After the second task, in the same session | 112,700 | 53,500 | 44,300 |
-| After the second task, in a new session instead | 27,200 | 31,700 | 27,100 |
+| After the first task | 41,300 | 46,400 | 35,700 |
+| After the second task, in the same session | 45,000 | 52,400 | 40,800 |
+| After the second task, in a new session instead | 24,800 | 24,300 | 23,700 |
 
-The prompt was the same each time, but what the agent read was not. The site
-keeps all its English text in one file and all its Swedish text in another. In
-the first run the agent read both files from beginning to end, to add one line
-to each. In the other two it searched for the lines it needed. That explains
-most of the difference.
+One small task doubled the context or more, because the agent read files to find
+out what to change. The numbers differ between the runs because the agent chose
+for itself what to read.
 
 Whatever the first task had read was sent again with every request of the
-second. In the first run those requests added up to 334,000 tokens in the old
-session and 120,000 in the new one, and the old session sent more in the other
-two runs as well.
+second. In the second run those requests added up to 251,000 tokens in the old
+session and 133,000 in the new one. The old session sent more in the first run
+too. In the third it sent slightly less, 117,000 against 130,000, because it
+needed fewer requests.
 
-The old session was still cheaper each time, for example $0.12 against $0.18 in
+The old session was still cheaper each time, for example $0.09 against $0.16 in
 the first run at Anthropic's list prices, because nearly all of what it sent
 again was read from the cache. After an hour's break the cache is gone, and the
 next request processes the whole conversation at the full price.
