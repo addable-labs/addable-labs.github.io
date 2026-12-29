@@ -28,7 +28,7 @@ for each task keeps the bundle small, so each request has less to send.
 This article follows one session from its first prompt to the point where the
 harness has to summarise it, and shows how to watch that in your own session. It
 draws on the documentation of three harnesses, Claude Code, Codex and GitHub
-Copilot in VS Code, as it stood in December 2026. The worked example is the
+Copilot in VS Code. We checked the facts in December 2026. The worked example is the
 factory behind this site, described in [Why we run an agent-run software
 factory](/blog/why-we-run-an-agent-run-factory/). What an agent keeps from one
 session to the next is memory, a separate subject for a later article.

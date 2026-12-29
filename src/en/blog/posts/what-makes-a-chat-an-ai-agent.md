@@ -158,8 +158,8 @@ first.
 
 ## Claude Code, Codex and GitHub Copilot
 
-We describe all three from their documentation as it stood on 12 October
-2026; the tools' terms and menu options we refer to may have changed since.
+We checked the facts about all three on 12 October 2026. Names and menu options
+may have changed since.
 The mayor works in Claude Code, but it could just as well have been one of
 the other two.
 

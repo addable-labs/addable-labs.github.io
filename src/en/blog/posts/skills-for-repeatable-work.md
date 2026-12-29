@@ -225,8 +225,8 @@ before you rely on it.
 
 ## Claude Code, Codex and GitHub Copilot
 
-We describe the tools as their documentation stood on 30 October 2026. What we
-say may have changed since. All three follow the same Agent Skills format, so
+We checked the facts on 30 October 2026, and some of them may have changed
+since. All three follow the same Agent Skills format, so
 the folder and its SKILL.md look the same in each. What differs is where the
 folder is kept and how you start a skill.
 

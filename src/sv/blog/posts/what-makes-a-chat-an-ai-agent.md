@@ -157,8 +157,8 @@ har läst den först.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi beskriver alla tre så som dokumentationen såg ut den 12 oktober 2026 och
-reserverar oss för att verktygens begrepp och menyval kan ha ändrats sedan dess.
+Vi kontrollerade uppgifterna om alla tre den 12 oktober 2026. Namn och menyval
+kan ha ändrats sedan dess.
 Borgmästaren arbetar i Claude Code, men det hade lika gärna kunnat vara något av
 de andra två.
 
