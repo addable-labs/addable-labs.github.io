@@ -1637,7 +1637,7 @@
       "caption": "The subagent's reading never enters the main bar; only a summary comes back. The counter shows the price: the main context stays small, and the total use can be larger than it would be if the same work were done in one bar."
     },
     "context-compaction": {
-      "title": "A full bar before compaction and the same bar after it. Afterwards most of the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recently changed files are back, and a rule that loaded only with one folder's files can be summarised away until the agent touches one of those files again.",
+      "title": "A full bar before compaction and the same bar after it. Afterwards most of the start-up layer is back from disk, a short summary has replaced the conversation, the paths of a few recent files are back, and a rule that loaded only with one folder's files can be summarised away until the agent touches one of those files again.",
       "head": "What compaction keeps",
       "before": "before",
       "after": "after",
@@ -1647,7 +1647,7 @@
       "files": "paths of a few recent files",
       "rule": "a rule that loaded with one folder's files",
       "lost": "summarised away",
-      "caption": "In Claude Code, most of what loads at start comes back from disk, with the paths of a few recently changed files. The rest is summarised, and a detail can go with it."
+      "caption": "In Claude Code, most of what loads at start comes back from disk, with the paths of a few recent files. The rest is summarised, and a detail can go with it."
     },
     "context-handoff": {
       "title": "One session's bar rising past a dotted advisory line, where the agent plans the hand-off. At the hand-off the agent writes a note, and a new session starts with a new bar holding the start-up layer and that note.",

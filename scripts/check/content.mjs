@@ -136,10 +136,11 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
 // si-yakv), and the deep dive on what fills an agent's context, outside the
-// series, 2,400, above its 2,360 (29 December 2026, we-1i25g, after the third fact check, the
-// English re-read and the beginner's last stumbles; the founder said on 5 November 2026 that a
-// word limit is a guide and no topic should be left hanging, and the mayor allowed up to 2,500;
-// 2,243 earlier that day, we-gyx7g, after the second fact check, the English re-read and the
+// series, 2,450, above its 2,446 (29 December 2026, we-pkiws, after the fourth fact check and
+// the beginner's walk-through, which now measures before the first task; the founder said on
+// 5 November 2026 that a word limit is a guide and no topic should be left hanging, and the
+// mayor allowed up to 2,500; 2,360 earlier that day, we-1i25g, after the third fact check, the
+// English re-read and the beginner's last stumbles; 2,243 earlier that day, we-gyx7g, after the second fact check, the English re-read and the
 // beginner's walk-through; 2,186 earlier that day,
 // we-8isv7, after the first fact check, the English read and the reader panel; 2,237
 // on 22 November, we-ldb50, after the fact
@@ -157,7 +158,7 @@ const WORD_CEILING = new Map([
   ["mcp-reaching-your-systems", 3820],
   ["where-the-agent-runs", 2150],
   ["set-the-limits-in-advance", 2100],
-  ["what-fills-an-ai-agents-context", 2400],
+  ["what-fills-an-ai-agents-context", 2450],
 ]);
 
 async function page(relPath) {

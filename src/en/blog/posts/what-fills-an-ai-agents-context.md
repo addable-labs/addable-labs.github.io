@@ -22,9 +22,9 @@ is the context, and in a long session it keeps growing.
 Here a [session](https://code.claude.com/docs/en/sessions) means one
 conversation with the tool, and one that has collected several unrelated tasks
 sends all of them with every request. If you pay for the tool, a fresh session
-for each task keeps the bundle small and the usage down. On a Pro, Max or Ultra
-plan, Claude Code can show, when you resume a long conversation after a long
-break, what share of your 5-hour usage limit it alone would use.
+for each task keeps the bundle small and the usage down. On a Pro or Max plan,
+Claude Code can estimate, when you resume a long conversation after a long
+break, what share of your 5-hour usage limit that conversation alone would use.
 
 This article follows one session from its first prompt to the point where the
 tool has to summarise it, and shows how to watch that in your own session. It
@@ -52,8 +52,8 @@ units of text a model works in, often a word or part of a word.
 
 Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you
 write), [auto memory](https://code.claude.com/docs/en/memory) (notes the tool
-writes itself), MCP tool names (MCP is how the agent reaches other systems, such
-as an issue tracker) and skill descriptions (a skill is a folder of instructions
+writes itself), MCP tool names (MCP connects the agent to other systems, such as
+an issue tracker) and skill descriptions (a skill is a folder of instructions
 for one kind of job, and its description says when to use it). The instruction
 file, skills and MCP servers each have an article on this site:
 [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
@@ -87,9 +87,9 @@ fourth." An old task therefore costs tokens in every later request, whether or
 not it matters to the new one.
 [Prompt caching](https://code.claude.com/docs/en/prompt-caching), which reuses
 what the model has already processed, makes that repeat cheaper while the cache
-lasts, in Claude Code about an hour on a subscription and five minutes on an API
-key. The first request after the cache expires pays the full price again, and
-the old task still takes room in the window.
+lasts, in Claude Code about an hour after the last request on a subscription and
+five minutes on an API key. The first request after the cache expires pays the
+full price again, and the old task still takes room in the window.
 
 The second cost is the model's attention.
 [Anthropic's guide to context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
@@ -173,18 +173,25 @@ of all three tools.
    ```
 
    Choose Yes if it asks whether you trust the folder. You see the prompt, with
-   the version and the model above it.
-
-2. Give the agent a task, for example fixing a small bug, and let it finish. If
-   it asks before changing a file, select Yes to approve. Then check how full
-   the context is:
+   the version and the model above it. Before the first task, check how full the
+   context is:
 
    ```text
    /context
    ```
 
    You see a coloured grid of the window, the tokens in use and a breakdown by
-   category. Note the number.
+   category. Note the number of tokens in use: this is the start-up layer.
+
+2. Type a task at the prompt, for example fixing a small bug, and let the agent
+   finish. If it asks before changing a file, select Yes to approve. Then check
+   again:
+
+   ```text
+   /context
+   ```
+
+   Expect a higher number than before the task.
 
 3. Give it an unrelated task in the same session, for example changing the label
    of a button, and check again:
@@ -202,8 +209,15 @@ of all three tools.
    /clear
    ```
 
-   Check once more with `/context`: what the two tasks added to the context is
-   gone; your file changes stay.
+   Then check once more:
+
+   ```text
+   /context
+   ```
+
+   The number is back near the first one. What the two tasks added to the
+   context is gone; your file changes stay. CLAUDE.md and the other start-up
+   content load again.
 
 | Step | [Claude Code](https://code.claude.com/docs/en/commands) | [Codex (terminal)](https://learn.chatgpt.com/docs/developer-commands?surface=cli) | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions) |
 | --- | --- | --- | --- |
@@ -231,11 +245,14 @@ costs less. Four habits follow:
   session for an unrelated task or a different project, and Codex one chat per
   coherent unit of work.
 - Compaction with a focus: in Claude Code and VS Code, `/compact` takes
-  instructions, so that before a long new task the summary keeps what you choose
-  instead of what the tool would pick on its own.
-- Large reads in a subagent, at the cost of extra tokens. Claude Code's
-  best-practices page calls protecting the window with subagents old advice, but
-  says they still help keep noisy output out of the main conversation.
+  instructions, for example `/compact focus on the auth bug fix`, so that before
+  a long new task the summary keeps what you choose instead of what the tool
+  would pick on its own.
+- Large reads in a subagent, at the cost of extra tokens. Claude Code may start
+  one by itself, or you can ask for it in your prompt, for example: use a
+  subagent to read the logs and report what failed. Claude Code's best-practices
+  page calls protecting the window with subagents old advice, but says they
+  still help keep noisy output out of the main conversation.
 - Short start-up files, as Claude Code's and Codex's guides both advise, since
   every request carries the instruction file. The article on the instruction
   file shows how.
@@ -281,8 +298,8 @@ boundary is "the gap between two phases".
 [Pocock's rules for phase boundaries](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md)
 say not to compact mid-phase, because that makes the agent lose the thread, and
 to carry on or split the work that is left into subagents. The same rules give a
-number: one reason to continue in the same session is that the next phase still
-fits below about 150,000 tokens.
+number: one reason to continue in the same session is that the context stays
+below about 150,000 tokens with the next phase included.
 [Pocock's notes on hand-offs](https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md)
 compare options at a phase boundary, among them `/compact`, which "preserves
 your intent", `/clear`, which "preserves nothing", and `/handoff`, which
