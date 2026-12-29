@@ -2764,6 +2764,7 @@ const CTX_GAP = 2.5; // the gap between two layers
 const CTX_BAND = 3.5; // a band of the start-up layer, and the rule
 const CTX_BANDS = 4; // the start-up layer's bands
 const CTX_BAND_GAP = 1.5;
+const CTX_PATH = 1.5; // a file's path without its content: a hairline, as thick as the files' edge
 const CTX_STARTUP = CTX_BANDS * CTX_BAND + (CTX_BANDS - 1) * CTX_BAND_GAP;
 // The classes a layer is drawn in: its fill and, for the two hues that are
 // pale on the light theme, the matching dark edge over it.
@@ -2781,10 +2782,13 @@ const CTX_KINDS = {
  * One layer, a rounded rectangle from (x, y), `kind` one of CTX_KINDS. A
  * hatched layer (the second task) is stripes of its colour from the panel's
  * pattern; an edge or an outline is drawn inside the layer's box, so a layer
- * is as tall as its height says. A note carries a line or two of writing.
+ * is as tall as its height says. A layer no taller than CTX_PATH has no room
+ * for a fill inside its edge: it is one line in the edge's class. A note
+ * carries a line or two of writing.
  */
 function ctxLayer(pid, x, y, w, h, kind, hatch = false) {
   const { fill, edge } = CTX_KINDS[kind];
+  if (edge && h <= CTX_PATH) return `<line x1="${round(x)}" y1="${round(y + h / 2)}" x2="${round(x + w)}" y2="${round(y + h / 2)}" class="${edge}"/>`;
   const r = Math.min(2.5, h / 2);
   const rect = (inset, attrs) => `<rect x="${round(x + inset)}" y="${round(y + inset)}" width="${round(w - 2 * inset)}" height="${round(h - 2 * inset)}" rx="${round(Math.max(r - inset, 0.5))}" ${attrs}/>`;
   const parts = [];
@@ -3099,11 +3103,12 @@ function contextSubagentView(t, id, pid, view) {
 // loaded with one folder's files, a grey band like the start-up layer's (it
 // is an instruction too). An arrow, "compaction", to the bar after it: the
 // start-up layer back from disk, a short summary in place of the
-// conversation and three slim bands of files read again. The rule slides out
-// of the bar at its own height, a strip crossed out, "summarised away", above
-// the arrow. Below 51rem the bar after stands under the bar before.
+// conversation and the paths of a few recent files, three hairlines in the
+// files' edge colour: the names, not the contents. The rule slides out of the
+// bar at its own height, a strip crossed out, "summarised away", above the
+// arrow. Below 51rem the bar after stands under the bar before.
 const CTX_BEFORE = [{ kind: "startup" }, { kind: "files", h: 26 }, { kind: "rule", h: CTX_BAND + 1 }, { kind: "output", h: 34 }, { kind: "talk", h: 55 }];
-const CTX_AFTER = [{ kind: "startup" }, { kind: "summary", h: 14 }, { kind: "files", h: 4 }, { kind: "files", h: 4 }, { kind: "files", h: 4 }];
+const CTX_AFTER = [{ kind: "startup" }, { kind: "summary", h: 14 }, { kind: "files", h: CTX_PATH }, { kind: "files", h: CTX_PATH }, { kind: "files", h: CTX_PATH }];
 
 function contextCompaction(t, id, figureId) {
   return ctxViews(t, id, figureId, contextCompactionView);
