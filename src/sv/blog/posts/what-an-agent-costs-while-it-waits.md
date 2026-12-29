@@ -3,7 +3,7 @@ title: Vad en agent kostar medan den väntar
 description: "Hur många tokens borgmästaren, agenten som samordnar fabriken bakom den här sajten, använde medan den väntade från september till november 2026: i regel två till tre gånger kontextens storlek varje gång den väcktes och det slutade utan utåtriktad handling, oavsett om en bevakning hade löpt ut, en kontroll var schemalagd eller en händelse hade inträffat."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: "Två banor över samma del av ett lugnt dygn. Bredvid ett stoppur har den övre banan sexton orange markeringar med jämna mellanrum: en bevakning som startas om var 30:e minut. Bredvid en notisklocka har den nedre banan fem gröna markeringar med ojämna mellanrum: en agent som bara väcks när något händer. Markeringarna är lika stora i båda banorna."
-date: 2026-10-11
+date: 2026-12-29
 category: ai-journey             # app-development | ai-journey
 translationKey: what-an-agent-costs-while-it-waits
 draft: true                      # ett utkast — sätt false för att publicera det

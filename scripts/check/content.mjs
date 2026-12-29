@@ -136,9 +136,10 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
 // si-yakv),
-// and the factory article how-many-agents-at-once (29 December 2026, we-spy0o;
-// "about 1,500 words is a guide, up to 2,000 is fine if it reads well"), 1,695
-// words, to 1,700, above its measured count; every other article keeps 1,500.
+// and the two factory articles (29 December 2026, we-spy0o; "about 1,500 words
+// is a guide, up to 2,000 is fine if it reads well"): how-many-agents-at-once,
+// 1,695 words, to 1,700, and what-an-agent-costs-while-it-waits, 1,935, to
+// 1,950, above their measured counts; every other article keeps 1,500.
 const SEED_ARTICLES = new Set([ARTICLE_SLUG, "lessons-from-building-niva"]);
 const WORD_RANGE = { seed: [300, 600], other: [300, 1500] };
 const WORD_CEILING = new Map([
@@ -151,6 +152,7 @@ const WORD_CEILING = new Map([
   ["where-the-agent-runs", 2150],
   ["set-the-limits-in-advance", 2100],
   ["how-many-agents-at-once", 1700],
+  ["what-an-agent-costs-while-it-waits", 1950],
 ]);
 
 async function page(relPath) {
