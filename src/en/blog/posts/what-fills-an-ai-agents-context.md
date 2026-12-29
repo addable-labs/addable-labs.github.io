@@ -89,17 +89,19 @@ conversation on a subscription, and five minutes in a subagent or on an API key.
 The first request after the cache expires pays the full price again, and the old
 task still takes room in the window.
 
-The second cost is the model's attention.
-[Anthropic's guide to context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+The second cost is the model's attention. [Anthropic's guide to context
+engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 calls the effect context rot: "as the number of tokens in the context window
 increases, the model's ability to accurately recall information from that
 context decreases." [Chroma](https://www.trychroma.com/research/context-rot)
 tested 18 models in a technical report of July 2025 and found that performance
-became less reliable as the input got longer. The models are from 2025, so the
-size of the effect today is a question for newer tests, but the direction is the
-one Anthropic's guide and
-[Codex's documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-describe.
+became less reliable as the input got longer. Newer models still show the
+effect. In [a study of May 2026](https://arxiv.org/html/2605.12366v1), Opus 4.6,
+GPT 5.4 and Gemini 3.1 were asked to spot a subtly dangerous action in the log
+of a coding agent. They missed it 2 to 30 times more often when it came after
+800,000 tokens of harmless activity than when it stood alone. [Codex's
+documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+describes the same effect in a long chat.
 
 ## A subagent works in a context of its own
 
@@ -120,11 +122,16 @@ happens, only in another context, and every subagent in Claude Code sends
 requests of its own that count against the same usage as the main conversation.
 The total can be higher than doing the work in one session, because a fresh
 subagent first has to gather context the main conversation already had. That can
-cost time too.
-[Anthropic measured the same trade-off in its own multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+cost time too. [Anthropic measured the same trade-off in its own multi-agent
+research system](https://www.anthropic.com/research/multi-agent-research-system)
 in June 2025: in its data, agents used about four times as many tokens as chat
 interactions, and multi-agent systems about fifteen times as many. Those are
-figures for that system, not a rule for coding agents.
+figures for that system, not a rule for coding agents. [A study of October
+2026](https://arxiv.org/html/2610.10263v1) measured coding agents and compared
+each with itself. On 354 programming tasks, Codex, Claude Code and Kimi Code
+used on average 1.4 to 3.3 times as many tokens when they could start parallel
+subagents as when they could not. The share of tasks they solved moved between
+11.9 percentage points down and 2.3 up, and the gains came on the long tasks.
 
 VS Code's documentation adds a caution in one sentence: "Context isolation is
 not code isolation." A separate context does not by itself limit what the

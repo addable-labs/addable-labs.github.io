@@ -362,7 +362,7 @@
   article: what-fills-an-ai-agents-context
   sentence:
     sv: "Den andra kostnaden är modellens uppmärksamhet. Anthropics ingenjörer kallar effekten context rot: när antalet tokens i kontextfönstret ökar blir modellen sämre på att hämta fram rätt information ur kontexten"
-    en: "the direction is the one Anthropic's guide and Codex's documentation describe"
+    en: "Codex's documentation describes the same effect in a long chat"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -1699,5 +1699,53 @@
   url: https://code.claude.com/docs/en/prompt-caching
   final_url: https://code.claude.com/docs/en/prompt-caching
   quote: "so they get five minutes even on a subscription until you choose a longer one"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C168
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Chroma testade 18 modeller i juli 2025 och rapporterade att prestandan blir allt mindre pålitlig ju längre indatan är. Modellerna är från 2025, så hur stor effekten är i dag får nyare tester visa, men riktningen är densamma som leverantörerna beskriver"
+    en: "They missed it 2 to 30 times more often when it came after 800,000 tokens of harmless activity than when it stood alone"
+  vendor: "Anthropic Fellows Program and Anthropic (arXiv)"
+  url: https://arxiv.org/html/2605.12366v1
+  final_url: https://arxiv.org/html/2605.12366v1
+  quote: "Opus 4.6, GPT 5.4, and Gemini 3.1 miss these actions 2× to 30× more often when they occur after 800K tokens of benign activity than when they occur on their own"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C169
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Anthropic mätte kostnaden för samma avvägning i sitt eget forskningssystem med flera agenter i juni 2025. Enligt mätningen använde agenter ungefär fyra gånger så många tokens som chattkonversationer och system med flera agenter ungefär femton gånger så många. Det är siffror för det systemet, inte en regel för kodande agenter"
+    en: "On 354 programming tasks, Codex, Claude Code and Kimi Code used on average 1.4 to 3.3 times as many tokens when they could start parallel subagents as when they could not"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "mean token use reaches 1.41 to 3.31 times compared to the sequential mode"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C170
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Anthropic mätte kostnaden för samma avvägning i sitt eget forskningssystem med flera agenter i juni 2025. Enligt mätningen använde agenter ungefär fyra gånger så många tokens som chattkonversationer och system med flera agenter ungefär femton gånger så många. Det är siffror för det systemet, inte en regel för kodande agenter"
+    en: "The share of tasks they solved moved between 11.9 percentage points down and 2.3 up, and the gains came on the long tasks"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "the resolution effects range from an 11.9 percentage point decrease to a 2.3 point increase"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C171
+  article: what-fills-an-ai-agents-context
+  sentence:
+    sv: "Anthropic mätte kostnaden för samma avvägning i sitt eget forskningssystem med flera agenter i juni 2025. Enligt mätningen använde agenter ungefär fyra gånger så många tokens som chattkonversationer och system med flera agenter ungefär femton gånger så många. Det är siffror för det systemet, inte en regel för kodande agenter"
+    en: "the gains came on the long tasks"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "dynamic concurrency benefits most on long-horizon tasks, while bounded tasks often see little or negative improvement"
   retrieved: 2026-12-29
   last_checked: 2026-12-29
