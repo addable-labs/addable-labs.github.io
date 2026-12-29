@@ -3,7 +3,7 @@ title: Hur många agenter fabriken kör samtidigt
 description: Vad en kodande AI-agent till per projekt ändrade i fabriken bakom den här sajten den 26 september 2026, hur det gick när tre körde samtidigt den 15 november och vad borgmästarens start och en ändring på main kostade från september till november.
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: "Fem banor för byggare: två är upptagna (gröna) och tre är tomma. Till höger finns ett lås som släpper igenom ett webbläsarjobb i taget. Jobbet i den första banan har låset och jobbet i den andra väntar, i orange."
-date: 2026-10-06
+date: 2026-12-29
 category: ai-journey             # app-development | ai-journey
 translationKey: how-many-agents-at-once
 draft: true                      # ett utkast — sätt false för att publicera det
