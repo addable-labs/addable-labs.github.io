@@ -1,5 +1,5 @@
-# The sources of "Memory that outlives an AI agent's session, and security
-# considerations" (both languages):
+# The sources of "Memory that outlives an AI agent's session, and its
+# security" (both languages):
 # one entry per factual claim about a tool, a vendor, a project, a study or a
 # published article of ours, for the monthly check of the series' sources. Every
 # quote was taken from its page on 2026-11-21 (the ones added or changed on
@@ -915,7 +915,7 @@
   article: memory-that-outlives-an-ai-agents-session
   sentence:
     sv: "En instruktion som har gömts i ett dokument kan hamna i agentens minne och göra skada flera sessioner senare. En preprint från forskare vid University of Auckland och Fudan University, publicerad i september 2026, testar det på själva Claude Code. Metoden är att gömma instruktioner i vanliga externa källor – text, bilder och PDF-filer – så att agenten sparar dem i sitt beständiga minne. De utlöses sedan i en senare session. Upplägget var en simulerad arbetsyta med e-post, kalender, delade dokument och formulär, där Claude Code kördes på tre språkmodeller från andra leverantörer. I genomsnitt nådde instruktionerna minnet i 66,9 % av försöken. I 81,7 % av testerna som gick över flera sessioner ledde de till att privata data läckte i en senare session. Det är medelvärden för en uppsättning tester, inte en andel för din egen konfiguration"
-    en: "A preprint, a study shared before other researchers have reviewed it, by researchers at the University of Auckland and Fudan University, posted in September 2026, tests this on Claude Code."
+    en: "A preprint, a study not yet reviewed by other researchers, posted in September 2026, tests this on Claude Code."
   vendor: "University of Auckland and Fudan University (arXiv)"
   url: https://arxiv.org/html/2609.13889v1
   final_url: https://arxiv.org/html/2609.13889v1
@@ -927,7 +927,7 @@
   article: memory-that-outlives-an-ai-agents-session
   sentence:
     sv: "En instruktion som har gömts i ett dokument kan hamna i agentens minne och göra skada flera sessioner senare. En preprint från forskare vid University of Auckland och Fudan University, publicerad i september 2026, testar det på själva Claude Code. Metoden är att gömma instruktioner i vanliga externa källor – text, bilder och PDF-filer – så att agenten sparar dem i sitt beständiga minne. De utlöses sedan i en senare session. Upplägget var en simulerad arbetsyta med e-post, kalender, delade dokument och formulär, där Claude Code kördes på tre språkmodeller från andra leverantörer. I genomsnitt nådde instruktionerna minnet i 66,9 % av försöken. I 81,7 % av testerna som gick över flera sessioner ledde de till att privata data läckte i en senare session. Det är medelvärden för en uppsättning tester, inte en andel för din egen konfiguration"
-    en: "A preprint, a study shared before other researchers have reviewed it, by researchers at the University of Auckland and Fudan University, posted in September 2026, tests this on Claude Code."
+    en: "A preprint, a study not yet reviewed by other researchers, posted in September 2026, tests this on Claude Code."
   vendor: "University of Auckland and Fudan University (arXiv)"
   url: https://arxiv.org/html/2609.13889v1
   final_url: https://arxiv.org/html/2609.13889v1

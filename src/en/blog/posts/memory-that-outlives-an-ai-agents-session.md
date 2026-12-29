@@ -1,5 +1,5 @@
 ---
-title: Memory that outlives an AI agent's session, and security considerations
+title: Memory that outlives an AI agent's session, and its security
 description: "How Claude Code, GitHub Copilot and Codex save what an agent learns in December 2026, what carries over to the next session, the next computer and the next GitHub runner, and the security risks when many agents read it."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: "Two tall bars, the context windows of two sessions, stand on one floor with a drawer of cards between them: the store. The first session is over, its outline dashed and its grey, green and white layers faded. A dotted green line runs from it to one lit card in the drawer, the note it wrote, and goes on into the second bar, which is almost empty: at its foot, the thin grey start-up layer holds the same note, lit."
