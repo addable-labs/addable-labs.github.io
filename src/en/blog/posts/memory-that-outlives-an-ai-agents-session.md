@@ -1,6 +1,6 @@
 ---
-title: Memory that outlives an AI agent's session
-description: "How Claude Code, GitHub Copilot and Codex save what an agent learns in December 2026, what carries over to the next session, the next computer and the next GitHub runner, and what can go wrong when a team shares it."
+title: Memory that outlives an AI agent's session, and security considerations
+description: "How Claude Code, GitHub Copilot and Codex save what an agent learns in December 2026, what carries over to the next session, the next computer and the next GitHub runner, and the security risks when many agents read it."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: "Two tall bars, the context windows of two sessions, stand on one floor with a drawer of cards between them: the store. The first session is over, its outline dashed and its grey, green and white layers faded. A dotted green line runs from it to one lit card in the drawer, the note it wrote, and goes on into the second bar, which is almost empty: at its foot, the thin grey start-up layer holds the same note, lit."
 date: 2026-11-21
@@ -23,16 +23,19 @@ team relies on belong in a committed file, one saved in the repository's version
 history, that people review like code: the instruction file, CLAUDE.md in Claude
 Code. What an agent saves for
 itself is a memory aid, which can be old or wrong and usually stays on one
-computer. And what many agents read can go stale or be planted with hostile
-text. If you work alone, use your agent's built-in memory (in Codex you have to
+computer. If you work alone, use your agent's built-in memory (in Codex you have to
 turn it on), read now and then what it has saved, with the steps at the end, and
 put a rule you need followed in the instruction file.
+
+Security is a large part of this. A memory is read again in later sessions, so
+hostile instructions planted in it can keep doing harm, and a secret saved in it
+can reach everyone who can read it.
 
 [What fills an AI agent's context](/blog/what-fills-an-ai-agents-context/)
 covers what is in the window during a session. This article covers what is kept
 outside it in three harnesses, Claude Code, Codex and GitHub Copilot: who writes
-it, where it is stored, who can read it and what can go wrong in a team. We
-checked the facts in December 2026.
+it, where it is stored, who can read it, which security risks it brings and how
+to limit them. We checked the facts in December 2026.
 
 ## A saved note and where it goes
 
@@ -237,8 +240,7 @@ from an outside contributor's pull request is kept out.
 
 An instruction hidden in a document can end up in an agent's memory and do harm
 several sessions later. [A preprint](https://arxiv.org/html/2609.13889v1), a
-study shared before other researchers have reviewed it, by researchers at the
-University of Auckland and Fudan University, posted in September 2026, tests
+study not yet reviewed by other researchers, posted in September 2026, tests
 this on Claude Code. The method hides instructions in ordinary external sources
 such as text, images and PDF files, so that the agent writes them to its
 persistent memory and they are triggered in a later session. In a simulated
@@ -255,8 +257,7 @@ is a limit outside the model. A deny rule that stops Claude Code's
 file tools from editing a `migrations/` folder is
 [enforced by the harness, not by the model](https://code.claude.com/docs/en/permissions).
 [Set the limits in advance](/blog/set-the-limits-in-advance/) shows how to set
-one and how to close the gap it leaves. A memory makes such limits matter more, because one stored entry can
-reach every later session.
+one and how to close the gap it leaves.
 
 {% figure "memory-poisoned-entry", "wide" %}
 
@@ -299,6 +300,8 @@ fact is visible.
 The first three setups are the vendors' own. The last two are open-source
 projects, described here as they described themselves in December 2026.
 Start with the committed file, and add a shared store only when someone owns it.
+
+{% figure "memory-five-setups", "wide" %}
 
 | Setup | Who it reaches | Cost | Upkeep | Main risk | Choose it when |
 | --- | --- | --- | --- | --- | --- |

@@ -170,7 +170,7 @@ describe("a drawing in two views (si-05r9)", () => {
   // flow view, left to right on FLOW_WIDTH units and shown from FLOW_FROM_REM, and the
   // stacked 320-unit panel they had before, shown below it.
   const TWO_VIEWS = ["mcp-server", "read-only-limits"];
-  const MEMORY = ["memory-written-and-loaded", "memory-file-or-memory", "memory-where-it-lives", "memory-runner-starts-empty", "memory-poisoned-entry"];
+  const MEMORY = ["memory-written-and-loaded", "memory-file-or-memory", "memory-where-it-lives", "memory-runner-starts-empty", "memory-poisoned-entry", "memory-five-setups"];
   // Two of them are one inline panel: the page carries every figure's views and has an HTML budget.
   const MEMORY_INLINE = ["memory-file-or-memory", "memory-where-it-lives"];
   const SIZE_CLASS = [["fig-head", "head"], ["fig-small", "small"], ["fig-label", "label"], ["fig-note", "note"]];
@@ -261,7 +261,7 @@ describe("a drawing in two views (si-05r9)", () => {
     }
   });
 
-  it("draws every text of the five figures of the deep dive on memory inside its panel, the three wide ones in both views, in both languages (si-rtd7)", () => {
+  it("draws every text of the six figures of the deep dive on memory inside its panel, the four wide ones in both views, in both languages (si-rtd7)", () => {
     for (const lang of ["en", "sv"]) {
       for (const id of MEMORY) {
         const { panels } = FIGURES[id](STRINGS[lang].figures[id], id, `fig-${id}`);

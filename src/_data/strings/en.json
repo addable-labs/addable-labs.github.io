@@ -1757,6 +1757,21 @@
       "action": "an action the entry asks for",
       "gate": "a limit outside the model",
       "caption": "The entry is written once and can reach every session after it. In the study, the one defence written into the prompt gave limited protection once an entry was stored; a limit outside the model can block the action whatever the session decides."
+    },
+    "memory-five-setups": {
+      "title": "Five small drawings, each with the place a memory is kept above three computers. A committed file reaches all three. A vendor's cloud memory reaches them through a gate. A folder on one computer reaches only that computer. A memory server and a shared task tracker each reach all three.",
+      "head": "Five setups and who can read each",
+      "s1": "The committed file",
+      "s1care": "Someone keeps it true and short",
+      "s2": "A vendor's cloud memory",
+      "s2care": "The vendor looks after it",
+      "s3": "A memory in each home folder",
+      "s3care": "You delete what is old",
+      "s4": "A memory server",
+      "s4care": "Someone has to own it and clear it out",
+      "s5": "A shared task tracker",
+      "s5care": "Someone keeps the database running",
+      "caption": "A line goes to each computer that can read the memory. The gate stands for the accounts the vendor lets in. The last line under each name says who looks after it."
     }
   },
   "games": {

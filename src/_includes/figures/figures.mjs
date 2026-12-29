@@ -3345,7 +3345,7 @@ function contextChoicesView(t, id, pid, view) {
   return { body: parts.join(""), height: end + 48 };
 }
 
-// The five figures of the deep dive "Memory that outlives an AI agent's
+// The first five figures of the deep dive "Memory that outlives an AI agent's
 // session" (si-rtd7, 22 November 2026), one family with (39)–(43): where a
 // context window appears it is ctxBar, its layers in the same colours. Two
 // things are new, each drawn one way in all five: the store, a drawer with
@@ -4107,7 +4107,66 @@ function round6(value) {
   return Math.round(value * 1e6) / 1e6;
 }
 
-export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "waiting-per-day": waitingPerDay, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry };
+// (50) The five setups side by side (the founder, 29 December 2026) — wide,
+// two views. Each setup is one small scene: where the memory is kept, above,
+// and three computers, below, a line to each one that reads it. A file in the
+// repository reaches all three; a vendor's store reaches them through the
+// gate of (47), dashed; a folder reaches the one computer it is on, the two
+// others standing faded with no line; a memory server and a task tracker
+// reach all three, the tracker drawn as a list with one task done. Beside or
+// under each scene, its name and who looks after it. From 51rem the five
+// stand in a row, below it one under the other.
+const FIVE_SETUPS = ["s1", "s2", "s3", "s4", "s5"];
+
+function memoryFiveSetups(t, id, figureId) {
+  return ctxViews(t, id, figureId, memoryFiveSetupsView);
+}
+
+function memoryFiveSetupsView(t, id, pid, view) {
+  const wide = view === "flow";
+  const TOP = 48;
+  const SCENE = 94; // from the top of what holds the memory to the computers' feet
+  const COLUMN = (FLOW_WIDTH - 32) / FIVE_SETUPS.length;
+  const ROW = 116;
+  const SLOT = 142; // the words' width, in both views
+  const scene = (key, cx, top) => {
+    const xs = [cx - 44, cx, cx + 44];
+    const machines = top + SCENE - 42;
+    const from = top + 28;
+    const bus = top + 39;
+    const lines = (cls = "fig-line") => `<path d="M${round(cx)} ${from}V${machines}M${round(xs[0])} ${machines}V${bus}H${round(xs[2])}V${machines}" class="${cls}"/>`;
+    const all = xs.map((x) => memMachine(x, machines, 32, 42)).join("");
+    if (key === "s1") return lines() + memFile(cx - 10, top, 21, 28) + all;
+    if (key === "s2") return lines("fig-line fig-dashed") + memStore(cx - 24, top, ["note", "note", "note"], 0.72).svg + memPosts(cx, bus) + all;
+    if (key === "s3") return `<line x1="${round(cx)}" y1="${from}" x2="${round(cx)}" y2="${machines}" class="fig-line"/>` + memFolder(cx - 14, top + 6, 28, 21) + `<g opacity="0.35">${memMachine(xs[0], machines, 32, 42)}${memMachine(xs[2], machines, 32, 42)}</g>` + memMachine(cx, machines, 32, 42);
+    if (key === "s4") return lines() + memStore(cx - 24, top, ["note", "note", "note"], 0.72).svg + all;
+    return [
+      lines(),
+      `<rect x="${round(cx - 24)}" y="${top - 2}" width="48" height="30" rx="4" class="fig-node"/>`,
+      `<path d="M${round(cx - 18)} ${top + 5}l2 2 4-4" class="fig-check"/>`,
+      memBars([0, 1, 2].map((n) => [cx - 8, top + 4 + n * 8, [26, 20, 24][n], 2])),
+      memBars([1, 2].map((n) => [cx - 18, top + 3 + n * 8, 4, 4])),
+      all,
+    ].join("");
+  };
+  let bottom = 0;
+  const parts = FIVE_SETUPS.map((key, i) => {
+    const cx = wide ? 16 + COLUMN * (i + 0.5) : 80;
+    const top = wide ? TOP : TOP + i * ROW;
+    const name = memWrap(`${id}.${key}`, t[key], SLOT, "small", 2);
+    const care = memWrap(`${id}.${key}care`, t[`${key}care`], SLOT, "note", 3);
+    const x = wide ? cx : 162;
+    const anchor = wide ? "middle" : undefined;
+    const words = wide ? top + SCENE + 24 : top + (SCENE - (name.length * 14 + care.length * 13)) / 2 + 9;
+    // In a row, the lines on who looks after it start level under all five names.
+    const second = words + (wide ? 2 : name.length) * 14 + 4;
+    bottom = Math.max(bottom, wide ? second + (care.length - 1) * 13 : top + SCENE);
+    return scene(key, cx, top) + name.map((line, n) => text(x, words + n * 14, line, "fig-label fig-small", anchor)).join("") + memLines(care, x, second, "fig-note", anchor);
+  });
+  return { body: parts.join(""), height: round(bottom + 20) };
+}
+
+export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "waiting-per-day": waitingPerDay, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups };
 
 /**
  * Render one figure as HTML: `<figure class="figure figure-inline|figure-wide">`

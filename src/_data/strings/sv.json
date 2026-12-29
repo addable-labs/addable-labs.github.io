@@ -1757,6 +1757,21 @@
       "action": "en åtgärd som anteckningen ber om",
       "gate": "en gräns utanför modellen",
       "caption": "Anteckningen skrivs en gång och kan nå varje session efter den. När den väl var lagrad gav en bättre prompt bara begränsat skydd i studien. En gräns mellan agenten och åtgärden stoppar åtgärden oavsett vad modellen bestämmer."
+    },
+    "memory-five-setups": {
+      "title": "Fem små teckningar, var och en med platsen där ett minne sparas ovanför tre datorer. En incheckad fil når alla tre. En leverantörs molnminne når dem genom en grind. En mapp på en dator når bara den datorn. En minnesserver och ett delat ärendesystem når alla tre.",
+      "head": "Fem platser, och vem som kan läsa",
+      "s1": "Den incheckade filen",
+      "s1care": "Någon håller den sann och kort",
+      "s2": "En leverantörs molnminne",
+      "s2care": "Leverantören sköter det",
+      "s3": "Ett minne i varje hemmapp",
+      "s3care": "Du tar bort det som är gammalt",
+      "s4": "En minnesserver",
+      "s4care": "Någon måste äga den och rensa",
+      "s5": "Ett delat ärendesystem",
+      "s5care": "Någon håller databasen igång",
+      "caption": "En linje går till varje dator som kan läsa minnet. Grinden står för de konton som leverantören släpper in. Raden under varje namn säger vem som sköter det."
     }
   },
   "games": {
