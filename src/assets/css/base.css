@@ -1591,10 +1591,7 @@ html:not(.js) .theme-toggle {
   padding-block: var(--space-5) var(--space-6);
 }
 
-/* An English article on the Swedish side of the site (D206; layouts/
-   article.njk): the line above the article that says it is only in English
-   and links the English page, on the article's measure, with a dashed rule
-   under it like the action row of a note. */
+/* The line above an article that is only in English (D206). */
 .article-lang-note {
   padding-top: var(--space-5);
 }

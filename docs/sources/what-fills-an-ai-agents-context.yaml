@@ -1,0 +1,1647 @@
+# The sources of "What fills an AI agent's context" (English only):
+# one entry per factual claim about a tool, a vendor or a published article of
+# ours, for the monthly check of the series' sources. Every quote was taken from
+# its page on the day under `retrieved` (2026-11-21 to 2026-11-22 for the quotes
+# the rounds of 29 December 2026 left as they were, 2026-12-29 for the new and the
+# changed ones) and found there again on 2026-12-29. The explanations that join the claims, the
+# habits to start with and the readings of what the sources say are the
+# article's own and have no entry of their own.
+
+- id: C59
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The longer an AI coding agent works in one session, the more its answers can cost and the worse they can get. The reason lies in how an agent is built: it is a language model with a program around it. The program is called the harness, and Claude Code is one example. The model does not remember your conversation from one message to the next, so each time the harness asks the model what to do, it sends along everything the model should see: the instructions, the files it has read, the output of the commands it has run and the conversation so far. That bundle is the context, and in a long session it keeps growing"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth."
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C60
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The longer an AI coding agent works in one session, the more its answers can cost and the worse they can get. The reason lies in how an agent is built: it is a language model with a program around it. The program is called the harness, and Claude Code is one example. The model does not remember your conversation from one message to the next, so each time the harness asks the model what to do, it sends along everything the model should see: the instructions, the files it has read, the output of the commands it has run and the conversation so far. That bundle is the context, and in a long session it keeps growing"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "Correcting an answer can guide later responses while that correction remains in context, but doesn't by itself update the trained model or establish memory in other chats."
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C81
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The longer an AI coding agent works in one session, the more its answers can cost and the worse they can get"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "`/clear` between tasks is still worth doing, because a focused context gets you better answers and costs less."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C82
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Here a session means one conversation with the agent, and one that has collected several unrelated tasks sends all of them with every request"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sessions
+  final_url: https://code.claude.com/docs/en/sessions
+  quote: "A session is a saved conversation tied to a project directory."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C83
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Here a session means one conversation with the agent, and one that has collected several unrelated tasks sends all of them with every request"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C84
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "a fresh session for each task keeps the bundle small, so each request has less to send"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "`/clear` between unrelated tasks, so the next task doesn't keep paying for the previous one's history."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C03
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, the agent's own responses and content that never appears in your terminal, such as the harness's own instructions"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Claude Code's context window holds everything Claude knows about your session: your instructions, the files it reads, its own responses, and content that never appears in your terminal."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C85
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Everything the agent knows about your session counts against one limit, the context window. In Claude Code it holds your instructions, the files the agent reads, the agent's own responses and content that never appears in your terminal, such as the harness's own instructions"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Before you type System prompt"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C05
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code's documentation defines the window as the maximum amount of information a language model can process in one request"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "The context window is the maximum amount of information a language model can process in one request."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C86
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The window is measured in tokens, the units of text a model works in, often a word or part of a word"
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/about-claude/glossary
+  final_url: https://platform.claude.com/docs/en/about-claude/glossary
+  quote: "Tokens are the smallest individual units of a language model, and can correspond to words, subwords, characters, or even bytes"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C87
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The window is measured in tokens, the units of text a model works in, often a word or part of a word"
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+  final_url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+  quote: "The context window (up to 1M tokens, depending on the model) holds the conversation history plus the new output Claude generates."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C06
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the agent writes itself), the names of the actions the agent can take through MCP (which connects it to other systems, such as an issue tracker) and skill descriptions (a skill is a folder of instructions for one kind of job, and its description says when to use it)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "CLAUDE.md, auto memory, MCP tool names, and skill descriptions all load into context."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C88
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the agent writes itself), the names of the actions the agent can take through MCP (which connects it to other systems, such as an issue tracker) and skill descriptions (a skill is a folder of instructions for one kind of job, and its description says when to use it)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "CLAUDE.md files are markdown files that give Claude persistent instructions for a project, your personal workflow, or your entire organization."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C89
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Before the first prompt, Claude Code loads CLAUDE.md (the instruction file you write), auto memory (notes the agent writes itself), the names of the actions the agent can take through MCP (which connects it to other systems, such as an issue tracker) and skill descriptions (a skill is a folder of instructions for one kind of job, and its description says when to use it)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "notes Claude writes itself based on your corrections and preferences"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C123
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "the names of the actions the agent can take through MCP (which connects it to other systems, such as an issue tracker)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/mcp
+  final_url: https://code.claude.com/docs/en/mcp
+  quote: "Only tool names and server instructions load at session start"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C124
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "skill descriptions (a skill is a folder of instructions for one kind of job, and its description says when to use it)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "What the skill does and when to use it."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C143
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "skill descriptions (a skill is a folder of instructions for one kind of job, and its description says when to use it)"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/skills-for-repeatable-work/
+  final_url: https://addablelabs.se/blog/skills-for-repeatable-work/
+  quote: "a folder with a markdown file that says when and how to do the job"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C142
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "the names of the actions the agent can take through MCP (which connects it to other systems, such as an issue tracker)"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/mcp-reaching-your-systems/
+  final_url: https://addablelabs.se/blog/mcp-reaching-your-systems/
+  quote: "reaching other systems, such as an issue tracker, a documentation site or a database. The way in is the Model Context Protocol, MCP for short."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C90
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Every later request carries this layer too"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "The model doesn't remember anything between requests, so Claude Code re-sends the full context: the system prompt, your project context, every prior message and tool result, and your new message."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C07
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts, so the figures here show relative sizes only"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "each file read adds to context"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C08
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code's context-window page says that each file read adds to the context. Its example session uses illustrative token counts, so the figures here show relative sizes only"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "The counts are illustrative and vary with your CLAUDE.md size, MCP servers, and file lengths."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C09
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "What stays is sent again. Claude Code's best-practices page puts it this way: \"Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth.\""
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C91
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Prompt caching, which reuses what the model has already processed, makes that repeat cheaper while the cache lasts, in Claude Code about an hour after the last request in the main conversation on a subscription, and five minutes in a subagent or on an API key. The first request after the cache expires pays the full price again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "That's discounted while the cache is warm and full price once it expires."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C144
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "in Claude Code about an hour after the last request in the main conversation on a subscription, and five minutes in a subagent or on an API key"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "lasts about an hour on a subscription and five minutes on an API key, cloud provider, or usage credits"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C159
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "in Claude Code about an hour after the last request in the main conversation on a subscription, and five minutes in a subagent or on an API key"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "Each request that hits the cache resets the timer, so the cache stays warm as long as you keep working."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C92
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Prompt caching, which reuses what the model has already processed, makes that repeat cheaper while the cache lasts, in Claude Code about an hour after the last request in the main conversation on a subscription, and five minutes in a subagent or on an API key. The first request after the cache expires pays the full price again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "With caching, it reuses what it already processed, bills the re-read at the cached token rate, and fully processes only what changed."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C125
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The first request after the cache expires pays the full price again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "After a long enough gap, the next request recomputes the full input and re-establishes the cache"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C10
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The second cost is the model's attention. Anthropic's guide to context engineering calls the effect context rot: \"as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases.\""
+  vendor: Anthropic
+  url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  quote: "as the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C11
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Chroma tested 18 models in a technical report of July 2025 and found that performance became less reliable as the input got longer"
+  vendor: Chroma
+  url: https://www.trychroma.com/research/context-rot
+  final_url: https://www.trychroma.com/research/context-rot
+  quote: "their performance grows increasingly unreliable as input length grows."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C126
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Codex's documentation describes the same effect in a long chat"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  quote: "performance degrades as the chat fills up with less relevant details"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C14
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A subagent is a second agent that the main agent hands a task to, and it normally starts with a context of its own. It suits a side task that would flood the main conversation with search results, logs or file contents you will not refer to again: the subagent does that work in its own context and returns only the summary"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "the subagent does that work in its own context and returns only the summary"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C127
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "it normally starts with a context of its own"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "The exception is a fork, which inherits the parent conversation instead of starting fresh."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C16
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Codex's documentation names two effects of a flooded main chat: the context rot described above and context pollution, where useful information gets buried under noisy intermediate output"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  quote: "If you flood the main chat (where you're defining requirements, constraints, and decisions) with noisy intermediate output such as exploration notes, test logs, stack traces, and command output, the session can become less reliable over time."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C17
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Codex's documentation names two effects of a flooded main chat: the context rot described above and context pollution, where useful information gets buried under noisy intermediate output"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  quote: "useful information gets buried under noisy intermediate output"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C18
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Codex's documentation names two effects of a flooded main chat: the context rot described above and context pollution, where useful information gets buried under noisy intermediate output"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
+  quote: "performance degrades as the chat fills up with less relevant details"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C19
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A subagent saves room in the main context, not tokens. The reading still happens, only in another context, and every subagent in Claude Code sends requests of its own that count against the same usage as the main conversation"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "What they cost you is mostly tokens, since every subagent sends its own requests and they count against the same usage as your main conversation."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C20
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The total can be higher than doing the work in one session, because a fresh subagent first has to gather context the main conversation already had. That can cost time too"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Sometimes it's time as well: a fresh subagent first has to gather context your conversation already had, so it can end up slower than doing the task where you are."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C93
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The total can be higher than doing the work in one session, because a fresh subagent first has to gather context the main conversation already had. That can cost time too"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "each subagent spends tokens of its own while it runs"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C21
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Anthropic measured the same trade-off in its own multi-agent research system in June 2025: in its data, agents used about four times as many tokens as chat interactions, and multi-agent systems about fifteen times as many. Those are figures for that system, not a rule for coding agents"
+  vendor: Anthropic
+  url: https://www.anthropic.com/research/multi-agent-research-system
+  final_url: https://www.anthropic.com/research/multi-agent-research-system
+  quote: "agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C22
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "Context isolation is not code isolation."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C23
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "It doesn't by itself create a separate worktree or sandbox."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C94
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code's documentation adds a caution in one sentence: \"Context isolation is not code isolation.\" A separate context does not by itself limit what the subagent can change, so what it may touch depends on the permissions it runs under, the subject of Set the limits in advance"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "An agent's access to files and tools depends on the execution environment and permission controls."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C26
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A full context does not end the session. Before that point the harness replaces the older conversation with a summary, which is called compaction. Claude Code does it automatically as you approach a set size, the auto-compact window, by default near 400,000 tokens on current models with a 1,000,000-token window"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Claude Code compacts automatically as you approach the auto-compact window, so a long conversation doesn't end your session."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C95
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A full context does not end the session. Before that point the harness replaces the older conversation with a summary, which is called compaction. Claude Code does it automatically as you approach a set size, the auto-compact window, by default near 400,000 tokens on current models with a 1,000,000-token window"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/model-config
+  final_url: https://code.claude.com/docs/en/model-config
+  quote: "On current models with a native 1M context window, auto is 400K, so your session compacts near 400K tokens, or later in some cases."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C27
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code automatically compacts older parts of the conversation into a summary and Codex also compacts chats automatically, as its best-practices guide says"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "When a conversation approaches the limit, VS Code automatically compacts older parts of the conversation into a summary."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C28
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "VS Code automatically compacts older parts of the conversation into a summary and Codex also compacts chats automatically, as its best-practices guide says"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Codex also compacts chats automatically"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C29
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The summary can leave things out: VS Code says that compaction makes room for new information, but that details from earlier messages might be \"summarized or omitted\""
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "Compaction makes room for new information, but details from earlier messages might be summarized or omitted."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C30
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Anthropic's guide warns that overly aggressive compaction can lose \"subtle but critical context whose importance only becomes apparent later\""
+  vendor: Anthropic
+  url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  quote: "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C31
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "After compaction in Claude Code, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Most startup content reloads automatically."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C32
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "After compaction in Claude Code, most start-up content reloads automatically, and the agent gets the paths of up to five of the files it has read or edited, the ones modified most recently, so that it can read them again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "On v2.1.345 or later, Claude gets the paths of up to five of the most recently modified files, so it can read them again"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C63
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Skills used in the session come back too, within a size limit"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Skill bodies are added back after compaction, but large skills are truncated to fit the per-skill cap, and the oldest invoked skills are dropped once the total budget is exceeded."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C33
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Path-scoped rules and nested CLAUDE.md files load into the conversation history on demand, so compaction can summarize them away with everything else."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C64
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "Claude Code reloads them on demand"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C96
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Rules that apply only to certain files, and CLAUDE.md files in subfolders, load only when the agent touches a matching file, so compaction can summarise them away until the agent touches such a file again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "path-scoped rules, which load only when Claude works with matching files"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C34
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A rule that must persist belongs in the project's top-level CLAUDE.md"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "To keep a rule across compaction, put it in the project-root .claude/rules/ without paths: frontmatter, or move it to the project-root CLAUDE.md."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C98
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The count falls back to about where it began"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Start a new conversation with empty context."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C148
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "your file changes stay"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "`/rewind` rolls code and conversation back to a checkpoint"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C154
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "CLAUDE.md and the other start-up content load again"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "Claude Code reads these files at session start and holds them in memory. To reload them, run /clear or /compact, or restart Claude Code."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C128
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "the quickstart shows how to install Claude Code and sign in"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "To install Claude Code, open a terminal and run the command for your system."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C145
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "the quickstart shows how to install Claude Code and sign in"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "Claude Code prompts you to log in on first use."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C129
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Then run this in a terminal: git clone https://github.com/addable-labs/gaimer cd gaimer claude"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "Open your terminal in any project directory and start Claude Code"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C146
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Choose Yes if it asks whether you trust the folder"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/security
+  final_url: https://code.claude.com/docs/en/security
+  quote: "Claude Code shows the workspace trust dialog when you start it in a folder you haven't trusted."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C131
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "If the agent asks before changing a file, select Yes to approve"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "If it asks before making the change, select Yes to approve."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C132
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The command /context shows how many tokens are in use and what they went to"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Visualize current context usage as a colored grid."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C133
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The command /context shows how many tokens are in use and what they went to"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "run `/context` for a live breakdown by category with optimization suggestions"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C147
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The command /context shows how many tokens are in use and what they went to"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/agent-sdk/typescript
+  final_url: https://code.claude.com/docs/en/agent-sdk/typescript
+  quote: "Alongside the token counts, that payload carries display fields such as `color` and `gridRows` that Claude Code uses to draw the `/context` usage grid."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C99
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Check how full the context is /context /status, which shows the remaining context capacity the context window control in the chat input, with token counts when you hover over it"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Visualize current context usage as a colored grid."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C100
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Check how full the context is /context /status, which shows the remaining context capacity the context window control in the chat input, with token counts when you hover over it"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Confirm the active model, approval policy, writable roots, and remaining context capacity."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C101
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Check how full the context is /context /status, which shows the remaining context capacity the context window control in the chat input, with token counts when you hover over it"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  final_url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  quote: "The context window control in the chat input shows how much context the active chat uses. Hover over it for token counts"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C102
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Have it summarised and keep working /compact /compact /compact"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Free up context by summarizing the conversation so far."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C103
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Have it summarised and keep working /compact /compact /compact"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Summarize the visible chat to free tokens."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C104
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Have it summarised and keep working /compact /compact /compact"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "You can also enter /compact in the chat input to compact the conversation manually."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C105
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Start fresh /clear /new /clear in the Chat view, or a new session"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Start a new conversation with empty context."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C106
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Start fresh /clear /new /clear in the Chat view, or a new session"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Start a new chat inside the same CLI session."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C107
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Start fresh /clear /new /clear in the Chat view, or a new session"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  final_url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  quote: "run /clear in the Chat view to archive the current chat and start a new one"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C108
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Besides a change of task, Claude Code's best-practices page gives another signal for starting fresh: after two failed corrections, run /clear and write a better prompt instead of a third"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "after two failed corrections run `/clear` and write a better prompt instead of a third."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C109
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "In Claude Code /resume brings a cleared conversation back"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/commands
+  final_url: https://code.claude.com/docs/en/commands
+  quote: "Resume the previous conversation with `/resume`"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C36
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "In Claude Code most current models have a 1,000,000-token window and compaction happens on its own, so a full window is rare there"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Most current models have a 1M-token window and compaction happens on its own, so running out is rare."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C37
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code's best-practices page now lists both as old advice"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "The context window is your main constraint, manage it aggressively"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C38
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Clearing between tasks is still worth doing, because a focused context gets you better answers and costs less"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "`/clear` between tasks is still worth doing, because a focused context gets you better answers and costs less."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C39
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A new session or a cleared conversation for each task. VS Code advises a new session for an unrelated task or a different project, and Codex one chat per coherent unit of work"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "Start a new session for an unrelated task or a different project."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C40
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A new session or a cleared conversation for each task. VS Code advises a new session for an unrelated task or a different project, and Codex one chat per coherent unit of work"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Keep one chat per coherent unit of work."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C41
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Compaction with a focus: in Claude Code and VS Code, /compact takes instructions, for example /compact focus on the auth bug fix, so that before a long new task the summary keeps what you choose instead of what the harness would pick on its own"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "The summary keeps what you choose instead of what the automatic pass guesses is important."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C155
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "in Claude Code and VS Code, /compact takes instructions, for example /compact focus on the auth bug fix"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "run /compact with instructions, like /compact focus on the auth bug fix, before starting a long new task"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C135
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "in Claude Code and VS Code, /compact takes instructions"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  final_url: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+  quote: "Type /compact, optionally adding what to retain"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C136
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code's best-practices page now lists both as old advice"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Use subagents to protect your context window"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C137
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "subagents still help keep noisy output out of the main conversation"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Subagents are still great for parallel work, keeping noisy output out of your way, and independent review, but each of those costs extra tokens."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C149
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Large reads in a subagent"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/context-window
+  final_url: https://code.claude.com/docs/en/context-window
+  quote: "send research to a subagent so the file contents stay in its context window, not yours"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C158
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "you can ask for it in your prompt, for example: use a subagent to read the logs and report what failed"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "Running tests, fetching documentation, or processing log files can consume significant context."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C157
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "you can ask for it in your prompt, for example: use a subagent to read the logs and report what failed"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "If Claude does the work itself and you wanted a subagent, ask for one in your prompt."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C156
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code may start one by itself"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "Claude Code includes built-in subagents that Claude automatically uses when appropriate."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C66
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Short start-up files, as Claude Code's and Codex's guides both advise, since every request carries the instruction file"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Claude Code loads CLAUDE.md into every session, which means every line in it takes a little of Claude's attention on every task"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C67
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Short start-up files, as Claude Code's and Codex's guides both advise, since every request carries the instruction file"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "A short, accurate AGENTS.md is more useful than a long file full of vague rules."
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C42
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The factory behind this site has met the same problem. Its coordinating agent, the mayor, works in sessions that each end at a hand-off: the session writes down the state of its work, and a new session continues from there"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "ends at a hand-off: it writes down the state of its work, and a new session continues from there"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C43
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "In the factory an agent cannot plan its own hand-off, because its session cannot see its own context usage: the harness shows it in a footer rendered for humans only"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "a session cannot see its own context usage (the provider … footer is rendered for humans only)"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C110
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Gas City, the open-source program that runs the factory's agents, therefore has a hook (a command the harness runs at set points) that checks how full the session is"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "computes the session's current context footprint"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C111
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Gas City, the open-source program that runs the factory's agents, therefore has a hook (a command the harness runs at set points) that checks how full the session is"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/hooks-guide
+  final_url: https://code.claude.com/docs/en/hooks-guide
+  quote: "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C45
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It reads the token count from the session's transcript, the saved record of the conversation, and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "computes the session's current context footprint"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C150
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "stays silent below an advisory level"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "Below the advisory threshold this … injects NOTHING"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C46
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It reads the token count from the session's transcript, the saved record of the conversation, and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "injects ONE line of guidance"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C47
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It reads the token count from the session's transcript, the saved record of the conversation, and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "plan toward a clean handoff point"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C48
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It reads the token count from the session's transcript, the saved record of the conversation, and stays silent below an advisory level. Above that it tells the agent to plan for a hand-off at a clean point, and above an urgent level to hand off now"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "trigger the canonical handoff now"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C49
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Without the hook's warning, the code says, agents run into compaction by default and lose \"the deliberate wrap-up\" that a hand-off exists to provide"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "compaction by default — losing the deliberate wrap-up"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C68
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The hook's two levels are shares of the window that Gas City assumes for the model, so that number has to be right"
+  vendor: Gas City
+  url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  final_url: https://raw.githubusercontent.com/gastownhall/gascity/main/cmd/gc/context_inject.go
+  quote: "overrides the context-window size when model-string detection is wrong"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C50
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On 22 and 23 September 2026 Gas City assumed a window of 200,000 tokens and called a hand-off at 160,000"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "called a hand-off at 160,000 tokens"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C69
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On 22 and 23 September 2026 Gas City assumed a window of 200,000 tokens and called a hand-off at 160,000"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "Gas City took the model's window to be 200,000 tokens"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C70
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "From 24 September the factory set the window to 1,000,000 tokens and the hand-off to 30% of it"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "Window set to 1,000,000 tokens, hand-off called at 30% of it"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C112
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "From 24 September the factory set the window to 1,000,000 tokens and the hand-off to 30% of it"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "From 24 September it called one at 300,000 tokens"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C51
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "hand-offs fell from 1.46 to 0.18 per bead"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C72
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "A bead is one task in the factory's tracker"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C113
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A study of the mayor's context found that hand-offs fell from 1.46 to 0.18 per delivered task, at the price of longer requests on average"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "After the first outward action a call processed 187,000 tokens on average instead of 142,000"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C114
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse once hand-offs came later"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "These numbers show where the tokens went, not how much of the fall each change caused."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C115
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The study counts tokens, requests and hand-offs. It has no measure of whether the work got worse once hand-offs came later"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "Two tests would settle more."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C53
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread, and to carry on or split the work that is left into subagents"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  quote: "Mid-phase there is no decision to make: continue, or split the work that's left into subagents. Compacting mid-phase makes the agent lose the thread."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C151
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The same rules give a number: one reason to continue in the same session is that the context stays below about 150,000 tokens with the next phase included"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  quote: "you have enough smart zone left (~150k tokens) for the next phase to fit"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C116
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread, and to carry on or split the work that is left into subagents"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  quote: "A phase is a chunk of work inside a session: the grilling, the implementation, the QA."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C117
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Matt Pocock, who publishes a set of agent skills, has a similar idea for people: decide at the end of each phase what carries over. In Pocock's words, a phase is \"a chunk of work inside a session\", such as the implementation, and a phase boundary is \"the gap between two phases\". Pocock's rules for phase boundaries say not to compact mid-phase, because that makes the agent lose the thread, and to carry on or split the work that is left into subagents"
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  final_url: https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/PHASE-BOUNDARIES.md
+  quote: "The phase boundary is the gap between two phases"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C54
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Pocock's notes on hand-offs compare options at a phase boundary, among them /compact, which \"preserves your intent\", /clear, which \"preserves nothing\", and /handoff, which \"preserves the work's ability to move\""
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "`/compact` preserves your intent, `/clear` preserves nothing, `/handoff` preserves the work's ability to move."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C75
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Pocock's notes on hand-offs compare options at a phase boundary, among them /compact, which \"preserves your intent\", /clear, which \"preserves nothing\", and /handoff, which \"preserves the work's ability to move\""
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "Three of the five options at a phase boundary preserve different things"
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C76
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Pocock's notes on hand-offs compare options at a phase boundary, among them /compact, which \"preserves your intent\", /clear, which \"preserves nothing\", and /handoff, which \"preserves the work's ability to move\""
+  vendor: Matt Pocock
+  url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  final_url: https://github.com/mattpocock/skills/blob/main/docs/productivity/handoff.md
+  quote: "What it gives you is portability, not compression, so the skill is narrower than it sounds."
+  retrieved: 2026-11-22
+  last_checked: 2026-12-29
+
+- id: C55
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "In July 2025 Armin Ronacher wrote that although subagents should preserve context better, starting new sessions and writing thoughts to Markdown files often gave better results"
+  vendor: Armin Ronacher
+  url: https://lucumr.pocoo.org/2025/7/30/things-that-didnt-work/
+  final_url: https://lucumr.pocoo.org/2025/7/30/things-that-didnt-work/
+  quote: "While sub-agents should preserve context better, I often get better results by starting new sessions, writing thoughts to Markdown files"
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C56
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Anthropic's guide calls saving notes outside the context window structured note-taking: the agent does it regularly"
+  vendor: Anthropic
+  url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  final_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  quote: "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window."
+  retrieved: 2026-11-21
+  last_checked: 2026-12-29
+
+- id: C118
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The habit to start with is the one the documentation of all three gives: one task, one session"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "`/clear` between unrelated tasks, so the next task doesn't keep paying for the previous one's history."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C119
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The habit to start with is the one the documentation of all three gives: one task, one session"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/concepts/context
+  final_url: https://code.visualstudio.com/docs/agents/concepts/context
+  quote: "Start a new session for an unrelated task or a different project."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C120
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The habit to start with is the one the documentation of all three gives: one task, one session"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Keep one chat per coherent unit of work."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C121
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "If the work spans many sessions, write down the state before you end one and start the next from that note, as the factory's mayor does at each hand-off"
+  vendor: Addable Labs
+  url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/
+  quote: "ends at a hand-off: it writes down the state of its work, and a new session continues from there"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C160
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On a subscription it does so by default when the conversation holds 200,000 tokens or more and about an hour has passed since the last request, provided the session is still open and the computer is awake"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Size: the conversation's context has reached the token threshold, which you can change from its default of 200,000"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C161
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On a subscription it does so by default when the conversation holds 200,000 tokens or more and about an hour has passed since the last request, provided the session is still open and the computer is awake"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Idle time: about an hour has passed since the last request, and your computer stays awake until then"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C162
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On a subscription it does so by default when the conversation holds 200,000 tokens or more and about an hour has passed since the last request, provided the session is still open and the computer is awake"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Prompt cache: the conversation is on the one-hour prompt cache TTL"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C163
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It happens just before the cache expires, so your next message sends the summary instead of the whole conversation"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Your next message then sends a summary instead of the whole conversation."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C164
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "It happens just before the cache expires, so your next message sends the summary instead of the whole conversation"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Compacted while idle, before the prompt cache expired"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C165
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A shorter conversation is left as it is, and the first message after the hour sends all of it again at the full price"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "After a long enough gap, the next request recomputes the full input and re-establishes the cache"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C166
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A task scheduled in the session also sends the full context each time it runs, even while you are away"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/costs
+  final_url: https://code.claude.com/docs/en/costs
+  quote: "fires on its interval even while the session is idle, sending your full context each time"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C167
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "and five minutes in a subagent or on an API key"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/prompt-caching
+  final_url: https://code.claude.com/docs/en/prompt-caching
+  quote: "so they get five minutes even on a subscription until you choose a longer one"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C168
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "With 800,000 tokens of harmless work logged before that action, they missed it 2 to 30 times more often than without it"
+  vendor: "Anthropic Fellows Program and Anthropic (arXiv)"
+  url: https://arxiv.org/html/2605.12366v1
+  final_url: https://arxiv.org/html/2605.12366v1
+  quote: "Opus 4.6, GPT 5.4, and Gemini 3.1 miss these actions 2× to 30× more often when they occur after 800K tokens of benign activity than when they occur on their own"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C169
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "On 354 programming tasks, Codex, Claude Code and Kimi Code used on average 1.4 to 3.3 times as many tokens when they could start parallel subagents as when they could not"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "mean token use reaches 1.41 to 3.31 times compared to the sequential mode"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C170
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "The share of tasks they solved moved between 11.9 percentage points down and 2.3 up, and the gains came on the long tasks"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "the resolution effects range from an 11.9 percentage point decrease to a 2.3 point increase"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C171
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "the gains came on the long tasks"
+  vendor: "Li, Li, Jiang and Lou (arXiv)"
+  url: https://arxiv.org/html/2610.10263v1
+  final_url: https://arxiv.org/html/2610.10263v1
+  quote: "dynamic concurrency benefits most on long-horizon tasks, while bounded tasks often see little or negative improvement"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C172
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "By April 2025 Compaction happens automatically"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "Automatic conversation compaction for infinite conversation length"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C173
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "You can create your own subagents"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "You can now create custom subagents for specialized tasks!"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C174
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "/context shows what fills the window"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "to help users self-serve debug context issues"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C175
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Long descriptions of MCP actions load only when the agent looks for them"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "they are automatically deferred and discovered via the MCPSearch tool instead of being loaded upfront"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C176
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Opus 4.6 gets a 1,000,000-token window by default on the Max, Team and Enterprise plans"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "Added 1M context window for Opus 4.6 by default for Max, Team, and Enterprise plans"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C177
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "A long conversation that is left idle is compacted before its cache expires"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "is compacted before its one-hour prompt cache expires"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C178
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Compaction starts near 400,000 tokens on most current models with a 1,000,000-token window"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/changelog
+  final_url: https://code.claude.com/docs/en/changelog
+  quote: "per-model auto setting to near 400K on most current 1M models"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C179
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "added an indicator of how full the context is"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/updates/v1_109
+  final_url: https://code.visualstudio.com/updates/v1_109
+  quote: "you can now see a context window indicator in the chat input area"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C180
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "subagents that run in parallel"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/updates/v1_109
+  final_url: https://code.visualstudio.com/updates/v1_109
+  quote: "Subagents can now run in parallel"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C181
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "let you start compaction yourself"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/updates/v1_110
+  final_url: https://code.visualstudio.com/updates/v1_110
+  quote: "but you can also trigger compaction manually"
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
+
+- id: C182
+  article: what-fills-an-ai-agents-context
+  sentence:
+    en: "Claude Code compacts long before the limit because later requests are then smaller and long sessions use fewer tokens"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/model-config
+  final_url: https://code.claude.com/docs/en/model-config
+  quote: "Your later requests are smaller when compaction runs sooner, so long sessions use fewer tokens."
+  retrieved: 2026-12-29
+  last_checked: 2026-12-29
