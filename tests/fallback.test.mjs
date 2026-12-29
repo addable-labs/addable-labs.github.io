@@ -12,12 +12,12 @@ import { buildSite, copyDir, copyProject, runGate, runHtmlValidate, SRC, tempDir
 // scripts/lib/fallback.mjs): an English article without a Swedish file is
 // shown on the Swedish side of the site in English — at /sv/blog/<slug>/, in
 // the Swedish listings with a "På engelska" chip and in the Swedish feed —
-// and articles that have a Swedish file behave as before. The real site has
-// no such article yet, so these cases build a copy of the project with the
-// Swedish files of two articles removed: the newest listed article, which the
-// Swedish landing page's newest three, the blog index and the feed all show,
-// and a draft, which a local build shows and the production build leaves out
-// in both languages. Nothing here reaches the repository's own build.
+// and articles that have a Swedish file behave as before. These cases build a
+// copy of the project in which two articles have no Swedish file, whether or
+// not they have one here: the newest listed article, which the Swedish landing
+// page's newest three, the blog index and the feed all show, and a draft,
+// which a local build shows and the production build leaves out in both
+// languages. Nothing here reaches the repository's own build.
 
 const SITE = await loadSite(SRC);
 const STRINGS = await loadStrings(SRC, SITE);
@@ -27,6 +27,12 @@ const ENGLISH = await readArticleSources(SRC, SITE, "en");
 // links (the production build passes the links gate without it).
 const NEWEST = newestFirst(ENGLISH.filter((article) => article.listed))[0];
 const DRAFT = ENGLISH.find((article) => article.draft && !article.scheduled);
+// The articles in English only: those of the source tree, and in the copy
+// these two as well. A listed article with a Swedish file is the comparison.
+const SWEDISH = await readArticleSources(SRC, SITE, "sv");
+const REAL = untranslated(ENGLISH, SWEDISH);
+const IN_ENGLISH_ONLY = [...new Set([NEWEST, DRAFT, ...REAL])];
+const PAIRED = ENGLISH.find((article) => article.listed && article !== NEWEST && !REAL.includes(article));
 const GATES = ["links", "pages", "parity", "feeds", "content"];
 
 /** Text as Nunjucks escapes it in a template, as the feed writes a title. */
@@ -54,7 +60,7 @@ describe("an article in English only (D206)", () => {
     assert.ok(NEWEST && DRAFT, "the cases need a listed article and a draft in the source tree");
     tmp = await tempDir("fallback-");
     project = await copyProject(path.join(tmp.dir, "project"));
-    for (const { slug } of [NEWEST, DRAFT]) await rm(path.join(project, "src", "sv", "blog", "posts", `${slug}.md`));
+    for (const { slug } of [NEWEST, DRAFT]) await rm(path.join(project, "src", "sv", "blog", "posts", `${slug}.md`), { force: true });
     dev = buildSite(path.join(tmp.dir, "dev"), {}, project);
     prod = buildSite(path.join(tmp.dir, "prod"), { SITE_ENV: "production" }, project);
     early = buildSite(path.join(tmp.dir, "early"), { SITE_NOW: dayBefore(NEWEST.date) }, project);
@@ -63,14 +69,13 @@ describe("an article in English only (D206)", () => {
 
   it("reads which articles are in English only, as the build does", async () => {
     const src = path.join(project, "src");
-    assert.deepEqual((await fallbackPages(src, SITE)).map((entry) => [entry.path, entry.original]).sort(), [NEWEST, DRAFT].map(({ slug }) => [swedish(slug), english(slug)]).sort());
+    assert.deepEqual((await fallbackPages(src, SITE)).map((entry) => [entry.path, entry.original]).sort(), IN_ENGLISH_ONLY.map(({ slug }) => [swedish(slug), english(slug)]).sort());
     const shown = await articlesShownIn(src, SITE, "sv");
     const newest = shown.find((article) => article.slug === NEWEST.slug);
     assert.deepEqual({ lang: newest.lang, fallback: newest.fallback, path: newest.path, url: newest.url, original: newest.original, title: newest.title }, { lang: "sv", fallback: true, path: swedish(NEWEST.slug), url: `${ORIGIN}${swedish(NEWEST.slug)}`, original: english(NEWEST.slug), title: NEWEST.title });
-    assert.equal(shown.filter((article) => article.fallback).length, 2);
+    assert.equal(shown.filter((article) => article.fallback).length, IN_ENGLISH_ONLY.length);
     assert.deepEqual(await articlesShownIn(src, SITE, "en"), await readArticleSources(src, SITE, "en"));
-    // The real site has a Swedish file for every article.
-    assert.deepEqual(await fallbackPages(SRC, SITE), []);
+    assert.deepEqual((await fallbackPages(SRC, SITE)).map((entry) => entry.original).sort(), REAL.map(({ slug }) => english(slug)).sort());
     // Paired by translationKey, not by file name.
     assert.deepEqual(untranslated([{ translationKey: "a" }, { translationKey: "b" }], [{ translationKey: "b" }]), [{ translationKey: "a" }]);
   });
@@ -129,9 +134,8 @@ describe("an article in English only (D206)", () => {
     assert.equal(shown.querySelectorAll('link[rel="alternate"][hreflang]').length, 0);
     assert.equal(own.querySelectorAll('link[rel="alternate"][hreflang]').length, 0);
     // An article with a Swedish file keeps its three.
-    const paired = ENGLISH.find((article) => article.listed && article.slug !== NEWEST.slug);
-    assert.equal((await page(dev, english(paired.slug))).doc.querySelectorAll('link[rel="alternate"][hreflang]').length, 3);
-    assert.equal((await page(dev, swedish(paired.slug))).doc.querySelectorAll('link[rel="alternate"][hreflang]').length, 3);
+    assert.equal((await page(dev, english(PAIRED.slug))).doc.querySelectorAll('link[rel="alternate"][hreflang]').length, 3);
+    assert.equal((await page(dev, swedish(PAIRED.slug))).doc.querySelectorAll('link[rel="alternate"][hreflang]').length, 3);
   });
 
   it("switches from the English page to the Swedish one and back, in the header and the footer", async () => {
@@ -236,7 +240,7 @@ describe("a page without its counterpart, other than an English article (REQ-009
     // The article's media are published with its English file, so the build
     // names that file first.
     const swedishOnly = await copyProject(path.join(tmp.dir, "swedish-only"));
-    const slug = ENGLISH.find((article) => article.listed).slug;
+    const slug = PAIRED.slug;
     await rm(path.join(swedishOnly, "src", "en", "blog", "posts", `${slug}.md`));
     assert.throws(() => buildSite(path.join(tmp.dir, "swedish-only-site"), {}, swedishOnly), new RegExp(`src/media/${slug}/: no article ${slug} to publish it with \\(src/en/blog/posts/${slug}\\.md missing\\)`));
     const noAbout = await copyProject(path.join(tmp.dir, "no-about"));
