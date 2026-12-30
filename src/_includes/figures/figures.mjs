@@ -4158,7 +4158,131 @@ function memoryFiveSetupsView(t, id, pid, view) {
   return { body: parts.join(""), height: round(bottom + 20) };
 }
 
-export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "break-cost": breakCost, "cache-hour": cacheHour, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups };
+// (51) The same change with and without a plan (si-zhir) — wide, two views.
+// Two lanes, one step after another in time. With a plan: your prompt, the
+// agent's questions, the plan, your yes, the files change, the summary; the
+// two steps where you decide stand in the accent colour and say so. Without
+// one: your prompt, a line that runs on past the four places where the other
+// lane stops ("does not stop"), the files change, the summary. The step where
+// the files change is the same mark at the same place in both lanes, and a
+// dashed line across both, just before it, parts the time when no file has
+// changed from the time after; so what comes before it is what a plan adds.
+// The choice is named where the article's runs name it: in the plan, or in
+// the summary. One run without a plan also named it in a line before its
+// first edit, and did not stop: hence the words on the line, and the caption.
+// From 51rem the lanes run left to right, one above the other; below it they
+// stand side by side and run downwards, on the same steps.
+const PLAN_STEPS = ["prompt", "questions", "plan", "yes", "files", "summary"];
+const PLAN_DECIDE = ["questions", "yes"];
+
+function planFirst(t, id, figureId) {
+  return ctxViews(t, id, figureId, planFirstView);
+}
+
+/** The files that change: three dark pages, each with lines of writing, centred on (cx, cy). */
+function planFiles(cx, cy) {
+  const W = 13;
+  const H = 17;
+  return [-1, 0, 1].map((n) => {
+    const x = cx - W / 2 + n * (W + 6);
+    const y = cy - H / 2;
+    const line = (at, w) => `<rect x="${round(x + 3)}" y="${round(y + at)}" width="${w}" height="1.5" class="fig-row"/>`;
+    return `<path d="M${round(x)} ${round(y)}h${W - 4}l4 4v${H - 4}h-${W}z" class="fig-bar"/>${line(6.5, 7)}${line(9.5, 7)}${line(12.5, 4.5)}`;
+  }).join("");
+}
+
+function planFirstView(t, id, pid, view) {
+  const wide = view === "flow";
+  const CARD_W = wide ? 109 : 136;
+  const LAST_W = wide ? 118 : 136; // the summary's column, for its longer words
+  const CARD_H = wide ? 56 : 50;
+  const files = PLAN_STEPS.indexOf("files");
+  // Where step i begins, along the lane: from left to right, or downwards with
+  // more room before the files change, where the words on the dashed line stand.
+  const start = (i) => (wide ? 16 + i * (CARD_W + 21) : 72 + i * (CARD_H + 20) + (i >= files ? 22 : 0));
+  // A lane's near edge, across the steps.
+  const LANES = { with: wide ? 76 : 16, without: wide ? 180 : 168 };
+  const width = (step) => (step === "summary" ? LAST_W : CARD_W);
+  const at = (lane, i) => (wide ? { x: round(start(i)), y: LANES[lane] } : { x: LANES[lane], y: start(i) });
+
+  // A step: its name, and under it what it holds, that you decide there, or the files.
+  const step = (lane, name, noteKey) => {
+    const i = PLAN_STEPS.indexOf(name);
+    const { x, y } = at(lane, i);
+    const w = width(name);
+    const cx = x + w / 2;
+    const cy = y + CARD_H / 2;
+    const decide = PLAN_DECIDE.includes(name);
+    const rect = `x="${x}" y="${y}" width="${w}" height="${CARD_H}" rx="8"`;
+    const parts = [`<rect ${rect} class="fig-node"/>`];
+    if (decide) parts.push(`<rect ${rect} class="fig-accent-stroke"/>`);
+    const alone = name !== "files" && !decide && !noteKey;
+    parts.push(text(cx, cy + (alone ? 4.5 : -4.5), fit(`${id}.${name}`, t[name], w - 8, "label"), `fig-label${decide ? " fig-ok" : ""}`, "middle"));
+    if (name === "files") parts.push(planFiles(cx, cy + 11.5));
+    if (decide) {
+      const words = fit(`${id}.decide`, t.decide, w - 24);
+      const half = (words.length * ADVANCE.note) / 2;
+      parts.push(check(cx - half - 1.5, cy + 10.5), text(cx + 7, cy + 14, words, "fig-note fig-ok fig-strong", "middle"));
+    }
+    if (noteKey) parts.push(text(cx, cy + 14, fit(`${id}.${noteKey}`, t[noteKey], w - 8), "fig-note", "middle"));
+    return parts.join("");
+  };
+  // The arrow from step a to step b of a lane, from edge to edge.
+  const ends = (lane, a, b) => {
+    const from = at(lane, a);
+    const to = at(lane, b);
+    return wide
+      ? [from.x + width(PLAN_STEPS[a]), from.y + CARD_H / 2, to.x - 2, to.y + CARD_H / 2]
+      : [from.x + CARD_W / 2, from.y + CARD_H, to.x + CARD_W / 2, to.y - 2];
+  };
+  const next = (lane, a, b) => arrow(pid, ...ends(lane, a, b).map(round));
+
+  // The lane without a plan: one line past the four steps, its words in it.
+  const [x1, y1, x2, y2] = ends("without", 0, files).map(round);
+  const on = fit(`${id}.nonstop`, t.nonstop, 100);
+  const room = wide ? (on.length * ADVANCE.note) / 2 + 8 : 11;
+  const mx = wide ? round((x1 + x2) / 2) : x1;
+  const my = wide ? y1 : round((y1 + at("with", files - 1).y + CARD_H) / 2);
+  const past = [
+    wide ? `<line x1="${x1}" y1="${y1}" x2="${round(mx - room)}" y2="${y1}" class="fig-line"/>` : `<line x1="${x1}" y1="${y1}" x2="${x1}" y2="${round(my - room)}" class="fig-line"/>`,
+    text(mx, my + 3.5, on, "fig-note fig-strong", "middle"),
+    wide ? arrow(pid, round(mx + room), y1, x2, y2) : arrow(pid, x1, round(my + room), x2, y2),
+  ].join("");
+
+  // The line across both lanes, just before the files change, and a word on each side.
+  const cut = round(start(files) - (wide ? 15.5 : 21));
+  const foot = LANES.without + CARD_H + 12;
+  const words = (key, slot) => fit(`${id}.${key}`, t[key], slot);
+  const parting = wide
+    ? [
+        `<line x1="${cut}" y1="52" x2="${cut}" y2="${foot + 18}" class="fig-line fig-dashed"/>`,
+        text(cut - 10, foot + 15, words("before", 200), "fig-note", "end"),
+        text(cut + 10, foot + 15, words("after", 200), "fig-note"),
+      ]
+    : [
+        `<line x1="16" y1="${cut}" x2="${WIDTH - 16}" y2="${cut}" class="fig-line fig-dashed"/>`,
+        text(WIDTH / 2, cut - 7, words("before", 132), "fig-note", "middle"),
+        text(WIDTH / 2, cut + 14, words("after", 132), "fig-note", "middle"),
+      ];
+  const name = (lane) => (wide
+    ? text(16, LANES[lane] - 10, fit(`${id}.lanes.${lane}`, t.lanes[lane], 200, "label"), "fig-label fig-strong")
+    : text(LANES[lane] + CARD_W / 2, 60, fit(`${id}.lanes.${lane}`, t.lanes[lane], CARD_W, "label"), "fig-label fig-strong", "middle"));
+
+  const body = [
+    ...parting,
+    name("with"),
+    ...PLAN_STEPS.map((step_, i) => step("with", step_, step_ === "plan" ? "choice" : undefined) + (i > 0 ? next("with", i - 1, i) : "")),
+    name("without"),
+    step("without", "prompt"),
+    past,
+    step("without", "files"),
+    next("without", files, files + 1),
+    step("without", "summary", "choice"),
+  ].join("");
+  return { body, height: wide ? foot + 32 : start(files + 1) + CARD_H + 16 };
+}
+
+export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "break-cost": breakCost, "cache-hour": cacheHour, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups, "plan-first": planFirst };
 
 /**
  * Render one figure as HTML: `<figure class="figure figure-inline|figure-wide">`

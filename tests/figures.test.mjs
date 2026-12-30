@@ -166,10 +166,10 @@ describe("a panel's head line (si-di5e)", () => {
 });
 
 describe("a drawing in two views (si-05r9)", () => {
-  // mcp-server and read-only-limits are drawn twice from one set of strings: a
+  // mcp-server, read-only-limits and plan-first are drawn twice from one set of strings: a
   // flow view, left to right on FLOW_WIDTH units and shown from FLOW_FROM_REM, and the
   // stacked 320-unit panel they had before, shown below it.
-  const TWO_VIEWS = ["mcp-server", "read-only-limits"];
+  const TWO_VIEWS = ["mcp-server", "read-only-limits", "plan-first"];
   const MEMORY = ["memory-written-and-loaded", "memory-file-or-memory", "memory-where-it-lives", "memory-runner-starts-empty", "memory-poisoned-entry", "memory-five-setups"];
   // Two of them are one inline panel: the page carries every figure's views and has an HTML budget.
   const MEMORY_INLINE = ["memory-file-or-memory", "memory-where-it-lives"];
@@ -285,6 +285,31 @@ describe("a drawing in two views (si-05r9)", () => {
       for (const { view, body } of FIGURES[id](STRINGS[lang].figures[id], id, `fig-${id}`).panels) {
         assert.equal(body.match(jagged)?.length, 4, `${lang} ${view}: the card in the store and its copy in three start-up layers`);
         assert.ok((body.match(sign)?.length ?? 0) >= 2, `${lang} ${view}: a sign on the hidden instruction and on the card in the store`);
+      }
+    }
+  });
+
+  it("marks the two steps where you decide only in the lane with a plan, and the files that change alike in both lanes, after the line that parts them (si-zhir)", () => {
+    const id = "plan-first";
+    for (const lang of ["en", "sv"]) {
+      const t = STRINGS[lang].figures[id];
+      for (const { view, body } of FIGURES[id](t, id, `fig-${id}`).panels) {
+        const where = `${lang} ${view}`;
+        // Along the lane: x in the flow view, y in the stacked one. Across it, the other.
+        const [along, across] = view === "flow" ? ["x", "y"] : ["y", "x"];
+        const texts = [...body.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)<\/text>/g)].map(([, x, y, value]) => ({ x: Number(x), y: Number(y), value }));
+        const at = (value) => texts.filter((item) => item.value === value);
+        const cut = Number(body.match(/<line x1="([\d.]+)" y1="([\d.]+)"[^>]*class="fig-line fig-dashed"\/>/)[view === "flow" ? 1 : 2]);
+        const marked = [...body.matchAll(/<rect x="([\d.]+)" y="([\d.]+)"[^>]*class="fig-accent-stroke"\/>/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
+        assert.equal(marked.length, 2, `${where}: the questions and your yes, no other step`);
+        assert.equal(marked[0][across], marked[1][across], `${where}: both in one lane`);
+        assert.equal(at(t.decide).length, 2, `${where}: each says so in words too`);
+        for (const item of at(t.decide)) assert.ok(item[along] < cut, `${where}: you decide before any file has changed`);
+        const files = at(t.files);
+        assert.equal(files.length, 2, `${where}: the files change in both lanes`);
+        assert.equal(files[0][along], files[1][along], `${where}: at the same place along the lane`);
+        assert.ok(files[0][along] > cut, `${where}: after the line`);
+        assert.equal(body.match(/class="fig-bar"/g).length, 6, `${where}: three files in each lane`);
       }
     }
   });
