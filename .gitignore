@@ -11,7 +11,7 @@
 !.beads/identity.toml
 
 # Site build output and local agent tooling
-node_modules/
+node_modules
 _site/
 _preview/
 .claude/
