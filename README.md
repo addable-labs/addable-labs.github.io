@@ -374,7 +374,7 @@ Brödtext i Markdown.
   reading measure with its caption beside it from 48 rem, under it below),
   or `{% figure "<id>", "wide" %}` for one that spans the whole container
   with its caption centred underneath. A figure is drawn by `src/_includes/figures/figures.mjs`
-  (`FIGURES` names the fifty-two: `stages`, `gates`, `loop`, `assessment`,
+  (`FIGURES` names the fifty-five: `stages`, `gates`, `loop`, `assessment`,
   `team`, `harness`, `ledger`, `timeline`, `setup`, `build`, `words`,
   `bilingual`, `gauntlet`, `agents`, `critic`, `fleet`, `sources`, `merges`,
   `logos`, `connection`, `lifecycle`, `price`, `lock`, `break-cost`, `cache-hour`,
@@ -385,7 +385,7 @@ Brödtext i Markdown.
   `context-as-it-fills`, `context-subagent`, `context-compaction`,
   `context-handoff`, `context-choices`, `memory-written-and-loaded`, `memory-file-or-memory`,
   `memory-where-it-lives`, `memory-runner-starts-empty`,
-  `memory-poisoned-entry`, `memory-five-setups`) and
+  `memory-poisoned-entry`, `memory-five-setups`, `plan-first`) and
   every word it shows — panel titles, labels, notes, the caption — comes
   from `figures.<id>` in the two strings files, so one drawing serves both
   languages; a label too long for its slot fails the
@@ -397,8 +397,8 @@ Brödtext i Markdown.
   strings under `figures.<id>` in `en.json` and `sv.json`, and the two
   shortcode lines. A drawing can come in two views (`mcp-server`,
   `read-only-limits`, si-05r9, the four wide figures of the deep dive on
-  an agent's context, si-cmjr, and three of the five of the deep dive on
-  memory, si-rtd7): a flow panel, `FLOW_WIDTH` (800) units wide
+  an agent's context, si-cmjr, three of the five of the deep dive on
+  memory, si-rtd7, and `plan-first`, si-zhir): a flow panel, `FLOW_WIDTH` (800) units wide
   and drawn left to right, shown from 51 rem (`FLOW_FROM_REM`, the smallest
   whole rem at which a 13-unit label reaches 12 px with a little to spare)
   at most 55 rem wide, and the stacked 320-unit panel below that, so a

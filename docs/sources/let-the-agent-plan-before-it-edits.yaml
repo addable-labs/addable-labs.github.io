@@ -1,0 +1,306 @@
+# The sources of "Let the agent plan before it edits" (English only), 30 entries: one
+# per sentence that rests on a vendor's page, for the monthly source check. Our
+# own runs of 30 December 2026 are not listed. Two pages are Codex's source code
+# at version 0.180.0: the menu and the bottom line are not in its documentation.
+# Every quote was taken from its page on 2026-12-30.
+
+- id: T1
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Before a change that touches several files, ask the agent (it reads your code, runs commands and edits files on its own) for a plan, and read it before you let it start."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Use a separate planning step when the approach is uncertain or a change spans multiple parts of your project."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T2
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Ask for one too when you are not sure how to make the change."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Use a separate planning step when the approach is uncertain or a change spans multiple parts of your project."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T3
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "The plan can show you the choices and what could go wrong, while you can still decide."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Planning helps you clarify requirements, compare approaches, and identify risks before an agent changes your code."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T4
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Plan mode is a setting of the harness: the agent researches and proposes changes before it starts the work."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Plan mode tells Claude to research and propose changes before starting the work."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T5
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In a terminal, copy the app's code and start Claude Code in plan mode."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "To start a session in plan mode, pass the --permission-mode plan flag"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T6
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "The first is already selected and lets the agent edit without asking you."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Yes, and use auto mode: approve and start in auto mode."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T7
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "The first is already selected and lets the agent edit without asking you."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "In auto mode, a classifier model reviews actions instead of you"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T8
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "With the third, you say what to change and it keeps planning."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "No, keep planning: stay in plan mode and tell Claude what to change."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T9
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Do not press Shift+Tab here: that approves the plan."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "since pressing Shift+Tab there approves the plan"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T10
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "No file in the project had changed when we got the plan, but a shell command that runs during planning can change your files."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "a shell command that runs during planning can change your files"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T11
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "A second model reviews those commands by default."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Auto mode available and the useAutoModeDuringPlan setting on, which it is by default: the classifier reviews shell commands"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T12
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "To be asked instead, type /config in Claude Code and turn off \"Use auto mode during plan\"."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "Appears in /config as Use auto mode during plan."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T13
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "To be asked instead, type /config in Claude Code and turn off \"Use auto mode during plan\"."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/settings-reference
+  final_url: https://code.claude.com/docs/en/settings-reference
+  quote: "set false to get prompts instead"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T14
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Type /plan, with your task after it if you like."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Optional: provide inline prompt text"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T15
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "The bottom line of the screen says \"Plan mode\"."
+  vendor: OpenAI
+  url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/bottom_pane/footer.rs
+  final_url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/bottom_pane/footer.rs
+  quote: "CollaborationModeIndicator::Plan => format!(\"Plan mode{suffix}\")"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T16
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Answer its questions."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Plan mode lets Codex gather context, ask clarifying questions, and build a stronger plan before implementation."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T17
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Under \"Implement this plan?\", choose \"Yes, implement this plan\", or \"No, stay in Plan mode\" and say what to change."
+  vendor: OpenAI
+  url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  final_url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  quote: "PLAN_IMPLEMENTATION_TITLE: &str = \"Implement this plan?\""
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T18
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Under \"Implement this plan?\", choose \"Yes, implement this plan\", or \"No, stay in Plan mode\" and say what to change."
+  vendor: OpenAI
+  url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  final_url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  quote: "PLAN_IMPLEMENTATION_YES: &str = \"Yes, implement this plan\""
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T19
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Under \"Implement this plan?\", choose \"Yes, implement this plan\", or \"No, stay in Plan mode\" and say what to change."
+  vendor: OpenAI
+  url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  final_url: https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs/tui/src/chatwidget/plan_implementation.rs
+  quote: "PLAN_IMPLEMENTATION_NO: &str = \"No, stay in Plan mode\""
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T20
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In the Chat view, open Session Target and choose Copilot."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "You can plan from either the Chat view or the Agents window."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T21
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In the Chat view, open Session Target and choose Copilot."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Open the Session Target control and choose Copilot."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T22
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Type /plan, then the outcome you want, the limits and how you will check it."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Enter /plan followed by the outcome you want, any constraints, and how you will verify success."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T23
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Answer its questions."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Answer the agent's clarifying questions as it researches your project."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T24
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "On the Review Plan card, open the full plan and read it."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "When Copilot presents a Review Plan card, read the full plan before starting implementation"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T25
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Then choose Implement Plan or Reject, or write what to change and select Submit Feedback."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "After reviewing the plan, choose an action from the plan-review card."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T26
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Then choose Implement Plan or Reject, or write what to change and select Submit Feedback."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "To request revisions, add an overall comment in the card's feedback area and select Submit Feedback."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T27
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "You can also ask in plain words, for example \"Plan this change and wait for my approval before you edit anything\", but that guides the agent without limiting it: in Copilot in VS Code, such a request \"does not change the session's permissions\"."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "This request guides the agent's behavior but does not change the session's permissions."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T28
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "For a small, clear edit, ask for the edit directly."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "For a small, well-defined edit, you can ask an agent to implement it directly."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T29
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In a session that is already open, press Shift+Tab until the bottom line says \"plan mode on\"."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "you can also enter plan mode by pressing Shift+Tab or prefixing a single prompt with /plan"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T30
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If it never does, start again with the command."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "plan: skipped in sessions where /plan opens a sidebar"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30

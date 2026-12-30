@@ -1784,6 +1784,26 @@
       "s5": "Ett delat ärendesystem",
       "s5care": "Någon håller databasen igång",
       "caption": "En linje går till varje dator som kan läsa minnet. Grinden står för de konton som leverantören släpper in. Raden under varje namn säger vem som sköter det."
+    },
+    "plan-first": {
+      "title": "Samma ändring, med en plan och utan. Med en plan: din prompt, sedan agentens frågor, där du bestämmer, sedan planen, som nämner valet, därefter ditt ja, där du bestämmer igen. Först då ändras filerna och sist kommer en sammanfattning. Utan en plan: din prompt och sedan stannar agenten inte. Filerna ändras och sammanfattningen nämner valet. Båda stegen där du bestämmer kommer innan någon fil har ändrats och bara vägen med en plan har dem.",
+      "head": "En ändring, med en plan och utan",
+      "lanes": {
+        "with": "Med en plan",
+        "without": "Utan en plan"
+      },
+      "prompt": "Din prompt",
+      "questions": "Frågor",
+      "plan": "Planen",
+      "yes": "Ditt ja",
+      "files": "Filer ändras",
+      "summary": "Sammanfattning",
+      "decide": "du bestämmer",
+      "choice": "nämner valet",
+      "nonstop": "stannar inte",
+      "before": "ingen fil ändrad än",
+      "after": "filer ändrade",
+      "caption": "Med en plan stannade agenten innan någon fil hade ändrats, medan de andra körningarna gjorde valet och ändringen i ett svep."
     }
   },
   "games": {

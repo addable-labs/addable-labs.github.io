@@ -1784,6 +1784,26 @@
       "s5": "A shared task tracker",
       "s5care": "Someone keeps the database running",
       "caption": "A line goes to each computer that can read the memory. The gate stands for the accounts the vendor lets in. The last line under each name says who looks after it."
+    },
+    "plan-first": {
+      "title": "The same change, with a plan and without one. With a plan: your prompt, then the agent's questions, where you decide, then the plan, which names the choice, then your yes, where you decide again. Only then do the files change, and a summary follows. Without a plan: your prompt, and then the agent does not stop. The files change, and the summary names the choice. Both steps where you decide come before any file has changed, and only the way with a plan has them.",
+      "head": "One change, with a plan and without",
+      "lanes": {
+        "with": "With a plan",
+        "without": "Without a plan"
+      },
+      "prompt": "Your prompt",
+      "questions": "Questions",
+      "plan": "The plan",
+      "yes": "Your yes",
+      "files": "Files change",
+      "summary": "Summary",
+      "decide": "you decide",
+      "choice": "names the choice",
+      "nonstop": "does not stop",
+      "before": "no file changed yet",
+      "after": "files changed",
+      "caption": "With a plan the agent stopped before any file had changed, while the other runs made the choice and the change in one go."
     }
   },
   "games": {
