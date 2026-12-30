@@ -1633,37 +1633,52 @@ function breakCost(t, id) {
   return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 240, body: parts.join("") }] };
 }
 
-// (25) When the cache is emptied — one panel, a time line from 10:00 to 13:00,
-// for the same article (the founder, 29 December 2026: "one more
-// illustration in the middle part"). Five questions as columns, small when
+// (25) When the cache is emptied — one panel, two time lines over one clock,
+// 10:00 to 13:00, for the same article (the founder, 29 December 2026: "one
+// more illustration in the middle part"; 30 December: "add the parallel case
+// when the user follows the advice we give"). Questions as columns, small when
 // they come within the hour; under them the cache, green while it is kept.
-// Every question starts the hour again, so it runs out an hour after the
-// last one before lunch, and the first question after lunch, orange, reads
-// everything from scratch. The times are an example, the heights are drawn.
+// Every question starts the hour again, so it runs out an hour after the last
+// one before lunch, and the first question after lunch, orange, reads
+// everything from scratch. In the lower one the conversation is replaced with
+// a summary before lunch: the cache is emptied all the same, but the orange
+// column is short. The times are an example, the heights are drawn.
 function cacheHour(t, id) {
   const x = (minutes) => 16 + minutes * 1.6;
-  const FLOOR = 122;
-  const TRACK = 132;
-  const LAST = 70;
   const BACK = 150;
-  const note = (at, y, key, anchor, slot = 110) => text(at, y, fit(`${id}.${key}`, t[key], slot), "fig-note", anchor);
+  const LOW = 8;
+  const lane = (key, top, { last, compact, high, dearAt }) => {
+    const row = t[key];
+    const floor = top + (compact ? 62 : 86);
+    const track = floor + 10;
+    const end = last + 60;
+    const note = (at, y, words, name, anchor, slot) => text(at, y, fit(`${id}.${name}`, words, slot), "fig-note", anchor);
+    const column = (minutes, height, cls) => `<rect x="${round(x(minutes) - 4)}" y="${floor - height}" width="8" height="${height}" rx="2" class="${cls}"/>`;
+    return [
+      text(16, top + 10, fit(`${id}.${key}.name`, row.name, compact ? 280 : 150, "small"), "fig-label fig-small"),
+      ...[10, 40, 70, 170].map((m) => column(m, LOW, "fig-bar")),
+      ...(compact ? [column(last, 12, "fig-bar"), note(x(last), floor - 18, row.compact, `${key}.compact`, "middle", 54)] : []),
+      column(BACK, high, "fig-gate"),
+      note(x(compact ? 25 : 40), floor - 16, t.cheap, "cheap", "middle", 60),
+      note((x(last) + x(BACK)) / 2, floor - 16, t.lunch, "lunch", "middle", 40),
+      ...wrap(`${id}.${key}.dear`, row.dear, 130, "note", 2).map((line, n) => text(304, top + dearAt + n * 13, line, "fig-note", "end")),
+      `<rect x="16" y="${track}" width="${round(x(end) - 16)}" height="14" rx="3" class="fig-dot"/>`,
+      `<rect x="${round(x(end))}" y="${track}" width="${round(x(BACK) - x(end))}" height="14" class="fig-line fig-dashed"/>`,
+      `<rect x="${round(x(BACK))}" y="${track}" width="${round(304 - x(BACK))}" height="14" rx="3" class="fig-dot"/>`,
+      `<path d="M${round(x(last))} ${track + 21}v6H${round(x(end))}v-6" class="fig-line"/>`,
+      note(16, track + 42, t.cache, "cache", undefined, 90),
+      note(x(last + 30), track + 42, t.hour, "hour", "middle", 60),
+      note((x(end) + x(BACK)) / 2, track + 42, t.emptied, "emptied", "middle", 64),
+    ].join("");
+  };
   const body = [
-    ...[10, 40, LAST, 170].map((m) => `<rect x="${round(x(m) - 4)}" y="${FLOOR - 8}" width="8" height="8" rx="2" class="fig-bar"/>`),
-    `<rect x="${round(x(BACK) - 4)}" y="${FLOOR - 52}" width="8" height="52" rx="2" class="fig-gate"/>`,
-    note(x(40), FLOOR - 16, "cheap", "middle"),
-    note((x(LAST) + x(BACK)) / 2, FLOOR - 16, "lunch", "middle", 60),
-    ...wrap(`${id}.dear`, t.dear, 130, "note", 2).map((line, n) => text(304, 48 + n * 13, line, "fig-note", "end")),
-    `<rect x="16" y="${TRACK}" width="${round(x(LAST + 60) - 16)}" height="14" rx="3" class="fig-dot"/>`,
-    `<rect x="${round(x(LAST + 60))}" y="${TRACK}" width="${round(x(BACK) - x(LAST + 60))}" height="14" class="fig-line fig-dashed"/>`,
-    `<rect x="${round(x(BACK))}" y="${TRACK}" width="${round(304 - x(BACK))}" height="14" rx="3" class="fig-dot"/>`,
-    `<path d="M${round(x(LAST))} 153V159H${round(x(LAST + 60))}V153" class="fig-line"/>`,
-    note(16, 174, "cache", undefined, 90),
-    note(x(LAST + 30), 174, "hour", "middle", 60),
-    note((x(LAST + 60) + x(BACK)) / 2, 174, "emptied", "middle", 64),
-    '<path d="M16 192H304" class="fig-hair"/>',
-    ...["10:00", "11:00", "12:00", "13:00"].map((clock, n) => text(round(x(n * 60)), 208, clock, "fig-note", n === 0 ? undefined : n === 3 ? "end" : "middle")),
+    lane("usual", 42, { last: 70, compact: false, high: 52, dearAt: 14 }),
+    '<path d="M16 194H304" class="fig-hair"/>',
+    lane("advice", 206, { last: 80, compact: true, high: 12, dearAt: 31 }),
+    '<path d="M16 334H304" class="fig-hair"/>',
+    ...["10:00", "11:00", "12:00", "13:00"].map((clock, n) => text(round(x(n * 60)), 350, clock, "fig-note", n === 0 ? undefined : n === 3 ? "end" : "middle")),
   ];
-  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 222, body: body.join("") }] };
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 364, body: body.join("") }] };
 }
 
 // The two figures of the first part of the series "From AI chat to agentic

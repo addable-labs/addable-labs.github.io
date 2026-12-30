@@ -1126,15 +1126,23 @@
       "caption": "What the agent reads to answer one short question in a conversation of 94,000 tokens. Orange is read from scratch; the rest comes from the cache at a small part of the price."
     },
     "cache-hour": {
-      "title": "A time line from 10:00 to 13:00. Questions at 10:10, 10:40 and 11:10 are cheap, and each starts the hour again. The cache is emptied at 12:10, one hour after the last question. The first question after lunch, at 12:30, reads everything from scratch. The next one, at 12:50, is cheap again.",
-      "head": "One morning, five questions",
+      "title": "Two time lines from 10:00 to 13:00. In both, the questions at 10:10, 10:40 and 11:10 are cheap, and each starts the hour again. In the first, you go to lunch after the question at 11:10. The cache is emptied at 12:10, and the first question after lunch, at 12:30, reads everything from scratch. In the second, you type /compact at 11:20, before lunch. The cache is emptied at 12:20, but the question at 12:30 reads only the summary from scratch. In both, the next question, at 12:50, is cheap again.",
+      "head": "The same morning, two ways",
       "cheap": "cheap",
       "lunch": "lunch",
-      "dear": "reads everything from scratch",
       "cache": "the cache",
       "hour": "one hour",
       "emptied": "emptied",
-      "caption": "Every question starts the hour again. Here lunch began after the question at 11:10, so the cache was emptied at 12:10, twenty minutes before the next one. The times are an example, for Claude Code on a subscription."
+      "usual": {
+        "name": "you just go to lunch",
+        "dear": "reads everything from scratch"
+      },
+      "advice": {
+        "name": "you type /compact, then go to lunch",
+        "compact": "/compact",
+        "dear": "reads only a summary from scratch"
+      },
+      "caption": "Every question starts the hour again, and so does /compact. The cache is emptied during lunch both times, but after /compact there is only a short summary to read. The times are an example, for Claude Code on a subscription, and the columns are not to scale."
     },
     "chat-or-agent": {
       "chat": {

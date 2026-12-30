@@ -85,7 +85,9 @@ question after that is cheap again.
 | Codex | Its documentation gives no time. OpenAI's guide for developers says [at least 30 minutes](https://developers.openai.com/api/docs/guides/prompt-caching) for its newer models. |
 
 The time starts again with every question, and with every step the agent takes on its
-own.
+own. The drawing shows the same morning twice. The first time you just go to lunch.
+The second time you type `/compact` before you leave, which replaces the conversation
+with a short summary.
 
 {% figure "cache-hour" %}
 
