@@ -1126,15 +1126,23 @@
       "caption": "Vad agenten läser för att svara på en kort fråga i ett samtal på 94 000 tokens. Orange läses från början, resten kommer från cachen till en liten del av priset."
     },
     "cache-hour": {
-      "title": "En tidslinje från 10.00 till 13.00. Frågorna 10.10, 10.40 och 11.10 är billiga, och varje fråga startar om timmen. Cachen töms 12.10, en timme efter den senaste frågan. Den första frågan efter lunch, 12.30, läser allt från början. Nästa, 12.50, är billig igen.",
-      "head": "En förmiddag, fem frågor",
+      "title": "Två tidslinjer från 10.00 till 13.00. I båda är frågorna 10.10, 10.40 och 11.10 billiga, och varje fråga startar om timmen. I den första går du på lunch efter frågan 11.10. Cachen töms 12.10, och den första frågan efter lunch, 12.30, läser allt från början. I den andra skriver du /compact 11.20, före lunch. Cachen töms 12.20, men frågan 12.30 läser bara sammanfattningen från början. I båda är nästa fråga, 12.50, billig igen.",
+      "head": "Samma förmiddag på två sätt",
       "cheap": "billigt",
       "lunch": "lunch",
-      "dear": "läser allt från början",
       "cache": "cachen",
       "hour": "en timme",
       "emptied": "töms",
-      "caption": "Varje fråga startar om timmen. Här började lunchen efter frågan 11.10, så cachen tömdes 12.10, tjugo minuter före nästa fråga. Tiderna är ett exempel, för Claude Code med ett abonnemang."
+      "usual": {
+        "name": "du går bara på lunch",
+        "dear": "läser allt från början"
+      },
+      "advice": {
+        "name": "du skriver /compact före lunchen",
+        "compact": "/compact",
+        "dear": "läser bara en sammanfattning"
+      },
+      "caption": "Varje fråga startar om timmen, och det gör /compact också. Cachen töms under lunchen båda gångerna, men efter /compact finns bara en kort sammanfattning att läsa. Tiderna är ett exempel, för Claude Code med ett abonnemang, och staplarna är inte skalenliga."
     },
     "chat-or-agent": {
       "chat": {
