@@ -180,8 +180,10 @@ When we broke a test in Gaimer on purpose, three times, the answer named the rig
 test each time and cost $0.11 to $0.14. At night, with nothing left in the cache,
 expect about $0.09 more.
 
-We learned this the expensive way. The agent that coordinates the work behind this
-site sits in one long conversation and is woken by timers and messages. From 25
+We found this because we got curious, which is how most of our articles begin. We
+keep looking for new things to understand and better ways to work. This time we
+wondered what the agent that coordinates the work behind this site costs while it
+waits. It sits in one long conversation and is woken by timers and messages. From 25
 November to 28 December 2026 it was woken 321 times. By a script's count, nothing
 came of 282 of them, and those 282 were 78% of what the agent cost. A wake-up after
 more than an hour of quiet typically cost $0.96, against $0.08 for the others.
