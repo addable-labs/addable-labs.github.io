@@ -36,7 +36,7 @@
 - id: L4
   article: less-steering-for-every-model
   sentence:
-    en: "Long context and subagents are two of the reasons for using up more of your plan, and the old-style file brought more reading and a subagent."
+    en: "Long context and subagents are two of the reasons for using up more of your plan"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/costs
   final_url: https://code.claude.com/docs/en/costs
@@ -156,7 +156,7 @@
 - id: L16
   article: less-steering-for-every-model
   sentence:
-    en: "The audit looks for \"instructions written for older models\" and for references to files or commands that do not exist, and prints a report with proposed edits."
+    en: "It looks for \"instructions written for older models\" and for references to files or commands that do not exist."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -196,7 +196,7 @@
 - id: L20
   article: less-steering-for-every-model
   sentence:
-    en: "Codex reads AGENTS.md too"
+    en: "Codex, OpenAI's coding agent, reads AGENTS.md too"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
@@ -216,7 +216,7 @@
 - id: L22
   article: less-steering-for-every-model
   sentence:
-    en: "In Codex, ask the model for an audit."
+    en: "For an audit, OpenAI's September post above says to ask the model to do one based on that post."
   vendor: OpenAI
   url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
   final_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra

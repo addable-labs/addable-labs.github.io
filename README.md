@@ -366,7 +366,7 @@ Brödtext i Markdown.
   get 2,150 and 2,200, each the article's own length, 15 November and 30 December 2026; the deep dives
   `what-fills-an-ai-agents-context` and `memory-that-outlives-an-ai-agents-session`,
   outside the series, get 3,000 each, 21 and 22 November and 29 December 2026; part 8,
-  `less-steering-for-every-model`, gets 2,100, its own length, 30 December 2026). The Swedish
+  `less-steering-for-every-model`, gets 2,400, its own length, 30 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
   labels) or the tables' cells: they are not prose.
 - **Figures.** An article can carry custom SVG illustrations (REQ-008): put

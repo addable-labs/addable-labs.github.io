@@ -25,7 +25,8 @@ are Claude Code's estimate at list price, what you pay if you pay for each use.
 On a subscription they are not your bill.
 [Long context and subagents](https://code.claude.com/docs/en/costs) are two of
 the reasons for using up more of your plan, and the old-style file brought more
-reading and a subagent. We checked the facts in December 2026.
+reading and a subagent, a second agent that the main one starts for part of the
+task. We checked the facts in December 2026.
 
 We compare two files on one model, not an older model with a newer one. That
 newer models need less steering is the companies' own claim about their own
@@ -59,7 +60,7 @@ text from
 instructions about formatting, coding style and frontend design "one at a time"
 and compare each change on the same tasks
 ([OpenAI's guide for its API](https://developers.openai.com/api/docs/guides/latest-model),
-which is about prompts, not AGENTS.md).
+which is about prompts, not instruction files).
 
 ## A file with six made-up old lines
 
@@ -96,7 +97,6 @@ not have. The result, `examples/older-rules.md`, is the old-style file.
 - Ask before you add a new package.
 ```
 
-A subagent is a second agent that the main one starts for part of the task.
 Claude Code reads CLAUDE.md, and in this repository that file holds the single
 line `@AGENTS.md`, which
 [pulls AGENTS.md in](https://code.claude.com/docs/en/memory). We ran the audits
@@ -134,11 +134,10 @@ Then run the audit in the first old-style clone, with the command we used.
 `claude -p`
 [runs one prompt and exits](https://code.claude.com/docs/en/cli-reference), and
 `--setting-sources project` keeps your own settings out, as it kept our own
-`~/.claude/CLAUDE.md` out of ours. The audit looks for
-["instructions written for older models"](https://code.claude.com/docs/en/memory)
-and for references to files or commands that do not exist, and prints a report
-with proposed edits. It can only read files, so it changes nothing. Nothing
-appears for up to a minute.
+`~/.claude/CLAUDE.md` out of ours. The audit is built into Claude Code. It looks
+for ["instructions written for older models"](https://code.claude.com/docs/en/memory)
+and for references to files or commands that do not exist. It can only read
+files, so it changes nothing. Nothing appears for a minute or so.
 
 ```sh
 (cd old1 && claude -p "/doctor prompt-audit AGENTS.md" \
@@ -147,7 +146,10 @@ appears for up to a minute.
   --max-budget-usd 3)
 ```
 
-We ran it three times:
+The report has a table with a row for each line it flags: the line number, the
+words and what to do with it. At the end it shows the whole file as it would
+read after the edits. We ran the audit three times. The report does not show the
+cost and the time; those are from Claude Code's log of each run.
 
 | | Audit 1 | Audit 2 | Audit 3 |
 | --- | ---: | ---: | ---: |
@@ -164,7 +166,7 @@ their times with the tasks'.
 
 ## Give the same task to each clone
 
-Now give every clone the same task, with the command that produced our numbers.
+Now give every clone the same task, with the same limits as in our runs.
 This time the agent may change files (permission mode `acceptEdits`) and run the
 commands on the list. With nobody there to approve another,
 [Claude Code refuses any that needs approval](https://code.claude.com/docs/en/permission-modes),
@@ -184,12 +186,21 @@ task() {
 ```
 
 Paste the block into the terminal, in the folder that holds the clones; it only
-defines `task`. Then run `task old1`. Nothing appears for up to a minute. Then
-you see the cost in dollars, the time in milliseconds and the test result: the
-clone starts with 8 passing tests and a fixed one has 10.
+defines `task`. Then run it with the name of a clone:
 
-Run `task` on the other five folders in this order: short1, short2, old2, old3,
-short3. These were our six, in the same order:
+```sh
+task old1
+```
+
+Nothing appears for a minute or so. Then you see the cost in dollars, the time in
+milliseconds and the test result: the project has 8 passing tests before the
+task and should have about 10 after it. `git -C old1 diff` shows what the agent
+changed, and its written answer is in `old1.json`.
+
+Run `task` on the other five clones in this order: short1, short2, old2, old3,
+short3. It mixes the two files, in case your computer gets slower or faster along
+the way. These were our six, in the same order. The rows about subagents, files
+and refused commands are from our logs.
 
 | | old1 | short1 | short2 | old2 | old3 | short3 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -208,19 +219,20 @@ The old-style file was followed where it ordered extra work. Each run with it
 began by printing the other files in the repository, and ended by starting a
 reviewer, a subagent that checks the change. The reviewer found no bug in any
 run. Each also tried `npm run lint`, which failed with "Missing script". On
-average the old-style file added about 22 cents to a run, and one audit cost
-about as much as five of those.
+average the old-style file added about 22 cents to a run, so one audit cost about
+as much as the old-style file added in five runs.
 
-Two things could have inflated the gap, and neither explains it. Even if each
-refused command is counted as a whole extra round, the refusals cost about 2 to
-3 cents a run at most. And although other jobs ran on our computer throughout,
+Two things could have made the gap look larger, and neither explains it. A
+refused command makes the agent try another way, and by our estimate that cost 2
+to 3 cents a run at most. And although other jobs ran on our computer throughout,
 the time spent waiting for the model shows the same gap: 40 to 42 seconds
 against 18 to 21.
 
-Codex reads
+Codex, OpenAI's coding agent, reads
 [AGENTS.md too](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
-so the same clones should work there; we have not run any of this in Codex. When
-you leave Codex, it prints how much text the model has used.
+so the same clones should work there; we have not run any of this in Codex. For an
+audit, OpenAI's September post above says to ask the model to do one based on that
+post. When you leave Codex, it prints how much text the model has used.
 
 ## What the runs do not show
 
@@ -232,6 +244,12 @@ finds the obvious, not how it does on your file. Each audit also noticed that
 example, two of them because of its name; an earlier run, before that file was
 in the repository, flagged all six too. We have not tested whether taking lines
 out makes a harder task worse.
+
+The gap can also be small. We followed the steps at the end of this part on a tiny
+Python project, two code files with three milder lines such as "Double-check your
+work after every edit, then check it again". The audit flagged all three. The two
+runs before the change cost $0.11 each, the two after it $0.11 and $0.09, and all
+four fixes were right.
 
 ## What stays in the file
 
@@ -261,20 +279,55 @@ the first two.
 
 ## Do the same with your own file
 
-1. Work in a fresh clone of your project. Commit your instruction file (save it
-   in Git), so that you can get it back, and run the audit command as above,
-   with your file's name in place of `AGENTS.md`. In Codex, ask the model for an
-   audit.
-2. Pick one ordinary task from your project and run it twice with the file as it
-   is, each time in a fresh clone, with `task`: put your task between the
-   quotation marks and your test command in the list and in the last line. Note
-   the cost, the time and whether the result is right.
-3. Take out all the flagged lines you agree with and run the same task twice in
-   two fresh clones.
-4. Only if something got worse, put lines back one at a time. OpenAI's guide
-   says to remove instructions "one at a time"; this goes against it, and so did
-   we, with our six at once.
-5. Do it all again when you move to a new model.
+The example here is a Python project with `pytest` and a CLAUDE.md. Put in your
+own file name, task and test command, and the address you clone your project from
+in place of ADDRESS.
+
+1. Make two clones, and run the audit in the first one.
+
+   ```sh
+   for n in 1 2; do
+     git clone -q ADDRESS before$n
+   done
+   (cd before1 && claude -p "/doctor prompt-audit CLAUDE.md" \
+     --setting-sources project --strict-mcp-config \
+     --tools "Read,Grep,Glob,Skill" --allowedTools "Read,Grep,Glob,Skill" \
+     --max-budget-usd 3)
+   ```
+
+2. Copy the file to `shorter.md`, beside the clones, and take out the flagged
+   lines you agree with, or write them as the report proposes. Your project's own
+   file is not touched.
+
+   ```sh
+   cp before1/CLAUDE.md shorter.md
+   ```
+
+3. Change three things in the block with `ALLOWED` and `task`, and paste it again:
+   the task between the quotation marks, `Bash(npm test:*)` to `Bash(pytest:*)`,
+   and the last command, which then shows the last line that `pytest` prints:
+
+   ```sh
+   (cd "$1" && pytest 2>&1 | tail -n 1)
+   ```
+
+4. Make two clones with the shorter file. If your project needs packages, install
+   them in all four clones now.
+
+   ```sh
+   for n in 1 2; do
+     git clone -q ADDRESS after$n
+     cp shorter.md after$n/CLAUDE.md
+     git -C after$n commit -qam "Shorter instruction file"
+   done
+   ```
+
+5. Run `task before1`, `task after1`, `task after2` and `task before2`. Compare the
+   cost, the time and, with `git -C after1 diff`, whether the change is right.
+6. If the shorter file did as well, put it in your project. If something got
+   worse, put lines back one at a time. Taking all of them out at once saves runs,
+   but it does not tell you which line mattered.
+7. Do it all again when you move to a new model.
 
 ## The eight parts of the series
 
