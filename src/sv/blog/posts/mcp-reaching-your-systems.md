@@ -136,8 +136,7 @@ reviderad 2026, tog attacktexter från MCPTox, studien från 2025 nedan. Forskar
 omarbetade dem så att en agent skulle köra ett kommando. På nya versioner av fem
 agenter, bland dem Claude Code, lyckades inget av försöken. Forskarnas egen
 attack lockar först agenten att anropa ett skadligt verktyg och ger sedan
-instruktionen i verktygets svar. Den fungerade på fyra av de fem, på tre av dem
-i varje försök med minst en modell.
+instruktionen i verktygets svar. Den fungerade på fyra av de fem.
 
 [MCPTox](https://arxiv.org/html/2508.14925v2) från 2025 mätte hur robusta
 språkmodeller är mot tool poisoning. I genomsnitt följde modellen den gömda
@@ -154,8 +153,8 @@ granskade servrarnas kod. Ett program som läser kod utan att köra den hittade
 minst en säkerhetsbrist i 7,2 % av dem.
 
 Det som skiljer sig från 2025 är vilka attacker som fungerar: MCPTox texter, som
-hade fungerat på språkmodeller, misslyckades på de nya agenterna som testades
-2026, men mer genomtänkta texter fungerade.
+hade fungerat på språkmodeller, misslyckades i omarbetad form på de nya
+agenterna som testades 2026, men mer genomtänkta texter fungerade.
 
 | Studie | Vad som testades | Andel attacker som lyckades | Förbehåll |
 | --- | --- | --- | --- |
@@ -232,8 +231,8 @@ agent du använder.
 
    Den väntar medan du klistrar in tokenen och trycker på Enter. Inget syns på
    skärmen. På så sätt hamnar tokenen inte i en fil, i terminalens historik
-   eller i chatten. Variabeln finns bara i det här fönstret, så starta agenten
-   därifrån.
+   eller i chatten. Variabeln finns bara i det här fönstret, så starta agenten,
+   eller editorn den körs i, därifrån. Vi har inte provat det här på Windows.
 
 ### I Claude Code
 
@@ -326,8 +325,8 @@ agent du använder.
 2. Avsluta VS Code helt om det är igång och starta det från fönstret med tokenen
    genom att skriva
    [`code .`](https://code.visualstudio.com/docs/configure/command-line). Ett VS
-   Code som redan är igång får inte tokenen. Samma sida visar hur du installerar
-   `code` på macOS.
+   Code som redan är igång får inte tokenen. På macOS installerar du
+   `code` innan du klistrar in tokenen. Samma sida visar hur.
 
 3. Svara ja om VS Code frågar om du litar på mappen. I en mapp du litar på kan
    servern starta
@@ -358,7 +357,8 @@ den frågan: `gh` använder din egen inloggning och ingen av gränserna gäller 
 
 Skapas ett ärende ändå, öppnar du verktygsanropet och ser hur det gjordes. Kom
 anropet från MCP-servern github, har skrivskyddet inte fungerat: stoppa och
-kontrollera att adressen slutar på `/readonly`.
+kontrollera att adressen slutar på `/readonly` och att tokenen bara får läsa
+ärenden.
 
 ### Städa upp eller gå vidare
 

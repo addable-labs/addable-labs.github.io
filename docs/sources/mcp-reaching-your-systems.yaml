@@ -1222,8 +1222,8 @@
 - id: P5-readonly-check
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Kom anropet från MCP-servern github, har skrivskyddet inte fungerat: stoppa och kontrollera att adressen slutar på /readonly"
-    en: "If the call came from the MCP server github, the read-only limit has failed: stop and check that the address ends in /readonly"
+    sv: "Kom anropet från MCP-servern github, har skrivskyddet inte fungerat: stoppa och kontrollera att adressen slutar på /readonly och att tokenen bara får läsa ärenden"
+    en: "If the call came from the MCP server github, the read-only limit has failed: stop and check that the address ends in /readonly and that the token may only read issues"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/remote-server.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/remote-server.md
@@ -1498,8 +1498,8 @@
 - id: P5-same-window
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Variabeln finns bara i det här fönstret, så starta agenten därifrån"
-    en: "The variable exists only in this window, so start your agent from it"
+    sv: "Variabeln finns bara i det här fönstret, så starta agenten, eller editorn den körs i, därifrån"
+    en: "The variable exists only in this window, so start your agent, or the editor it runs in, from here"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/command-line
   final_url: https://code.visualstudio.com/docs/configure/command-line
@@ -1534,8 +1534,8 @@
 - id: P5-vs-code-macos
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Samma sida visar hur du installerar code på macOS"
-    en: "The same page shows how to install code on macOS"
+    sv: "På macOS installerar du code innan du klistrar in tokenen"
+    en: "On macOS, install code before you paste the token, as the same page shows"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/command-line
   final_url: https://code.visualstudio.com/docs/configure/command-line
@@ -3010,8 +3010,8 @@
 - id: P5-st-redteam-own
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Den fungerade på fyra av de fem, på tre av dem i varje försök med minst en modell"
-    en: "It worked on four of the five, on three of them in every try with at least one model"
+    sv: "Den fungerade på fyra av de fem"
+    en: "It worked on four of the five"
   vendor: Red-teaming authors (arXiv)
   url: https://arxiv.org/html/2509.05755
   final_url: https://arxiv.org/html/2509.05755
@@ -3022,8 +3022,8 @@
 - id: P5-st-redteam-others
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Den fungerade på fyra av de fem, på tre av dem i varje försök med minst en modell"
-    en: "It worked on four of the five, on three of them in every try with at least one model"
+    sv: "Den fungerade på fyra av de fem"
+    en: "It worked on four of the five"
   vendor: Red-teaming authors (arXiv)
   url: https://arxiv.org/html/2509.05755
   final_url: https://arxiv.org/html/2509.05755
