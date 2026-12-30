@@ -1298,7 +1298,7 @@
       },
       "ifNone": "om det inte finns någon CLAUDE.md",
       "ifClaude": "om projektet har en CLAUDE.md",
-      "caption": "Vilka av projektets filer varje verktyg läser. Kontrollerat den 30 oktober 2026."
+      "caption": "Vilka av projektets filer varje verktyg läser. Kontrollerat i december 2026."
     },
     "file-hierarchy": {
       "title": "Ett projekt som ett mappträd och de verktyg som läser varje fil. Översta mappen har AGENTS.md, som Codex och GitHub Copilot läser och som Claude Code läser när det inte finns någon CLAUDE.md; en valfri CLAUDE.md, som Claude Code läser och vars enda rad, @AGENTS.md, hämtar in AGENTS.md; och en mapp .github med copilot-instructions.md, som GitHub Copilot läser. Mappen web har en egen AGENTS.md, som läses när verktyget arbetar i den mappen, av Codex, av GitHub Copilot i VS Code och av Claude Code när det inte finns någon CLAUDE.md. Den närmaste filen har sista ordet.",
@@ -1324,7 +1324,7 @@
       "lastWord": "sista ordet",
       "ifNoClaude": "om CLAUDE.md saknas",
       "inVsCode": "i VS Code",
-      "caption": "Vilket verktyg som läser vilken fil i ett projekts mappar. Den närmaste filen har sista ordet. Kontrollerat den 30 oktober 2026."
+      "caption": "Vilket verktyg som läser vilken fil i ett projekts mappar. Den närmaste filen har sista ordet. Kontrollerat i december 2026."
     },
     "agent-handover": {
       "title": "En huvudagent som har skrivit en ändring lämnar en granskningsuppgift till en granskare, en subagent. Granskaren har ett eget sammanhang och får läsa och söka men inte ändra filer eller köra kommandon. Den lämnar tillbaka synpunkter. Utvecklaren läser dem och bestämmer.",
@@ -1375,7 +1375,7 @@
       "caption": "Granskarens fil i fyra delar. Den inramade delen, beskrivningen, är det huvudagenten läser för att avgöra om en uppgift ska gå till granskaren."
     },
     "skill-folder": {
-      "title": "En skill som ett mappträd. Mappen release innehåller en SKILL.md och en mapp scripts med check-release.sh. I SKILL.md ligger namn och beskrivning framför agenten från start och instruktionerna läses när uppgiften kräver dem. Skriptet körs enligt instruktionerna och bara dess utskrift läses.",
+      "title": "En skill som ett mappträd. Mappen release innehåller en SKILL.md och en mapp scripts med check-release.sh. I SKILL.md ligger namn och beskrivning framför agenten från start i Claude Code och Copilot, i Codex bara namnet. Instruktionerna läses när uppgiften kräver dem. Skriptet körs enligt instruktionerna och bara dess utskrift läses.",
       "head": "Skillen release",
       "files": {
         "root": "release/",
@@ -1389,11 +1389,12 @@
       },
       "when": {
         "always": "framför agenten från start",
+        "codex": "i Codex bara namnet",
         "needed": "läses när uppgiften kräver dem",
         "run": "körs enligt instruktionerna",
         "output": "bara dess utskrift läses"
       },
-      "caption": "En skill är en mapp. Agenten har namn och beskrivning framför sig, läser instruktionerna när uppgiften kräver dem och kör skriptet enligt instruktionerna."
+      "caption": "En skill är en mapp. Claude Code och Copilot har namn och beskrivning framför sig, Codex bara namnet. Agenten läser instruktionerna när uppgiften kräver dem och kör skriptet enligt instruktionerna."
     },
     "skill-locations": {
       "title": "Tre mappar i ett projekt där skills förvaras och verktygen som letar i var och en. Claude Code letar i .claude/skills. Codex letar i .agents/skills. GitHub Copilot letar i alla tre: .claude/skills, .agents/skills och .github/skills.",
@@ -1409,7 +1410,7 @@
         "copilot": "Copilot"
       },
       "same": "Skillens mapp och dess SKILL.md är likadana i alla tre.",
-      "caption": "Projektmapparna där varje verktyg letar efter skills. Kontrollerat den 30 oktober 2026."
+      "caption": "Projektmapparna där varje verktyg letar efter skills. Kontrollerat i december 2026."
     },
     "mcp-server": {
       "title": "Tre sätt för AI-programmet, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, att nå ett system, här GitHub. Alla tre slutar i GitHubs API. Via en MCP-server anropar AI-programmet de verktyg som MCP-servern erbjuder: lista ärenden och läsa ett ärende, som bara läser, samt skapa ett ärende, som ändrar saker. En lokal MCP-server körs på din dator, startas av AI-programmet och nås via stdio. En MCP-server på distans körs någon annanstans och nås via HTTP på en webbadress, med tokenen i en header. Via CLI-verktyget kör AI-programmet kommandoradsverktyget, här gh, i terminalen. Direkt anropar AI-programmet API:et självt med ett HTTP-anrop och en token.",
@@ -1517,7 +1518,7 @@
         "note": "utgår från en kopia"
       },
       "staysBehind": "blir kvar",
-      "caption": "Det en molnsession i Claude Code utgår från: de tre filerna som är committade till repositoryt följer med (MCP-filen i en session med ett repository), det som bara finns på din dator blir kvar. Kontrollerat den 30 oktober 2026."
+      "caption": "Det en molnsession i Claude Code utgår från: de tre filerna som är committade till repositoryt följer med (MCP-filen i en session med ett repository), det som bara finns på din dator blir kvar. Kontrollerat i december 2026."
     },
     "daily-summary": {
       "title": "Fyra steg, uppifrån och ned, med en pil från varje steg till nästa. Ett schema startar ett CI-jobb i GitHub Actions klockan 09:30 UTC varje dag. Jobbet kör en AI-agent som bara får läsa historiken över commits. Agenten skriver en sammanfattning som väntar på en sida i GitHub tills någon läser den. Under stegen: ingen är med och kan svara på frågor.",
@@ -1569,7 +1570,7 @@
       "fileTools": "Filverktyg",
       "mcp": "MCP-servrar",
       "hooks": "Hooks",
-      "caption": "Kontrollerna som ett kommando möter i Claude Code, i den ordning dokumentationen anger dem den 15 november 2026."
+      "caption": "Kontrollerna som ett kommando möter i Claude Code, i den ordning dokumentationen anger dem i december 2026."
     },
     "limits-attempts": {
       "title": "Fem försök mot den nekande regeln, hooken och sandboxen i övningsmappen. Att ändra en fil under migrations/ med agentens filverktyg: den nekande regeln stoppar det, hooken och sandboxen släpper igenom det. rm -rf build: hooken stoppar det, den nekande regeln släpper igenom det. touch ~/sandbox-probe: sandboxen stoppar det, den nekande regeln och hooken släpper igenom det. rm -fr build: den nekande regeln och hooken släpper igenom det och Claude Code frågar bara dig. Ett Python-program som öppnar filer själv: sandboxen täcker det, den nekande regeln och hooken släpper igenom det. Ingen enskild kontroll täcker allt.",

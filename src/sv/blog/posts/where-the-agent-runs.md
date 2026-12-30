@@ -58,17 +58,21 @@ bedöma resultatet genom att läsa det. Ett jobb som ska köras av sig självt v
 morgon hör hemma på ett schema. Leverantörens moln kan ändå vara det enklaste
 första försöket, eftersom du startar det från en webbläsare och inte skriver
 någon fil. Oavsett vilket ställe du väljer bör en agent som körs obevakad inte
-få mer än den behöver och inte agera på text från personer du inte känner. En
-agent som startar när någon kommenterar läser allt som den som kommenterade
-skrev, så i ett publikt repo kan vem som helst ge den instruktioner.
+få mer än den behöver och inte agera på text från personer du inte känner. Som
+standard startar
+[Claude Code](https://code.claude.com/docs/en/github-actions#who-can-trigger-runs)
+och [Codex](https://learn.chatgpt.com/docs/github-action#manage-privileges) på
+GitHub bara för personer med skrivbehörighet till repot. Men texten de läser där
+kan ändå komma från någon utomstående och innehålla instruktioner till agenten.
 
 ## Det som följer med till en körning i molnet
 
 En körning i leverantörens moln utgår från en kopia av ditt repo, inte från din
 dator. Ett CI-jobb har bara en kopia om ett av dess steg checkar ut repot.
 Anthropics [dokumentation](https://code.claude.com/docs/en/cloud-environments)
-beskriver att det du committar till repot finns tillgängligt i sessionen och att
-det du bara har installerat eller konfigurerat på din egen maskin inte gör det.
+listar vad som följer med. Det som bara finns på din egen dator gör det inte.
+Det gör inte heller `allow`-reglerna i repots inställningar, de som låter
+agenten göra något utan att fråga.
 
 I Claude Codes molnsessioner följer det som ligger i repot med, eftersom det är
 en del av kopian: instruktionsfilen från del 2, skills från del 4 och, i en
@@ -87,17 +91,21 @@ molnuppgifter. Personliga skills från din dator synkas inte.
 ## När ingen är med
 
 I editorn finns du där och kan svara när agenten stannar och frågar. Ett jobb
-som startar på schema har ingen som kan svara. Som standard kan ett jobb i
-[Claude Code](https://code.claude.com/docs/en/permission-modes),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) och
+som startar på schema har ingen som kan svara. Som standard kan en obevakad
+körning av Claude Code (startad med
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
+[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) eller
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-bara göra det som tillåtits innan det startade, så börja med ett jobb som bara
-läser. [Del 7](#del-7) går igenom hur du sätter de gränserna och vad mer som kan
-svara åt dig.
+bara göra det som tillåtits innan den startade. Claudes GitHub Action, som kör
+Claude Code i ett CI-jobb, fungerar annorlunda. Den startar i
+[auto mode](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode),
+där Claude får ändra filer och en säkerhetsgranskning avgör resten. Filen nedan
+stänger av det, så det första jobbet läser bara. [Del 7](#del-7) går igenom hur
+du sätter de gränserna och vad mer som kan svara åt dig.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
+Vi kontrollerade uppgifterna i december 2026, och en del kan ha ändrats sedan
 dess.
 
 Alla tre kan köras i
@@ -148,14 +156,24 @@ under `permissions`, `id-token: write`, som actionen använder för att logga in
 på GitHub som appen. Steget tillåter ett MCP-verktyg från GitHub,
 `mcp__github__list_commits`, som låter Claude läsa commits via GitHubs API. Det
 är anpassat från Anthropics eget exempel: vi har tagit bort ärendena och
-modellinställningen och skrivit prompten själva.
+modellinställningen, skrivit prompten själva och lagt till två rader:
+
+- `--permission-mode default` gör att Claude Code nekar ändringar som filen
+  inte tillåter. Utan den raden kan jobbet göra mer än att läsa.
+- `display_report: "true"` lägger Claudes svar på körningens sida Summary,
+  eftersom actionen döljer det i loggen. Alla som kan öppna körningen kan läsa
+  svaret där. Anthropic
+  [rekommenderar raden](https://code.claude.com/docs/en/github-actions#run-on-a-schedule)
+  bara om du litar på alla som skriver de commits som Claude läser.
 
 ```text
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: "Summarise yesterday's commits in ten lines"
+          display_report: "true"
           claude_args: |
+            --permission-mode default
             --allowedTools "mcp__github__list_commits"
 ```
 
@@ -212,13 +230,13 @@ organisation tillåter det.
 ## Kontrollera att den fungerar
 
 Prova prompten i en vanlig chatt först. Tryck sedan på Run workflow, som i
-stegen nedan. När körningen är klar öppnar du den, öppnar jobbet `summary` och
-läser loggen för verktygets steg. För Codex är det det sista steget, som skriver
-ut filen. Svaret står i loggen. Det ska lista gårdagens commits och inga andra.
-Jämför med det här kommandot, som du kör i repots mapp:
+stegen nedan. När körningen är klar öppnar du den. För Claude Code står svaret
+på körningens sida Summary. För Codex och Copilot öppnar du jobbet `summary` och
+läser loggen för det sista steget i filen. Svaret ska lista gårdagens commits
+och inga andra. Jämför med det här kommandot, som du kör i repots mapp:
 
 ```text
-git log --since=yesterday --oneline
+git log --since="yesterday 00:00" --until="today 00:00" --oneline
 ```
 
 
@@ -237,14 +255,13 @@ Om inget syns under Actions, kontrollera var filen ligger. GitHub läser
 workflow-filer från mappen `.github/workflows`. Ett schema eller knappen Run
 workflow fungerar bara när filen ligger på default branch, oftast `main`.
 
-Om körningen misslyckas i första steget, öppna det stegets logg. Kontrollera att
-secreten finns och att dess namn stavas exakt som i filen. För Claude Code,
-kontrollera också att Claudes GitHub-app är installerad i repot.
+Om körningen misslyckas i verktygets steg, öppna det stegets logg. Kontrollera
+att secreten finns och att dess namn stavas exakt som i filen. För Claude Code,
+kontrollera också raden `id-token: write` och att Claudes GitHub-app är
+installerad i repot.
 
-Om körningen lyckas men svaret är tomt eller fel kan ett verktyg ha nekats. En
-prompt som bara är text ger Claude ingen shell- eller GitHub-åtkomst förrän
-filen tillåter de verktyg som prompten behöver, så kontrollera vilka det är och
-tillåt exakt dem.
+Om körningen lyckas men svaret är tomt eller fel kan ett verktyg ha nekats.
+Kontrollera vilka verktyg prompten behöver och tillåt exakt dem i filen.
 
 Om körningen startar vid en annan tid än du väntade dig, kom ihåg att tiderna i
 ett schema är UTC. GitHub beskriver också att ett schema kan försenas när många
@@ -284,18 +301,19 @@ jobb måste skriva, lägg till just det verktyget och inget mer.
    ```
 
    Fyll den med filen ovan och lägg verktygets steg på platsen för den sista
-   raden.
+   raden. För Claude Code lägger du också till `id-token: write` under
+   `permissions`.
 
 2. Lägg till nyckeln som en secret. Öppna repots Settings, sedan Secrets and
    variables, sedan Actions och slutligen New repository secret. Ge den det namn
    som filen använder. Nyckeln hör hemma i secreten, aldrig i filen. För Copilot
-   använder du tokenen som beskrevs ovan. För Claude Code, installera också
-   Claudes GitHub-app i repot: actionens sida visar hur.
+   använder du tokenen som beskrevs ovan. För Claude Code installerar du också
+   [Claudes GitHub-app](https://github.com/apps/claude) i repot.
 
 3. Öppna fliken Actions, välj Daily summary i listan och tryck på Run workflow.
 
-4. När körningen är klar, läs svaret i loggen som beskrivits ovan och jämför det
-   med historiken.
+4. När körningen är klar, läs svaret som beskrivits ovan och jämför det med
+   historiken.
 
 5. Låt schemat stå kvar när svaret stämmer och titta på fliken Actions efter
    några morgnar.

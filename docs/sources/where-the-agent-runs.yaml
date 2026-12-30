@@ -5,7 +5,9 @@
 # last_checked. Advice that is our own (where to start, which job to choose,
 # trying the cloud first, keeping a first job read-only) has the nearest vendor
 # quote and is marked as ours in the article. The three jobs were checked as
-# YAML and with actionlint, and were not run; the Codex step is assembled from
+# YAML and with actionlint, and were not run (the two lines added to the Claude
+# job on 30 December 2026 were checked as YAML and against the action's own
+# documentation); the Codex step is assembled from
 # the action's list of settings.
 - id: P6-part1-places
   article: where-the-agent-runs
@@ -17,7 +19,7 @@
   final_url: https://addablelabs.se/blog/what-makes-a-chat-an-ai-agent/
   quote: "as an editor extension or a terminal program, in a CI job or on a schedule"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cloud-vm-keeps-running
   article: where-the-agent-runs
@@ -29,7 +31,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "The session keeps running after you close your laptop, and you can check on it or steer it from any device."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cloud-start-phone
   article: where-the-agent-runs
@@ -41,7 +43,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "Browser: claude.ai/code, also called Claude Code on the web Mobile: the Code tab in the Claude app"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ci-event-comment
   article: where-the-agent-runs
@@ -53,7 +55,31 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Mention @claude in a pull request or issue comment to have Claude analyze code, implement changes, and push commits."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
+
+- id: P6-who-claude
+  article: where-the-agent-runs
+  sentence:
+    sv: "Som standard startar Claude Code och Codex på GitHub bara för personer med skrivbehörighet till repot."
+    en: "By default, Claude Code and Codex start on GitHub only for people with write access to the repository."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions#who-can-trigger-runs
+  final_url: https://code.claude.com/docs/en/github-actions#who-can-trigger-runs
+  quote: "on issue and pull request events, the triggering user must have write access to the repository."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-who-codex
+  article: where-the-agent-runs
+  sentence:
+    sv: "Som standard startar Claude Code och Codex på GitHub bara för personer med skrivbehörighet till repot."
+    en: "By default, Claude Code and Codex start on GitHub only for people with write access to the repository."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/github-action#manage-privileges
+  final_url: https://learn.chatgpt.com/docs/github-action#manage-privileges
+  quote: "By default only users with write access can run the action"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-good-for-cloud
   article: where-the-agent-runs
@@ -65,7 +91,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "The session keeps running after you close your laptop, and you can check on it or steer it from any device."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cloud-no-file
   article: where-the-agent-runs
@@ -77,7 +103,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "Starting your first cloud session: Get started with cloud sessions connects GitHub and walks through a task in the browser"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-clone-cloud
   article: where-the-agent-runs
@@ -89,7 +115,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Cloud sessions start from a fresh clone of your repository."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-clone-cloud-gh
   article: where-the-agent-runs
@@ -101,7 +127,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
   quote: "When you work in one or more repositories, Copilot clones each one into the sandbox, then runs commands and tests and makes changes there."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-clone-ci
   article: where-the-agent-runs
@@ -113,7 +139,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "Check out your code before invoking the action so Codex can read the repository contents."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-clone-ci-claude
   article: where-the-agent-runs
@@ -125,19 +151,43 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Claude reads commits and issues through the GitHub API with those tools, so you can omit the checkout step"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-commit-available
   article: where-the-agent-runs
   sentence:
-    sv: "beskriver att det du committar till repot finns tillgängligt i sessionen och att det du bara har installerat eller konfigurerat på din egen maskin inte gör det"
-    en: "says that what you commit to the repository is available in the session, and that what you have installed or configured only on your own machine is not"
+    sv: "listar vad som följer med"
+    en: "lists what comes along"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
-  quote: "Anything you commit to the repo is available. Anything you've installed or configured only on your own machine isn't available in the session."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  quote: "Cloud sessions start from a fresh clone of your repository. This table shows which parts of your setup are available in a cloud session"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-own-machine
+  article: where-the-agent-runs
+  sentence:
+    sv: "Det som bara finns på din egen dator gör det inte."
+    en: "What is only on your own machine does not."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cloud-environments
+  final_url: https://code.claude.com/docs/en/cloud-environments
+  quote: "Lives on your machine, not in the repo."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-allow-rules
+  article: where-the-agent-runs
+  sentence:
+    sv: "Det gör inte heller allow-reglerna i repots inställningar, de som låter agenten göra något utan att fråga."
+    en: "Nor do the allow rules in the repository's settings, the ones that let the agent do something without asking."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cloud-environments
+  final_url: https://code.claude.com/docs/en/cloud-environments
+  quote: "allow rules and additionalDirectories … No, in an Anthropic-hosted environment … These need workspace trust, which the session starts without"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-cc-instruction-travels
   article: where-the-agent-runs
@@ -149,7 +199,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Your repo's CLAUDE.md … Yes … Part of the clone"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-skills-travel
   article: where-the-agent-runs
@@ -161,7 +211,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Your repo's .claude/skills/, .claude/agents/, .claude/commands/ … Yes … Part of the clone"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-mcp-travels
   article: where-the-agent-runs
@@ -171,9 +221,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
-  quote: "Your repo's .mcp.json MCP servers … Yes, in a session with one repository … Part of the clone"
-  retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  quote: "Yes, if the session started with one repository and none was added since"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-cc-home-instruction
   article: where-the-agent-runs
@@ -185,7 +235,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Your user ~/.claude/CLAUDE.md … No … Lives on your machine, not in the repo."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-home-skills
   article: where-the-agent-runs
@@ -197,7 +247,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Your user ~/.claude/skills/, ~/.claude/agents/, ~/.claude/commands/ … No … Live on your machine, not in the repo."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-home-mcp
   article: where-the-agent-runs
@@ -209,7 +259,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "MCP servers you added with claude mcp add at the default local scope or the user scope … No"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-signin-browser
   article: where-the-agent-runs
@@ -221,7 +271,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "Interactive auth like AWS SSO … No … SSO requires browser-based login that can't run in a cloud session"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-commit-your-config
   article: where-the-agent-runs
@@ -233,7 +283,7 @@
   final_url: https://code.claude.com/docs/en/cloud-environments
   quote: "To make your own configuration available in cloud sessions, commit it to the repo."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-skills-repo
   article: where-the-agent-runs
@@ -245,7 +295,7 @@
   final_url: https://learn.chatgpt.com/docs/environments/cloud-environments
   quote: "Skills stored in your repository are available in cloud tasks. Personal skills from your local computer aren't synced to cloud environments."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-skills-personal
   article: where-the-agent-runs
@@ -257,43 +307,55 @@
   final_url: https://learn.chatgpt.com/docs/environments/cloud-environments
   quote: "Personal skills from your local computer aren't synced to cloud environments."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-claude-p-denied
   article: where-the-agent-runs
   sentence:
-    sv: "bara göra det som tillåtits innan det startade"
+    sv: "bara göra det som tillåtits innan den startade"
     en: "can do only what was allowed before it started"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
   quote: "Calls needing approval are denied unless you approve them with an allow rule, hook, canUseTool callback, or --permission-prompt-tool."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-exec-readonly
   article: where-the-agent-runs
   sentence:
-    sv: "bara göra det som tillåtits innan det startade"
+    sv: "bara göra det som tillåtits innan den startade"
     en: "can do only what was allowed before it started"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/non-interactive-mode
   final_url: https://learn.chatgpt.com/docs/non-interactive-mode
   quote: "By default, codex exec runs in a read-only sandbox. In automation, set the least permissions needed for the workflow"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-denied
   article: where-the-agent-runs
   sentence:
-    sv: "bara göra det som tillåtits innan det startade"
+    sv: "bara göra det som tillåtits innan den startade"
     en: "can do only what was allowed before it started"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   quote: "requests that still require your approval are denied in unattended runs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
+
+- id: P6-action-auto
+  article: where-the-agent-runs
+  sentence:
+    sv: "Den startar i auto mode, där Claude får ändra filer och en säkerhetsgranskning avgör resten."
+    en: "It starts in auto mode, where Claude may edit files and a safety review decides about the rest."
+  vendor: Anthropic
+  url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  final_url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  quote: "Reads and file edits in the workspace run without asking, and a safety review decides any other tool call that your allow rules don't cover."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-gha-folder
   article: where-the-agent-runs
@@ -305,7 +367,7 @@
   final_url: https://docs.github.com/en/actions/get-started/understand-github-actions
   quote: "Workflows are defined in the .github/workflows directory in a repository."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-yaml
   article: where-the-agent-runs
@@ -317,7 +379,7 @@
   final_url: https://docs.github.com/en/actions/get-started/understand-github-actions
   quote: "Workflows are defined by a YAML file checked in to your repository"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-name
   article: where-the-agent-runs
@@ -329,7 +391,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   quote: "The name of the workflow. GitHub displays the names of your workflows under your repository's \"Actions\" tab."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cron-utc
   article: where-the-agent-runs
@@ -341,7 +403,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "Use POSIX cron syntax to schedule workflows to run at specific times. By default, scheduled workflows run in UTC."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-dispatch
   article: where-the-agent-runs
@@ -353,7 +415,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "To enable a workflow to be triggered manually, you need to configure the workflow_dispatch event. On the GitHub UI, the \"Run workflow\" button will be present if the workflow file exists on the default branch."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-runner
   article: where-the-agent-runs
@@ -365,7 +427,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   quote: "to define the type of machine to run the job on"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-timeout
   article: where-the-agent-runs
@@ -377,7 +439,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   quote: "The maximum number of minutes to let a job run before GitHub automatically cancels it."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-permissions-token
   article: where-the-agent-runs
@@ -389,7 +451,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "The permissions block defines the scope granted to the built-in GITHUB_TOKEN. Because this workflow reads repository data and prints a summary to the logs, it requires contents: read."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-checkout
   article: where-the-agent-runs
@@ -401,7 +463,7 @@
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   quote: "This action checks-out your repository under $GITHUB_WORKSPACE, so your workflow can access it."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-gha-fetch-depth
   article: where-the-agent-runs
@@ -413,7 +475,7 @@
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   quote: "Set fetch-depth: 0 to fetch all history for all branches and tags."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-action
   article: where-the-agent-runs
@@ -425,7 +487,7 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Mention @claude in a pull request or issue comment to have Claude analyze code, implement changes, and push commits. You can also give the Claude Code GitHub Action a prompt to run automatically on any GitHub event."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-action-cron
   article: where-the-agent-runs
@@ -435,9 +497,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
-  quote: "With a prompt input, the Claude Code GitHub Action runs in automation mode on any GitHub event, including a cron schedule."
-  retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  quote: "To run the Claude Code GitHub Action on a cron schedule, add a schedule trigger and a prompt input."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-cc-app-installed
   article: where-the-agent-runs
@@ -449,7 +511,7 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Verify the GitHub App is installed on the repository"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-id-token
   article: where-the-agent-runs
@@ -461,7 +523,7 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "id-token: write: required for the Claude Code GitHub Action's default GitHub App authentication"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-list-commits
   article: where-the-agent-runs
@@ -473,19 +535,79 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "allow two GitHub MCP tools. Claude reads commits and issues through the GitHub API with those tools"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-example
   article: where-the-agent-runs
   sentence:
-    sv: "Det är anpassat från Anthropics eget exempel: vi har tagit bort ärendena och modellinställningen och skrivit prompten själva"
-    en: "It is adapted from Anthropic's own example: we left out the issues and the model setting and wrote the prompt ourselves"
+    sv: "Det är anpassat från Anthropics eget exempel: vi har tagit bort ärendena och modellinställningen, skrivit prompten själva och lagt till två rader"
+    en: "It is adapted from Anthropic's own example: we left out the issues and the model setting, wrote the prompt ourselves and added two lines"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
-  quote: "This workflow generates a report in the workflow run log at 09:00 UTC each day. Its claude_args line passes CLI arguments that select the model and allow two GitHub MCP tools."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  quote: "The workflow's claude_args line passes CLI arguments that select the model and allow two GitHub MCP tools."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-mode-default
+  article: where-the-agent-runs
+  sentence:
+    sv: "--permission-mode default gör att Claude Code nekar ändringar som filen inte tillåter."
+    en: "--permission-mode default makes Claude Code refuse changes that the file does not allow."
+  vendor: Anthropic
+  url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  final_url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  quote: "For workflows with a prompt: deny what no rule covers"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-mode-strict
+  article: where-the-agent-runs
+  sentence:
+    sv: "Utan den raden kan jobbet göra mer än att läsa."
+    en: "Without it the job can do more than read."
+  vendor: Anthropic
+  url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  final_url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
+  quote: "because auto mode can run other tool calls when the review passes"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-report-hidden
+  article: where-the-agent-runs
+  sentence:
+    sv: "eftersom actionen döljer det i loggen"
+    en: "because the action hides it in the log"
+  vendor: Anthropic
+  url: https://github.com/anthropics/claude-code-action/blob/v1/base-action/src/run-claude-sdk.ts
+  final_url: https://github.com/anthropics/claude-code-action/blob/v1/base-action/src/run-claude-sdk.ts
+  quote: "Running Claude Code via SDK (full output hidden for security)..."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-report-read
+  article: where-the-agent-runs
+  sentence:
+    sv: "Alla som kan öppna körningen kan läsa svaret där."
+    en: "Anyone who can open the run can read it there."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  quote: "Anyone who can view the run can read it."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P6-report-trust
+  article: where-the-agent-runs
+  sentence:
+    sv: "Anthropic rekommenderar raden bara om du litar på alla som skriver de commits som Claude läser."
+    en: "Anthropic advises the line only if you trust everyone who writes the commits that Claude reads."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  quote: "If you trust everyone who writes the commits and issues that Claude reads"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-codex-action
   article: where-the-agent-runs
@@ -497,7 +619,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "Use the Codex GitHub Action (openai/codex-action@v1) to run Codex in CI/CD jobs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-action-example
   article: where-the-agent-runs
@@ -509,7 +631,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "The sample workflow below reviews new pull requests, captures Codex's response, and posts it back on the PR."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-action-inputs
   article: where-the-agent-runs
@@ -521,7 +643,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "output-file: Save the final Codex message to disk so later steps can upload or diff it."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-action-sandbox
   article: where-the-agent-runs
@@ -533,7 +655,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "read-only keeps Codex from changing files or using the network"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-output-file
   article: where-the-agent-runs
@@ -545,7 +667,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "output-file: Save the final Codex message to disk so later steps can upload or diff it."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-runner
   article: where-the-agent-runs
@@ -557,7 +679,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "Use copilot -p PROMPT [OPTIONS] to run the CLI programmatically and exit when the command completes."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-example
   article: where-the-agent-runs
@@ -569,7 +691,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "The CLI prints its response to standard output, which is recorded in the log for the Actions workflow run."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-allow-tool
   article: where-the-agent-runs
@@ -581,7 +703,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   quote: "to give Copilot permission to use only the tools and access that are necessary to complete the task"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-neither-token
   article: where-the-agent-runs
@@ -593,7 +715,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   quote: "When you add the permissions key within a specific job, all actions and run commands within that job that use the GITHUB_TOKEN gain the access rights you specify. … If you specify the access for any of these permissions, all of those that are not specified are set to none."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 
 - id: P6-copilot-pat-only-requests
   article: where-the-agent-runs
@@ -605,7 +727,7 @@
   final_url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
   quote: "Tokens always include read-only access to all public repositories on GitHub. … The copilot_requests permission enables making Copilot requests for the given user."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 
 - id: P6-copilot-git-token
   article: where-the-agent-runs
@@ -617,7 +739,7 @@
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   quote: "The auth token is persisted in the local git config. This enables your scripts to run authenticated git commands."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 
 - id: P6-copilot-no-ask-user
   article: where-the-agent-runs
@@ -629,7 +751,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   quote: "Use --no-ask-user to turn off the interactive clarifying-question prompt, since there's no user available to respond to it in an automated run."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-pat
   article: where-the-agent-runs
@@ -641,7 +763,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "Create a new PAT with the \"Copilot Requests\" permission."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-key
   article: where-the-agent-runs
@@ -653,7 +775,7 @@
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "Store your OpenAI key as a GitHub secret (for example OPENAI_API_KEY) and reference it in the workflow."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-cloud-flag
   article: where-the-agent-runs
@@ -665,7 +787,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "Start a cloud session from the command line with the --cloud flag"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-cc-cloud-anthropic
   article: where-the-agent-runs
@@ -677,7 +799,7 @@
   final_url: https://code.claude.com/docs/en/claude-code-on-the-web
   quote: "By default it runs on infrastructure Anthropic manages"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-codex-cloud-workspace
   article: where-the-agent-runs
@@ -689,7 +811,7 @@
   final_url: https://learn.chatgpt.com/docs/cloud
   quote: "Each task has its own workspace and can keep working while your computer is asleep."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-sandbox
   article: where-the-agent-runs
@@ -701,7 +823,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes
   quote: "A cloud sandbox is an isolated Linux environment that GitHub creates for a Copilot session."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-copilot-28oct
   article: where-the-agent-runs
@@ -711,33 +833,33 @@
   vendor: GitHub
   url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
   final_url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
-  quote: "Starting October 28, 2026, the new Copilot in the cloud experience on GitHub.com and GitHub Mobile is available to users with a paid Copilot plan, subject to applicable organization and enterprise policies."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  quote: "Available Copilot features depend on your plan and organization policies."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-log-claude
   article: where-the-agent-runs
   sentence:
-    sv: "läser loggen för verktygets steg"
-    en: "read the log of the tool's step"
+    sv: "För Claude Code står svaret på körningens sida Summary."
+    en: "For Claude Code, the answer is on the run's summary page."
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/github-actions
-  final_url: https://code.claude.com/docs/en/github-actions
-  quote: "This workflow generates a report in the workflow run log at 09:00 UTC each day."
-  retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  quote: "add display_report: \"true\" under with: to see the report in the run's summary"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-log-copilot
   article: where-the-agent-runs
   sentence:
-    sv: "läser loggen för verktygets steg"
-    en: "read the log of the tool's step"
+    sv: "För Codex och Copilot öppnar du jobbet summary och läser loggen för det sista steget i filen."
+    en: "For Codex and Copilot, open the job summary and read the log of the last step in the file."
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "The CLI prints its response to standard output, which is recorded in the log for the Actions workflow run."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-usage-ci-two
   article: where-the-agent-runs
@@ -749,7 +871,7 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Each run consumes two kinds of resources: GitHub Actions minutes"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-usage-credits
   article: where-the-agent-runs
@@ -761,7 +883,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
   quote: "AI credits are consumed based on the number of tokens processed."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-usage-trace
   article: where-the-agent-runs
@@ -773,7 +895,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage
   quote: "you generally cannot trace consumed credits to specific prompts, sessions, or exact features at a per-request level"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-folder
   article: where-the-agent-runs
@@ -785,7 +907,7 @@
   final_url: https://docs.github.com/en/actions/get-started/understand-github-actions
   quote: "Workflows are defined in the .github/workflows directory in a repository."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-default-branch
   article: where-the-agent-runs
@@ -797,7 +919,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "Scheduled workflows will only run on the default branch."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-default-branch-dispatch
   article: where-the-agent-runs
@@ -809,31 +931,31 @@
   final_url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
   quote: "To trigger the workflow_dispatch event, your workflow must be in the default branch."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-app-installed
   article: where-the-agent-runs
   sentence:
-    sv: "kontrollera också att Claudes GitHub-app är installerad i repot"
-    en: "also check that the Claude GitHub app is installed on the repository"
+    sv: "För Claude Code, kontrollera också raden id-token: write och att Claudes GitHub-app är installerad i repot."
+    en: "For Claude Code, also check the line id-token: write and that the Claude GitHub app is installed on the repository."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Verify the GitHub App is installed on the repository"
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-no-shell
   article: where-the-agent-runs
   sentence:
-    sv: "En prompt som bara är text ger Claude ingen shell- eller GitHub-åtkomst förrän filen tillåter de verktyg som prompten behöver"
-    en: "A plain-text prompt to Claude has no shell or GitHub access until the file allows the tools the prompt needs"
+    sv: "Om körningen lyckas men svaret är tomt eller fel kan ett verktyg ha nekats."
+    en: "If the run succeeds but the answer is empty or wrong, a tool may have been refused."
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/github-actions
-  final_url: https://code.claude.com/docs/en/github-actions
-  quote: "For a plain-text prompt, Claude has no shell or GitHub API access until you grant the tools the prompt needs"
-  retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Calls needing approval are denied unless you approve them with an allow rule, hook, canUseTool callback, or --permission-prompt-tool."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P6-ts-utc
   article: where-the-agent-runs
@@ -845,7 +967,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "By default, scheduled workflows run in UTC."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-delay
   article: where-the-agent-runs
@@ -857,7 +979,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "The schedule event can be delayed during periods of high loads of GitHub Actions workflow runs. High load times include the start of every hour."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-delay-advice
   article: where-the-agent-runs
@@ -869,7 +991,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "To decrease the chance of delay, schedule your workflow to run at a different time of the hour."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-ts-timeout
   article: where-the-agent-runs
@@ -881,7 +1003,7 @@
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   quote: "The maximum number of minutes to let a job run before GitHub automatically cancels it."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-fac-gates
   article: where-the-agent-runs
@@ -893,7 +1015,7 @@
   final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
   quote: "The agents push to GitHub themselves: a change goes live only once the gates pass, and a text only once we have read it."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-adv-federation
   article: where-the-agent-runs
@@ -905,7 +1027,7 @@
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "To avoid storing a long-lived secret entirely, authenticate through workload identity federation"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-adv-agentic-markdown
   article: where-the-agent-runs
@@ -914,10 +1036,10 @@
     en: "automation written in markdown"
   vendor: GitHub
   url: https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/
-  final_url: https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/
+  final_url: https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/
   quote: "Define your automation in natural language Markdown files, and GitHub Agentic Workflows compiles them into standard Actions YAML."
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-adv-agentic-readonly
   article: where-the-agent-runs
@@ -926,10 +1048,10 @@
     en: "which runs with read-only permissions by default"
   vendor: GitHub
   url: https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/
-  final_url: https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/
+  final_url: https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/
   quote: "run with read-only permissions by default"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-small-clear-outcome
   article: where-the-agent-runs
@@ -941,7 +1063,7 @@
   final_url: https://code.claude.com/docs/en/routines
   quote: "the kind of work scheduled tasks are suited to: unattended, repeatable, and tied to a clear outcome"
   retrieved: 2026-10-30
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-secret-path
   article: where-the-agent-runs
@@ -953,19 +1075,19 @@
   final_url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
   quote: "select Secrets and variables, then click Actions. Click the Secrets tab. Click New repository secret."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-install-github-app
   article: where-the-agent-runs
   sentence:
-    sv: "För Claude Code, installera också Claudes GitHub-app i repot: actionens sida visar hur"
-    en: "For Claude Code, also install the Claude GitHub app on the repository: the action's page shows how"
+    sv: "För Claude Code installerar du också Claudes GitHub-app i repot."
+    en: "For Claude Code, also install the Claude GitHub app on the repository."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
   quote: "Manual setup: install the app, add the secret, and copy the workflow file into your repository yourself."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30
 
 - id: P6-run-workflow
   article: where-the-agent-runs
@@ -977,4 +1099,4 @@
   final_url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
   quote: "Under your repository name, click Actions. In the left sidebar, click the name of the workflow you want to run. Above the list of workflow runs, click the Run workflow button."
   retrieved: 2026-10-31
-  last_checked: 2026-10-31
+  last_checked: 2026-12-30

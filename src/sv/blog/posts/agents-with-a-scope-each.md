@@ -62,9 +62,10 @@ Utvecklaren läser synpunkterna och bestämmer vad som händer sedan.
 
 {% figure "agent-handover", "wide" %}
 
-Granskaren kan ha fel. VS Codes dokumentation säger det rakt ut: separata
-sammanhang "kan lyfta fram olika problem men garanterar inga opartiska eller
-korrekta slutsatser" (vår översättning).
+Granskaren kan ha fel.
+[VS Codes dokumentation](https://code.visualstudio.com/docs/agents/run/subagents#_delegate-a-task)
+råder dig att kontrollera filhänvisningar och antaganden i det som en subagent
+lämnar tillbaka innan du går vidare med arbetet.
 
 I fabriken bakom den här sajten är planerare, byggare och granskare också
 olika agenter, som vi beskrev i
@@ -159,12 +160,13 @@ huvudagenten nämna de ändrade filerna när den lämnar över uppgiften, som de
 i exemplet.
 
 Tumregeln är att börja med så få verktyg som jobbet går att göra med och lägga
-till ett när subagenten visar sig behöva det. VS Codes dokumentation
-rekommenderar
-[verktyg som bara läser för säkerhetskänsligt arbete](https://code.visualstudio.com/docs/agent-customization/custom-agents)
-och säger att verktygslistan i en agent som delas i ett repository ska följa
-principen om minsta behörighet (principle of least privilege), alltså att ge en
-agent bara den behörighet jobbet kräver.
+till ett när subagenten visar sig behöva det. VS Codes dokumentation råder dig
+att
+[anpassa verktygen efter uppgiften](https://code.visualstudio.com/docs/agent-customization/custom-agents#_write-effective-agent-instructions):
+en granskare som bara läser kod behöver inga verktyg för att ändra filer,
+använda terminalen eller lämna över arbete. Det är principen om minsta
+behörighet (principle of least privilege): ge en agent bara den behörighet
+jobbet kräver.
 
 En rad i instruktionsfilen från del 2 ber en agent uppföra sig, medan ett
 verktyg den saknar inte går att missbruka: raden `tools` är en gräns utanför
@@ -174,7 +176,7 @@ modellen, av det slag som del 1 beskrev. Behörigheter avgör vad en agent får
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
+Vi kontrollerade uppgifterna i december 2026, och en del kan ha ändrats sedan
 dess.
 
 I **Claude Code** är en subagent en markdown-fil i `.claude/agents/` i
@@ -248,8 +250,8 @@ Om huvudagenten aldrig lämnar över på egen hand, ber du om subagenten vid nam
 Use the reviewer subagent to review the change in the sign-up form.
 ```
 
-I Claude Code fungerar det oftast. Skriver du @ och subagentens namn ser Claude
-Code till att subagenten körs för just den uppgiften.
+I Claude Code fungerar det oftast. Skriver du @ och subagentens namn säger du åt
+huvudagenten att köra subagenten för just den uppgiften.
 
 Om det fungerar att nämna subagenten men huvudagenten aldrig väljer den på egen
 hand, börja med beskrivningen: skriv när subagenten ska användas, som exemplet
@@ -261,9 +263,9 @@ I Copilot är en andra orsak raden `disable-model-invocation: true` i filen, som
 hindrar huvudagenten från att välja subagenten på egen hand.
 
 Om det inte hjälper att nämna subagenten vid namn heller, titta på filen. Claude
-Code hoppar över en fil som saknar beskrivning. I VS Code måste namnet skrivas
-exakt som i filen, med samma versaler. Verktyget Run Subagent måste också vara
-valt under Configure Tools.
+Code hoppar över en fil som saknar beskrivning. I VS Code kontrollerar du i
+[editorn Agent Customizations](https://code.visualstudio.com/docs/agent-customization/custom-agents#_verify-your-custom-agent)
+att filen finns i listan utan fel.
 
 När huvudagenten lämnar över för ofta, gör du beskrivningen smalare och lägger
 till raden från förra avsnittet i din instruktionsfil.

@@ -10,9 +10,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
-  quote: "Each subagent runs in its own context window with a custom system prompt, specific tool access, and independent permissions."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Each subagent runs in its own context window with a custom system prompt, specific tool access, and your permission rules."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-summary
   article: agents-with-a-scope-each
   sentence:
@@ -23,7 +23,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "the subagent does that work in its own context and returns only the summary"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-claudemd
   article: agents-with-a-scope-each
   sentence:
@@ -34,7 +34,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "every level of the CLAUDE.md hierarchy the main conversation loads … any AGENTS.md files loaded as project instructions"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-nohistory
   article: agents-with-a-scope-each
   sentence:
@@ -45,7 +45,7 @@
   final_url: https://code.visualstudio.com/docs/agents/run/subagents
   quote: "Local subagents receive the delegated task and applicable instructions, not the main conversation history."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-nohistory-cc
   article: agents-with-a-scope-each
   sentence:
@@ -56,7 +56,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Each subagent starts with a fresh, isolated context window. It doesn't see your conversation history"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cost-fresh
   article: agents-with-a-scope-each
   sentence:
@@ -67,7 +67,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Claude composes a delegation message that summarizes the task, and the subagent works from there."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-name
   article: agents-with-a-scope-each
   sentence:
@@ -78,7 +78,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Unique identifier of at most 256 characters, such as `code-reviewer` or `reviewer-v2`."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-description-field
   article: agents-with-a-scope-each
   sentence:
@@ -89,7 +89,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "When Claude should delegate to this subagent"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-tools-field
   article: agents-with-a-scope-each
   sentence:
@@ -100,7 +100,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Tools the subagent can use"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-body
   article: agents-with-a-scope-each
   sentence:
@@ -111,7 +111,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "The body becomes the system prompt that guides the subagent's behavior."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-header
   article: agents-with-a-scope-each
   sentence:
@@ -122,7 +122,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Configure a subagent with YAML frontmatter between `---` markers at the top of its file"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-model
   article: agents-with-a-scope-each
   sentence:
@@ -133,7 +133,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "To choose its model yourself, set the model field in its definition"
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-model-rule
   article: agents-with-a-scope-each
   sentence:
@@ -144,7 +144,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "To balance intelligence, speed, and price for each task, request a specific model or reasoning effort in your prompt, configure `[agents]` defaults in `config.toml`, or set `model` and `model_reasoning_effort` directly in the custom agent file."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-model-strong
   article: agents-with-a-scope-each
   sentence:
@@ -155,7 +155,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Use Sol for everyday agents that plan, use tools, and check their work."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-model-small
   article: agents-with-a-scope-each
   sentence:
@@ -166,7 +166,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Use for fast, narrowly scoped agents handling clear, repeatable, or high-volume work."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-model-small-cc
   article: agents-with-a-scope-each
   sentence:
@@ -177,7 +177,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Control costs by routing tasks to faster, lower-cost models like Haiku"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-model-reverse
   article: agents-with-a-scope-each
   sentence:
@@ -188,7 +188,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Use gpt-6-luna for lighter, lower-cost work."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-model-shallow
   article: agents-with-a-scope-each
   sentence:
@@ -199,7 +199,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "use gpt-6-luna for fast scans or increase Sol’s reasoning effort for a more demanding task."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-effort
   article: agents-with-a-scope-each
   sentence:
@@ -210,29 +210,29 @@
   final_url: https://code.claude.com/docs/en/model-config#adjust-effort-level
   quote: "Effort levels control adaptive reasoning, which lets the model decide whether and how much to think on each step based on task complexity."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-effort-lower
   article: agents-with-a-scope-each
   sentence:
     sv: "Lägre nivå är snabbare och billigare för enkla uppgifter."
     en: "Lower effort is faster and cheaper for straightforward tasks."
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/model-config#adjust-effort-level
-  final_url: https://code.claude.com/docs/en/model-config#adjust-effort-level
-  quote: "Lower effort is faster and cheaper for straightforward tasks, while higher effort provides deeper reasoning for complex problems."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works
+  final_url: https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works
+  quote: "Lower levels give up some capability for faster, cheaper responses."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-effort-higher
   article: agents-with-a-scope-each
   sentence:
     sv: "Högre nivå ger djupare resonemang för svåra."
     en: "Higher effort gives deeper reasoning for complex ones."
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/model-config#adjust-effort-level
-  final_url: https://code.claude.com/docs/en/model-config#adjust-effort-level
-  quote: "Lower effort is faster and cheaper for straightforward tasks, while higher effort provides deeper reasoning for complex problems."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works
+  final_url: https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works
+  quote: "Higher effort levels spend more tokens for more capability."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-effort-higher-cx
   article: agents-with-a-scope-each
   sentence:
@@ -243,7 +243,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Higher reasoning effort increases response time and token usage, but it can improve quality for complex work."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-effort-field-cc
   article: agents-with-a-scope-each
   sentence:
@@ -254,7 +254,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Effort level when this subagent is active."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-effort-field-cx
   article: agents-with-a-scope-each
   sentence:
@@ -265,7 +265,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "set `model` and `model_reasoning_effort` directly in the custom agent file."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-effort-field-vsc
   article: agents-with-a-scope-each
   sentence:
@@ -276,7 +276,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "Initial reasoning effort for the selected model, when supported."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-weighs
   article: agents-with-a-scope-each
   sentence:
@@ -287,7 +287,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Claude automatically delegates tasks based on the task description in your request, the `description` field in subagent configurations, and current context."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-when
   article: agents-with-a-scope-each
   sentence:
@@ -298,7 +298,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "What the agent does and when to use it."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-proactively
   article: agents-with-a-scope-each
   sentence:
@@ -309,7 +309,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "To encourage proactive delegation, include phrases like \"use proactively\" in your subagent's description field."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-single-out
   article: agents-with-a-scope-each
   sentence:
@@ -320,7 +320,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Write descriptions that single out one subagent"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-disable-vs
   article: agents-with-a-scope-each
   sentence:
@@ -331,7 +331,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "Whether to prevent other agents from invoking this agent as a subagent."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-disable-gh
   article: agents-with-a-scope-each
   sentence:
@@ -342,7 +342,7 @@
   final_url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
   quote: "When true, the agent must be manually selected."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-carries
   article: agents-with-a-scope-each
   sentence:
@@ -353,7 +353,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Those descriptions take up context, so keep them short."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-instructions-load
   article: agents-with-a-scope-each
   sentence:
@@ -364,7 +364,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "move detail into each subagent's system prompt, which only loads when that subagent runs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-allowlist
   article: agents-with-a-scope-each
   sentence:
@@ -373,9 +373,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
-  quote: "use the `tools` field as an allowlist"
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "To restrict a subagent's tools, use the tools or disallowedTools field."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-readonly-tools
   article: agents-with-a-scope-each
   sentence:
@@ -386,7 +386,7 @@
   final_url: https://code.claude.com/docs/en/best-practices
   quote: "Give a custom subagent in .claude/agents/ only tools: Read, Grep, Glob. Now it's a reviewer that can't edit anything, and that limit is enforced by Claude Code rather than requested in a prompt."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-inherit
   article: agents-with-a-scope-each
   sentence:
@@ -397,7 +397,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Inherits every tool available to subagents if omitted."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-all-tools
   article: agents-with-a-scope-each
   sentence:
@@ -408,7 +408,7 @@
   final_url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
   quote: "If no tools are specified, all available tools are enabled"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-reviewer-bash
   article: agents-with-a-scope-each
   sentence:
@@ -419,7 +419,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "tools: Read, Grep, Glob, Bash"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-git-diff
   article: agents-with-a-scope-each
   sentence:
@@ -430,7 +430,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Run git diff to see recent changes"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-command
   article: agents-with-a-scope-each
   sentence:
@@ -441,29 +441,18 @@
   final_url: https://code.claude.com/docs/en/how-claude-code-works
   quote: "If you can do it from the command line, Claude can too."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-least-privilege
   article: agents-with-a-scope-each
   sentence:
-    sv: "VS Codes dokumentation rekommenderar verktyg som bara läser för säkerhetskänsligt arbete"
-    en: "VS Code's documentation advises read-only tools for security-sensitive work"
+    sv: "VS Codes dokumentation råder dig att anpassa verktygen efter uppgiften: en granskare som bara läser kod behöver inga verktyg för att ändra filer, använda terminalen eller lämna över arbete"
+    en: "VS Code's documentation advises you to match the tools to the task: a reviewer that only reads code does not need tools for editing, the terminal or handing work over"
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/custom-agents
-  final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents
-  quote: "For security-sensitive workflows, create agents with read-only tools to prevent unintended modifications."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
-- id: P3-least-privilege-name
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "säger att verktygslistan i en agent som delas i ett repository ska följa principen om minsta behörighet (principle of least privilege)"
-    en: "says that the tool list of an agent shared in a repository should follow the principle of least privilege"
-  vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/custom-agents
-  final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents
-  quote: "When sharing agents in a repository, review the tool list and instructions to ensure they follow the principle of least privilege."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_write-effective-agent-instructions
+  final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_write-effective-agent-instructions
+  quote: "Match tools to the task. A reviewer that only reads code doesn't need editing, terminal, or delegation tools."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-permissions
   article: agents-with-a-scope-each
   sentence:
@@ -474,7 +463,7 @@
   final_url: https://code.claude.com/docs/en/permission-modes
   quote: "A permission mode sets which actions Claude can take in a session without asking you first."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-permissions-separate-cc
   article: agents-with-a-scope-each
   sentence:
@@ -485,7 +474,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Permission mode: `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, `plan`"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-permissions-separate-cx
   article: agents-with-a-scope-each
   sentence:
@@ -496,7 +485,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Subagents inherit the permission mode selected beneath the composer."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cc-file-project
   article: agents-with-a-scope-each
   sentence:
@@ -507,7 +496,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Project subagents (`.claude/agents/`) are ideal for subagents specific to a codebase."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cc-file-user
   article: agents-with-a-scope-each
   sentence:
@@ -518,7 +507,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "User subagents (`~/.claude/agents/`) are personal subagents available in all your projects."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cc-ask-claude
   article: agents-with-a-scope-each
   sentence:
@@ -529,18 +518,18 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "To create one, ask Claude to write it for you"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cc-mention
   article: agents-with-a-scope-each
   sentence:
-    sv: "Skriver du @ och subagentens namn ser Claude Code till att subagenten körs för just den uppgiften."
-    en: "Typing @ and the subagent's name makes sure the subagent runs for that task."
+    sv: "Skriver du @ och subagentens namn säger du åt huvudagenten att köra subagenten för just den uppgiften."
+    en: "Typing @ and the subagent's name tells the main agent to run the subagent for that task."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
-  quote: "guarantees the subagent runs for one task"
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "@-mention: tells Claude to run the subagent for one task"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-cx-file
   article: agents-with-a-scope-each
   sentence:
@@ -551,7 +540,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "add standalone TOML files under `~/.codex/agents/` for personal agents or `.codex/agents/` for project-scoped agents"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cx-required
   article: agents-with-a-scope-each
   sentence:
@@ -562,7 +551,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Every standalone custom agent file must define: name description developer_instructions"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cx-asks
   article: agents-with-a-scope-each
   sentence:
@@ -573,7 +562,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Current local Codex releases delegate when you ask directly or when applicable `AGENTS.md` or skill instructions request it."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cx-narrow
   article: agents-with-a-scope-each
   sentence:
@@ -584,7 +573,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "To reduce a custom agent's capabilities, set supported feature keys to `false`: `features.shell_tool`, `features.apps`, `features.plugins`, `features.memories`, or `features.request_permissions_tool`."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cx-no-sandbox
   article: agents-with-a-scope-each
   sentence:
@@ -595,7 +584,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Custom agent instructions can ask an agent to avoid edits, but they don't create a separate read-only sandbox."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-file
   article: agents-with-a-scope-each
   sentence:
@@ -606,7 +595,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli
   quote: "the path to the file is either agents/security-auditor.md or agents/security-auditor.agent.md"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-folder
   article: agents-with-a-scope-each
   sentence:
@@ -617,7 +606,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: ".github/agents folder .agent.md or .md files"
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-gh-tools-list
   article: agents-with-a-scope-each
   sentence:
@@ -628,7 +617,7 @@
   final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents
   quote: "The YAML header names the agent and selects reading and search tools."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-gh-aliases
   article: agents-with-a-scope-each
   sentence:
@@ -639,7 +628,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "In Copilot, tools supports the built-in aliases execute, read, edit, search, agent, web, and todo."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-line
   article: agents-with-a-scope-each
   sentence:
@@ -650,7 +639,7 @@
   final_url: https://code.visualstudio.com/docs/agents/run/subagents
   quote: "tools: ['read', 'search']"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-gh-header
   article: agents-with-a-scope-each
   sentence:
@@ -661,18 +650,18 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "A custom agent file contains an optional YAML header, enclosed by `---` delimiters"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-contexts-caveat
   article: agents-with-a-scope-each
   sentence:
-    sv: "kan lyfta fram olika problem men garanterar inga opartiska eller korrekta slutsatser"
-    en: "can surface different issues, but don't guarantee unbiased or correct conclusions"
+    sv: "VS Codes dokumentation råder dig att kontrollera filhänvisningar och antaganden i det som en subagent lämnar tillbaka innan du går vidare med arbetet"
+    en: "VS Code's documentation tells you to check the file references and assumptions in what a subagent returns before you go on with the work"
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agents/run/subagents
-  final_url: https://code.visualstudio.com/docs/agents/run/subagents
-  quote: "Separate contexts can surface different issues, but don't guarantee unbiased or correct conclusions."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://code.visualstudio.com/docs/agents/run/subagents#_delegate-a-task
+  final_url: https://code.visualstudio.com/docs/agents/run/subagents#_delegate-a-task
+  quote: "Check file references and assumptions before continuing with implementation."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-factory-roles
   article: agents-with-a-scope-each
   sentence:
@@ -683,7 +672,7 @@
   final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
   quote: "Planner, builder and reviewer are different agents"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-factory-fixes
   article: agents-with-a-scope-each
   sentence:
@@ -694,7 +683,7 @@
   final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
   quote: "one implementation worker, in four sessions, worked through them in 22 commits; and three review lanes found two required fixes"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-factory-when
   article: agents-with-a-scope-each
   sentence:
@@ -705,7 +694,7 @@
   final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
   quote: "The redesign of this site was the factory's second build. It began on 20 September 2026"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-latest-models
   article: agents-with-a-scope-each
   sentence:
@@ -716,7 +705,7 @@
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   quote: "Claude's latest models orchestrate subagents natively."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-unprompted
   article: agents-with-a-scope-each
   sentence:
@@ -727,7 +716,7 @@
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   quote: "do so proactively without requiring explicit instruction"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-vsc-decide
   article: agents-with-a-scope-each
   sentence:
@@ -738,7 +727,7 @@
   final_url: https://code.visualstudio.com/docs/agents/run/subagents
   quote: "The main agent can also choose to delegate without an explicit request."
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-gh-cloud-auto
   article: agents-with-a-scope-each
   sentence:
@@ -749,7 +738,7 @@
   final_url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
   quote: "Disables Copilot in the cloud from automatically using this custom agent based on task context."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cx-description
   article: agents-with-a-scope-each
   sentence:
@@ -760,7 +749,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "Human-facing guidance for when Codex should use this agent."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-overuse
   article: agents-with-a-scope-each
   sentence:
@@ -771,7 +760,7 @@
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   quote: "the model might spawn subagents for code exploration when a direct grep call is faster and sufficient"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cost-cc
   article: agents-with-a-scope-each
   sentence:
@@ -782,7 +771,7 @@
   final_url: https://code.claude.com/docs/en/best-practices
   quote: "What they cost you is mostly tokens, since every subagent sends its own requests and they count against the same usage as your main conversation."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cost-cx
   article: agents-with-a-scope-each
   sentence:
@@ -793,7 +782,7 @@
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   quote: "subagent workflows consume more tokens than comparable single-agent runs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-cost-vs
   article: agents-with-a-scope-each
   sentence:
@@ -804,7 +793,7 @@
   final_url: https://code.visualstudio.com/docs/agents/run/subagents
   quote: "For a quick lookup or a small edit, a direct request is usually enough. Subagents make their own model requests"
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 - id: P3-cost-vs-concepts
   article: agents-with-a-scope-each
   sentence:
@@ -815,7 +804,7 @@
   final_url: https://code.visualstudio.com/docs/agents/concepts/agents
   quote: "subagents still make their own model requests and add to AI credit usage"
   retrieved: 2026-12-05
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 - id: P3-by-name
   article: agents-with-a-scope-each
   sentence:
@@ -826,7 +815,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "Name the subagent and Claude typically delegates"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-no-description
   article: agents-with-a-scope-each
   sentence:
@@ -837,7 +826,7 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "A `name` but no `description`: Claude Code skips the file and writes the reason to the debug log."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-shallow
   article: agents-with-a-scope-each
   sentence:
@@ -848,29 +837,18 @@
   final_url: https://code.claude.com/docs/en/sub-agents
   quote: "It doesn't see your conversation history, the skills you've already invoked, or the files Claude has already read."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 - id: P3-case
   article: agents-with-a-scope-each
   sentence:
-    sv: "måste namnet skrivas exakt som i filen, med samma versaler"
-    en: "the name must be written exactly as in the file, capitals included"
+    sv: "I VS Code kontrollerar du i editorn Agent Customizations att filen finns i listan utan fel"
+    en: "In VS Code, check in the Agent Customizations editor that the file is listed without errors"
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agents/run/subagents
-  final_url: https://code.visualstudio.com/docs/agents/run/subagents
-  quote: "Agent names are case-sensitive. Use the exact name from the custom agent definition."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
-- id: P3-run-subagent
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Verktyget Run Subagent måste också vara valt under Configure Tools"
-    en: "The Run Subagent tool must also be selected under Configure Tools"
-  vendor: GitHub
-  url: https://code.visualstudio.com/docs/agents/run/subagents
-  final_url: https://code.visualstudio.com/docs/agents/run/subagents
-  quote: "Select Configure Tools and make sure Run Subagent (agent/runSubagent) is selected."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_verify-your-custom-agent
+  final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_verify-your-custom-agent
+  quote: "confirm that Reviewer is listed without file errors"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 - id: P3-generate
   article: agents-with-a-scope-each
   sentence:
@@ -881,4 +859,4 @@
   final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents
   quote: "ask an agent to generate a starter file"
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
