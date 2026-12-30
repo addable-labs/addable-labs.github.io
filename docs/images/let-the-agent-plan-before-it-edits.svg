@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <!-- The image of "Let the agent plan before it edits", in the style and
-       palette of the other covers. On the left the plan, a page of grey
-       lines with one green line: the choice to read. In the middle, in the
-       green ring the break uses on the cover of the article on waiting, the
-       check mark: the plan is approved. On the right three boxes with dashed
-       edges and nothing in them: the files, not edited yet. The subject sits
-       inside the central 630 x 630 square; nothing that matters is within
-       40 px of an edge. -->
+       palette of the other covers: the plan as a checklist on a clipboard.
+       The two steps above the green line are ticked: the questions are
+       answered and the plan is read. The green line with the check mark in a
+       ring is your yes. The three steps below it have empty boxes: the files
+       are not edited yet. The subject sits inside the central 630 x 630
+       square; nothing that matters is within 40 px of an edge. -->
   <defs>
     <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" y="15">
       <path d="M0 .5H30M.5 0V30" fill="none" stroke="#242C33"/>
@@ -27,35 +26,37 @@
   <rect width="1200" height="630" fill="url(#grid)" mask="url(#gridmask)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
 
-  <!-- The floor the page and the boxes stand on. -->
-  <path d="M340 538H860" stroke="#626E79" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".6"/>
+  <!-- The clipboard and its clip. -->
+  <rect x="410" y="86" width="380" height="484" rx="26" fill="#13181C" stroke="#626E79" stroke-width="3"/>
+  <rect x="530" y="62" width="140" height="48" rx="14" fill="#242C33" stroke="#626E79" stroke-width="3"/>
+  <circle cx="600" cy="86" r="7" fill="#626E79"/>
 
-  <!-- The plan: a page, a title, lines of text and one green line. -->
-  <rect x="340" y="116" width="190" height="410" rx="22" fill="#13181C" stroke="#626E79" stroke-width="3"/>
-  <rect x="360" y="148" width="104" height="20" rx="8" fill="#ECEFF1"/>
-  <g fill="#626E79">
-    <rect x="360" y="192" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="212" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="232" width="112" height="9" rx="4.5"/>
-    <rect x="360" y="292" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="312" width="132" height="9" rx="4.5"/>
-    <rect x="360" y="332" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="352" width="86" height="9" rx="4.5"/>
-    <rect x="360" y="412" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="432" width="124" height="9" rx="4.5"/>
-    <rect x="360" y="452" width="150" height="9" rx="4.5"/>
-    <rect x="360" y="472" width="98" height="9" rx="4.5"/>
+  <!-- Two steps that are done: ticked boxes. -->
+  <g fill="none" stroke="#83F35D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="450" y="146" width="44" height="44" rx="10"/>
+    <path d="M461 169L469 177L484 159"/>
+    <rect x="450" y="216" width="44" height="44" rx="10"/>
+    <path d="M461 239L469 247L484 229"/>
   </g>
-  <rect x="360" y="258" width="150" height="14" rx="7" fill="#83F35D"/>
+  <g fill="#ECEFF1">
+    <rect x="520" y="161" width="220" height="14" rx="7"/>
+    <rect x="520" y="231" width="170" height="14" rx="7"/>
+  </g>
 
-  <!-- The approval. -->
-  <circle cx="600" cy="330" r="52" fill="#13181C" stroke="#83F35D" stroke-width="4"/>
-  <path d="M576 332L594 350L626 310" fill="none" stroke="#83F35D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Your yes: the line between the plan and the edits. -->
+  <path d="M410 309H790" stroke="#83F35D" stroke-width="4"/>
+  <circle cx="790" cy="309" r="40" fill="#13181C" stroke="#83F35D" stroke-width="4"/>
+  <path d="M771 311L785 325L810 294" fill="none" stroke="#83F35D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- The files, not edited yet: boxes with dashed edges and nothing in them. -->
-  <g fill="none" stroke="#626E79" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round">
-    <rect x="690" y="116" width="170" height="108" rx="14"/>
-    <rect x="690" y="276" width="170" height="108" rx="14"/>
-    <rect x="690" y="436" width="170" height="90" rx="14"/>
+  <!-- Three steps that wait: empty boxes. -->
+  <g fill="none" stroke="#626E79" stroke-width="3">
+    <rect x="450" y="358" width="44" height="44" rx="10"/>
+    <rect x="450" y="428" width="44" height="44" rx="10"/>
+    <rect x="450" y="498" width="44" height="44" rx="10"/>
+  </g>
+  <g fill="#626E79">
+    <rect x="520" y="373" width="200" height="14" rx="7"/>
+    <rect x="520" y="443" width="220" height="14" rx="7"/>
+    <rect x="520" y="513" width="150" height="14" rx="7"/>
   </g>
 </svg>
