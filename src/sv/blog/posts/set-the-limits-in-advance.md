@@ -11,16 +11,16 @@ aiGenerated: true                # AI har skrivit texten
 humanReviewed: true              # en person har läst den
 ---
 I del 6 arbetade agenten utan att någon var med. Därför fick det första jobbet
-bara läsa: som standard kan ett jobb i
-[Claude Code](https://code.claude.com/docs/en/permission-modes),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) och
+bara läsa. Som standard kan en obevakad körning av Claude Code (startad med
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
+[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) eller
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-bara göra det som tillåtits innan det startade.
+bara göra det som tillåtits innan den startade.
 
 Ett jobb som ska göra mer behöver sina gränser satta i förväg.
 Behörighetsregler, en hook och en sandbox kan var och en svara ja eller nej åt
 dig när agenten är på väg att köra ett kommando eller ändra en fil. Vi
-kontrollerade uppgifterna den 15 november 2026.
+kontrollerade uppgifterna i december 2026.
 
 ## Ett önskemål och en gräns
 
@@ -38,9 +38,9 @@ Agenten
 brukar följa den. Om den missförstår raden eller har blivit vilseledd av text
 den har läst (del 5 beskrev hur) kan raden inte stoppa den. Anthropics
 [dokumentation](https://code.claude.com/docs/en/permissions) säger att
-instruktioner "påverkar vad Claude försöker göra men ändrar inte vad Claude Code
-tillåter", medan behörighetsregler "upprätthålls av Claude Code, inte av
-modellen" (vår översättning).
+behörighetsregler "upprätthålls av Claude Code, inte av modellen" och att
+instruktioner "påverkar vad Claude försöker göra men ändrar inte de här
+reglerna" (vår översättning).
 
 En gräns är en regel som kontrolleras utanför instruktionsfilen. Del 2 nämnde
 två sätt att få en: ett test i projektet och en inställning i verktyget.
@@ -52,11 +52,11 @@ råder den som är ny med AI-agenter som skriver kod att ha strikta inställning
 för godkännanden och sandbox och att lätta på behörigheterna bara för betrodda
 projekt eller särskilda arbetsflöden när behovet är tydligt.
 
-Vi skulle börja med fyra inställningar i ett övningsprojekt. Verktyget frågar
-innan något ändras, sandboxen är på och en nekande regel gäller det enda som
-aldrig får ändras. En hook kommer sist, för ett kommando du kan namnge exakt. I
-ett riktigt projekt lägger du till dem en i taget och prövar var och en innan du
-går vidare till nästa.
+Vi skulle börja med fyra inställningar i ett övningsprojekt. Claude Code frågar
+före de flesta ändringar, sandboxen är på och en nekande regel gäller det enda
+som aldrig får ändras. En hook kommer sist, för ett kommando du kan namnge
+exakt. I ett riktigt projekt lägger du till dem en i taget och prövar var och en
+innan du går vidare till nästa.
 
 ## Regler, hook och sandbox
 
@@ -76,8 +76,9 @@ agenten använder något av sina verktyg. Då kan ditt eget skript se vad agente
 Sandboxen är ett staket som operativsystemet sätter runt ett kommando och de
 program det startar. Innanför staketet avgör inställningarna vilka filer
 kommandot kan ändra och vilka nätverksadresser det kan nå. Anthropics
-[sida](https://code.claude.com/docs/en/sandboxing) säger att sandboxen inte
-isolerar fullständigt.
+[sida](https://code.claude.com/docs/en/sandboxing) säger att sandboxen kan fånga
+misstag men att den inte är någon säkerhetsgräns: den som kan välja vilka
+kommandon Claude kör, till exempel genom ett skadligt repo, kan ta sig runt den.
 
 {% figure "limits-path" %}
 
@@ -141,9 +142,9 @@ på sandboxen och registrerar en hook:
 Varje regel anger ett verktyg och, inom parentes, vad den gäller. `*` står för
 vilken text som helst och `**` för mappar på vilket djup som helst, så
 `Edit(migrations/**)` gäller varje fil under `migrations/`.
-`defaultMode: default` gör att Claude Code frågar innan något ändras.
-`autoAllowBashIfSandboxed: false` gör att det frågar även innan ett kommando
-körs i sandboxen.
+`defaultMode: default` gör att Claude Code frågar före de flesta ändringar,
+kommandon och nätverksanrop. `autoAllowBashIfSandboxed: false` gör att det
+frågar även innan ett kommando körs i sandboxen.
 
 En nekande regel stoppar Claude Codes filverktyg från att ändra en fil under
 `migrations/` i alla lägen. Anthropics
@@ -272,9 +273,12 @@ eller gemener. En hook som misslyckas eller tar för lång tid blockerar inte so
 standard: på de flesta händelser genomför Claude Code åtgärden ändå.
 
 Om du svarar ja på samma fråga varje gång är den ingen gräns. Lägg i så fall
-till en tillåtande regel för kommandot, till exempel `npm test`, eller sätt
-`autoAllowBashIfSandboxed` till `true` så att kommandon i sandboxen körs utan
-att fråga.
+till en tillåtande regel för kommandot, till exempel `npm test`. Du kan också
+sätta `autoAllowBashIfSandboxed` till `true`, men det går mycket längre. Då kör
+Claude Code
+[de flesta kommandon i sandboxen](https://code.claude.com/docs/en/sandbox-setup#sandbox-modes)
+utan att fråga, också sådana som raderar filer i projektet, till exempel
+`rm -fr build` i steg 5.
 
 ## Om du använder Codex
 
@@ -329,12 +333,14 @@ om sandboxen är på.
 
 ## Avancerat
 
-- Ett team eller ett företag kan bestämma inställningar som ingen användare kan
-  åsidosätta: managed settings i Claude Code, Copilots
+- Ett team eller ett företag kan sätta gränser som går före var och ens egna
+  inställningar: managed settings i Claude Code, Copilots
   [enterprise-managed settings](https://code.visualstudio.com/docs/enterprise/manage-ai-settings)
   för VS Code och
   [`requirements.toml`](https://learn.chatgpt.com/docs/enterprise/managed-configuration)
-  i Codex.
+  i Codex. I Claude Code är en del av de inställningarna bara ett startvärde som
+  en utvecklare kan ändra, till exempel `defaultMode`, om företaget inte också
+  [begränsar valet](https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change).
 - Projekt du inte har skrivit själv kan ha med sig sina egna inställningar,
   hooks och instruktioner. VS Code stänger av agenter i en arbetsyta som öppnats
   i

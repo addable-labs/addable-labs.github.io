@@ -56,18 +56,22 @@ again and can judge the result by reading it. A job that must run by itself
 every morning belongs on a schedule. The vendor's cloud may still be the easiest
 first try, since you start it from a browser and write no file. Whichever place
 you choose, an agent running unattended should get no more than it needs and
-should not act on text from people you do not know: an agent that starts when
-someone comments reads whatever the commenter wrote, so on a public repository
-an outsider can give it instructions.
+should not act on text from people you do not know. An agent in CI on GitHub
+reads what the issue or the pull request says. By default,
+[Claude Code](https://code.claude.com/docs/en/github-actions#who-can-trigger-runs)
+and [Codex](https://learn.chatgpt.com/docs/github-action#manage-privileges)
+start there only for people with write access to the repository. But the text
+they read may still come from an outsider, with instructions to the agent in it.
 
 ## What goes along to a run in the cloud
 
 A run in the vendor's cloud starts from a copy of your repository, not from your
 computer. A CI job has a copy only if one of its steps checks the repository
 out. Anthropic's
-[documentation](https://code.claude.com/docs/en/cloud-environments) says that
-what you commit to the repository is available in the session, and that what you
-have installed or configured only on your own machine is not.
+[documentation](https://code.claude.com/docs/en/cloud-environments) lists what
+comes along. What is only on your own machine does not. Nor do the `allow` rules
+in the repository's settings, the ones that let the agent do something without
+asking.
 
 In Claude Code's cloud sessions, the repository's instruction file from part 2
 and its skills from part 4 go along, because they are part of the copy. So does
@@ -86,17 +90,21 @@ cloud tasks, and personal skills from your computer are not synced.
 ## When nobody is there
 
 In the editor, you are there to answer when the agent stops and asks. A job that
-starts on a schedule has nobody to answer. By default, a job in
-[Claude Code](https://code.claude.com/docs/en/permission-modes),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) and
+starts on a schedule has nobody to answer. By default, an unattended run of
+Claude Code (started with
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
+[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) or
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-can do only what was allowed before it started, so the first job only reads.
-[Part 7](#part-7) goes through how to set those limits, and what else can answer
-in your place.
+can do only what was allowed before it started. Claude's GitHub Action, which
+runs Claude Code in a CI job, is different. It starts in
+[auto mode](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode),
+where Claude may edit files and a safety review decides about the rest. The file
+below turns that off, so the first job only reads. [Part 7](#part-7) goes
+through how to set those limits, and what else can answer in your place.
 
 ## Claude Code, Codex and GitHub Copilot
 
-We checked the facts on 30 October 2026, and some of them may have changed since.
+We checked the facts in December 2026, and some of them may have changed since.
 
 All three can run in
 [GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions).
@@ -147,14 +155,24 @@ on the repository, and a second line under `permissions`, `id-token: write`,
 which it uses to sign in to GitHub as that app. The step allows one GitHub MCP
 tool, `mcp__github__list_commits`, which lets Claude read the commits through
 GitHub's API. It is adapted from Anthropic's own example: we left out the issues
-and the model setting and wrote the prompt ourselves.
+and the model setting, wrote the prompt ourselves and added two lines:
+
+- `--permission-mode default` makes Claude Code refuse tools that the file does
+  not allow. Without it the job can do more than read.
+- `display_report: "true"` puts Claude's answer on the run's summary page,
+  because the action hides it in the log. Anyone who can open the run can read
+  it there. Anthropic
+  [advises the line](https://code.claude.com/docs/en/github-actions#run-on-a-schedule)
+  only if you trust everyone who writes the commits that Claude reads.
 
 ```text
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: "Summarise yesterday's commits in ten lines"
+          display_report: "true"
           claude_args: |
+            --permission-mode default
             --allowedTools "mcp__github__list_commits"
 ```
 
@@ -211,10 +229,10 @@ and your organisation allow it.
 ## Check that it works
 
 Try the prompt in an ordinary chat first. Then press Run workflow, as in the
-steps below. When the run is done, open it, open the job `summary` and read the
-log of the tool's step. For Codex, that is the last step, which prints the file.
-The answer is in the log. It should list yesterday's commits and no others.
-Compare it with this command, run in the repository's folder:
+steps below. When the run is done, open it. For Claude Code, the answer is on
+the run's summary page. For Codex and Copilot, open the job `summary` and read
+the log of the last step in the file. The answer should list yesterday's commits
+and no others. Compare it with this command, run in the repository's folder:
 
 ```text
 git log --since=yesterday --oneline
@@ -240,9 +258,8 @@ exists and that its name is spelled exactly as in the file. For Claude Code,
 also check that the Claude GitHub app is installed on the repository.
 
 If the run succeeds but the answer is empty or wrong, a tool may have been
-refused. A plain-text prompt to Claude has no shell or GitHub access until the
-file allows the tools the prompt needs, so check which they are and allow
-exactly those.
+refused. Check which tools the prompt needs, and allow exactly those in the
+file.
 
 If the run starts at a different time from the one you expected, remember that
 the times in a schedule are UTC. GitHub also says that a schedule can be delayed
@@ -291,8 +308,8 @@ a later job must write, we would add that one tool and nothing else.
 
 3. Open the Actions tab, pick Daily summary in the list and press Run workflow.
 
-4. When the run is done, read the answer in the log, as described above, and
-   compare it with the history.
+4. When the run is done, read the answer, as described above, and compare it
+   with the history.
 
 5. Leave the schedule on when the answer is right, and look at the Actions tab
    after a few mornings.

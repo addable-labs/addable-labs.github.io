@@ -1298,7 +1298,7 @@
       },
       "ifNone": "if there is no CLAUDE.md",
       "ifClaude": "if the project has a CLAUDE.md",
-      "caption": "Which of the project's files each tool reads. Checked on 30 October 2026."
+      "caption": "Which of the project's files each tool reads. Checked in December 2026."
     },
     "file-hierarchy": {
       "title": "A project as a folder tree, and the tools that read each file. The top folder holds AGENTS.md, which Codex and GitHub Copilot read, and Claude Code reads when there is no CLAUDE.md; an optional CLAUDE.md, which Claude Code reads and whose one line, @AGENTS.md, pulls in the AGENTS.md; and a .github folder with copilot-instructions.md, which GitHub Copilot reads. The web folder has an AGENTS.md of its own, read when the tool works in that folder, by Codex, by GitHub Copilot in VS Code and by Claude Code when there is no CLAUDE.md. The closest file has the last word.",
@@ -1324,7 +1324,7 @@
       "lastWord": "last word",
       "ifNoClaude": "if no CLAUDE.md",
       "inVsCode": "in VS Code",
-      "caption": "Which tool reads which file in a project's folders. The closest file has the last word. Checked on 30 October 2026."
+      "caption": "Which tool reads which file in a project's folders. The closest file has the last word. Checked in December 2026."
     },
     "agent-handover": {
       "title": "A main agent that has written a change hands a review task to a reviewer subagent. The reviewer has a context of its own and may read and search, but may not edit files or run commands. It hands comments back, and the developer reads them and decides.",
@@ -1375,7 +1375,7 @@
       "caption": "The reviewer's file as four parts. The framed part, the description, is what the main agent reads to decide whether to hand a task to the reviewer."
     },
     "skill-folder": {
-      "title": "A skill as a folder tree. The folder release holds a SKILL.md and a scripts folder with check-release.sh. In SKILL.md the name and description are in view from the start, and the instructions are read when the task needs them. The script is run as the instructions say, and only its output is read.",
+      "title": "A skill as a folder tree. The folder release holds a SKILL.md and a scripts folder with check-release.sh. In SKILL.md the name and description are in view from the start in Claude Code and Copilot, in Codex only the name, and the instructions are read when the task needs them. The script is run as the instructions say, and only its output is read.",
       "head": "The release skill",
       "files": {
         "root": "release/",
@@ -1389,11 +1389,12 @@
       },
       "when": {
         "always": "in view from the start",
+        "codex": "in Codex only the name",
         "needed": "read when the task needs them",
         "run": "run as the instructions say",
         "output": "only its output is read"
       },
-      "caption": "A skill is a folder. The agent keeps the name and description in view, reads the instructions when the task needs them and runs the script as the instructions say."
+      "caption": "A skill is a folder. Claude Code and Copilot keep the name and description in view, Codex only the name. The agent reads the instructions when the task needs them and runs the script as the instructions say."
     },
     "skill-locations": {
       "title": "Three folders in a project where skills are kept, and the tools that look in each. Claude Code looks in .claude/skills. Codex looks in .agents/skills. GitHub Copilot looks in all three: .claude/skills, .agents/skills and .github/skills.",
@@ -1409,7 +1410,7 @@
         "copilot": "Copilot"
       },
       "same": "The skill's folder and its SKILL.md are the same in all three.",
-      "caption": "The project folders in which each tool looks for skills. Checked on 30 October 2026."
+      "caption": "The project folders in which each tool looks for skills. Checked in December 2026."
     },
     "mcp-server": {
       "title": "Three ways for the agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, to reach a system, here GitHub. All three end at GitHub's API. Through an MCP server, the agent app calls the tools that the MCP server offers: list issues and read an issue, which only read, and create an issue, which changes things. A local MCP server runs on your computer, started by the agent app, and is spoken to over stdio. A remote MCP server runs somewhere else and is reached over HTTP at a web address, with the token in a header. Through the CLI, the agent app runs the command-line tool, here gh, in the terminal. Directly, the agent app calls the API itself with an HTTP request and a token.",
@@ -1517,7 +1518,7 @@
         "note": "starts from a copy"
       },
       "staysBehind": "stays behind",
-      "caption": "What a Claude Code cloud session starts from: the three files committed to the repository go along (the MCP file in a session with one repository), what is only on your computer stays behind. Checked on 30 October 2026."
+      "caption": "What a Claude Code cloud session starts from: the three files committed to the repository go along (the MCP file in a session with one repository), what is only on your computer stays behind. Checked in December 2026."
     },
     "daily-summary": {
       "title": "Four steps, top to bottom, each with an arrow to the next. A schedule starts a CI job on GitHub Actions at 09:30 UTC every day. The job runs an AI agent that has read-only access to the commit history. The agent writes a summary that waits on a GitHub page to be read later. Under the steps: nobody is there to answer questions.",
@@ -1569,7 +1570,7 @@
       "fileTools": "File tools",
       "mcp": "MCP servers",
       "hooks": "Hooks",
-      "caption": "The checks one command meets in Claude Code, in the order its documentation gives them on 15 November 2026."
+      "caption": "The checks one command meets in Claude Code, in the order its documentation gives them in December 2026."
     },
     "limits-attempts": {
       "title": "Five attempts against the deny rule, the hook and the sandbox of the practice folder. Editing a file under migrations/ with the agent's file tool: the deny rule stops it, the hook and the sandbox let it through. rm -rf build: the hook stops it, the deny rule lets it through. touch ~/sandbox-probe: the sandbox stops it, the deny rule and the hook let it through. rm -fr build: the deny rule and the hook let it through and Claude Code only asks you. A Python program that opens files itself: the sandbox covers it, the deny rule and the hook let it through. No single check covers everything.",

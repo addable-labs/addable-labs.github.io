@@ -50,10 +50,10 @@ text with its fixed parts already written, such as the headings of a changelog
 entry, so that every entry has the same shape.
 
 A skill takes up little of the agent's working memory, its context window, until
-the agent needs it: the agent does not read the whole folder at the start but
-keeps only the name and the description of each skill in view. When the task
-matches a description, it reads the instructions, and it runs the script when
-the instructions say so. The
+the agent needs it: the agent does not read the whole folder at the start.
+Claude Code and Copilot keep the name and the description of each skill in view,
+Codex only the name. When the task matches, the agent reads the instructions and
+runs the script when they say so. The
 [Agent Skills standard](https://agentskills.io/home) describes the same three
 steps.
 
@@ -80,11 +80,11 @@ description: Prepares a release of the web app. Checks that the version number a
 4. Tell the developer the version number and ask before you create the tag.
 ```
 
-The `description` is the line the agent reads to decide whether to use the
-skill, so it says what the skill does and when to use it. "Helps with
-releases" gives the first but not the second, and the
-[Agent Skills specification](https://agentskills.io/specification) gives
-"Helps with PDFs." as its example of a poor description.
+In Claude Code and Copilot, the `description` is the line the agent reads to
+decide whether to use the skill, so it says what the skill does and when to use
+it. "Helps with releases" gives the first but not the second, and the
+[Agent Skills specification](https://agentskills.io/specification) gives "Helps
+with PDFs." as its example of a poor description.
 
 The instructions are short on purpose. Once a skill is loaded, its text stays in
 the context window for the rest of the conversation, so Anthropic advises
@@ -221,10 +221,10 @@ before you rely on it.
 
 ## Claude Code, Codex and GitHub Copilot
 
-We checked the facts on 30 October 2026, and some of them may have changed
-since. All three follow the same Agent Skills format, so
-the folder and its SKILL.md look the same in each. What differs is where the
-folder is kept and how you start a skill.
+We checked the facts in December 2026, and some of them may have changed since.
+All three follow the same Agent Skills format, so the folder and its SKILL.md
+look the same in each. What differs is where the folder is kept and how you
+start a skill.
 
 In **Claude Code** a skill is a folder in `.claude/skills/` in the project, or
 in `~/.claude/skills/` for all your projects. You start the release skill by
@@ -235,7 +235,8 @@ In OpenAI's **Codex** a skill is a folder in `.agents/skills/`. The
 [Codex CLI](https://learn.chatgpt.com/docs/cli) runs in a terminal and the
 [IDE extension](https://learn.chatgpt.com/docs/ide) in a code editor. In both
 you start a skill by typing `$` and its name, or by running `/skills`. Codex can
-also choose one from its description.
+also choose one itself, going by the name. From version 0.176.0 the Codex CLI
+[does not see the descriptions at the start](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli).
 
 **GitHub Copilot** reads project skills from
 [`.github/skills/`, `.claude/skills/` and `.agents/skills/`](https://docs.github.com/en/copilot/concepts/customizations/agent-skills).
@@ -273,13 +274,13 @@ test cases for a skill with and without it.
 ## Troubleshooting
 
 If the agent does not use the skill, look at the description first: add the
-words you use when you ask for the work.
+words you use when you ask for the work. In Codex, put them in the name instead.
 
-If the skill starts when it should not, make the description narrower. A job
-that you want to start yourself can say so. Anthropic's example of such a skill
-is a deploy, where you do not want Claude deciding to deploy because your code
-looks ready. In Claude Code and VS Code, this line at the top of the SKILL.md,
-under the description, lets only you start the skill:
+If the skill starts when it should not, make the description, or in Codex the
+name, narrower. A job that you want to start yourself can say so. Anthropic's
+example of such a skill is a deploy, where you do not want Claude deciding to
+deploy because your code looks ready. In Claude Code and VS Code, this line at
+the top of the SKILL.md, under the description, lets only you start the skill:
 
 ```yaml
 disable-model-invocation: true
@@ -294,9 +295,9 @@ policy:
 ```
 
 If `/release` is not recognised, the tool has not found the skill. Check that
-the folder is in a place the tool reads and that the file is called SKILL.md.
-In Claude Code, a skills folder you created while it was running needs
-`/reload-skills`. In Codex, a skill that does not appear needs a restart.
+the folder is in a place the tool reads and that the file is called SKILL.md. In
+Claude Code, run `/reload-skills` if a new skill does not appear. In Codex, a
+skill that does not appear needs a restart.
 
 If the agent skips steps late in a long conversation, put the most important
 steps first in the SKILL.md. When Claude Code summarises a long conversation
@@ -350,8 +351,9 @@ themselves in SkillsBench were written before they started the task, not after
 a session that went well.
 
 The tools have helpers for drafting a skill. In Codex it is `$skill-creator`,
-and in the VS Code chat, with Local selected in the chat view, you can type
-`/create-skill` followed by a description.
+and in VS Code you can
+[ask the agent in the chat](https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai)
+to create the skill from a description.
 
 Read the draft and cut it down to what the job needs. Put the folder where your
 tool reads skills: `.claude/skills/release/` in Claude Code,

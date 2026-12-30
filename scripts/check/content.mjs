@@ -50,7 +50,7 @@
 //   - both seed articles exist in both languages, the seed articles are
 //     300–600 English words of prose and every later article 300–1,500, the
 //     Gaimer article alone 300–1,850 (the founder's call, 26 September 2026)
-//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,820, 300–2,150 and 300–2,100 (his calls of
+//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,820, 300–2,150 and 300–2,200 (his calls of
 //     29–31 October 2026 and 3–5 November 2026, and the article's own length for parts 6 and 7;
 //     the figures' captions and diagram labels are not prose and do not count,
 //     si-55iu, and neither do tables' cells), a draft shows "Draft"/"Utkast" on its page, in the listings
@@ -145,7 +145,9 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // (we-rz9d0) and to 2,096 in the second round (we-ju8nq; the gate now counts
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
-// si-yakv), and the deep dive on what fills an agent's context, outside the
+// si-yakv), and to 2,200, above its 2,168, once the sentences the vendors'
+// pages had made wrong were corrected (30 December 2026, si-fih5),
+// and the deep dive on what fills an agent's context, outside the
 // series, 3,000, after the founder's comments (29 December 2026: what happens to an idle
 // session, a study of 2026 beside each marked one of 2025, a real example in place of a made-up
 // one and what has changed since 2025); 2,520 earlier that day (agent
@@ -174,7 +176,7 @@ const WORD_CEILING = new Map([
   ["skills-for-repeatable-work", 3000],
   ["mcp-reaching-your-systems", 3820],
   ["where-the-agent-runs", 2150],
-  ["set-the-limits-in-advance", 2100],
+  ["set-the-limits-in-advance", 2200],
   ["what-fills-an-ai-agents-context", 3000],
   ["memory-that-outlives-an-ai-agents-session", 3000],
 ]);

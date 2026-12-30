@@ -13,7 +13,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Create a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-spec-required
   article: skills-for-repeatable-work
@@ -25,7 +25,7 @@
   final_url: https://agentskills.io/specification
   quote: "The required name field … The required description field"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-standard-folder
   article: skills-for-repeatable-work
@@ -37,7 +37,7 @@
   final_url: https://agentskills.io/home
   quote: "At its core, a skill is a folder containing a SKILL.md file."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-standard-meta
   article: skills-for-repeatable-work
@@ -49,7 +49,7 @@
   final_url: https://agentskills.io/home
   quote: "This file includes metadata (name and description, at minimum) and instructions that tell an agent how to perform a specific task."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-standard-bundle
   article: skills-for-repeatable-work
@@ -61,7 +61,7 @@
   final_url: https://agentskills.io/home
   quote: "Skills can also bundle scripts, reference materials, templates, and other resources."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-spec-dirs
   article: skills-for-repeatable-work
@@ -73,7 +73,7 @@
   final_url: https://agentskills.io/specification
   quote: "scripts/ # Optional: executable code … assets/ # Optional: templates, resources"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-template-github
   article: skills-for-repeatable-work
@@ -85,7 +85,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/customizations/agent-skills
   quote: "a skill for writing release notes can include your team's template, a script for gathering changes, and instructions for grouping them"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-template-spec
   article: skills-for-repeatable-work
@@ -97,19 +97,79 @@
   final_url: https://agentskills.io/specification
   quote: "assets/ # Optional: templates, resources"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-standard-view
   article: skills-for-repeatable-work
   sentence:
-    sv: "agenten läser inte hela mappen vid starten utan har bara namn och beskrivning för varje skill framför sig"
-    en: "the agent does not read the whole folder at the start but keeps only the name and the description of each skill in view"
+    sv: "agenten läser inte hela mappen vid starten"
+    en: "the agent does not read the whole folder at the start"
   vendor: agentskills.io
   url: https://agentskills.io/home
   final_url: https://agentskills.io/home
   quote: "At startup, agents load only the name and description of each available skill, just enough to know when it might be relevant."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
+
+- id: P4-view-claude
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Claude Code och Copilot har namn och beskrivning för varje skill framför sig"
+    en: "Claude Code and Copilot keep the name and the description of each skill in view"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "skill descriptions are loaded into context so Claude knows what's available, but full skill content only loads when invoked"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-view-copilot
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Claude Code och Copilot har namn och beskrivning för varje skill framför sig"
+    en: "Claude Code and Copilot keep the name and the description of each skill in view"
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  quote: "can be loaded automatically when the request matches their description"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-view-codex
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Codex bara namnet"
+    en: "Codex only the name"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  final_url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  quote: "Starting in 0.176.0, the default list includes only names and locations."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-description-claude
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "I Claude Code och Copilot är beskrivningen den rad som agenten läser för att avgöra om skillen ska användas"
+    en: "In Claude Code and Copilot, the description is the line the agent reads to decide whether to use the skill"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "Only description is recommended so Claude knows when to use the skill."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-description-copilot
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "I Claude Code och Copilot är beskrivningen den rad som agenten läser för att avgöra om skillen ska användas"
+    en: "In Claude Code and Copilot, the description is the line the agent reads to decide whether to use the skill"
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  quote: "can be loaded automatically when the request matches their description"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-standard-three
   article: skills-for-repeatable-work
@@ -121,7 +181,7 @@
   final_url: https://agentskills.io/home
   quote: "Discovery: At startup, agents load only the name and description of each available skill … Activation: When a task matches a skill's description, the agent reads the full SKILL.md instructions into context. … Execution: The agent follows the instructions, optionally executing bundled code"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-aaif-anthropic
   article: skills-for-repeatable-work
@@ -133,7 +193,7 @@
   final_url: https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
   quote: "Oct 22, 2026 … we are donating the standard to the Agentic AI Foundation (AAIF) under the Linux Foundation"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-aaif-lf
   article: skills-for-repeatable-work
@@ -145,7 +205,7 @@
   final_url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
   quote: "They join the Agent2Agent (A2A) protocol, Agent Router, agentgateway, AGENTS.md, goose, and the Model Context Protocol (MCP) as AAIF projects"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-aaif-site
   article: skills-for-repeatable-work
@@ -157,7 +217,7 @@
   final_url: https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects
   quote: "today announced four new projects: Agent Skills, contributed by Anthropic"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-spec-description
   article: skills-for-repeatable-work
@@ -169,7 +229,7 @@
   final_url: https://agentskills.io/specification
   quote: "Should describe both what the skill does and when to use it … Poor example: description: Helps with PDFs."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-concise
   article: skills-for-repeatable-work
@@ -181,7 +241,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Keep the body itself concise. Once a skill loads, its content stays in context across turns, so every line is a recurring token cost."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-script-without
   article: skills-for-repeatable-work
@@ -193,7 +253,7 @@
   final_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
   quote: "Even if Claude could write a script, pre-made scripts offer advantages:"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-script-differs
   article: skills-for-repeatable-work
@@ -205,7 +265,7 @@
   final_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
   quote: "Are more reliable than generated code … Ensure consistency across uses"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-script-tested
   article: skills-for-repeatable-work
@@ -217,7 +277,7 @@
   final_url: https://agentskills.io/skill-creation/using-scripts
   quote: "a tested script in scripts/ is more reliable"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-script-reliable
   article: skills-for-repeatable-work
@@ -229,7 +289,7 @@
   final_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
   quote: "Are more reliable than generated code … Ensure consistency across uses"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-messages
   article: skills-for-repeatable-work
@@ -241,7 +301,7 @@
   final_url: https://agentskills.io/skill-creation/using-scripts
   quote: "the message directly shapes its next attempt … say what went wrong, what was expected, and what to try"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-guide-fragile
   article: skills-for-repeatable-work
@@ -253,7 +313,7 @@
   final_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
   quote: "Operations are fragile and error-prone … Consistency is critical"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-prefer
   article: skills-for-repeatable-work
@@ -265,7 +325,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "Prefer instructions over scripts unless you need deterministic behavior or external tooling."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-hook
   article: skills-for-repeatable-work
@@ -277,7 +337,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Claude skipped a rule that must hold every time: move the rule into a hook"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-hook-gloss
   article: skills-for-repeatable-work
@@ -289,7 +349,7 @@
   final_url: https://code.claude.com/docs/en/hooks-guide
   quote: "Hooks are user-defined shell commands"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-instr-claude
   article: skills-for-repeatable-work
@@ -301,7 +361,7 @@
   final_url: https://code.claude.com/docs/en/memory
   quote: "CLAUDE.md files are markdown files that give Claude persistent instructions for a project"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-instr-start
   article: skills-for-repeatable-work
@@ -313,7 +373,7 @@
   final_url: https://code.claude.com/docs/en/memory
   quote: "Claude reads them at the start of every session"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-skill-text
   article: skills-for-repeatable-work
@@ -325,7 +385,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "When you or Claude invoke a skill, the rendered SKILL.md content enters the conversation as a single message"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-setup
   article: skills-for-repeatable-work
@@ -337,7 +397,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "87 tasks across 8 domains paired with curated Skills and deterministic verifiers"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-terminal
   article: skills-for-repeatable-work
@@ -349,7 +409,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "SkillsBench focuses on terminal-based, containerized tasks for reproducible evaluation"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-experts
   article: skills-for-repeatable-work
@@ -361,7 +421,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Each task ships with a containerized environment, human-authored instruction, expert-curated Skills bundle"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-eighteen
   article: skills-for-repeatable-work
@@ -373,7 +433,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "we evaluate 18 configurations across four terminal-agent harnesses"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-gain
   article: skills-for-repeatable-work
@@ -385,7 +445,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Curated Skills raise the average pass rate from 33.9% to 50.5%"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-every
   article: skills-for-repeatable-work
@@ -397,7 +457,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Every one of the 18 model–harness configurations improves with curated Skills … the spread is large (+4.1 to +25.7 pp)"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-worse
   article: skills-for-repeatable-work
@@ -409,7 +469,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "13 of 87 tasks show negative Skills deltas"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-optimistic
   article: skills-for-repeatable-work
@@ -421,7 +481,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Our 87 tasks with high-quality Skills represent an optimistic scenario."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-setup
   article: skills-for-repeatable-work
@@ -433,7 +493,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "We start from 98 public SWE skills, each paired with a real GitHub repository pinned at a fixed commit … we run every task once without the skill and once with it"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-pass
   article: skills-for-repeatable-work
@@ -445,7 +505,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "adding skills raises the average pass ratio only from 76.6% to 76.9%"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-92
   article: skills-for-repeatable-work
@@ -457,7 +517,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "92 of 98 skills have no statistically significant effect"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-zero
   article: skills-for-repeatable-work
@@ -469,7 +529,7 @@
   final_url: https://arxiv.org/html/2603.15401v2
   quote: "Ineffective means that no directional effect was detected with ten requirements, not that the effect is zero."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-tasks
   article: skills-for-repeatable-work
@@ -481,7 +541,7 @@
   final_url: https://arxiv.org/html/2603.15401v2
   quote: "The requirements are synthesized from each skill, so they test its claimed capabilities"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-helped
   article: skills-for-repeatable-work
@@ -493,7 +553,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "The few helpful skills supply procedures that the agent would otherwise omit"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-self-before
   article: skills-for-repeatable-work
@@ -505,7 +565,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "the agent first authors skill packs with Anthropic’s skill-creator, then solves each task with only those packs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-self
   article: skills-for-repeatable-work
@@ -517,7 +577,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "On all three configurations, self-generated Skills land below the no-Skills baseline"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-isolate
   article: skills-for-repeatable-work
@@ -529,7 +589,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "to isolate which components (steps, examples, code resources) drive improvement"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-context
   article: skills-for-repeatable-work
@@ -541,7 +601,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Skills injection increases context length, so observed gains could partly reflect \"more context\" rather than procedural structure"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-lengthmatched
   article: skills-for-repeatable-work
@@ -553,7 +613,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Future work requires stronger length-matched baselines, such as random or irrelevant text"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-whole
   article: skills-for-repeatable-work
@@ -565,7 +625,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "measures how much individual agent skills improve performance on real-world software engineering (SWE) tasks"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-isolate-script
   article: skills-for-repeatable-work
@@ -577,7 +637,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "to isolate which components (steps, examples, code resources) drive improvement"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-isolate-script
   article: skills-for-repeatable-work
@@ -589,7 +649,7 @@
   final_url: https://arxiv.org/abs/2603.15401
   quote: "measures how much individual agent skills improve performance on real-world software engineering (SWE) tasks"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-sb-conclusion
   article: skills-for-repeatable-work
@@ -601,7 +661,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "Skill efficacy is therefore an empirical property of a specific agent stack rather than a universal constant."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-config
   article: skills-for-repeatable-work
@@ -613,7 +673,7 @@
   final_url: https://arxiv.org/html/2603.15401v2
   quote: "Finding 4: Skill utility depends on the agent–model configuration."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-swe-test
   article: skills-for-repeatable-work
@@ -625,7 +685,7 @@
   final_url: https://arxiv.org/html/2603.15401v2
   quote: "users should evaluate a skill with the model, agent, and repositories in which it will be deployed"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-same-format
   article: skills-for-repeatable-work
@@ -637,7 +697,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "Skills build on the open agent skills standard."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-follows-standard
   article: skills-for-repeatable-work
@@ -649,7 +709,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Claude Code skills follow the Agent Skills open standard, which works across multiple AI tools."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-standard
   article: skills-for-repeatable-work
@@ -659,9 +719,9 @@
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  quote: "Agent Skills is an open standard that works across multiple AI agents, including GitHub Copilot in VS Code, GitHub Copilot CLI, the GitHub Copilot app, and the experimental OpenAI Codex integration."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "including GitHub Copilot in VS Code, GitHub Copilot CLI, the GitHub Copilot app, and the OpenAI Codex integration."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-project
   article: skills-for-repeatable-work
@@ -673,7 +733,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Project … .claude/skills/<skill-name>/SKILL.md … Commit it so your team gets it too"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-personal
   article: skills-for-repeatable-work
@@ -685,7 +745,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Save it under your home directory to get it in every project"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-start
   article: skills-for-repeatable-work
@@ -697,7 +757,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Claude loads the skill automatically when you ask about your changes, or you can invoke it directly with /summarize-changes."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-folder
   article: skills-for-repeatable-work
@@ -709,7 +769,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "Codex scans .agents/skills in every directory from your current working directory up to the repository root."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-cli
   article: skills-for-repeatable-work
@@ -721,7 +781,7 @@
   final_url: https://learn.chatgpt.com/docs/cli
   quote: "Inspect, edit, and run code from your terminal"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-ide
   article: skills-for-repeatable-work
@@ -733,19 +793,55 @@
   final_url: https://learn.chatgpt.com/docs/ide
   quote: "Build with the context already in your editor"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-start
   article: skills-for-repeatable-work
   sentence:
-    sv: "I båda startar du en skill genom att skriva $ och dess namn eller köra /skills. Codex kan också välja en utifrån beskrivningen."
-    en: "In both you start a skill by typing $ and its name, or by running /skills. Codex can also choose one from its description."
+    sv: "I båda startar du en skill genom att skriva $ och dess namn eller köra /skills."
+    en: "In both you start a skill by typing $ and its name, or by running /skills."
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills
   final_url: https://learn.chatgpt.com/docs/build-skills
-  quote: "In Codex CLI or the IDE extension, run /skills or type $ to mention a skill. … Implicit invocation: ChatGPT or Codex can choose a skill when your task matches the skill description."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "In Codex CLI or the IDE extension, run /skills or type $ to mention a skill."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-codex-by-name
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Codex kan också välja en själv, utifrån namnet."
+    en: "Codex can also choose one itself, going by the name."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/build-skills
+  final_url: https://learn.chatgpt.com/docs/build-skills
+  quote: "By default, the model can select a skill when its name matches your task."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-codex-no-descriptions
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Från version 0.176.0 ser Codex CLI inte beskrivningarna vid starten."
+    en: "From version 0.176.0 the Codex CLI does not see the descriptions at the start."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  final_url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  quote: "Starting in version 0.176.0, Codex CLI omits skill descriptions from the model's initial skill list by default."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+
+- id: P4-codex-rename
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "I Codex lägger du dem i stället i namnet."
+    en: "In Codex, put them in the name instead."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  final_url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
+  quote: "give it a name that describes the task"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-copilot-folders
   article: skills-for-repeatable-work
@@ -757,7 +853,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/customizations/agent-skills
   quote: "Project skills, stored in your repository (.github/skills, .claude/skills, or .agents/skills)"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-copilot-where
   article: skills-for-repeatable-work
@@ -769,7 +865,7 @@
   final_url: https://docs.github.com/en/copilot/concepts/customizations/agent-skills
   quote: "GitHub Copilot CLI. Copilot cloud agent and Copilot code review on GitHub.com. Agent mode in Visual Studio Code"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-slash
   article: skills-for-repeatable-work
@@ -781,7 +877,7 @@
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   quote: "If the skill appears in the / menu, run the skill yourself"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-symlink-claude
   article: skills-for-repeatable-work
@@ -793,7 +889,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "can be a symlink to a directory elsewhere on disk"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-symlink-codex
   article: skills-for-repeatable-work
@@ -805,7 +901,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "Codex supports symlinked skill folders and follows the symlink target when scanning these locations."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-list
   article: skills-for-repeatable-work
@@ -817,7 +913,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Verify the skill appears in What skills are available?"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-list
   article: skills-for-repeatable-work
@@ -829,7 +925,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "In Codex CLI or the IDE extension, run /skills or type $ to mention a skill."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-list
   article: skills-for-repeatable-work
@@ -841,7 +937,7 @@
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   quote: "Type / in the chat input field to see available skills and prompts"
   retrieved: 2026-11-21
-  last_checked: 2026-11-21
+  last_checked: 2026-12-30
 
 - id: P4-skill-doctor
   article: skills-for-repeatable-work
@@ -853,7 +949,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Run /skill-doctor to see what each of your skills costs and how often it gets used … It flags skills in the listing that have never been invoked"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-skill-creator
   article: skills-for-repeatable-work
@@ -865,7 +961,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "The plugin walks you through writing test cases and runs the loop … spawns a subagent per test case so each run starts with a clean context … with-skill versus without-skill"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-deploy
   article: skills-for-repeatable-work
@@ -877,7 +973,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "You don't want Claude deciding to deploy because your code looks ready."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-disable
   article: skills-for-repeatable-work
@@ -889,7 +985,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "disable-model-invocation: true: Claude can't invoke the skill on its own."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-disable
   article: skills-for-repeatable-work
@@ -901,7 +997,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "Set to true to require manual invocation through the / slash command only."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-yaml
   article: skills-for-repeatable-work
@@ -913,19 +1009,19 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "allow_implicit_invocation (default: true): When false, Codex won't implicitly invoke the skill based on user prompt; explicit $skill invocation still works."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-reload
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Claude Code behöver en skills-mapp som du skapade medan verktyget kördes kommandot /reload-skills."
-    en: "In Claude Code, a skills folder you created while it was running needs /reload-skills."
+    sv: "I Claude Code kör du /reload-skills om en ny skill inte dyker upp."
+    en: "In Claude Code, run /reload-skills if a new skill does not appear."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
-  quote: "If you create a top-level skills directory that didn't exist when the session started, run /reload-skills to pick up the skills you put there."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "If a new skill doesn't appear, run /reload-skills."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-restart
   article: skills-for-repeatable-work
@@ -937,7 +1033,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "Codex detects newly installed skills automatically; if one doesn't appear, restart Codex."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-claude-compaction
   article: skills-for-repeatable-work
@@ -949,7 +1045,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "When the conversation is summarized to free context, Claude Code re-attaches the most recent invocation of each skill after the summary, keeping the first 5,000 tokens of each."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-spec
   article: skills-for-repeatable-work
@@ -961,7 +1057,7 @@
   final_url: https://agentskills.io/specification
   quote: "license No License name or reference to a bundled license file. … allowed-tools No Space-separated string of pre-approved tools the skill may use. (Experimental)"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-cc-tools
   article: skills-for-repeatable-work
@@ -971,9 +1067,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
-  quote: "Tools Claude can use without asking permission during the turn that invokes this skill."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Tools Claude can temporarily use without asking permission once this skill is invoked."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-cc-fork
   article: skills-for-repeatable-work
@@ -985,7 +1081,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Set to fork to run in a forked subagent context."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-cc-model
   article: skills-for-repeatable-work
@@ -997,7 +1093,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Model for the turn when you run this skill with /name."
   retrieved: 2026-12-05
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 
 - id: P4-adv-cc-effort
   article: skills-for-repeatable-work
@@ -1009,7 +1105,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Effort level for the rest of the current turn."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-vscode
   article: skills-for-repeatable-work
@@ -1021,7 +1117,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "argument-hint No Hint text shown in the chat input field … user-invocable No Controls whether the skill appears as a slash command in the chat menu. … disable-model-invocation No Controls whether the agent can automatically load the skill based on relevance."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-codex
   article: skills-for-repeatable-work
@@ -1033,7 +1129,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "to set invocation policy, and to declare tool dependencies"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-model
   article: skills-for-repeatable-work
@@ -1045,7 +1141,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Model for the turn when you run this skill with /name."
   retrieved: 2026-12-05
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 
 - id: P4-adv-model-claude
   article: skills-for-repeatable-work
@@ -1057,7 +1153,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in auto mode, or under model restrictions."
   retrieved: 2026-12-05
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 
 - id: P4-adv-resume
   article: skills-for-repeatable-work
@@ -1069,7 +1165,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Model for the turn when you run this skill with /name."
   retrieved: 2026-12-05
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 
 - id: P4-adv-effort
   article: skills-for-repeatable-work
@@ -1081,7 +1177,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Effort level for the rest of the current turn."
   retrieved: 2026-10-30
-  last_checked: 2026-12-05
+  last_checked: 2026-12-30
 
 - id: P4-adv-nomodel-spec
   article: skills-for-repeatable-work
@@ -1093,7 +1189,7 @@
   final_url: https://agentskills.io/specification
   quote: "license No License name or reference to a bundled license file. … allowed-tools No Space-separated string of pre-approved tools the skill may use. (Experimental)"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-nomodel-codex
   article: skills-for-repeatable-work
@@ -1105,7 +1201,7 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "The SKILL.md file must include name and description."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-nomodel-vsc
   article: skills-for-repeatable-work
@@ -1117,7 +1213,7 @@
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
   quote: "The header is formatted as YAML frontmatter with the following fields:"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-nomodel-gh
   article: skills-for-repeatable-work
@@ -1129,7 +1225,7 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
   quote: "name (required): A unique identifier for the skill. … description (required): A description of what the skill does, and when Copilot should use it. license (optional): A description of the license that applies to this skill."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-adv-ignored
   article: skills-for-repeatable-work
@@ -1141,7 +1237,7 @@
   final_url: https://code.claude.com/docs/en/skills
   quote: "Claude Code ignores a field it doesn't recognize without reporting an error."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-session-practice
   article: skills-for-repeatable-work
@@ -1153,7 +1249,7 @@
   final_url: https://arxiv.org/html/2602.12670v4
   quote: "the agent first authors skill packs with Anthropic’s skill-creator, then solves each task with only those packs"
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-codex-creator
   article: skills-for-repeatable-work
@@ -1165,19 +1261,19 @@
   final_url: https://learn.chatgpt.com/docs/build-skills
   quote: "If you want to describe the skill instead, use the built-in creator."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-create
   article: skills-for-repeatable-work
   sentence:
-    sv: "I chatten i VS Code kan du, med Local vald i chattvyn, skriva /create-skill följt av en beskrivning"
-    en: "in the VS Code chat, with Local selected in the chat view, you can type /create-skill followed by a description"
+    sv: "I VS Code kan du be agenten i chatten att skapa skillen utifrån en beskrivning"
+    en: "in VS Code you can ask the agent in the chat to create the skill from a description"
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  quote: "With Local selected in the Chat view, you can also … Enter /create-skill followed by a description to generate a skill."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  url: https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai
+  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai
+  quote: "Instead of writing the file yourself, ask the agent to create a skill in a chat with your intended harness."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
 
 - id: P4-vscode-scripts
   article: skills-for-repeatable-work
@@ -1189,4 +1285,4 @@
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   quote: "Skills can include scripts that run tools or interact with external systems."
   retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  last_checked: 2026-12-30

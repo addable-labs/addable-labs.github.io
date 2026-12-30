@@ -53,9 +53,10 @@ text med de fasta delarna redan skrivna, som rubrikerna i en post i
 ändringsloggen, så att varje post får samma form.
 
 En skill tar lite av agentens arbetsminne, kontextfönstret, tills agenten
-behöver den: agenten läser inte hela mappen vid starten utan har bara namn och
-beskrivning för varje skill framför sig. När uppgiften passar en beskrivning
-läser den instruktionerna och kör skriptet när instruktionerna säger det.
+behöver den: agenten läser inte hela mappen vid starten. Claude Code och Copilot
+har namn och beskrivning för varje skill framför sig, Codex bara namnet. När
+uppgiften passar läser agenten instruktionerna och kör skriptet när
+instruktionerna säger det.
 [Standarden Agent Skills](https://agentskills.io/home) beskriver samma tre steg.
 
 Den 22 oktober 2026 [donerade Anthropic standarden](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
@@ -81,9 +82,10 @@ description: Prepares a release of the web app. Checks that the version number a
 4. Tell the developer the version number and ask before you create the tag.
 ```
 
-Beskrivningen är raden agenten läser för att avgöra om skillen ska användas, så
-den säger vad skillen gör och när den ska användas. En beskrivning som bara
-säger "hjälper till med releaser" ger det första men inte det andra.
+I Claude Code och Copilot är beskrivningen den rad som agenten läser för att
+avgöra om skillen ska användas, så den säger vad skillen gör och när den ska
+användas. En beskrivning som bara säger "hjälper till med releaser" ger det
+första men inte det andra.
 [Specifikationen för Agent Skills](https://agentskills.io/specification) ger
 "hjälper till med PDF:er" (vår översättning) som exempel på en dålig
 beskrivning.
@@ -228,10 +230,10 @@ också värt att läsa det en agent har skrivit åt dig innan du litar på det.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
-dess. Alla tre följer samma format, Agent
-Skills, så mappen och dess SKILL.md ser likadana ut i var och en. Det som
-skiljer är var mappen ligger och hur du startar en skill.
+Vi kontrollerade uppgifterna i december 2026, och en del kan ha ändrats sedan
+dess. Alla tre följer samma format, Agent Skills, så mappen och dess SKILL.md
+ser likadana ut i var och en. Det som skiljer är var mappen ligger och hur du
+startar en skill.
 
 I **Claude Code** är en skill en mapp i `.claude/skills/` i projektet eller i
 `~/.claude/skills/` för alla dina projekt. Du startar skillen release genom att
@@ -242,7 +244,9 @@ I OpenAI:s **Codex** är en skill en mapp i `.agents/skills/`.
 [Codex CLI](https://learn.chatgpt.com/docs/cli) körs i en terminal och
 [IDE-tillägget](https://learn.chatgpt.com/docs/ide) i en kodredigerare. I båda
 startar du en skill genom att skriva `$` och dess namn eller köra `/skills`.
-Codex kan också välja en utifrån beskrivningen.
+Codex kan också välja en själv, utifrån namnet. Från version 0.176.0 ser Codex
+CLI
+[inte beskrivningarna vid starten](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli).
 
 **GitHub Copilot** läser skills för projektet från
 [`.github/skills/`, `.claude/skills/` och `.agents/skills/`](https://docs.github.com/en/copilot/concepts/customizations/agent-skills).
@@ -280,13 +284,14 @@ kör testfall för en skill med och utan den.
 ## Felsökning
 
 Använder agenten inte skillen, titta först på beskrivningen: lägg till orden du
-använder när du ber om arbetet.
+använder när du ber om arbetet. I Codex lägger du dem i stället i namnet.
 
-Startar skillen när den inte ska, gör beskrivningen smalare. Ett jobb som du
-vill starta själv kan säga det. Anthropics exempel på en sådan skill är en
-driftsättning, där du inte vill att Claude bestämmer sig för att driftsätta för
-att koden ser färdig ut. I Claude Code och VS Code gör den här raden högst upp i
-SKILL.md, under beskrivningen, att bara du kan starta skillen:
+Startar skillen när den inte ska, gör beskrivningen, eller i Codex namnet,
+smalare. Ett jobb som du vill starta själv kan säga det. Anthropics exempel på
+en sådan skill är en driftsättning, där du inte vill att Claude bestämmer sig
+för att driftsätta för att koden ser färdig ut. I Claude Code och VS Code gör
+den här raden högst upp i SKILL.md, under beskrivningen, att bara du kan starta
+skillen:
 
 ```yaml
 disable-model-invocation: true
@@ -300,11 +305,10 @@ policy:
   allow_implicit_invocation: false
 ```
 
-Om `/release` inte känns igen har verktyget inte hittat skillen. Kontrollera
-att mappen ligger på ett ställe som verktyget läser och att filen heter
-SKILL.md. I Claude Code behöver en skills-mapp som du skapade medan verktyget
-kördes kommandot `/reload-skills`. I Codex behöver en skill som inte dyker
-upp en omstart.
+Om `/release` inte känns igen har verktyget inte hittat skillen. Kontrollera att
+mappen ligger på ett ställe som verktyget läser och att filen heter SKILL.md. I
+Claude Code kör du `/reload-skills` om en ny skill inte dyker upp. I Codex
+behöver en skill som inte dyker upp en omstart.
 
 Hoppar agenten över steg sent i ett långt samtal, lägg de viktigaste stegen
 först i SKILL.md. När Claude Code sammanfattar ett långt samtal för att
@@ -358,8 +362,9 @@ Det här är ett arbetssätt och inget uppmätt resultat. De skills som agentern
 session som gått bra.
 
 Verktygen har hjälpmedel för att skriva ett utkast till en skill. I Codex är det
-`$skill-creator`. I chatten i VS Code kan du, med Local vald i chattvyn, skriva
-`/create-skill` följt av en beskrivning.
+`$skill-creator`. I VS Code kan du
+[be agenten i chatten](https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai)
+att skapa skillen utifrån en beskrivning.
 
 Läs utkastet och korta ner det till det jobbet behöver. Lägg mappen där ditt
 verktyg läser skills: `.claude/skills/release/` i Claude Code,
