@@ -94,7 +94,7 @@
 - id: S-openai-best
   article: set-the-limits-in-advance
   sentence:
-    sv: "säger åt den som är ny med kodande agenter att ha strikta inställningar för godkännanden och sandbox och att lätta på behörigheterna bara för betrodda projekt eller särskilda arbetsflöden när behovet är tydligt"
+    sv: "råder den som är ny med AI-agenter som skriver kod att ha strikta inställningar för godkännanden och sandbox och att lätta på behörigheterna bara för betrodda projekt eller särskilda arbetsflöden när behovet är tydligt"
     en: "tell anyone new to coding agents to keep approval and sandboxing tight, and to loosen permissions only for trusted repositories or specific workflows once the need is clear"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/learn/best-practices
@@ -226,7 +226,7 @@
 - id: K-order-hook
   article: set-the-limits-in-advance
   sentence:
-    sv: "Hooken prövas först eftersom den kan stoppa ett kommando innan någon regel läses"
+    sv: "Hooken kommer först, eftersom den kan stoppa ett kommando innan någon regel läses"
     en: "A command meets the hook first, because the hook can stop it before any rule is read"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
@@ -238,7 +238,7 @@
 - id: K-order-sandbox
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen prövas sist eftersom den omger själva kommandot"
+    sv: "Sandboxen kommer sist, eftersom den omger själva kommandot"
     en: "the sandbox last, because it wraps the command itself"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
@@ -394,7 +394,7 @@
 - id: X-file-tools-read
   article: set-the-limits-in-advance
   sentence:
-    sv: "Claude Code försöker tillämpa en regel mot att läsa .env på Grep och Glob efter bästa förmåga"
+    sv: "Claude Code efter bästa förmåga försöker låta regeln mot att läsa .env gälla också för Grep och Glob"
     en: "Claude Code makes a best-effort attempt to apply a rule against reading .env to Grep and Glob"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
@@ -442,8 +442,8 @@
 - id: T-classifier
   article: set-the-limits-in-advance
   sentence:
-    sv: "I auto mode granskar en andra modell åtgärderna i stället för dig"
-    en: "In auto mode a second model reviews the actions instead of you"
+    sv: "startar Claude Code i auto mode i terminalen, där det läget finns. Då granskar en andra modell åtgärderna i stället för dig"
+    en: "in auto mode a second model reviews the actions instead of you"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -1018,7 +1018,7 @@
 - id: H-managed-claude
   article: set-the-limits-in-advance
   sentence:
-    sv: "Ett team eller ett företag kan tvinga fram inställningar som användare inte kan åsidosätta"
+    sv: "Ett team eller ett företag kan bestämma inställningar som ingen användare kan åsidosätta"
     en: "A team or a company can force settings that users cannot override"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
@@ -1030,7 +1030,7 @@
 - id: H-managed-codex
   article: set-the-limits-in-advance
   sentence:
-    sv: "Ett team eller ett företag kan tvinga fram inställningar som användare inte kan åsidosätta"
+    sv: "Ett team eller ett företag kan bestämma inställningar som ingen användare kan åsidosätta"
     en: "A team or a company can force settings that users cannot override"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/enterprise/managed-configuration
@@ -1042,7 +1042,7 @@
 - id: H-managed-vscode
   article: set-the-limits-in-advance
   sentence:
-    sv: "Ett team eller ett företag kan tvinga fram inställningar som användare inte kan åsidosätta"
+    sv: "Ett team eller ett företag kan bestämma inställningar som ingen användare kan åsidosätta"
     en: "A team or a company can force settings that users cannot override"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/enterprise/manage-ai-settings
@@ -1054,7 +1054,7 @@
 - id: H-managed-vscode-2
   article: set-the-limits-in-advance
   sentence:
-    sv: "Ett team eller ett företag kan tvinga fram inställningar som användare inte kan åsidosätta"
+    sv: "Ett team eller ett företag kan bestämma inställningar som ingen användare kan åsidosätta"
     en: "A team or a company can force settings that users cannot override"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/enterprise/manage-ai-settings

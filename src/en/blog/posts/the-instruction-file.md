@@ -22,11 +22,11 @@ file tell it.
 
 ## A made-up web app and its file
 
-A made-up example: a developer starts a web app with a database and tests,
-and has an AI agent to help. The agent knows nothing about the project, so on
-the first day the developer writes down what a new colleague would need to
-know, and nothing more. The result is a markdown file called AGENTS.md in
-the project's top folder (the root):
+Picture a developer who starts a web app with a database and tests, and has an
+AI agent to help. The agent knows nothing about the project, so on the first day
+the developer writes down what a new colleague would need to know, and nothing
+more. The result is a markdown file called AGENTS.md in the project's top folder
+(the root):
 
 ```text
 # Instructions for AI agents
@@ -41,12 +41,11 @@ the project's top folder (the root):
 - Ask before you add a new package.
 ```
 
-The lines under "Build and test" are commands the agent could not guess: how
-to install the dependencies and how to test it. The rules are the few things that
-cannot be read out of the code. One keeps the agent out of the `migrations/`
-folder, where the changes to the database are kept as files called
-migrations. Another keeps new outside code, called packages, from entering
-the project unnoticed.
+The lines under "Build and test" are commands the agent could not guess: how to
+install the dependencies and how to run the tests. The rules are the few things
+the code cannot tell it. One keeps the agent out of the `migrations/` folder,
+where each change to the database is kept as a file, a migration. Another stops
+new outside code, a package, from entering the project unnoticed.
 
 The file is short on purpose. A long file takes up more of the room the agent
 has to work in and is followed less closely. That is why Anthropic suggests
@@ -67,7 +66,7 @@ migration. A rule with its reason helps in cases nobody thought of: when the
 instructions explain why a convention exists, the agent
 [makes better decisions in unusual cases](https://code.visualstudio.com/docs/agent-customization/custom-instructions).
 
-Twice in the next two weeks, the agent runs all the tests after a change of a
+Twice in the next two weeks, the agent runs all the tests after changing a
 single line, although one test file would do. The second time, the developer
 adds a line on how to run one test file.
 
@@ -90,9 +89,8 @@ line that adds them:
 
 That makes two files, two of the levels part 1 described: one for the whole
 project and one for a single folder. When the agent works in `web/`, it reads
-the root file first and the `web/` file after it. The closest file has the
-last word, as part 1 described: in Codex, for example, files closer to the
-folder it works in
+the root file first and the `web/` file after it. The closest file has the last
+word: in Codex, for example, files closer to the folder it works in
 [override earlier guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 {% figure "file-hierarchy", "wide" %}
@@ -123,10 +121,10 @@ solve real-world tasks with and without an instruction file. Files the
 developers had written themselves raised the share of tasks solved by 2.4
 percentage points on average, for example from 60 tasks in 100 to about 62.
 
-That is a small gain that the study cannot tell from chance. Researchers call
-a difference "statistically significant" when it would be unlikely to arise by
-chance alone, so the word does not mean that the difference is large. Compared
-with no file, none of the differences in the share of tasks solved was
+That is a small gain, and the study cannot tell it apart from chance.
+Researchers call a difference "statistically significant" when it would be
+unlikely to arise by chance alone, so the word is about chance, not size.
+Compared with no file, none of the differences in the share of tasks solved was
 significant. Files the developers wrote did significantly better than files a
 language model wrote.
 
@@ -136,24 +134,23 @@ both kinds made the runs more expensive, by about a fifth on average. Those
 rises were significant.
 
 The study also looked at overviews of the project, like the section the
-developer cut. The researchers found that such overviews, although popular,
-did not help in projects that already had documentation.
+developer cut. Such overviews, although popular, did not help in projects that
+already had documentation.
 
-With all other documentation removed, the researchers found that files written
-by a language model "can act as effective overviews when no documentation is
-present". Such files raised the share of tasks solved by 2.7 percentage points
-on average. The study reports no test of whether that rise is significant, and
-Claude Code was left out for cost reasons.
+With all other documentation removed, though, files written by a language model
+"can act as effective overviews when no documentation is present". Such files
+raised the share of tasks solved by 2.7 percentage points on average. The study
+reports no test of whether that rise is significant, and Claude Code was left
+out for cost reasons.
 
 [Another, smaller study](https://arxiv.org/abs/2601.20404) looked at 124 pull
 requests, which are proposed changes to a project's code. The typical run with
 an AGENTS.md took more than a quarter less time.
 
-The study did not measure whether the answers were better. The researchers
-checked 50 of the tasks and found real code changes, not aborted runs. So the
-study shows that the agent finished faster, not that the answers were better or
-worse. It measured no cost in money, so it cannot be set against the first
-study.
+The study measured how fast the agent finished, not whether its answers were
+better: the researchers checked 50 of the tasks and found real code changes, not
+aborted runs. It measured no cost in money either, so it cannot be set against
+the first study.
 
 The researchers behind the first study find a file useful for a project's
 non-standard practices and advise putting in only what the agent cannot get
@@ -177,12 +174,11 @@ Then look at the line. One that gives its reason and a way out works better, lik
 developer did not wait for a second mistake there, because the fault was in
 the line: it lacked its reason.
 
-The agent tries to follow the file, but even a good line works most of the
-time, not every time.
-A rule that must never be broken therefore needs something outside the file.
-One way is a test in the project that fails when the rule is broken: for
-`migrations/`, a test that fails when a migration already in the project is
-changed. The agent can write the test if you ask it to.
+The agent tries to follow the file but does not manage it every time. A rule
+that must never be broken therefore needs something outside the file. One way is
+a test in the project that fails when the rule is broken: for `migrations/`, a
+test that fails when a migration already in the project is changed. The agent
+can write the test if you ask it to.
 
 The other way is a setting in the tool that blocks the change. In Claude Code
 such a setting is called a [hook](https://code.claude.com/docs/en/hooks-guide):
@@ -195,8 +191,9 @@ What must never happen is stopped outside the model, as part 1 described.
 ## One file for three tools
 
 With more than one tool in the project, one AGENTS.md in the top folder is
-enough if each tool finds it. That fits VS Code's documentation, which advises
-a shared format that all the tools support when possible. We
+enough if each tool finds it.
+[VS Code's documentation](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_supported-formats-and-locations)
+advises the same: a shared format that all the tools support, where possible. We
 checked the facts on 30 October 2026, and some of them may have changed since.
 
 The file in the top folder is read at every start, as part 1 said.
@@ -214,14 +211,14 @@ shares:
 @AGENTS.md
 ```
 
-For this rule a CLAUDE.local.md, a file for notes of your own, counts as a
-CLAUDE.md. Adding one to a project that has only an AGENTS.md therefore makes
-Claude Code stop reading the AGENTS.md, unless a setting says otherwise.
+A trap: adding a CLAUDE.local.md, a file for notes of your own, to a project
+that has only an AGENTS.md makes Claude Code stop reading the AGENTS.md, unless
+a setting says otherwise. For this rule a CLAUDE.local.md counts as a CLAUDE.md.
 
-In OpenAI's **Codex**, AGENTS.md is the instruction file itself: Codex reads it before doing any
-work, one file per folder from the project's root down to the folder it works in. By
-default it stops adding files once together they reach 32 KiB, about 32,000
-characters.
+In OpenAI's **Codex**, AGENTS.md is the instruction file itself: Codex reads it
+before doing any work, one file per folder from the project's root down to the
+folder it works in. By default it stops adding files once they reach 32 KiB
+together, about 32,000 characters.
 
 **GitHub Copilot** reads AGENTS.md too,
 [on GitHub](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions)
@@ -236,24 +233,24 @@ folder: the commands to install, build and test first, then the few rules the
 agent cannot work out from the code, each with its reason. We would leave out
 overviews and descriptions of what each file does.
 
-You can write the file yourself or ask the agent to draft it. If a tool drafts
-it, edit the draft: Anthropic and OpenAI both say so. The
-study above is a reason to cut the draft down to the commands and the few
-rules, since generated files added cost and brought no clear gain where
-documentation existed.
+You can write the file yourself or ask the agent to draft it. Anthropic and
+OpenAI both say to edit a draft that the agent has written. The study above
+gives a reason to cut it down to the commands and the few rules: generated files
+added cost and brought no clear gain where documentation existed.
 
-When you move to a newer model, read the file again. In October 2026
-Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-says that two of the models it names may use a tool too often if emphasis such
-as MUST in capitals was added to make an older model use it more. The guide's
-fix is to soften aggressive wording.
+When you move to a newer model, read the file again. If emphasis such as MUST in
+capitals was added to make an older model use a tool more, a newer one may use
+it too often. In October 2026 Anthropic's
+[prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+says so of two of the models it names, and its fix is to soften aggressive
+wording.
 
 ## What comes next
 
 The working titles may change along the way.
 
 1. [From AI chat to agentic work](/blog/what-makes-a-chat-an-ai-agent/)
-2. The instruction file (this part)
+2. The instruction file, the first thing an AI agent reads (this part)
 3. [Give each AI agent a job of its own](/blog/agents-with-a-scope-each/)
 4. [Skills, for work that must be done the same way every time](/blog/skills-for-repeatable-work/)
 5. [MCP, how an AI agent reaches other systems](/blog/mcp-reaching-your-systems/)

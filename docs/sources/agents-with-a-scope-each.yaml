@@ -38,7 +38,7 @@
 - id: P3-nohistory
   article: agents-with-a-scope-each
   sentence:
-    sv: "En granskare som börjar med rent bord ser inte samtalet"
+    sv: "En granskare som börjar med ren tavla ser inte samtalet"
     en: "A reviewer that starts fresh does not see the conversation"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/subagents
@@ -49,7 +49,7 @@
 - id: P3-nohistory-cc
   article: agents-with-a-scope-each
   sentence:
-    sv: "En granskare som börjar med rent bord ser inte samtalet"
+    sv: "En granskare som börjar med ren tavla ser inte samtalet"
     en: "A reviewer that starts fresh does not see the conversation"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
@@ -71,8 +71,8 @@
 - id: P3-name
   article: agents-with-a-scope-each
   sentence:
-    sv: "Du och huvudagenten kallar subagenten vid dess namn (name)."
-    en: "You and the main agent call the subagent by its name."
+    sv: "Med name kallar du och huvudagenten på subagenten."
+    en: "you and the main agent call the subagent by its name"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -82,8 +82,8 @@
 - id: P3-description-field
   article: agents-with-a-scope-each
   sentence:
-    sv: "Huvudagenten läser beskrivningen (description) för att avgöra om den ska lämna över en uppgift."
-    en: "The main agent reads the description to decide whether to hand a task over."
+    sv: "Med description avgör huvudagenten om den ska lämna över en uppgift."
+    en: "the main agent reads its description to decide whether to hand a task over"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -93,8 +93,8 @@
 - id: P3-tools-field
   article: agents-with-a-scope-each
   sentence:
-    sv: "Raden tools anger vilka verktyg subagenten får använda."
-    en: "The tools line lists the tools the subagent may use."
+    sv: "Med tools sätts gränsen för vilka verktyg subagenten får använda."
+    en: "the tools line lists the tools it may use"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -116,7 +116,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "Delen överst, mellan de två raderna med streck, är frontmatter, där subagentens inställningar finns."
-    en: "The part at the top, between the two lines of dashes, is the frontmatter, where the subagent's settings live."
+    en: "The part at the top, between the two lines of dashes, is the frontmatter, where the subagent's settings live"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -281,7 +281,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "väger den tre saker: vad du ber om, vad varje subagents beskrivning säger och hur läget ser ut just då"
-    en: "it weighs three things: what you ask for, what each subagent's description says and the situation at the moment"
+    en: "it weighs three things: what you ask for, what each subagent's description says and the current situation"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -291,8 +291,8 @@
 - id: P3-when
   article: agents-with-a-scope-each
   sentence:
-    sv: "VS Codes dokumentation nämner två saker som beskrivningen ska innehålla: vad subagenten gör och när den ska användas."
-    en: "VS Code's documentation names two things the description should hold: what the subagent does and when to use it."
+    sv: "Beskrivningen ska innehålla två saker, som VS Codes dokumentation säger: vad subagenten gör och när den ska användas."
+    en: "The description should hold two things, as VS Code's documentation says: what the subagent does and when to use it."
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
@@ -368,8 +368,8 @@
 - id: P3-allowlist
   article: agents-with-a-scope-each
   sentence:
-    sv: "I Claude Code är raden tools en lista över tillåtna verktyg (allowlist), vilket betyder att subagenten kan använda verktygen på listan och inga andra."
-    en: "In Claude Code the tools line is an allowlist, which means the subagent can use the tools on it and no others."
+    sv: "I Claude Code är raden tools en lista över tillåtna verktyg (allowlist): subagenten kan använda verktygen på listan och inga andra."
+    en: "In Claude Code that line is an allowlist: the subagent can use the tools on it and no others."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -380,7 +380,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "så den inte kan ändra någon fil"
-    en: "so it cannot edit a file"
+    en: "The reviewer cannot edit a file because its tools line lists only Read, Grep and Glob"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -412,7 +412,7 @@
 - id: P3-reviewer-bash
   article: agents-with-a-scope-each
   sentence:
-    sv: "Exemplet på en granskare i Claude Codes dokumentation ger subagenten också Bash, verktyget för att köra kommandon"
+    sv: "I Claude Codes eget exempel på en granskare får subagenten också Bash, verktyget för att köra kommandon"
     en: "The code reviewer example in Claude Code's documentation also gives the subagent Bash, the tool for running commands"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
@@ -424,7 +424,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "så att den kan köra git diff, kommandot som visar vad som har ändrats"
-    en: "so that it can run git diff, the command that shows what has changed"
+    en: "so that it can run git diff and see what has changed"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -434,8 +434,8 @@
 - id: P3-command
   article: agents-with-a-scope-each
   sentence:
-    sv: "Ett kommando kan göra mer än att läsa"
-    en: "A command can do more than read"
+    sv: "ett kommando kan göra mer än att läsa"
+    en: "a command can do more than read"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/how-claude-code-works
   final_url: https://code.claude.com/docs/en/how-claude-code-works
@@ -567,7 +567,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "På din egen dator lämnar Codex över när du ber om det eller när instruktioner som AGENTS.md säger det"
-    en: "On your own computer, Codex hands over when you ask or when instructions such as the AGENTS.md say so"
+    en: "Codex on your own computer hands over when you ask or when instructions such as the AGENTS.md say so"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -588,7 +588,7 @@
 - id: P3-cx-no-sandbox
   article: agents-with-a-scope-each
   sentence:
-    sv: "Raden \"Do not edit files\" i exemplet nedan är en begäran och ingen gräns."
+    sv: "Raden \"Do not edit files\" i exemplet nedan är ett önskemål och ingen gräns."
     en: "The line \"Do not edit files\" in the example below is a request, not a limit."
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -732,7 +732,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "I VS Code kan huvudagenten välja att lämna över utan att bli ombedd."
-    en: "In VS Code the main agent can decide to hand over without being asked."
+    en: "In VS Code the main agent can decide to hand over without being asked"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/subagents
   final_url: https://code.visualstudio.com/docs/agents/run/subagents
@@ -753,8 +753,8 @@
 - id: P3-cx-description
   article: agents-with-a-scope-each
   sentence:
-    sv: "I Codex dokumentation är beskrivningen vägledning för användaren om när Codex ska använda subagenten"
-    en: "In Codex's documentation the description is guidance for the user on when Codex should use the subagent"
+    sv: "I Codex dokumentation är beskrivningen en vägledning till dig om när Codex ska använda subagenten"
+    en: "in its documentation the description is guidance for the user on when Codex should use the subagent"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -798,7 +798,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "att lämna över ger mer modellanvändning och mer samordning. VS Codes dokumentation säger att det oftast räcker att be om en snabb sökning eller en liten ändring direkt"
-    en: "handing over adds model usage and coordination, and VS Code's documentation says a direct request is usually enough for a quick lookup or a small edit"
+    en: "handing over adds model usage and coordination. For a quick lookup or a small edit a direct request is usually enough, as VS Code's documentation says"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/subagents
   final_url: https://code.visualstudio.com/docs/agents/run/subagents

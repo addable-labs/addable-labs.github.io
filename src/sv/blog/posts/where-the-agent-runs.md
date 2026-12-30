@@ -1,6 +1,6 @@
 ---
 title: Var AI-agenten körs och vem som startar den
-description: "En agent som körs utan att någon sitter bredvid kan inte fråga någon, så ett bra första jobb att låta köra på egen hand är ett som bara får läsa. Den här delen följer samma agent på fem ställen, från editorn till ett schema och leverantörens moln. Den säger vad som följer med till en körning i molnet och slutar med ett första jobb som körs av sig självt varje morgon. Sjätte delen i serien \"Från AI-chatt till agentiskt arbete\"."
+description: "En agent som körs utan att någon sitter bredvid kan inte fråga någon, så ett jobb som bara får läsa är ett bra första jobb att låta köra på egen hand. Den här delen följer samma agent på fem ställen, från editorn till ett schema och leverantörens moln. Den säger vad som följer med till en körning i molnet och slutar med ett första jobb som körs av sig självt varje morgon. Sjätte delen i serien \"Från AI-chatt till agentiskt arbete\"."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: En AI-agent, en grön cirkel, arbetar på en liten arbetsbänk där ingen tittar på. Till vänster står en klocka med en grön visare som pekar på en morgontimme och startar den. Till höger väntar ett färdigt blad med resultatet och en bock, lysande grönt, på ett litet bord. Längst till höger står en tom stol i grått.
 date: 2026-11-15
@@ -11,14 +11,15 @@ aiGenerated: true                # AI har skrivit texten
 humanReviewed: true              # en person har läst den
 ---
 
-När ingen är med kan ingen heller svara på agentens frågor. Därför är ett bra
-första jobb att låta köra på egen hand ett som bara får läsa.
+När ingen är med kan ingen heller svara på agentens frågor. Därför är ett jobb
+som bara får läsa ett bra första jobb att låta köra på egen hand.
 
 Den här delen handlar om samma agent när den körs utan att någon sitter bredvid:
 startad av ett schema eller av något som händer i GitHub, eller körd på
 leverantörens datorer i stället för dina. Hittills har du startat agenten själv
-och följt dess steg i chatten eller i editorn, även efter att del 5 gav den ett
-sätt att nå system utanför dina filer, till exempel ett ärendesystem. Del 1,
+och följt dess steg i chatten eller i editorn. Det gällde också efter att del 5
+gav den ett sätt att nå system utanför dina filer, till exempel ett
+ärendesystem. Del 1,
 [Från AI-chatt till agentiskt arbete](/sv/blog/what-makes-a-chat-an-ai-agent/),
 beskrev att en agent kan köras i en editor, i en terminal, i ett CI-jobb eller
 på schema.
@@ -40,7 +41,7 @@ senare steg.
 
 ## Samma agent på fem ställen
 
-Ett femte ställe hör ihop med de fyra från del 1: leverantörens eget moln, där
+Till de fyra ställena från del 1 kommer ett femte: leverantörens eget moln, där
 du startar agenten och den körs på leverantörens datorer.
 
 | Var den körs | Vem som startar den | Vem som är med medan den körs | Passar för |
@@ -69,12 +70,12 @@ Anthropics [dokumentation](https://code.claude.com/docs/en/cloud-environments)
 beskriver att det du committar till repot finns tillgängligt i sessionen och att
 det du bara har installerat eller konfigurerat på din egen maskin inte gör det.
 
-I Claude Codes molnsessioner följer repots instruktionsfil från del 2 och dess
-skills från del 4 med, eftersom de är en del av kopian. Det gör också dess
-`.mcp.json` från del 5, i en session med ett repo. Versionerna i din hemmapp,
-MCP-servrarna som bara du har lagt till och inloggningar som kräver en
-webbläsare blir kvar. Dokumentationens råd är att committa din egen
-konfiguration till repot.
+I Claude Codes molnsessioner följer det som ligger i repot med, eftersom det är
+en del av kopian: instruktionsfilen från del 2, skills från del 4 och, i en
+session med ett repo, `.mcp.json` från del 5. Det som bara finns hos dig stannar
+på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till
+och inloggningar som kräver en webbläsare. Dokumentationens råd är att committa
+din egen konfiguration till repot.
 
 {% figure "what-goes-along" %}
 
@@ -90,8 +91,8 @@ som startar på schema har ingen som kan svara. Som standard kan ett jobb i
 [Claude Code](https://code.claude.com/docs/en/permission-modes),
 [Codex](https://learn.chatgpt.com/docs/non-interactive-mode) och
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-bara göra det som tillåtits innan det startade, så det första jobbet ska bara
-läsa. [Del 7](#del-7) går igenom hur du sätter de gränserna och vad mer som kan
+bara göra det som tillåtits innan det startade, så börja med ett jobb som bara
+läser. [Del 7](#del-7) går igenom hur du sätter de gränserna och vad mer som kan
 svara åt dig.
 
 ## Claude Code, Codex och GitHub Copilot
@@ -242,8 +243,8 @@ kontrollera också att Claudes GitHub-app är installerad i repot.
 
 Om körningen lyckas men svaret är tomt eller fel kan ett verktyg ha nekats. En
 prompt som bara är text ger Claude ingen shell- eller GitHub-åtkomst förrän
-filen ger de verktyg som prompten behöver, så kontrollera vilka verktyg den
-behöver och tillåt exakt dem.
+filen tillåter de verktyg som prompten behöver, så kontrollera vilka det är och
+tillåt exakt dem.
 
 Om körningen startar vid en annan tid än du väntade dig, kom ihåg att tiderna i
 ett schema är UTC. GitHub beskriver också att ett schema kan försenas när många
@@ -287,9 +288,9 @@ jobb måste skriva, lägg till just det verktyget och inget mer.
 
 2. Lägg till nyckeln som en secret. Öppna repots Settings, sedan Secrets and
    variables, sedan Actions och slutligen New repository secret. Ge den det namn
-   som filen använder. Klistra aldrig in nyckeln i filen. För Copilot använder
-   du tokenen som beskrevs ovan. För Claude Code, installera också Claudes
-   GitHub-app i repot: actionens sida visar hur.
+   som filen använder. Nyckeln hör hemma i secreten, aldrig i filen. För Copilot
+   använder du tokenen som beskrevs ovan. För Claude Code, installera också
+   Claudes GitHub-app i repot: actionens sida visar hur.
 
 3. Öppna fliken Actions, välj Daily summary i listan och tryck på Run workflow.
 
@@ -310,4 +311,4 @@ Arbetstitlarna kan ändras på vägen.
 5. [MCP, så når AI-agenten andra system](/sv/blog/mcp-reaching-your-systems/)
 6. Var AI-agenten körs och vem som startar den (den här delen)
 7. <span id="del-7"></span>[Sätt gränserna i förväg](/sv/blog/set-the-limits-in-advance/)
-8. Mindre styrning för varje modell
+8. Vad som har ändrats på vägen – de senaste modellerna behöver mindre styrning än de förra, men fortfarande en del

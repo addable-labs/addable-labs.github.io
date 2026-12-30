@@ -11,20 +11,19 @@ aiGenerated: true                # AI har skrivit texten
 humanReviewed: true              # en person har läst den
 ---
 
-Den här delen handlar om att lämna över ett jobb till en andra AI-agent, en med
-ett enda jobb och bara de verktyg jobbet kräver. Hittills har en enda agent
-gjort allt arbete: den skriver koden, kör testerna och kontrollerar sitt eget
-resultat. I
+Hittills har en enda agent gjort allt arbete: den skriver koden, kör testerna
+och kontrollerar sitt eget resultat. I
 [Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/),
-seriens andra del, fick den agenten en kort markdown-fil att läsa varje gång den
-startar.
+seriens andra del, fick den en kort markdown-fil att läsa varje gång den
+startar. Nu lämnar den över ett jobb till en andra AI-agent, en med ett enda
+jobb och bara de verktyg jobbet kräver.
 
-En andra agent kan kosta mer än en enda: att lämna över ger mer modellanvändning
-och mer samordning.
+Det lönar sig inte alltid. En andra agent kan kosta mer än en enda: att lämna
+över ger mer modellanvändning och mer samordning.
 [VS Codes dokumentation](https://code.visualstudio.com/docs/agents/run/subagents)
 säger att det oftast räcker att be om en snabb sökning eller en liten ändring
-direkt. En andra agent lönar sig för ett jobb som du upprepar, till exempel att
-få en färdig ändring granskad.
+direkt. Det som lönar sig är ett jobb som du upprepar, till exempel att få en
+färdig ändring granskad.
 
 ## En granskare som bara får läsa
 
@@ -39,16 +38,16 @@ svagare alternativet: agenten har hela samtalet framför sig, med varje val den
 gjorde på vägen, så den läser sin ändring genom sina egna resonemang och
 antaganden.
 
-Det andra alternativet är en egen granskare, en subagent: en AI-agent som får en
-uppgift av en annan agent, huvudagenten. Den arbetar i ett eget sammanhang
+Det andra alternativet är en egen granskare, en subagent: en AI-agent som
+huvudagenten lämnar över en uppgift till. Den arbetar i ett eget sammanhang
 (context), alltså den text den har framför sig: sina instruktioner, uppgiften
 den har fått och det den har läst. När uppgiften är klar lämnar den tillbaka en
 sammanfattning.
 
-En granskare som börjar med rent bord ser inte samtalet och läser koden som en
+En granskare som börjar med ren tavla ser inte samtalet och läser koden som en
 kollega som inte har varit med och skrivit den skulle göra. Fördelen är att den
 inte delar huvudagentens antaganden. Kostnaden är att den inte vet vad ändringen
-är till för, så din begäran bör ange ändringen och dess syfte.
+är till för, så det du ber om bör nämna både ändringen och dess syfte.
 
 I Claude Code startar granskaren med
 [samma instruktionsfiler som huvudagenten](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup),
@@ -73,12 +72,12 @@ olika agenter, som vi beskrev i
 När sajten byggdes om i september hittade granskningen två fel som måste
 rättas i arbete som en annan agent hade gjort.
 
-## Fyra delar i subagentens fil
+## Vad som står i subagentens fil
 
 Granskaren beskrivs i en fil, ungefär som instruktionerna gjorde i
 [Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/).
-Så här ser filen ut i Claude Code, som här är exemplet. Codex och GitHub Copilot
-bygger på samma idé med andra filnamn. De visas längre ner, i avsnittet om
+Så här ser den ut i Claude Code, som är exemplet här. Codex och GitHub Copilot
+bygger på samma idé med andra filnamn, som visas längre ner i avsnittet om
 verktygen.
 
 ```text
@@ -96,11 +95,11 @@ file, the line and what is wrong.
 ```
 
 Delen överst, mellan de två raderna med streck, är frontmatter, där subagentens
-inställningar finns. Du och huvudagenten kallar subagenten vid dess namn
-(`name`). Huvudagenten läser beskrivningen (`description`) för att avgöra om den
-ska lämna över en uppgift. Raden `tools` anger vilka verktyg subagenten får
-använda. Under frontmatter kommer subagentens instruktioner, som den läser när
-den har fått en uppgift.
+inställningar finns. Tre av raderna gör olika jobb. Med `name` kallar du och
+huvudagenten på subagenten. Med `description` avgör huvudagenten om den ska
+lämna över en uppgift. Med `tools` sätts gränsen för vilka verktyg subagenten
+får använda. Under frontmatter kommer subagentens instruktioner, som den läser
+när den har fått en uppgift.
 
 {% figure "agent-file" %}
 
@@ -127,34 +126,35 @@ du ber om, vad varje subagents beskrivning säger och hur läget ser ut just då
 som [Claude Codes dokumentation](https://code.claude.com/docs/en/sub-agents)
 beskriver det.
 
+Beskrivningen ska innehålla två saker, som
 [VS Codes dokumentation](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)
-nämner två saker som beskrivningen ska innehålla: vad subagenten gör och när den
-ska användas. En beskrivning som "Reviews code" säger bara det första.
-Beskrivningen i exemplet säger vad som granskas, när subagenten ska användas och
-att den bara läser. Det är "när" som huvudagenten behöver mest: efter att kod
-har ändrats och innan arbetet kallas klart.
+säger: vad subagenten gör och när den ska användas. En beskrivning som "Reviews
+code" säger bara det första. Beskrivningen i exemplet säger vad som granskas,
+när subagenten ska användas och att den bara läser. Det är "när" som
+huvudagenten behöver mest: efter att kod har ändrats och innan arbetet kallas
+klart.
 
-Håll beskrivningen kort. I Claude Code har huvudagenten alla beskrivningar med
-sig, medan subagentens instruktioner läses först när subagenten körs. Lägg
-detaljerna i instruktionerna.
+Håll beskrivningen kort: i Claude Code har huvudagenten alla beskrivningar med
+sig, medan subagentens instruktioner läses först när subagenten körs. Detaljerna
+hör därför hemma i instruktionerna.
 
 ## Ge den bara de verktyg jobbet kräver
 
-I Claude Code är raden `tools` en lista över tillåtna verktyg (allowlist),
-vilket betyder att subagenten kan använda verktygen på listan och inga andra.
-Granskaren har `Read`, `Grep` och `Glob`, verktygen för att läsa och söka, så
-den [inte kan ändra någon fil](https://code.claude.com/docs/en/best-practices).
+I Claude Code är raden `tools` en lista över tillåtna verktyg (allowlist):
+subagenten kan använda verktygen på listan och inga andra. Granskaren har
+`Read`, `Grep` och `Glob`, verktygen för att läsa och söka, så den
+[inte kan ändra någon fil](https://code.claude.com/docs/en/best-practices).
 
 Utelämnar du raden får subagenten alla verktyg som en subagent kan få, också dem
 som ändrar filer. I
 [GitHubs anpassade agenter](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
 (custom agents) är det likadant: ingen `tools`-rad betyder alla verktyg.
 
-Exemplet på en granskare i Claude Codes dokumentation ger subagenten också
-`Bash`, verktyget för att köra kommandon, så att den kan köra `git diff`,
-kommandot som visar vad som har ändrats. Ett kommando kan
-[göra mer än att läsa](https://code.claude.com/docs/en/how-claude-code-works),
-så en granskare som bara ska läsa bör inte ha verktyget `Bash`. Utan `Bash` bör
+I Claude Codes eget exempel på en granskare får subagenten också `Bash`,
+verktyget för att köra kommandon, så att den kan köra `git diff`, kommandot som
+visar vad som har ändrats. Men ett kommando kan
+[göra mer än att läsa](https://code.claude.com/docs/en/how-claude-code-works).
+En granskare som bara ska läsa bör därför inte ha verktyget `Bash`. Då bör
 huvudagenten nämna de ändrade filerna när den lämnar över uppgiften, som den gör
 i exemplet.
 
@@ -187,8 +187,8 @@ innehåller ett namn, en beskrivning och subagentens instruktioner.
 
 Filen kan begränsa subagenten med inställningar: dokumentationen listar några,
 till exempel `features.shell_tool`, som du sätter till `false` för att minska
-vad en anpassad agent kan göra. Raden "Do not edit files" i exemplet nedan är en
-begäran och ingen gräns.
+vad en anpassad agent kan göra. Raden "Do not edit files" i exemplet nedan är
+ett önskemål och ingen gräns.
 
 ```text
 name = "reviewer"
@@ -224,13 +224,13 @@ anpassad agent på egen hand, utifrån uppgiften, om inte den anpassade agentens
 fil stänger av det.
 
 På din egen dator lämnar Codex över när du ber om det eller när instruktioner
-som AGENTS.md säger det. I Codex dokumentation är beskrivningen vägledning för
-användaren om när Codex ska använda subagenten.
+som AGENTS.md säger det. I Codex dokumentation är beskrivningen en vägledning
+till dig om när Codex ska använda subagenten.
 
-Att lämna över på egen hand för med sig en risk: huvudagenten kan lämna över för
+Att lämna över på egen hand har en baksida: huvudagenten kan lämna över för
 ofta. Anthropics guide varnar också för att en modell kan starta subagenter för
-att utforska kod när en vanlig sökning är snabbare och räcker. Det lägger till
-den kostnad som beskrevs i början av den här delen.
+att utforska kod när en vanlig sökning är snabbare och räcker. Det ökar den
+kostnad som beskrevs i början av den här delen.
 
 En rad i instruktionsfilen från del 2 kan säga när det lönar sig att lämna
 över:
@@ -269,8 +269,8 @@ När huvudagenten lämnar över för ofta, gör du beskrivningen smalare och lä
 till raden från förra avsnittet i din instruktionsfil.
 
 När synpunkterna är ytliga har granskaren troligen börjat utan att veta vad den
-ska titta på. Skriv i din begäran vilken ändring som ska granskas och vad
-ändringen ska göra, som det första avsnittet sa.
+ska titta på. Skriv när du ber om granskningen vilken ändring som ska granskas
+och vad ändringen ska göra, som det första avsnittet sa.
 
 ## Börja litet
 
@@ -280,11 +280,12 @@ jobb, eftersom den går att göra genom att läsa.
 
 Be verktyget skriva subagentens fil åt dig och lägg den i mappen för ditt
 verktyg, som avsnittet om verktygen anger. Läs den sedan och korta ner den: ge
-subagenten bara verktyg som läser, skriv beskrivningen som vad den gör och när
+subagenten bara verktyg som läser, låt beskrivningen säga vad den gör och när
 den ska användas och håll instruktionerna till några rader.
 
-Prova den på en färdig ändring. Nämn subagenten vid namn i begäran första gången
-och läs synpunkterna den lämnar tillbaka som du skulle läsa en kollegas.
+Prova den på en färdig ändring. Nämn subagenten vid namn när du ber om
+granskningen första gången och läs synpunkterna den lämnar tillbaka som du
+skulle läsa en kollegas.
 
 Lägg till ett verktyg, eller ytterligare en subagent, först när den första har
 visat sig vara till nytta.

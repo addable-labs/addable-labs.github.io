@@ -1,8 +1,8 @@
 ---
 title: Sätt gränserna i förväg
-description: "En rad i instruktionsfilen ber en AI-agent uppföra sig, medan en gräns kontrolleras utanför den. Den här delen går igenom de begränsningar som verktygen erbjuder, en första uppsättning att pröva i ett övningsprojekt och vad du gör när en gräns släpper igenom något. Sjunde delen i serien \"Från AI-chatt till agentiskt arbete\"."
+description: "En rad i instruktionsfilen ber en AI-agent uppföra sig, medan en gräns kontrolleras utanför den. Den här delen visar vilka gränser verktygen låter dig sätta, vilka fyra du kan börja med i ett övningsprojekt och vad du gör när en gräns ändå släpper igenom något. Sjunde delen i serien \"Från AI-chatt till agentiskt arbete\"."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
-imageAlt: En AI-agent, en grön cirkel, rör sig längs en prickad stig förbi en liten grå lapp på en stolpe. Lappen är en begäran och stoppar inte agenten. Till höger står en stängd grind i grön kontur, med ett hänglås, tvärs över stigen. Grinden är en gräns och stigen tar slut vid den.
+imageAlt: En AI-agent, en grön cirkel, rör sig längs en prickad stig förbi en liten grå lapp på en stolpe. Lappen är ett önskemål och stoppar inte agenten. Till höger står en stängd grind i grön kontur, med ett hänglås, tvärs över stigen. Grinden är en gräns och stigen tar slut vid den.
 date: 2026-11-15
 category: ai-journey             # app-development | ai-journey
 translationKey: set-the-limits-in-advance
@@ -22,7 +22,7 @@ Behörighetsregler, en hook och en sandbox kan var och en svara ja eller nej åt
 dig när agenten är på väg att köra ett kommando eller ändra en fil. Vi
 kontrollerade uppgifterna den 15 november 2026.
 
-## En begäran och en gräns
+## Ett önskemål och en gräns
 
 Vi går tillbaka till den påhittade webbappen från de tidigare delarna.
 Instruktionsfilen från del 2 säger åt agenten att lämna mappen `migrations/`
@@ -48,20 +48,20 @@ två sätt att få en: ett test i projektet och en inställning i verktyget.
 ## Börja strikt
 
 OpenAIs [best practices](https://learn.chatgpt.com/docs/learn/best-practices)
-säger åt den som är ny med kodande agenter att ha strikta inställningar för
-godkännanden och sandbox och att lätta på behörigheterna bara för betrodda
+råder den som är ny med AI-agenter som skriver kod att ha strikta inställningar
+för godkännanden och sandbox och att lätta på behörigheterna bara för betrodda
 projekt eller särskilda arbetsflöden när behovet är tydligt.
 
-Vi skulle börja med fyra inställningar i ett övningsprojekt: verktyget frågar
+Vi skulle börja med fyra inställningar i ett övningsprojekt. Verktyget frågar
 innan något ändras, sandboxen är på och en nekande regel gäller det enda som
 aldrig får ändras. En hook kommer sist, för ett kommando du kan namnge exakt. I
 ett riktigt projekt lägger du till dem en i taget och prövar var och en innan du
 går vidare till nästa.
 
-## Tre sorters begränsningar
+## Regler, hook och sandbox
 
-Tre sorters begränsningar avgör om agenten får köra ett kommando eller ändra en
-fil.
+Om agenten får köra ett kommando eller ändra en fil avgör tre saker, var och en
+på sitt sätt.
 
 Behörighetsreglerna (permission rules) är en lista i verktygets inställningar
 som säger att en åtgärd är tillåten, kräver att du godkänner den först eller är
@@ -69,9 +69,9 @@ förbjuden. När ingen regel gäller avgör verktygets läge vem som svarar: du
 eller, i vissa lägen, en andra modell. I Claude Code går en nekande regel före
 en tillåtande.
 
-En hook är ett kommando som verktyget kör automatiskt precis innan agenten
-använder något av sina verktyg. Då kan ditt eget skript se vad agenten är på väg
-att göra och säga nej.
+Hooken är din egen vakt: ett kommando som verktyget kör automatiskt precis innan
+agenten använder något av sina verktyg. Då kan ditt eget skript se vad agenten
+är på väg att göra och säga nej.
 
 Sandboxen är ett staket som operativsystemet sätter runt ett kommando och de
 program det startar. Innanför staketet avgör inställningarna vilka filer
@@ -81,11 +81,11 @@ isolerar fullständigt.
 
 {% figure "limits-path" %}
 
-Hooken prövas först eftersom den kan stoppa ett kommando innan någon regel
-läses. Sandboxen prövas sist eftersom den omger själva kommandot. Agentens
+Hooken kommer först, eftersom den kan stoppa ett kommando innan någon regel
+läses. Sandboxen kommer sist, eftersom den omger själva kommandot. Agentens
 filverktyg körs utanför sandboxen och följer i stället behörighetsreglerna.
 
-## Sätt upp exemplet
+## Exemplet i en övningsmapp
 
 Exemplet använder Claude Code i en terminal. Du behöver macOS, Linux eller
 Windows med [WSL2](https://learn.microsoft.com/en-us/windows/wsl/about),
@@ -111,8 +111,8 @@ mkdir -p .claude/hooks migrations build
 echo "create table users (id int);" > migrations/001.sql
 ```
 
-Spara det här som `.claude/settings.json`. Den sätter behörigheterna, slår på
-sandboxen och registrerar en hook:
+Spara det här som filen `.claude/settings.json`. Den sätter behörigheterna, slår
+på sandboxen och registrerar en hook:
 
 ```text
 {
@@ -147,13 +147,13 @@ körs i sandboxen.
 
 En nekande regel stoppar Claude Codes filverktyg från att ändra en fil under
 `migrations/` i alla lägen. Anthropics
-[sida](https://code.claude.com/docs/en/permissions) säger att Claude Code
-försöker tillämpa en regel mot att läsa `.env` på Grep och Glob efter bästa
-förmåga.
+[sida](https://code.claude.com/docs/en/permissions) säger att Claude Code efter
+bästa förmåga försöker låta regeln mot att läsa `.env` gälla också för Grep och
+Glob.
 
 Utan raden `defaultMode` startar Claude Code i auto mode i terminalen, där det
-läget finns. Utan raden `sandbox` är sandboxen avstängd. I auto mode granskar en
-andra modell åtgärderna i stället för dig.
+läget finns. Då granskar en andra modell åtgärderna i stället för dig. Utan
+raden `sandbox` är sandboxen avstängd.
 
 Sedan kommer skriptet som hooken kör. `PreToolUse` i inställningarna betyder
 precis innan ett verktyg används. `matcher: Bash` begränsar hooken till
@@ -329,10 +329,10 @@ om sandboxen är på.
 
 ## Avancerat
 
-- Ett team eller ett företag kan tvinga fram inställningar som användare inte
-  kan åsidosätta: managed settings i Claude Code, Copilots
+- Ett team eller ett företag kan bestämma inställningar som ingen användare kan
+  åsidosätta: managed settings i Claude Code, Copilots
   [enterprise-managed settings](https://code.visualstudio.com/docs/enterprise/manage-ai-settings)
-  för VS Code samt
+  för VS Code och
   [`requirements.toml`](https://learn.chatgpt.com/docs/enterprise/managed-configuration)
   i Codex.
 - Projekt du inte har skrivit själv kan ha med sig sina egna inställningar,
@@ -358,4 +358,4 @@ Arbetstitlarna kan ändras på vägen.
 5. [MCP, så når AI-agenten andra system](/sv/blog/mcp-reaching-your-systems/)
 6. [Var AI-agenten körs och vem som startar den](/sv/blog/where-the-agent-runs/)
 7. Sätt gränserna i förväg (den här delen)
-8. Mindre styrning för varje modell
+8. Vad som har ändrats på vägen – de senaste modellerna behöver mindre styrning än de förra, men fortfarande en del

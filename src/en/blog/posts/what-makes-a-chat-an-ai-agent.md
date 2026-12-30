@@ -1,6 +1,6 @@
 ---
 title: From AI chat to agentic work
-description: "An AI agent often runs on the same model as a chat with AI. What sets it apart is everything around the model: an agent may read the project, change files, run commands and check its own work. This first part of the series describes the parts the agent is made of and how they look in the factory behind this site."
+description: "An AI agent often runs on the same model as a chat with AI. What sets it apart is everything around the model: an agent may read the project, change files, run commands and check its own work. This first part of the series goes through what an agent needs around the model and how it looks in the factory behind this site."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: A developer seen from behind, split into two halves in front of two screens. The left half is grey and calmer, in front of a chat. The right half is green and active, one hand raised towards a screen with a graph of agents.
 date: 2026-10-30
@@ -11,17 +11,15 @@ aiGenerated: true                # AI produced this text
 humanReviewed: true              # a person has read it
 ---
 
-Addable Labs builds software largely with AI agents, and this site is built
-and maintained by what we call the factory, as we described in
+Much of the work with AI happens in a chat: you paste in code, get a suggestion
+and paste it back. Addable Labs builds software largely with AI agents. This
+site is built and maintained by what we call the factory, as we described in
 [Why we run an agent-run software factory](/blog/why-we-run-an-agent-run-factory/).
-Much of the work with AI happens in a chat: you paste in code, get a
-suggestion and paste it back.
 
-This series describes the road from there, one building block at a time,
-and starts with what sets the two apart. The short answer: the model is
-often the same as in the chat. What is new is everything around it: an AI
-agent may read the project, change files, run commands and check its own
-work.
+This series describes the road from the chat, one building block at a time, and
+starts with what sets the two apart. The short answer: the model is often the
+same as in the chat. What is new is everything around it: an AI agent may read
+the project, change files, run commands and check its own work.
 
 ## One bug, two ways to fix it
 
@@ -61,10 +59,10 @@ loop and a layer that holds it all together.
 
 {% figure "five-parts" %}
 
-**The model** is the same kind of language model as in the chat. It reasons
-and chooses the next step, but does nothing on its own — in Anthropic's
-words, ["Without tools, Claude can only respond with text"](https://code.claude.com/docs/en/how-claude-code-works).
-The model often runs on the vendor's servers: an agent can
+**The model** is the part you already know from the chat. It reasons and chooses
+the next step, but does nothing on its own — in Anthropic's words,
+["Without tools, Claude can only respond with text"](https://code.claude.com/docs/en/how-claude-code-works).
+It often runs on the vendor's servers: an agent can
 [change files locally while sending what it reads to a model in the cloud](https://code.visualstudio.com/docs/agents/overview),
 unless a local model is chosen.
 
@@ -104,28 +102,26 @@ such as an issue tracker, are often made with the
 [Model Context Protocol](https://modelcontextprotocol.io/), an open standard
 for such connections.
 
-**The loop** is the round from the date field example: take a step, look at
-the result, choose the next.
+**The loop** is the round from the date field example: take a step, look at the
+result, choose the next step.
 [Anthropic describes it](https://code.claude.com/docs/en/how-claude-code-works)
 as three phases: gather context, take action and verify results. The loop is
-also where the agent gets past its own mistakes. When another test broke in
-the example, the agent read the error, changed the code again and reran the
-tests, without the user having to do anything.
+also where the agent gets past its own mistakes. When another test broke in the
+example, the agent read the error, changed the code again and reran the tests,
+without the user having to do anything.
 
-**What holds it all together** is called the harness.
+**The harness** holds it all together, and part of what it does you never see.
 [The documentation for GitHub Copilot in VS Code defines it](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses)
-as the software layer that runs an agent session and turns a language model
-into an agent by connecting it to context and tools, coordinating the loop
-and keeping track of the session. It can run
+as the software layer that runs an agent session and turns a language model into
+an agent by connecting it to context and tools, coordinating the loop and
+keeping track of the session. It can run
 [as an editor extension or a terminal program, in a CI job or on a schedule](https://code.claude.com/docs/en/overview).
-In the factory, Claude Code is the harness inside each session the mayor
-runs — the mayor is the agent that coordinates the factory. Around the
-sessions, the factory also has a layer of its own that starts new sessions
-and hands over between them. We will come back to that later in the series.
-Part of what a harness does
-is invisible to the user: before the model reads the project's instructions,
-the harness has already given it its own, about which tools exist and how to
-use them.
+Before the model reads the project's instructions, the harness has already given
+it its own, about which tools exist and how to use them. In the factory, Claude
+Code is the harness inside each session the mayor runs — the mayor is the agent
+that coordinates the factory. Around the sessions, the factory also has a layer
+of its own that starts new sessions and hands over between them. We will come
+back to that later in the series.
 
 ## What steers the work in the factory
 
@@ -134,27 +130,26 @@ In the factory, four things outside the model steer the work.
 {% figure "four-things" %}
 
 **Gates.** When the site was built in September, a single command ran ten
-quality gates on every pull request. Each gate has a test proving it fails
-when something has been deliberately broken. That is described in more detail in
+quality gates on every pull request. Each gate has a test that deliberately
+breaks something and proves that the gate then fails. We tell more about it in
 [How this site was built by agents](/blog/how-this-site-was-built-by-agents/).
 
-**Tasks with a clear end.** The example's task has such an end: all the
-tests pass. In both builds, the requirements became numbered statements
+**Tasks with a clear end.** The example's task has such an end: all the tests
+pass. In both builds of the site, the requirements became numbered statements
 with acceptance criteria, and each work item got its own proof command.
 
 **Short instructions.** Anthropic recommends
 [under 200 lines per file](https://code.claude.com/docs/en/memory), because
 longer files take up more context and are followed less closely. We saw
-something similar in September with the mayor's notes: the log had grown
-too long to read whole, so new sessions skipped most of it and took old
-facts as current. On 24 September the state card — rewritten whenever a
-session hands over to the next — was trimmed and capped.
+something similar in September with the mayor's notes: the log had grown too
+long to read whole, so new sessions skipped most of it and took old facts as
+current. The state card, rewritten whenever a session hands over to the next,
+was part of the answer, and on 24 September it was trimmed and capped.
 
-**A person at the start and at the end.** The first build ran without a
-gate at the plan, and the founder's verdict on the result was "a page from
-the 90s". Since then the founder's gate has been at the plan. No article and
-no change to what the site says goes public without the founder reading it
-first.
+**The founder at the start and at the end.** The first build ran without a gate
+at the plan, and the founder's verdict on the result was "a page from the 90s".
+Since then the founder's gate has been at the plan. No article and no change to
+what the site says goes public without the founder reading it first.
 
 ## Claude Code, Codex and GitHub Copilot
 
@@ -201,8 +196,8 @@ but not commands that have run or changes in other services.
 The series takes the building blocks one at a time. The working titles may change along the way.
 
 1. From AI chat to agentic work (this part)
-2. [The instruction file](/blog/the-instruction-file/)
-3. [Agents with a scope each](/blog/agents-with-a-scope-each/)
+2. [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/)
+3. [Give each AI agent a job of its own](/blog/agents-with-a-scope-each/)
 4. [Skills, for work that must be done the same way every time](/blog/skills-for-repeatable-work/)
 5. [MCP, how an AI agent reaches other systems](/blog/mcp-reaching-your-systems/)
 6. [Where the AI agent runs and who starts it](/blog/where-the-agent-runs/)

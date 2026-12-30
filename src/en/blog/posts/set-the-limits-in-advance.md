@@ -1,6 +1,6 @@
 ---
 title: Set the limits in advance
-description: "A line in the instruction file asks an AI agent to behave, while a limit is checked outside it. This part goes through the limits the tools offer, a first set to try on a practice project and what to do when a limit lets something through. The seventh part of the series \"From AI chat to agentic work\"."
+description: "A line in the instruction file asks an AI agent to behave, while a limit is checked outside it. This part shows which limits the tools let you set, which four you can start with on a practice project and what to do when a limit still lets something through. The seventh part of the series \"From AI chat to agentic work\"."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: An AI agent, a green circle, moves along a dotted path past a small grey note card on a post. The note is a request, and it does not stop the agent. To its right a closed gate in green outline, with a padlock, stands across the path. The gate is a limit, and the path ends at it.
 date: 2026-11-15
@@ -10,8 +10,8 @@ draft: false                     # published — set true to keep it out of the 
 aiGenerated: true                # AI produced this text
 humanReviewed: true              # a person has read it
 ---
-In part 6 the agent ran with nobody there, and the first job could only read,
-because by default a job in
+In part 6 the agent ran with nobody there, so the first job could only read: by
+default, a job in
 [Claude Code](https://code.claude.com/docs/en/permission-modes),
 [Codex](https://learn.chatgpt.com/docs/non-interactive-mode) and
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
@@ -23,7 +23,7 @@ command or change a file. We checked the facts on 15 November 2026.
 
 ## A request and a limit
 
-Take the made-up web app from the earlier parts again. The instruction file from
+Back to the made-up web app from the earlier parts. The instruction file from
 part 2 tells the agent to leave its `migrations/` folder alone:
 
 ```text
@@ -49,7 +49,7 @@ tell anyone new to coding agents to keep approval and sandboxing tight, and to
 loosen permissions only for trusted repositories or specific workflows once the
 need is clear.
 
-On a practice project we would start with four settings: the tool asks before
+On a practice project we would start with four settings. The tool asks before
 anything that changes something, the sandbox is on and a deny rule covers the
 one thing that must never change. A hook comes last, for a command you can name
 exactly. In a real project, add them one at a time and try each before you add
@@ -146,8 +146,8 @@ A deny rule stops Claude Code's file tools from editing a file under
 a best-effort attempt to apply a rule against reading `.env` to Grep and Glob.
 
 Without the `defaultMode` line, a terminal session starts in auto mode where
-that mode is available. Without the `sandbox` line, the sandbox is off. In auto
-mode a second model reviews the actions instead of you.
+that mode is available, and in auto mode a second model reviews the actions
+instead of you. Without the `sandbox` line, the sandbox is off.
 
 Next comes the script the hook runs. `PreToolUse` in the settings means just
 before a tool is used, and `matcher: Bash` limits the hook to shell commands.
@@ -343,4 +343,4 @@ The working titles may change along the way.
 5. [MCP, how an AI agent reaches other systems](/blog/mcp-reaching-your-systems/)
 6. [Where the AI agent runs and who starts it](/blog/where-the-agent-runs/)
 7. Set the limits in advance (this part)
-8. Less steering for every model
+8. What has changed along the way — the latest models need less steering than earlier ones, but still some

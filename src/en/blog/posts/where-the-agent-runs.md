@@ -14,14 +14,14 @@ humanReviewed: true              # a person has read it
 When nobody is there, nobody can answer the agent's questions, so a good first
 job to run on its own is one that can only read.
 
-This part is about the same agent when it runs with nobody sitting beside it:
+This part follows the same agent when it runs with nobody sitting beside it:
 started by a schedule or by something that happens in GitHub, or running on the
 vendor's computers instead of yours. Until now you have started the agent
-yourself and followed its steps in the chat or the editor, even after part 5
-gave it a way to reach systems outside your files, such as an issue tracker.
-Part 1, [From AI chat to agentic work](/blog/what-makes-a-chat-an-ai-agent/),
-said that an agent can run in an editor, in a terminal, in a CI job or on a
-schedule.
+yourself and followed its steps in the chat or the editor. That was true even
+after part 5 gave it a way to reach systems outside your files, such as an issue
+tracker. Part 1,
+[From AI chat to agentic work](/blog/what-makes-a-chat-an-ai-agent/), said that
+an agent can run in an editor, in a terminal, in a CI job or on a schedule.
 
 ## A summary nobody has to ask for
 
@@ -50,15 +50,15 @@ you start the agent and it runs on the vendor's computers.
 | On a schedule | The schedule | Nobody | The same job every morning |
 | In the vendor's cloud | You, from a browser or a phone | You, or nobody: it keeps running if you close your laptop | A long task that goes on while your laptop is closed |
 
-Our rule of thumb: start where you can follow what the agent does, in the editor
-or the terminal. Move a job out when you ask for the same thing again and again
-and can judge the result by reading it. A job that must run by itself every
-morning belongs on a schedule. The vendor's cloud may still be the easiest first
-try, since you start it from a browser and write no file. Whichever place you
-choose, an agent running unattended should get no more than it needs and should
-not act on text from people you do not know. An agent that starts when someone
-comments reads whatever the commenter wrote, so on a public repository an
-outsider can give it instructions.
+We would start where you can follow what the agent does, in the editor or the
+terminal. We would move a job out when you ask for the same thing again and
+again and can judge the result by reading it. A job that must run by itself
+every morning belongs on a schedule. The vendor's cloud may still be the easiest
+first try, since you start it from a browser and write no file. Whichever place
+you choose, an agent running unattended should get no more than it needs and
+should not act on text from people you do not know: an agent that starts when
+someone comments reads whatever the commenter wrote, so on a public repository
+an outsider can give it instructions.
 
 ## What goes along to a run in the cloud
 
@@ -71,10 +71,10 @@ have installed or configured only on your own machine is not.
 
 In Claude Code's cloud sessions, the repository's instruction file from part 2
 and its skills from part 4 go along, because they are part of the copy. So does
-its `.mcp.json` from part 5, in a session with one repository. The versions in
-your home folder, the MCP servers you added only for yourself and sign-ins that
-need a browser stay behind. The documentation's advice is to commit your own
-configuration to the repository.
+the repository's `.mcp.json` from part 5, in a session with one repository. The
+versions of these files in your home folder, the MCP servers you added only for
+yourself and sign-ins that need a browser stay behind. The documentation's
+advice is to commit your own configuration to the repository.
 
 {% figure "what-goes-along" %}
 
@@ -183,8 +183,8 @@ we shortened the prompt and let the answer go to the log instead of a file. The
 interactive question prompt. The token is a fine-grained personal access token
 with the "Copilot Requests" permission. Grant it only that permission. Then
 neither this token nor the job's own `GITHUB_TOKEN`, which the `permissions`
-lines above limit to reading, can write to your repository, so a git command
-the agent runs cannot change it.
+lines above limit to reading, can write to your repository. A git command the
+agent runs therefore cannot change it.
 
 ```text
       - uses: actions/setup-node@v7
@@ -241,13 +241,13 @@ also check that the Claude GitHub app is installed on the repository.
 
 If the run succeeds but the answer is empty or wrong, a tool may have been
 refused. A plain-text prompt to Claude has no shell or GitHub access until the
-file grants the tools the prompt needs, so check which tools it needs and allow
+file allows the tools the prompt needs, so check which they are and allow
 exactly those.
 
-If the run starts at another time than you expected, remember that the times in
-a schedule are UTC. GitHub also says that a schedule can be delayed when many
-workflows start at once, such as at the start of every hour, and advises another
-time of the hour. That is why the file uses 09:30.
+If the run starts at a different time from the one you expected, remember that
+the times in a schedule are UTC. GitHub also says that a schedule can be delayed
+when many workflows start at once, such as at the start of every hour, and
+advises another time of the hour. That is why the file uses 09:30.
 
 If the run goes on for too long, the `timeout-minutes` line cancels it after ten
 minutes.
@@ -269,9 +269,9 @@ The basics above are enough to start. Three things for later:
 
 ## Start small
 
-This is our own advice for a first job. Choose a job that runs unattended,
-repeats and has a result you can check, such as the summary. Give it no way to
-write. If a later job must write, add that one tool and nothing else.
+For a first job we would choose one that runs unattended, repeats and has a
+result you can check, such as the summary. We would give it no way to write. If
+a later job must write, we would add that one tool and nothing else.
 
 1. In a private repository with some commits from yesterday, create a file at
    this path, on the default branch, usually `main`:
@@ -284,10 +284,10 @@ write. If a later job must write, add that one tool and nothing else.
    last line.
 
 2. Add the key as a secret. In the repository's Settings, open Secrets and
-   variables, then Actions, then New repository secret, and give it the name the
-   file uses. Never paste the key into the file. For Copilot, use the token
-   described above. For Claude Code, also install the Claude GitHub app on the
-   repository: the action's page shows how.
+   variables, then Actions, then New repository secret. Give it the name the
+   file uses. The key goes in the secret, never in the file. For Copilot, use
+   the token described above. For Claude Code, also install the Claude GitHub
+   app on the repository: the action's page shows how.
 
 3. Open the Actions tab, pick Daily summary in the list and press Run workflow.
 
@@ -308,4 +308,4 @@ The working titles may change along the way.
 5. [MCP, how an AI agent reaches other systems](/blog/mcp-reaching-your-systems/)
 6. Where the AI agent runs and who starts it (this part)
 7. <span id="part-7"></span>[Set the limits in advance](/blog/set-the-limits-in-advance/)
-8. Less steering for every model
+8. What has changed along the way — the latest models need less steering than earlier ones, but still some

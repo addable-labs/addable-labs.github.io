@@ -11,36 +11,36 @@ aiGenerated: true                # AI produced this text
 humanReviewed: true              # a person has read it
 ---
 
-This part is about handing a job to a second AI agent, one with a single job and
-only the tools it needs. Until now one agent has done all the work: it writes
-the code, runs the tests and checks its own result. In
+An agent that writes the code, runs the tests and checks its own result is
+marking its own work. This part is about handing a job to a second AI agent, one
+with a single job and only the tools it needs. In
 [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
-the second part of this series, that agent was given a short markdown file to
-read at every start.
+the second part of this series, the first agent was given a short markdown file
+to read at every start.
 
 A second agent can cost more than doing it all with one: handing over adds model
-usage and coordination, and
+usage and coordination. For a quick lookup or a small edit a direct request is
+usually enough, as
 [VS Code's documentation](https://code.visualstudio.com/docs/agents/run/subagents)
-says a direct request is usually enough for a quick lookup or a small edit.
-Handing over is worth it for a job you repeat, such as having a finished change
-reviewed.
+says. Handing over pays off for a job you repeat, such as having a finished
+change reviewed.
 
 ## A reviewer that may only read
 
-Take the made-up web app from part 2 again. The developer asks the AI agent to
-add a phone number to the sign-up form. The agent changes the form, adds a new
-migration (a file that changes the database) for the column and runs the
-tests, which pass.
+Back to the made-up web app from part 2. The developer asks the AI agent to add
+a phone number to the sign-up form. The agent changes the form, adds a new
+migration (a file that changes the database) for the column and runs the tests,
+which pass.
 
 The developer wants a second opinion before the change goes in. Asking the same
 agent to review its own work is the obvious route. It is the weaker one: the
 agent has the whole conversation in front of it, with every choice it made along
 the way, so it reads its change through its own reasoning and assumptions.
 
-The other route is a separate reviewer, a subagent: an AI agent that gets a task
-from another agent, the main agent. It works in a context of its own, the text
-it keeps in view: its instructions, the task it was given and what it has read.
-When the task is done it hands back a summary.
+The other route is a separate reviewer, a subagent: an AI agent that the main
+agent hands a task to. It works in a context of its own, the text it keeps in
+view: its instructions, the task it was given and what it has read. When the
+task is done it hands back a summary.
 
 A reviewer that starts fresh does not see the conversation, so it reads the code
 as a colleague who did not take part in writing it would. The benefit is that it
@@ -69,13 +69,13 @@ different agents too, as we described in
 When the site was rebuilt in September, the review found two required fixes in
 work that another agent had done.
 
-## Four parts in the subagent's file
+## What goes in the subagent's file
 
 The reviewer is described in a file, much as the instructions were in
 [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/).
-This is how the file looks in Claude Code, which serves as the example here.
-Codex and GitHub Copilot use the same idea with other file names. They are shown
-further down, in the section on the tools.
+Here it is in Claude Code, which serves as the example; Codex and GitHub Copilot
+use the same idea with other file names, shown further down in the section on
+the tools.
 
 ```text
 ---
@@ -92,11 +92,10 @@ file, the line and what is wrong.
 ```
 
 The part at the top, between the two lines of dashes, is the frontmatter, where
-the subagent's settings live. You and the main agent call the subagent by its
-`name`. The main agent reads the `description` to decide whether to hand a task
-over. The `tools` line lists the tools the subagent may use. Below the
-frontmatter come the subagent's instructions, which it reads when it has been
-given a task.
+the subagent's settings live: you and the main agent call the subagent by its
+`name`, the main agent reads its `description` to decide whether to hand a task
+over, and the `tools` line lists the tools it may use. Below the frontmatter
+come the subagent's instructions, which it reads when it has been given a task.
 
 {% figure "agent-file" %}
 
@@ -120,28 +119,29 @@ set the model and the effort level in the subagent's file.
 ## Write the description for the main agent
 
 When the main agent decides whether to hand a task over, it weighs three things:
-what you ask for, what each subagent's description says and the situation at the
-moment, as
+what you ask for, what each subagent's description says and the current
+situation, as
 [Claude Code's documentation](https://code.claude.com/docs/en/sub-agents)
 describes it.
 
+The description should hold two things, as
 [VS Code's documentation](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference)
-names two things the description should hold: what the subagent does and when to
-use it. A description such as "Reviews code" says only the first. The one in the
-example says what it reviews, when to use it and that it only reads. The "when"
-is the part the main agent needs most: after code has changed and before the
-work is called done.
+says: what the subagent does and when to use it. A description such as "Reviews
+code" says only the first. The one in the example says what it reviews, when to
+use it and that it only reads. The "when" is the part the main agent needs most:
+after code has changed and before the work is called done.
 
-Keep the description short. In Claude Code the main agent carries every
+Keep the description short: in Claude Code the main agent carries every
 description with it, while the subagent's instructions load only when the
-subagent runs. Put the details in the instructions.
+subagent runs, so the details belong in the instructions.
 
 ## Give it only the tools the job needs
 
-In Claude Code the `tools` line is an allowlist, which means the subagent can
-use the tools on it and no others. The reviewer has `Read`, `Grep` and `Glob`,
-the tools for reading and searching, so it
-[cannot edit a file](https://code.claude.com/docs/en/best-practices).
+The reviewer
+[cannot edit a file](https://code.claude.com/docs/en/best-practices) because its
+`tools` line lists only `Read`, `Grep` and `Glob`, the tools for reading and
+searching. In Claude Code that line is an allowlist: the subagent can use the
+tools on it and no others.
 
 Leave the line out and the subagent gets all the tools a subagent can have,
 including the ones that change files. In
@@ -149,12 +149,12 @@ including the ones that change files. In
 it is the same: no `tools` line means all tools.
 
 The code reviewer example in Claude Code's documentation also gives the subagent
-`Bash`, the tool for running commands, so that it can run `git diff`, the
-command that shows what has changed. A command can
+`Bash`, the tool for running commands, so that it can run `git diff` and see
+what has changed. But a command can
 [do more than read](https://code.claude.com/docs/en/how-claude-code-works), so a
-reviewer that must be read-only should not have the Bash tool. Without `Bash`
-the main agent should name the changed files when it hands the task over, as it
-does in the example.
+reviewer that must be read-only should not have the Bash tool, and then the main
+agent should name the changed files when it hands the task over, as it does in
+the example.
 
 The rule of thumb is to start with the fewest tools the job can be done with and
 add one when the subagent turns out to need it. VS Code's documentation advises
@@ -215,13 +215,11 @@ recognise when a task would benefit from a specialist and do so without being
 told to.
 
 The other tools decide in other ways. In VS Code the main agent can decide to
-hand over without being asked. Copilot's cloud agent on GitHub.com can use a
+hand over without being asked, and Copilot's cloud agent on GitHub.com can use a
 custom agent on its own, based on the task, unless the custom agent's file
-switches that off.
-
-On your own computer, Codex hands over when you ask or when instructions such as
-the AGENTS.md say so. In Codex's documentation the description is guidance for
-the user on when Codex should use the subagent.
+switches that off. Codex on your own computer hands over when you ask or when
+instructions such as the AGENTS.md say so, and in its documentation the
+description is guidance for the user on when Codex should use the subagent.
 
 Handing over on its own brings a risk: the main agent may hand over too often.
 Anthropic's guide also warns that a model may start subagents to explore code
@@ -276,7 +274,7 @@ first one, since it can be done by reading.
 
 Ask the tool to write the subagent's file for you and put it in the folder for
 your tool, which the section on the tools names. Then read it and cut it down:
-give the subagent read tools only and write its description as what it does and
+give the subagent read tools only and let its description say what it does and
 when to use it. Keep its instructions to a few lines.
 
 Try it on one finished change. Name the subagent in your request the first time
