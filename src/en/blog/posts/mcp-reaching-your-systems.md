@@ -134,8 +134,7 @@ revised in 2026, took attack texts from MCPTox, the 2025 study below, and
 rewrote them to make an agent run a command. On new releases of five agents,
 Claude Code among them, none of the tries worked. The team's own attack first
 lures the agent into calling a harmful tool and then gives the instruction in
-the tool's answer. It worked on four of the five, on three of them in every try
-with at least one model.
+the tool's answer. It worked on four of the five.
 
 [MCPTox](https://arxiv.org/html/2508.14925v2), from 2025, measured how robust
 language models are against tool poisoning. On average the model followed the
@@ -151,8 +150,8 @@ analysed the servers' code. A program that reads code without running it found
 at least one security vulnerability in 7.2% of them.
 
 What differs from 2025 is which attacks work: MCPTox's texts, which had worked
-on language models, failed on the new agents tested in 2026, but more carefully
-written ones worked.
+on language models, failed in their rewritten form on the new agents tested in
+2026, but more carefully written ones worked.
 
 | Study | What it tested | Share of attacks that worked | Caveats |
 | --- | --- | --- | --- |
@@ -228,7 +227,8 @@ yours.
 
    It waits while you paste the token and press Enter, and nothing shows on the
    screen. This keeps the token out of files, the terminal's history and the
-   chat. The variable exists only in this window, so start your agent from it.
+   chat. The variable exists only in this window, so start your agent, or the
+   editor it runs in, from here. We have not tried this on Windows.
 
 ### In Claude Code
 
@@ -319,8 +319,8 @@ yours.
 2. Quit VS Code completely if it is running, and start it from the window with
    the token by typing
    [`code .`](https://code.visualstudio.com/docs/configure/command-line). A VS
-   Code that is already running does not get the token. The same page shows how
-   to install `code` on macOS.
+   Code that is already running does not get the token. On macOS, install `code` before
+   you paste the token, as the same page shows.
 
 3. If VS Code asks whether you trust the folder, say yes. In a trusted folder
    the server can start
@@ -351,7 +351,8 @@ limit covers it.
 
 If an issue is created anyway, open the tool call to see how it was done. If the
 call came from the MCP server github, the read-only limit has failed: stop and
-check that the address ends in `/readonly`.
+check that the address ends in `/readonly` and that the token may only read
+issues.
 
 ### Clean up or move on
 
