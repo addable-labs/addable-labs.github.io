@@ -145,7 +145,9 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // (we-rz9d0) and to 2,096 in the second round (we-ju8nq; the gate now counts
 // 2,074, as it no longer takes the markup of a code block for words), to 2,100,
 // above its measured count, the article's own length (15 November 2026,
-// si-yakv), and the deep dive on what fills an agent's context, outside the
+// si-yakv), and part 8 (less-steering-for-every-model; 30 December 2026, the
+// last part of the series, English only), 2,370, above the 2,367 it has, the
+// article's own length, and the deep dive on what fills an agent's context, outside the
 // series, 3,000, after the founder's comments (29 December 2026: what happens to an idle
 // session, a study of 2026 beside each marked one of 2025, a real example in place of a made-up
 // one and what has changed since 2025); 2,520 earlier that day (agent
@@ -175,6 +177,7 @@ const WORD_CEILING = new Map([
   ["mcp-reaching-your-systems", 3820],
   ["where-the-agent-runs", 2150],
   ["set-the-limits-in-advance", 2100],
+  ["less-steering-for-every-model", 2370],
   ["what-fills-an-ai-agents-context", 3000],
   ["memory-that-outlives-an-ai-agents-session", 3000],
 ]);

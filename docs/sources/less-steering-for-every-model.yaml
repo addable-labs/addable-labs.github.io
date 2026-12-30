@@ -1,0 +1,295 @@
+# The sources of "Less steering for every model" (English only): one entry per
+# sentence that rests on a vendor's page, for the monthly source check. Our own
+# runs of 30 December 2026 and the factory's own history are not listed. Every
+# quote was taken from its page on 2026-12-30.
+
+- id: L1
+  article: less-steering-for-every-model
+  sentence:
+    en: "The instruction file, a text file such as AGENTS.md, is what the agent reads at every start."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "You write these files in plain text; Claude reads them at the start of every session."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L2
+  article: less-steering-for-every-model
+  sentence:
+    en: "Anthropic's Claude Code team describes how it worked earlier this year."
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "Earlier this year, sessions used to look a bit like this"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L3
+  article: less-steering-for-every-model
+  sentence:
+    en: "The model of the time stopped sooner, so they kept reminding it to \"keep going\" and added things like IMPORTANT to their CLAUDE.md file, Claude Code's own instruction file."
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "compared to today it would stop a lot earlier. It would run in smaller bursts, so we'd have to keep reminding it to \"keep going\", correcting it, reminding it to do things, and adding things like IMPORTANT to our CLAUDE.md file"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L4
+  article: less-steering-for-every-model
+  sentence:
+    en: "If you keep pushing newer models as hard as before, it can even work against you."
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "If you keep pushing newer models as hard as before, it can even work against you."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L5
+  article: less-steering-for-every-model
+  sentence:
+    en: "The post lists what you can usually take out: descriptions of the code, \"Think hard\" or \"be thorough\", IMPORTANT and MUST in capitals (write the rule as a normal sentence), step-by-step instructions, fixes for a mistake from months ago and anything a tool can check."
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "Every setup is different, but this is what you can usually take out … Descriptions of your code, like the folder structure … \"Think hard\" or \"be thorough\" … IMPORTANT and MUST in all caps … Keep the rule, just write it as a normal sentence … Step-by-step instructions … Fixes for a mistake from months ago … Anything a tool can check, like formatting"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L6
+  article: less-steering-for-every-model
+  sentence:
+    en: "Anthropic also measured what such lines cost, on a toy test of its own, a made-up support desk."
+  vendor: Anthropic
+  url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  final_url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  quote: "we used a verification ritual on a toy support-desk benchmark"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L7
+  article: less-steering-for-every-model
+  sentence:
+    en: "a line telling the agent to look an order up again after any refund or escalation raised the cost per ticket by about 23% \"without any gain in performance\"."
+  vendor: Anthropic
+  url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  final_url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  quote: "When we injected a ritual telling Claude Opus 5.5 to look an order up again after any refund or escalation, we saw cost increase ~23% due to unnecessary lookups without any gain in performance"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L8
+  article: less-steering-for-every-model
+  sentence:
+    en: "Requiring the agent to send fact-finding to a specialist agent raised the cost by about 55%."
+  vendor: Anthropic
+  url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  final_url: https://claude.dev/blog/unhobbling-agent-harnesses/
+  quote: "requiring Claude to send fact-finding to a specialist, rather than just making one available, raised cost per ticket by ~55%"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L9
+  article: less-steering-for-every-model
+  sentence:
+    en: "\"With more capable models, what used to require a lot of handholding and scaffolding no longer does.\""
+  vendor: OpenAI
+  url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  final_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  quote: "With more capable models, what used to require a lot of handholding and scaffolding no longer does."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L10
+  article: less-steering-for-every-model
+  sentence:
+    en: "The model it covers runs tests and checks its work on its own, so the same instructions can lead to unnecessary testing."
+  vendor: OpenAI
+  url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  final_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  quote: "Previous models needed encouragement to run tests and check their work. GPT-6 Astra does that on its own, so the same instructions can lead to unnecessary testing."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L11
+  article: less-steering-for-every-model
+  sentence:
+    en: "It can also be more tentative about how far to take a task, and AGENTS.md can give it permission for a workflow you know is safe."
+  vendor: OpenAI
+  url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  final_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  quote: "it can be more tentative about how far to take a task … You can use AGENTS.md to give it permission for a specific workflow you know is safe"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L12
+  article: less-steering-for-every-model
+  sentence:
+    en: "says to run your existing prompts first and to add text from its guide \"only where you see the behavior it describes\"."
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+  final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+  quote: "Run your existing prompts first. Then, add text from this guide only where you see the behavior it describes."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L13
+  article: less-steering-for-every-model
+  sentence:
+    en: "says to remove broad instructions \"one at a time\" and to compare each change on the same tasks, although it writes about prompts and not about AGENTS.md."
+  vendor: OpenAI
+  url: https://developers.openai.com/api/docs/guides/latest-model
+  final_url: https://developers.openai.com/api/docs/guides/latest-model
+  quote: "Try removing broad instructions about formatting, coding style, and frontend design one at a time. … Compare each change on the same tasks with the reasoning settings you use in production."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L14
+  article: less-steering-for-every-model
+  sentence:
+    en: "The audit looks for \"instructions written for older models\" and for references to files or commands that do not exist."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "Claude looks for problems such as instructions written for older models, references to files or commands that don't exist, and files that contradict each other."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L15
+  article: less-steering-for-every-model
+  sentence:
+    en: "It reports what it finds, with proposed edits, and changes nothing until you ask it to."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "You get a report of findings with proposed edits, and nothing in your files changes until you ask Claude to apply them."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L16
+  article: less-steering-for-every-model
+  sentence:
+    en: "It needs Claude Code 2.1.283 or later."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "/doctor prompt-audit requires Claude Code v2.1.283 or later."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L17
+  article: less-steering-for-every-model
+  sentence:
+    en: "The runs were non-interactive (claude -p runs one prompt and exits)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cli-reference
+  final_url: https://code.claude.com/docs/en/cli-reference
+  quote: "claude -p \"query\" Query via SDK, then exit"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L18
+  article: less-steering-for-every-model
+  sentence:
+    en: "/usage shows \"Estimated cost\" under Session, which Claude Code works out at list price from the text the model read and wrote."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/costs
+  final_url: https://code.claude.com/docs/en/costs
+  quote: "Run /usage at the Claude Code prompt and look under the Session heading for your current session's token usage. Claude Code computes the dollar figure locally from token counts at list price"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L19
+  article: less-steering-for-every-model
+  sentence:
+    en: "On a subscription the figure is not your bill"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/costs
+  final_url: https://code.claude.com/docs/en/costs
+  quote: "On Pro, Max, and Ultra, the Estimated cost figure isn't your bill."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L20
+  article: less-steering-for-every-model
+  sentence:
+    en: "Codex reads AGENTS.md too"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
+  quote: "Codex reads AGENTS.md files before doing any work."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L21
+  article: less-steering-for-every-model
+  sentence:
+    en: "/status shows how much text the model has used."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands
+  final_url: https://learn.chatgpt.com/docs/developer-commands
+  quote: "Display session configuration and token usage."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L22
+  article: less-steering-for-every-model
+  sentence:
+    en: "ends by suggesting that you ask the model \"to do an audit based on what was discussed in this article\"."
+  vendor: OpenAI
+  url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  final_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+  quote: "ask GPT-6 Astra to do an audit based on what was discussed in this article"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L23
+  article: less-steering-for-every-model
+  sentence:
+    en: "says the file should hold what the agent cannot see in the code, such as \"the exact command to run your tests\"."
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "Your CLAUDE.md file should really only include the things that Claude cannot see from your code, like a service that is still using the legacy source somewhere but it's not referenced directly in the code, or the exact command to run your tests."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L24
+  article: less-steering-for-every-model
+  sentence:
+    en: "\"project requirements and conventions that Codex can't infer from the code, tests, or docs\""
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra
+  final_url: https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra
+  quote: "Use AGENTS.md for project requirements and conventions that Codex can't infer from the code, tests, or docs."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L25
+  article: less-steering-for-every-model
+  sentence:
+    en: "advises that before you move to it you \"delete cautions whose reason no longer holds, and rewrite absolute rules with their scope and reason\"."
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+  final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+  quote: "Before you migrate, delete cautions whose reason no longer holds, and rewrite absolute rules with their scope and reason."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L26
+  article: less-steering-for-every-model
+  sentence:
+    en: "\"A never or always in your CLAUDE.md is still up to the model. So if it really can't be broken, it should be a deny rule, a hook or a CI check.\""
+  vendor: Anthropic
+  url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  final_url: https://claude.dev/blog/rethinking-claude-code-best-practices/
+  quote: "A never or always in your CLAUDE.md is still up to the model. So if it really can't be broken, it should be a deny rule, a hook or a CI check."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L27
+  article: less-steering-for-every-model
+  sentence:
+    en: "A deny rule is a setting that forbids an action"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permissions
+  final_url: https://code.claude.com/docs/en/permissions
+  quote: "A broad deny rule like Bash(aws *) blocks every matching call"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L28
+  article: less-steering-for-every-model
+  sentence:
+    en: "a hook is a command the harness runs by itself before an action"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/hooks-guide
+  final_url: https://code.claude.com/docs/en/hooks-guide
+  quote: "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle … PreToolUse Before a tool call executes. Can block it"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: L29
+  article: less-steering-for-every-model
+  sentence:
+    en: "with the slash Git ignores a folder but not a link"
+  vendor: Git
+  url: https://git-scm.com/docs/gitignore
+  final_url: https://git-scm.com/docs/gitignore
+  quote: "If there is a separator at the end of the pattern then the pattern will only match directories, otherwise the pattern can match both files and directories."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30

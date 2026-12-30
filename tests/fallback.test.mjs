@@ -23,15 +23,23 @@ const SITE = await loadSite(SRC);
 const STRINGS = await loadStrings(SRC, SITE);
 const ORIGIN = SITE.url.replace(/\/$/, "");
 const ENGLISH = await readArticleSources(SRC, SITE, "en");
-// The newest listed article, and an English draft that no published article
-// links (the production build passes the links gate without it).
-const NEWEST = newestFirst(ENGLISH.filter((article) => article.listed))[0];
+// The newest listed article that is not a draft (a local build lists drafts
+// too, and a draft has its own cases), and an English draft that no published
+// article links (the production build passes the links gate without it).
+const NEWEST = newestFirst(ENGLISH.filter((article) => article.listed && !article.draft))[0];
 const DRAFT = ENGLISH.find((article) => article.draft && !article.scheduled);
 // The articles in English only: those of the source tree, and in the copy
 // these two as well. A listed article with a Swedish file is the comparison.
 const SWEDISH = await readArticleSources(SRC, SITE, "sv");
 const REAL = untranslated(ENGLISH, SWEDISH);
 const IN_ENGLISH_ONLY = [...new Set([NEWEST, DRAFT, ...REAL])];
+// A local build also lists the drafts, so a draft dated like the newest article
+// or after it (the next part of a series, waiting for its review) heads its
+// listings: the landing page's first card, and the first card that wears the
+// "På engelska" chip, are read from this order, not from NEWEST.
+const LOCAL_ORDER = newestFirst(ENGLISH.filter((article) => !article.scheduled));
+const HEADS_LOCAL_LISTINGS = LOCAL_ORDER[0];
+const FIRST_IN_ENGLISH = LOCAL_ORDER.find((article) => IN_ENGLISH_ONLY.includes(article));
 const PAIRED = ENGLISH.find((article) => article.listed && article !== NEWEST && !REAL.includes(article));
 const GATES = ["links", "pages", "parity", "feeds", "content"];
 
@@ -98,9 +106,9 @@ describe("an article in English only (D206)", () => {
       assert.deepEqual(labelled, listed.filter((href) => inEnglish.includes(href)), where);
       if (where === "/sv/blog/") assert.deepEqual([...labelled].sort(), [...inEnglish].sort(), where);
     }
-    // The landing page's newest three start with it, as they would with a Swedish file.
+    // The landing page's newest three start with the newest article a local build lists, as they would with a Swedish file.
     const landing = await page(dev, "/sv/");
-    assert.equal(attr(landing.doc.querySelector("main .writing .post .post-title a"), "href"), swedish(NEWEST.slug));
+    assert.equal(attr(landing.doc.querySelector("main .writing .post .post-title a"), "href"), swedish(HEADS_LOCAL_LISTINGS.slug));
     // The English side shows no label.
     for (const where of ["/blog/", "/"]) assert.equal((await page(dev, where)).doc.querySelectorAll(".chip-lang").length, 0, where);
   });
@@ -223,7 +231,7 @@ describe("an article in English only (D206)", () => {
       await writeFile(file, changed);
     };
     const shownPath = `sv/blog/${NEWEST.slug}/index.html`;
-    await fails("no-label", (out) => editFile(out, "/sv/blog/", (html) => html.replace(`<span class="chip chip-lang">${STRINGS.sv.article.inEnglishLabel}</span>`, "")), "content", new RegExp(`FAIL {2}sv/blog/index\\.html: the card for /sv/blog/${NEWEST.slug}/ shows an article in English`));
+    await fails("no-label", (out) => editFile(out, "/sv/blog/", (html) => html.replace(`<span class="chip chip-lang">${STRINGS.sv.article.inEnglishLabel}</span>`, "")), "content", new RegExp(`FAIL {2}sv/blog/index\\.html: the card for /sv/blog/${FIRST_IN_ENGLISH.slug}/ shows an article in English`));
     await fails("no-note", (out) => editFile(out, swedish(NEWEST.slug), (html) => html.replace(/<div class="container article-lang-note">[\s\S]*?<\/div>\n/, "")), "content", new RegExp(`FAIL {2}${shownPath.replace(/\./g, "\\.")}: shows /blog/${NEWEST.slug}/ in English`));
     await fails("swedish-article", (out) => editFile(out, swedish(NEWEST.slug), (html) => html.replace('<article class="container article" lang="en">', '<article class="container article">')), "content", new RegExp(`FAIL {2}${shownPath.replace(/\./g, "\\.")}: shows /blog/${NEWEST.slug}/ in English`));
     await fails("own-canonical", (out) => editFile(out, swedish(NEWEST.slug), (html) => html.replace(`<link rel="canonical" href="${ORIGIN}${english(NEWEST.slug)}">`, `<link rel="canonical" href="${ORIGIN}${swedish(NEWEST.slug)}">`)), "pages", new RegExp(`FAIL {2}${shownPath.replace(/\./g, "\\.")}: canonical is "${ORIGIN}${swedish(NEWEST.slug)}", expected ${ORIGIN}${english(NEWEST.slug)}`));
