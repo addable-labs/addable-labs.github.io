@@ -10,16 +10,16 @@ draft: false                     # published — set true to keep it out of the 
 aiGenerated: true                # AI produced this text
 humanReviewed: true              # a person has read it
 ---
-In part 6 the agent ran with nobody there, so the first job could only read: by
-default, a job in
-[Claude Code](https://code.claude.com/docs/en/permission-modes),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) and
+In part 6 the agent ran with nobody there, so the first job could only read. By
+default, an unattended run of Claude Code (started with
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
+[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) or
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
 can do only what was allowed before it started.
 
 A job that has to do more needs its limits set in advance. Permission rules, a
 hook and a sandbox can each answer for you when the agent is about to run a
-command or change a file. We checked the facts on 15 November 2026.
+command or change a file. We checked the facts in December 2026.
 
 ## A request and a limit
 
@@ -35,9 +35,9 @@ The agent
 [reads that line at every start](https://code.claude.com/docs/en/memory) and
 usually follows it. If it misreads the line, or text it has read has misled it
 (part 5 described how), the line cannot stop it. In Anthropic's
-[documentation](https://code.claude.com/docs/en/permissions), instructions
-"shape what Claude tries to do, but they don't change what Claude Code allows",
-while permission rules "are enforced by Claude Code, not by the model".
+[documentation](https://code.claude.com/docs/en/permissions), permission rules
+"are enforced by Claude Code, not by the model", and instructions "shape what
+Claude tries to do, but they don't change these rules".
 
 A limit is a rule that something outside the instruction file checks. Part 2
 named two ways to get one: a test in the project and a setting in the tool.
@@ -49,11 +49,10 @@ tell anyone new to coding agents to keep approval and sandboxing tight, and to
 loosen permissions only for trusted repositories or specific workflows once the
 need is clear.
 
-On a practice project we would start with four settings. The tool asks before
-anything that changes something, the sandbox is on and a deny rule covers the
-one thing that must never change. A hook comes last, for a command you can name
-exactly. In a real project, add them one at a time and try each before you add
-the next.
+On a practice project we would start with four settings. Claude Code asks before
+most changes, the sandbox is on and a deny rule covers the one thing that must
+never change. A hook comes last, for a command you can name exactly. In a real
+project, add them one at a time and try each before you add the next.
 
 ## Three kinds of limit
 
@@ -72,8 +71,10 @@ and say no.
 Then there is the sandbox. The operating system puts a fence around a command
 and the programs it starts. Inside the fence, the settings say which files the
 command can change and which network addresses it can reach. Anthropic's
-[page](https://code.claude.com/docs/en/sandboxing) says that the sandbox is not
-a complete isolation boundary.
+[page](https://code.claude.com/docs/en/sandboxing) says that the sandbox can
+catch mistakes but is not a security boundary: anyone who can choose the
+commands Claude runs, for example through a malicious repository, can get around
+it.
 
 {% figure "limits-path" %}
 
@@ -137,8 +138,9 @@ on and registers a hook:
 Each rule names a tool and, in parentheses, what it applies to. `*` stands for
 any text and `**` for any depth of folders, so `Edit(migrations/**)` covers
 every file under `migrations/`. `defaultMode: default` makes Claude Code ask
-before anything that changes something, and `autoAllowBashIfSandboxed: false`
-keeps it asking even for a command inside the sandbox.
+before most edits, commands and network requests, and
+`autoAllowBashIfSandboxed: false` keeps it asking even for a command inside the
+sandbox.
 
 A deny rule stops Claude Code's file tools from editing a file under
 `migrations/` in every mode. Anthropic's
@@ -181,7 +183,7 @@ echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf build"}}' | .claude/ho
 
 It should print the "Blocked" message and then 2. We ran the script with
 `rm -rf build`, `git push origin main --force` and `npm test`, and it blocked
-the first two. We did not try the settings file in a live session.
+the first two.
 
 Now start Claude Code from this folder with the command `claude`. If it
 [asks whether you trust the folder](https://code.claude.com/docs/en/security),
@@ -260,9 +262,12 @@ case. A hook that fails or times out does not block by default: on most events
 Claude Code still carries out the action.
 
 A question that you answer yes to every time is not a limit. If you catch
-yourself doing that, make an allow rule for the command, for example `npm test`,
-or set `autoAllowBashIfSandboxed` to `true` so that commands inside the sandbox
-run without asking.
+yourself doing that, make an allow rule for the command, for example `npm test`.
+You can also set `autoAllowBashIfSandboxed` to `true`, but that goes much
+further. Claude Code then runs
+[most commands inside the sandbox](https://code.claude.com/docs/en/sandbox-setup#sandbox-modes)
+without asking, also those that delete files in the project, such as
+`rm -fr build` in step 5.
 
 ## If you use Codex
 
@@ -316,12 +321,15 @@ shows whether the sandbox is on.
 
 ## Advanced
 
-- A team or a company can force settings that users cannot override: managed
-  settings in Claude Code, Copilot's
+- A team or a company can set limits that rank above each person's own settings:
+  managed settings in Claude Code, Copilot's
   [enterprise-managed settings](https://code.visualstudio.com/docs/enterprise/manage-ai-settings)
   for VS Code and
   [`requirements.toml`](https://learn.chatgpt.com/docs/enterprise/managed-configuration)
-  in Codex.
+  in Codex. In Claude Code some of these settings are only a starting value that
+  a developer can change, such as `defaultMode`. The company can
+  [limit the choice](https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change),
+  for example by blocking a mode.
 - Projects you did not write can bring their own settings, hooks and
   instructions. VS Code turns agents off in a workspace opened in
   [restricted mode](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust).

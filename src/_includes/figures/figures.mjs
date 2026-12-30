@@ -2111,7 +2111,8 @@ function agentFile(t, id, figureId) {
 
 // (32) A skill as a folder tree, in the cover's drawing: the skill's folder,
 // its SKILL.md with the two things the agent meets in it (the name and
-// description, always in view; the instructions, read when the task needs
+// description, in view from the start, in Codex only the name since its
+// command line's version 0.176.0; the instructions, read when the task needs
 // them) and the scripts folder with the script, which is run when the
 // instructions say so and of which only the output is read. Each part carries
 // its "when" in words, not in a colour alone. File and folder names are the
@@ -2130,11 +2131,11 @@ function skillFolder(t, id, figureId) {
   const F = t.files;
   const body = [
     // The tree.
-    branch(`M${TREE} 67V183`),
-    ...[90, 183].map((y) => branch(`M${TREE} ${y}H44`)),
-    branch(`M${KIDS} 100V143`),
-    ...[111, 143].map((y) => branch(`M${KIDS} ${y}H68`)),
-    branch(`M${KIDS} 190V206H68`),
+    branch(`M${TREE} 67V196`),
+    ...[90, 196].map((y) => branch(`M${TREE} ${y}H44`)),
+    branch(`M${KIDS} 100V156`),
+    ...[111, 156].map((y) => branch(`M${KIDS} ${y}H68`)),
+    branch(`M${KIDS} 203V219H68`),
     // The skill's folder.
     folder(16, 50, 24, 17),
     name(48, 63, `${id}.files.root`, F.root, RIGHT - 48),
@@ -2143,23 +2144,24 @@ function skillFolder(t, id, figureId) {
     name(NAME1, 94, `${id}.files.skill`, F.skill, RIGHT - NAME1),
     note(NAME1 + 4, 115, `${id}.parts.nameDescription`, t.parts.nameDescription, RIGHT - NAME1 - 4, "fig-note fig-strong"),
     note(NAME1 + 4, 128, `${id}.when.always`, t.when.always, RIGHT - NAME1 - 4, "fig-note fig-ok fig-strong"),
-    note(NAME1 + 4, 147, `${id}.parts.instructions`, t.parts.instructions, RIGHT - NAME1 - 4, "fig-note fig-strong"),
-    note(NAME1 + 4, 160, `${id}.when.needed`, t.when.needed, RIGHT - NAME1 - 4),
+    note(NAME1 + 4, 141, `${id}.when.codex`, t.when.codex, RIGHT - NAME1 - 4),
+    note(NAME1 + 4, 160, `${id}.parts.instructions`, t.parts.instructions, RIGHT - NAME1 - 4, "fig-note fig-strong"),
+    note(NAME1 + 4, 173, `${id}.when.needed`, t.when.needed, RIGHT - NAME1 - 4),
     // The scripts folder and its script.
-    folder(46, 176),
-    name(NAME1, 186, `${id}.files.scripts`, F.scripts, RIGHT - NAME1),
-    file(70, 198),
-    name(NAME2, 210, `${id}.files.check`, F.check, RIGHT - NAME2),
-    note(NAME2, 226, `${id}.when.run`, t.when.run, RIGHT - NAME2),
-    note(NAME2, 239, `${id}.when.output`, t.when.output, RIGHT - NAME2),
+    folder(46, 189),
+    name(NAME1, 199, `${id}.files.scripts`, F.scripts, RIGHT - NAME1),
+    file(70, 211),
+    name(NAME2, 223, `${id}.files.check`, F.check, RIGHT - NAME2),
+    note(NAME2, 239, `${id}.when.run`, t.when.run, RIGHT - NAME2),
+    note(NAME2, 252, `${id}.when.output`, t.when.output, RIGHT - NAME2),
   ].join("");
-  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 256, body }] };
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 269, body }] };
 }
 
 // (33) Where each tool looks for a project's skills — the three folders on
 // the left, a tick and the tool's name under each for every tool whose
 // documentation names the folder: Claude Code .claude/skills, Codex
-// .agents/skills, GitHub Copilot all three (30 October 2026). A line under
+// .agents/skills, GitHub Copilot all three (December 2026). A line under
 // the rows says the skill itself is the same in all three. Folder and tool
 // names are the same in both languages.
 function skillLocations(t, id, figureId) {
