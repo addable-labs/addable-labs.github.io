@@ -6,9 +6,9 @@ imageAlt: "A checklist on a clipboard. The two steps at the top are ticked. Belo
 date: 2026-12-30
 category: ai-journey             # app-development | ai-journey
 translationKey: let-the-agent-plan-before-it-edits
-draft: true                      # true keeps it out of the public build (see README)
+draft: false                     # published — set true to keep it out of the public build (see README)
 aiGenerated: true                # AI produced this text
-humanReviewed: false             # a person has read it
+humanReviewed: true              # a person has read it
 ---
 
 Before a change that touches several files, ask the agent (it reads your code, runs
