@@ -2,7 +2,7 @@
 title: Let the agent plan before it edits
 description: "Before a change that touches several files, ask the agent for a plan and read it before you let it start. One plan step by step in Claude Code, what six more runs of the same change showed, and how to ask in Codex and GitHub Copilot."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
-imageAlt: "A page with grey lines and one green line on the left, a green check mark in a circle in the middle, and on the right three empty boxes with dashed edges: the plan is approved, and the files are not edited yet."
+imageAlt: "A checklist on a clipboard. The two steps at the top are ticked. Below them a green line with a check mark in a ring crosses the board: your yes. The three steps under the line have empty boxes, because the files are not edited yet."
 date: 2026-12-30
 category: ai-journey             # app-development | ai-journey
 translationKey: let-the-agent-plan-before-it-edits
