@@ -30,8 +30,8 @@
 - id: P4-standard-folder
   article: skills-for-repeatable-work
   sentence:
-    sv: "En skill är en mapp med en markdown-fil som heter SKILL.md."
-    en: "A skill is a folder with a markdown file in it called SKILL.md."
+    sv: "En skill fungerar som ett receptkort i en mapp: markdown-filen SKILL.md och bredvid den de skript som behövs."
+    en: "A skill works like a recipe card in a folder: a markdown file, SKILL.md, and any scripts it needs beside it."
   vendor: agentskills.io
   url: https://agentskills.io/home
   final_url: https://agentskills.io/home
@@ -102,8 +102,8 @@
 - id: P4-standard-view
   article: skills-for-repeatable-work
   sentence:
-    sv: "Den har bara namn och beskrivning för varje skill framför sig."
-    en: "It keeps only the name and the description of each skill in view."
+    sv: "agenten läser inte hela mappen vid starten utan har bara namn och beskrivning för varje skill framför sig"
+    en: "the agent does not read the whole folder at the start but keeps only the name and the description of each skill in view"
   vendor: agentskills.io
   url: https://agentskills.io/home
   final_url: https://agentskills.io/home
@@ -174,8 +174,8 @@
 - id: P4-concise
   article: skills-for-repeatable-work
   sentence:
-    sv: "När en skill har lästs in blir texten kvar och tar plats i samtalet för varje svar, så Anthropic rekommenderar att den hålls kort."
-    en: "Once a skill is loaded, its text stays in the conversation and costs room on every turn, so Anthropic advises keeping it concise."
+    sv: "När en skill har lästs in blir texten kvar i kontextfönstret resten av samtalet, så Anthropic rekommenderar att den hålls kort."
+    en: "Once a skill is loaded, its text stays in the context window for the rest of the conversation, so Anthropic advises keeping it concise."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -246,8 +246,8 @@
 - id: P4-guide-fragile
   article: skills-for-repeatable-work
   sentence:
-    sv: "Anthropic rekommenderar ett färdigt skript för en åtgärd som är känslig och måste göras likadant varje gång."
-    en: "Anthropic advises a ready-made script for an operation that is fragile and must be done the same way each time."
+    sv: "Anthropic rekommenderar ett färdigt skript för en åtgärd som är känslig och måste göras likadant varje gång"
+    en: "Anthropic advises a ready-made script for an operation that is fragile and must be done the same way each time"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
   final_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
@@ -270,7 +270,7 @@
 - id: P4-claude-hook
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Codes dokumentation rekommenderar att en regel som måste gälla varje gång flyttas till en krok (hook)"
+    sv: "Claude Codes dokumentation rekommenderar att en regel som måste gälla varje gång flyttas till en hook"
     en: "Claude Code's documentation advises moving a rule that must hold every time into a hook"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
@@ -295,7 +295,7 @@
   article: skills-for-repeatable-work
   sentence:
     sv: "Instruktionsfilen är AGENTS.md från del 2 (Claude Code kallar sin fil CLAUDE.md)."
-    en: "The instruction file is the AGENTS.md from part 2 (Claude Code calls its file CLAUDE.md)."
+    en: "the instruction file, the AGENTS.md from part 2 (Claude Code calls its file CLAUDE.md)"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -307,7 +307,7 @@
   article: skills-for-repeatable-work
   sentence:
     sv: "Agenten läser den vid varje start, så den hålls kort."
-    en: "The agent reads it at every start, so it is kept short."
+    en: "the agent reads it every time, so it is kept short"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -522,8 +522,8 @@
 - id: P4-sb-isolate
   article: skills-for-repeatable-work
   sentence:
-    sv: "SkillsBench skilde inte ut vad i en skill som gör jobbet: forskarna nämner \"steg, exempel, kodresurser\" (vår översättning) som de delar som framtida arbete måste isolera."
-    en: "SkillsBench did not separate what in a skill does the work: the paper names \"steps, examples, code resources\" as the parts that future work has to isolate."
+    sv: "SkillsBench skilde inte ut vad i en skill som gör jobbet: forskarna nämner \"steg, exempel, kodresurser\" (vår översättning) som delar som framtida arbete måste isolera."
+    en: "SkillsBench could not tell which parts of a skill do the work: the paper names \"steps, examples, code resources\" as the parts that future work has to isolate."
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -535,7 +535,7 @@
   article: skills-for-repeatable-work
   sentence:
     sv: "En skill gör också kontexten längre, så en del av vinsten kan enligt forskarna komma från \"mer kontext\" (vår översättning) och inte från stegen."
-    en: "A skill also makes the context longer, so the paper says part of the gain could come from \"more context\" and not from the steps."
+    en: "A skill also makes the context longer, so part of the gain could come from \"more context\" and not from the steps"
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -546,8 +546,8 @@
 - id: P4-sb-lengthmatched
   article: skills-for-repeatable-work
   sentence:
-    sv: "Den tar upp \"starkare baslinjer med matchad längd\" (vår översättning), till exempel slumpmässig eller irrelevant text, som framtida arbete."
-    en: "It lists \"stronger length-matched baselines\", such as random or irrelevant text, as future work."
+    sv: "Som framtida arbete nämner de \"starkare baslinjer med matchad längd\" (vår översättning), till exempel slumpmässig eller irrelevant text."
+    en: "the paper lists \"stronger length-matched baselines\", such as random or irrelevant text, as future work"
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -690,7 +690,7 @@
 - id: P4-claude-start
   article: skills-for-repeatable-work
   sentence:
-    sv: "Du startar skillen release genom att skriva /release. Claude kan också läsa in den själv när din förfrågan passar beskrivningen."
+    sv: "Du startar skillen release genom att skriva /release. Claude kan också läsa in den själv när det du ber om passar beskrivningen."
     en: "You start the release skill by typing /release, and Claude can also load it by itself when your request matches the description."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
@@ -846,8 +846,8 @@
 - id: P4-skill-doctor
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Code har också /skill-doctor, som visar vad varje skill kostar i utrymme och hur ofta den används."
-    en: "Claude Code also has /skill-doctor, which shows what each skill costs in room and how often it is used."
+    sv: "Claude Code har också /skill-doctor, som visar hur mycket av kontextfönstret varje skill tar och hur ofta den används."
+    en: "Claude Code also has /skill-doctor, which shows how much of the context window each skill takes and how often it is used."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -942,8 +942,8 @@
 - id: P4-claude-compaction
   article: skills-for-repeatable-work
   sentence:
-    sv: "När Claude Code sammanfattar ett långt samtal för att få plats behåller det som mest början av varje skill som används."
-    en: "When Claude Code summarises a long conversation to free room, it keeps at most the start of each skill in use."
+    sv: "När Claude Code sammanfattar ett långt samtal för att kontextfönstret börjar bli fullt behåller det som mest början av varje skill som används."
+    en: "When Claude Code summarises a long conversation because the context window is filling up, it keeps at most the start of each skill in use."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills

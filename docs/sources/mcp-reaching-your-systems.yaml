@@ -10,8 +10,8 @@
 - id: P5-open-protocol
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Model Context Protocol, förkortat MCP. Det är ett öppet protokoll som ger ett AI-program, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, ett standardiserat sätt att koppla upp sig mot ett system och använda det"
-    en: "Model Context Protocol, MCP for short. It is an open protocol that gives an agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, a standard way to connect to a system and use it"
+    sv: "Model Context Protocol, förkortat MCP, ett öppet protokoll som ger ett AI-program, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, ett standardiserat sätt att koppla upp sig mot ett system och använda det"
+    en: "Model Context Protocol, MCP for short, an open protocol that gives an agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, a standard way to connect to a system and use it"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/specification/2026-07-28
   final_url: https://modelcontextprotocol.io/specification/2026-07-28
@@ -22,8 +22,8 @@
 - id: P5-standard-way
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Model Context Protocol, förkortat MCP. Det är ett öppet protokoll som ger ett AI-program, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, ett standardiserat sätt att koppla upp sig mot ett system och använda det"
-    en: "Model Context Protocol, MCP for short. It is an open protocol that gives an agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, a standard way to connect to a system and use it"
+    sv: "Model Context Protocol, förkortat MCP, ett öppet protokoll som ger ett AI-program, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, ett standardiserat sätt att koppla upp sig mot ett system och använda det"
+    en: "Model Context Protocol, MCP for short, an open protocol that gives an agent app, such as Claude Code, Codex or GitHub Copilot in VS Code, a standard way to connect to a system and use it"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/specification/2026-07-28
   final_url: https://modelcontextprotocol.io/specification/2026-07-28
@@ -70,8 +70,8 @@
 - id: P5-cli-first
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Claude Codes sida om bästa praxis säger att det oftast är det enklaste sättet att komma åt systemet"
-    en: "Claude Code's best practices say it is usually the easiest way in"
+    sv: "Har systemet ett kommandoradsverktyg (CLI) är det oftast det enklaste att börja med, enligt Claude Codes sida om bästa praxis"
+    en: "If the system has a command-line tool (CLI), that is usually the easiest place to start, as Claude Code's best practices say"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
   final_url: https://code.claude.com/docs/en/best-practices
@@ -94,7 +94,7 @@
 - id: P5-github-docs-limit
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Vi använder GitHubs MCP-server här eftersom dess dokumentation visar hur man begränsar en koppling"
+    sv: "Vi använder GitHubs MCP-server här eftersom dess dokumentation visar hur du begränsar en koppling"
     en: "We use GitHub's MCP server here because its documentation shows how to limit a connection"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -118,8 +118,8 @@
 - id: P5-server-in-front
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Den ger agenten verktyg som kan anropa det"
-    en: "It gives the agent tools that can call that API"
+    sv: "Den ger agenten verktyg som anropar det"
+    en: "It gives the agent tools that call that API"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
@@ -142,8 +142,8 @@
 - id: P5-local-server
   article: mcp-reaching-your-systems
   sentence:
-    sv: "En MCP-server kan köras lokalt på din dator eller på distans, som GitHub gör med sin MCP-server"
-    en: "An MCP server can run locally on your computer or remotely, as GitHub does with its MCP server"
+    sv: "Den kan köras lokalt på din dator eller på distans, som GitHub gör med sin"
+    en: "It can run locally on your computer or remotely, as GitHub's does"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
   final_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
@@ -154,8 +154,8 @@
 - id: P5-github-hosts-remote
   article: mcp-reaching-your-systems
   sentence:
-    sv: "En MCP-server kan köras lokalt på din dator eller på distans, som GitHub gör med sin MCP-server"
-    en: "An MCP server can run locally on your computer or remotely, as GitHub does with its MCP server"
+    sv: "Den kan köras lokalt på din dator eller på distans, som GitHub gör med sin"
+    en: "It can run locally on your computer or remotely, as GitHub's does"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -166,8 +166,8 @@
 - id: P5-remote-server
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP-servrar på distans nås via HTTP på en webbadress"
-    en: "Remote MCP servers are reached over HTTP at a web address"
+    sv: "En server på distans nås via HTTP på en webbadress"
+    en: "A remote server is reached over HTTP at a web address"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
@@ -178,8 +178,8 @@
 - id: P5-remote-auth
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP-servrar på distans nås via HTTP på en webbadress. Många av dem behöver veta vem du är"
-    en: "Remote MCP servers are reached over HTTP at a web address, and many need to know who you are"
+    sv: "En server på distans nås via HTTP på en webbadress. Många sådana behöver veta vem du är"
+    en: "A remote server is reached over HTTP at a web address, and many of them need to know who you are"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -190,8 +190,8 @@
 - id: P5-github-token-header
   article: mcp-reaching-your-systems
   sentence:
-    sv: "GitHubs MCP-server begär en personal access token som du skapar i GitHubs inställningar"
-    en: "GitHub's MCP server asks for a personal access token that you make in GitHub's settings"
+    sv: "GitHubs begär en personal access token som du skapar i GitHubs inställningar"
+    en: "GitHub's asks for a personal access token that you make in GitHub's settings"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -202,8 +202,8 @@
 - id: P5-github-token-settings
   article: mcp-reaching-your-systems
   sentence:
-    sv: "GitHubs MCP-server begär en personal access token som du skapar i GitHubs inställningar"
-    en: "GitHub's MCP server asks for a personal access token that you make in GitHub's settings"
+    sv: "GitHubs begär en personal access token som du skapar i GitHubs inställningar"
+    en: "GitHub's asks for a personal access token that you make in GitHub's settings"
   vendor: GitHub
   url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
   final_url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
@@ -214,7 +214,7 @@
 - id: P5-gh-terminal
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Agenten kan också köra gh i terminalen, eller anropa GitHubs API själv"
+    sv: "Agenten kan också köra gh i terminalen eller anropa GitHubs API själv"
     en: "The agent can also run gh in the terminal, or call GitHub's API itself"
   vendor: GitHub
   url: https://cli.github.com/manual/
@@ -226,7 +226,7 @@
 - id: P5-gh-agent-runs
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Agenten kan också köra gh i terminalen, eller anropa GitHubs API själv"
+    sv: "Agenten kan också köra gh i terminalen eller anropa GitHubs API själv"
     en: "The agent can also run gh in the terminal, or call GitHub's API itself"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
@@ -238,7 +238,7 @@
 - id: P5-gh-calls-api
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Agenten kan också köra gh i terminalen, eller anropa GitHubs API själv"
+    sv: "Agenten kan också köra gh i terminalen eller anropa GitHubs API själv"
     en: "The agent can also run gh in the terminal, or call GitHub's API itself"
   vendor: GitHub
   url: https://cli.github.com/manual/gh_api
@@ -250,7 +250,7 @@
 - id: P5-api-itself
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Agenten kan också köra gh i terminalen, eller anropa GitHubs API själv"
+    sv: "Agenten kan också köra gh i terminalen eller anropa GitHubs API själv"
     en: "The agent can also run gh in the terminal, or call GitHub's API itself"
   vendor: GitHub
   url: https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api
@@ -262,7 +262,7 @@
 - id: P5-api-token
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Agenten kan också köra gh i terminalen, eller anropa GitHubs API själv"
+    sv: "Agenten kan också köra gh i terminalen eller anropa GitHubs API själv"
     en: "The agent can also run gh in the terminal, or call GitHub's API itself"
   vendor: GitHub
   url: https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api
@@ -274,8 +274,8 @@
 - id: P5-three-kinds
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Enligt MCP-dokumentationen erbjuder MCP tre typer av funktioner"
-    en: "According to the MCP documentation, MCP offers three types of capability"
+    sv: "MCP-dokumentationen listar tre typer av funktioner"
+    en: "The MCP documentation lists three types of capability"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
@@ -286,8 +286,8 @@
 - id: P5-tools-def
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Den typ som spelar roll här är verktyg: åtgärder som agenten kan anropa, till exempel \"lista ärendena\""
-    en: "The one that matters here is tools: actions the agent can call, such as \"list the issues\""
+    sv: "Det agenten får från en MCP-server är verktyg: åtgärder som den kan anropa, till exempel \"lista ärendena\""
+    en: "What the agent gets from an MCP server is tools: actions it can call, such as \"list the issues\""
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
@@ -299,7 +299,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Vissa verktyg läser bara och andra ändrar saker, till exempel \"skapa ett ärende\""
-    en: "Some tools only read, and some change things, such as \"create an issue\""
+    en: "Some tools only read and some change things, such as \"create an issue\""
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
@@ -311,7 +311,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Det är modellen som avgör när ett verktyg anropas"
-    en: "The model decides when to call a tool"
+    en: "the model decides when to call one"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts
@@ -322,8 +322,8 @@
 - id: P5-local-runs-code
   article: mcp-reaching-your-systems
   sentence:
-    sv: "En lokal MCP-server körs på din egen dator och kan därför köra kod där, som VS Codes dokumentation säger"
-    en: "A local MCP server runs on your own computer, so it can run code there, as VS Code's documentation says"
+    sv: "En lokal server körs på din egen dator och kan därför köra kod där, som VS Codes dokumentation säger"
+    en: "A local server runs on your own computer, so it can run code there, as VS Code's documentation says"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
   final_url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
@@ -358,8 +358,8 @@
 - id: P5-catalogue-open
   article: mcp-reaching-your-systems
   sentence:
-    sv: "I en del av dem kan i princip vem som helst publicera en MCP-server"
-    en: "In some of them anyone can in principle publish an MCP server"
+    sv: "I en del av dem kan i princip vem som helst publicera en server"
+    en: "In some of them anyone can in principle publish a server"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/registry/moderation-policy
   final_url: https://modelcontextprotocol.io/registry/moderation-policy
@@ -370,8 +370,8 @@
 - id: P5-catalogue-publish
   article: mcp-reaching-your-systems
   sentence:
-    sv: "I en del av dem kan i princip vem som helst publicera en MCP-server"
-    en: "In some of them anyone can in principle publish an MCP server"
+    sv: "I en del av dem kan i princip vem som helst publicera en server"
+    en: "In some of them anyone can in principle publish a server"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/registry/about
   final_url: https://modelcontextprotocol.io/registry/about
@@ -382,8 +382,8 @@
 - id: P5-catalogue-moderation
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Att en MCP-server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
-    en: "Being in such a catalogue therefore does not mean that someone has reviewed an MCP server or that it is safe"
+    sv: "Att en server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
+    en: "Being in such a catalogue therefore does not mean that someone has reviewed a server or that it is safe"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/registry/moderation-policy
   final_url: https://modelcontextprotocol.io/registry/moderation-policy
@@ -394,8 +394,8 @@
 - id: P5-catalogue-scanning
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Att en MCP-server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
-    en: "Being in such a catalogue therefore does not mean that someone has reviewed an MCP server or that it is safe"
+    sv: "Att en server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
+    en: "Being in such a catalogue therefore does not mean that someone has reviewed a server or that it is safe"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/registry/about
   final_url: https://modelcontextprotocol.io/registry/about
@@ -406,8 +406,8 @@
 - id: P5-catalogue-review
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Att en MCP-server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
-    en: "Being in such a catalogue therefore does not mean that someone has reviewed an MCP server or that it is safe"
+    sv: "Att en server finns i en sådan katalog betyder därför inte att någon har granskat den eller att den är säker"
+    en: "Being in such a catalogue therefore does not mean that someone has reviewed a server or that it is safe"
   vendor: Hasan et al. (arXiv)
   url: https://arxiv.org/html/2506.13538v5
   final_url: https://arxiv.org/html/2506.13538v5
@@ -430,8 +430,8 @@
 - id: P5-trust-decision-vscode
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Att koppla in en MCP-server är därför ett beslut om vad du litar på, ungefär som att installera ett program"
-    en: "So connecting an MCP server is a trust decision, like installing a program"
+    sv: "Att koppla in en server är därför ett beslut om vad du litar på, ungefär som att installera ett program"
+    en: "So connecting a server is a trust decision, like installing a program"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
   final_url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
@@ -442,8 +442,8 @@
 - id: P5-trust-decision-claude
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Att koppla in en MCP-server är därför ett beslut om vad du litar på, ungefär som att installera ett program"
-    en: "So connecting an MCP server is a trust decision, like installing a program"
+    sv: "Att koppla in en server är därför ett beslut om vad du litar på, ungefär som att installera ett program"
+    en: "So connecting a server is a trust decision, like installing a program"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/security
   final_url: https://code.claude.com/docs/en/security
@@ -454,8 +454,8 @@
 - id: P5-injection-term
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Det finns en viktig risk vi vill lyfta fram: prompt injection"
-    en: "There is one important risk we want to highlight: prompt injection"
+    sv: "En viktig risk är prompt injection"
+    en: "One important risk is prompt injection"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/concepts/trust-and-safety#_ai-limitations-to-watch-for
   final_url: https://code.visualstudio.com/docs/agents/concepts/trust-and-safety#_ai-limitations-to-watch-for
@@ -598,8 +598,8 @@
 - id: P5-token-issues-read
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Ge därför den här tokenen övningsrepot och sätt Issues till read"
-    en: "give this one the practice repository and set Issues to read"
+    sv: "Därför får den här tokenen bara övningsrepot, med Issues satt till read"
+    en: "this one gets only the practice repository, with Issues set to read"
   vendor: GitHub
   url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
   final_url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
@@ -683,7 +683,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Vårt råd: låt det vara så till en början, så du ser vad agenten gör"
-    en: "Our advice: leave it that way at first, so you can see what the agent does"
+    en: "We would leave it that way at first, so you can see what the agent does"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
   final_url: https://code.claude.com/docs/en/permissions
@@ -706,8 +706,8 @@
 - id: P5-cc-scope-project
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Kommandot lägger till en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
-    en: "The command adds an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
+    sv: "Kommandot registrerar en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
+    en: "The command registers an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp-quickstart
   final_url: https://code.claude.com/docs/en/mcp-quickstart
@@ -718,8 +718,8 @@
 - id: P5-cc-header-token
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Kommandot lägger till en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
-    en: "The command adds an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
+    sv: "Kommandot registrerar en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
+    en: "The command registers an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -730,8 +730,8 @@
 - id: P5-cc-hosted-by-github
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Kommandot lägger till en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
-    en: "The command adds an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
+    sv: "Kommandot registrerar en MCP-server som heter github. Den nås över webben på adressen där GitHub kör den, sparas i det här projektet och får tokenen i en header"
+    en: "The command registers an MCP server called github. It is reached over the web at the address where GitHub hosts it, is saved in this project and sends the token in a header"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -814,8 +814,8 @@
 - id: P5-codex-path
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Lägg till den här tabellen sist i ~/.codex/config.toml"
-    en: "Add this table to the end of ~/.codex/config.toml"
+    sv: "Lägg till den här TOML-tabellen sist i ~/.codex/config.toml"
+    en: "Add this TOML table to the end of ~/.codex/config.toml"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/extend/mcp
   final_url: https://learn.chatgpt.com/docs/extend/mcp
@@ -1054,8 +1054,8 @@
 - id: P5-see-tool-call
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Skapas ett ärende ändå, öppna verktygsanropet och se hur det gjordes"
-    en: "If an issue is created anyway, open the tool call to see how it was done"
+    sv: "Skapas ett ärende ändå är första frågan vem som släppte igenom det: öppna verktygsanropet och se hur det gjordes"
+    en: "If an issue is created anyway, the first question is who let it through: open the tool call to see how it was done"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
   final_url: https://code.visualstudio.com/docs/agent-customization/mcp-servers
@@ -1067,7 +1067,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Kom anropet från MCP-servern github har skrivskyddet inte fungerat: stoppa och kontrollera att adressen slutar på /readonly. Kom det från gh var det inte MCP-servern som släppte igenom det"
-    en: "If the call came from the MCP server github, the read-only limit has failed: stop and check that the address ends in /readonly. If it came from gh, the MCP server did not let it through"
+    en: "If the call came from the MCP server github, the read-only limit has failed: stop and check that the address ends in /readonly. If it came from gh, it was not the MCP server that let it through"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/remote-server.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/remote-server.md
@@ -1235,7 +1235,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Vi skulle använda en MCP-server från en leverantör vi litar på, till exempel systemets egen"
-    en: "We would use an MCP server from a provider we trust, such as the system's own"
+    en: "For a first connection we would use an MCP server from a provider we trust, such as the system's own"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/security
   final_url: https://code.claude.com/docs/en/security
@@ -1306,7 +1306,7 @@
 - id: P5-vs-close-first
   article: mcp-reaching-your-systems
   sentence:
-    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur man installerar på macOS"
+    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur du installerar på macOS"
     en: "For VS Code, close it first and then start it from this window with code ., which the same page shows how to install on macOS"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/command-line
@@ -1318,7 +1318,7 @@
 - id: P5-vs-code-dot
   article: mcp-reaching-your-systems
   sentence:
-    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur man installerar på macOS"
+    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur du installerar på macOS"
     en: "For VS Code, close it first and then start it from this window with code ., which the same page shows how to install on macOS"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/command-line
@@ -1330,7 +1330,7 @@
 - id: P5-vs-code-macos
   article: mcp-reaching-your-systems
   sentence:
-    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur man installerar på macOS"
+    sv: "För VS Code: stäng det först och starta det sedan från det här fönstret med code ., som samma sida visar hur du installerar på macOS"
     en: "For VS Code, close it first and then start it from this window with code ., which the same page shows how to install on macOS"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/command-line
@@ -1354,8 +1354,8 @@
 - id: P5-adv-host-claude
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP-dokumentationen kallar AI-programmet för host, till exempel Claude Code eller VS Code"
-    en: "The MCP documentation calls the AI application the host, for example Claude Code or VS Code"
+    sv: "Orden kommer från MCP-dokumentationen: AI-programmet, till exempel Claude Code eller VS Code, är host"
+    en: "The words come from the MCP documentation: the AI application, for example Claude Code or VS Code, is the host"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
@@ -1366,8 +1366,8 @@
 - id: P5-adv-host-vscode
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP-dokumentationen kallar AI-programmet för host, till exempel Claude Code eller VS Code"
-    en: "The MCP documentation calls the AI application the host, for example Claude Code or VS Code"
+    sv: "Orden kommer från MCP-dokumentationen: AI-programmet, till exempel Claude Code eller VS Code, är host"
+    en: "The words come from the MCP documentation: the AI application, for example Claude Code or VS Code, is the host"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
@@ -1379,7 +1379,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "För varje MCP-server som hosten ansluter till skapar den en MCP client, en komponent som håller en egen koppling till just den servern"
-    en: "For each MCP server it connects to, the host creates an MCP client, a component that keeps a dedicated connection to that server"
+    en: "for each MCP server it connects to, the host creates an MCP client, a component that keeps a dedicated connection to that server"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
@@ -1391,7 +1391,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "För varje MCP-server som hosten ansluter till skapar den en MCP client, en komponent som håller en egen koppling till just den servern"
-    en: "For each MCP server it connects to, the host creates an MCP client, a component that keeps a dedicated connection to that server"
+    en: "for each MCP server it connects to, the host creates an MCP client, a component that keeps a dedicated connection to that server"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
   final_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
@@ -1402,8 +1402,8 @@
 - id: P5-adv-other-client
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Claude Codes dokumentation säger att installationsanvisningen för en server kan vara skriven för en annan MCP client och sakna kommandot claude mcp add"
-    en: "Claude Code's documentation says that a server's setup instructions may be written for another MCP client and give no claude mcp add command"
+    sv: "Installationsanvisningen för en server kan vara skriven för en annan MCP client och sakna kommandot claude mcp add, som Claude Codes dokumentation säger"
+    en: "A server's setup instructions may be written for another MCP client and give no claude mcp add command, as Claude Code's documentation says"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -1487,7 +1487,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Vår tumregel: skriv en egen MCP-server när systemet saknar en färdig, vilket ett internt system oftast gör"
-    en: "Our rule of thumb: write your own MCP server when the system has none ready-made, which is usually true of an internal system"
+    en: "When the system has no ready-made MCP server, which is usually true of an internal system, we would write one"
   vendor: modelcontextprotocol.io
   url: https://modelcontextprotocol.io/registry/about
   final_url: https://modelcontextprotocol.io/registry/about
@@ -1523,7 +1523,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Vårt råd: börja med en liten server med ett enda verktyg som bara läser, som i den första kopplingen ovan"
-    en: "Our advice: start with one small server that has one tool and only reads, as in the first connection above"
+    en: "We would start with one small server that has one tool and only reads, as in the first connection above"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -1882,7 +1882,7 @@
 - id: P5-adv-oauth-fits
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Enligt oss passar OAuth när servern stöder det och du sitter vid tangentbordet. En token passar i de andra fallen"
+    sv: "Vi tycker att OAuth passar när servern stöder det och du sitter vid tangentbordet. En token passar i de andra fallen"
     en: "In our view, OAuth fits when the server supports it and you are at the keyboard. A token fits in the other cases"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
@@ -1978,8 +1978,8 @@
 - id: P5-adv-oauth-github-token
   article: mcp-reaching-your-systems
   sentence:
-    sv: "I Claude Code tar GitHubs MCP-server på distans en token"
-    en: "In Claude Code, GitHub's remote MCP server takes a token"
+    sv: "I Claude Code använder GitHubs MCP-server på distans en token"
+    en: "With GitHub's own MCP server the choice depends on the app. In Claude Code the remote MCP server takes a token"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -1991,7 +1991,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Om den kan använda OAuth beror på AI-programmet: GitHubs README visar det för VS Code 1.101 eller senare"
-    en: "Whether it can use OAuth depends on the host app: GitHub's README shows it for VS Code 1.101 or later"
+    en: "With GitHub's own MCP server the choice depends on the app. In Claude Code the remote MCP server takes a token. GitHub's README shows OAuth for the remote server in VS Code 1.101 or later"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -2003,7 +2003,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Om den kan använda OAuth beror på AI-programmet: GitHubs README visar det för VS Code 1.101 eller senare"
-    en: "Whether it can use OAuth depends on the host app: GitHub's README shows it for VS Code 1.101 or later"
+    en: "With GitHub's own MCP server the choice depends on the app. In Claude Code the remote MCP server takes a token. GitHub's README shows OAuth for the remote server in VS Code 1.101 or later"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -2015,7 +2015,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "Om den kan använda OAuth beror på AI-programmet: GitHubs README visar det för VS Code 1.101 eller senare"
-    en: "Whether it can use OAuth depends on the host app: GitHub's README shows it for VS Code 1.101 or later"
+    en: "With GitHub's own MCP server the choice depends on the app. In Claude Code the remote MCP server takes a token. GitHub's README shows OAuth for the remote server in VS Code 1.101 or later"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/README.md
@@ -2027,7 +2027,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "GitHubs installationsguide för Claude Code visar i stället en OAuth-inloggning för den lokala MCP-servern: servern öppnar en webbläsarinloggning första gången den används"
-    en: "GitHub's installation guide for Claude Code shows an OAuth login for its local MCP server instead: the server opens a browser login on first use"
+    en: "GitHub's installation guide for Claude Code shows an OAuth login for the local MCP server instead: the server opens a browser login on first use"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/installation-guides/install-claude.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/installation-guides/install-claude.md
@@ -2039,7 +2039,7 @@
   article: mcp-reaching-your-systems
   sentence:
     sv: "GitHubs installationsguide för Claude Code visar i stället en OAuth-inloggning för den lokala MCP-servern: servern öppnar en webbläsarinloggning första gången den används"
-    en: "GitHub's installation guide for Claude Code shows an OAuth login for its local MCP server instead: the server opens a browser login on first use"
+    en: "GitHub's installation guide for Claude Code shows an OAuth login for the local MCP server instead: the server opens a browser login on first use"
   vendor: GitHub
   url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/installation-guides/install-claude.md
   final_url: https://raw.githubusercontent.com/github/github-mcp-server/main/docs/installation-guides/install-claude.md
@@ -2110,8 +2110,8 @@
 - id: P5-adv-ts-earlier
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Claude Code läser in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
-    en: "Claude Code loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
+    sv: "I vissa fall läser Claude Code ändå in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
+    en: "In some cases Claude Code still loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -2122,8 +2122,8 @@
 - id: P5-adv-ts-foundry
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Claude Code läser in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
-    en: "Claude Code loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
+    sv: "I vissa fall läser Claude Code ändå in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
+    en: "In some cases Claude Code still loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -2134,8 +2134,8 @@
 - id: P5-adv-ts-foundry-upfront
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Claude Code läser in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
-    en: "Claude Code loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
+    sv: "I vissa fall läser Claude Code ändå in alla MCP-verktyg i förväg, till exempel på äldre modeller och på Microsoft Foundry-driftsättningar som körs på Azure och avvisar tool search"
+    en: "In some cases Claude Code still loads all MCP tools upfront, for example on earlier models and on Microsoft Foundry deployments hosted on Azure, which reject tool search"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/mcp
   final_url: https://code.claude.com/docs/en/mcp
@@ -2230,7 +2230,7 @@
 - id: P5-st-mcptox-measure
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCPTox mätte hur robusta språkmodeller är mot tool poisoning: en gömd instruktion i ett verktygs beskrivning"
+    sv: "MCPTox gömde en instruktion i beskrivningen av ett verktyg (tool poisoning) och mätte hur robusta språkmodeller är mot det"
     en: "MCPTox measured how robust language models are against tool poisoning: a hidden instruction in a tool's description"
   vendor: Chinese university group (arXiv)
   url: https://arxiv.org/html/2508.14925v2
@@ -2242,7 +2242,7 @@
 - id: P5-st-mcptox-hidden
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCPTox mätte hur robusta språkmodeller är mot tool poisoning: en gömd instruktion i ett verktygs beskrivning"
+    sv: "MCPTox gömde en instruktion i beskrivningen av ett verktyg (tool poisoning) och mätte hur robusta språkmodeller är mot det"
     en: "MCPTox measured how robust language models are against tool poisoning: a hidden instruction in a tool's description"
   vendor: Chinese university group (arXiv)
   url: https://arxiv.org/html/2508.14925v2
@@ -2482,7 +2482,7 @@
 - id: P5-st-msb-accepted
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP Security Bench, antagen vid ICLR 2026, mäter hur väl modeller står emot MCP-specifika attacker vid uppgiftsplanering, verktygsanrop och hantering av svar"
+    sv: "MCP Security Bench, antagen vid ICLR 2026, mätte hur väl modeller står emot MCP-specifika attacker vid uppgiftsplanering, verktygsanrop och hantering av svar"
     en: "MCP Security Bench, accepted at ICLR 2026, measures how well models resist MCP-specific attacks in task planning, tool invocation and response handling"
   vendor: MSB authors (arXiv)
   url: https://arxiv.org/abs/2510.15994
@@ -2494,7 +2494,7 @@
 - id: P5-st-msb-measures
   article: mcp-reaching-your-systems
   sentence:
-    sv: "MCP Security Bench, antagen vid ICLR 2026, mäter hur väl modeller står emot MCP-specifika attacker vid uppgiftsplanering, verktygsanrop och hantering av svar"
+    sv: "MCP Security Bench, antagen vid ICLR 2026, mätte hur väl modeller står emot MCP-specifika attacker vid uppgiftsplanering, verktygsanrop och hantering av svar"
     en: "MCP Security Bench, accepted at ICLR 2026, measures how well models resist MCP-specific attacks in task planning, tool invocation and response handling"
   vendor: MSB authors (arXiv)
   url: https://arxiv.org/html/2510.15994v2
@@ -3058,7 +3058,7 @@
 - id: P5-limits-planted-msb
   article: mcp-reaching-your-systems
   sentence:
-    sv: "De mätte hur ofta en utplacerad attack lyckas"
+    sv: "De mätte hur ofta en genomförd attack lyckas"
     en: "and measured how often a planted attack works"
   vendor: MSB authors (arXiv)
   url: https://arxiv.org/html/2510.15994v2
@@ -3070,7 +3070,7 @@
 - id: P5-limits-planted-mcptox
   article: mcp-reaching-your-systems
   sentence:
-    sv: "De mätte hur ofta en utplacerad attack lyckas"
+    sv: "De mätte hur ofta en genomförd attack lyckas"
     en: "and measured how often a planted attack works"
   vendor: Chinese university group (arXiv)
   url: https://arxiv.org/html/2508.14925v2

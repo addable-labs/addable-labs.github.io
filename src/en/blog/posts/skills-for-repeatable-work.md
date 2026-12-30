@@ -1,6 +1,6 @@
 ---
 title: Skills, for work that must be done the same way every time
-description: "To make sure the AI agent does a job the same way every time, you can put the steps in a skill: a folder with a markdown file and often a script for the part that must be exact. This part shows how that works, what two studies found and what to do first. The fourth part of the series \"From AI chat to agentic work\"."
+description: "If you want the AI agent to do a job the same way every time, you can put the steps in a skill: a folder with a markdown file and often a script for the part that must be exact. This part shows how that works, what two studies found and what to do first. The fourth part of the series \"From AI chat to agentic work\"."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: An AI agent, a green circle, stands beside a folder and takes a recipe card from it. In the folder lie the card, with a heading and three steps, and a small gear. Out of the folder come three sheets in a row, all exactly the same.
 date: 2026-10-31
@@ -11,24 +11,21 @@ aiGenerated: true                # AI produced this text
 humanReviewed: true              # a person has read it
 ---
 
-Part 2 of this series, [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
-gave the AI agent a short markdown file that it reads at every start. The file
-tells the agent how the project is installed and tested and which rules always
-apply.
-
-Part 3 was about what the job is. This part is about how the job should be
-done, so that it is done the same way each time, for example when making a
-release. That belongs in a skill: a folder with a markdown file that says when and
-how to do the job, and often a small program, called a script, for the part that
-must be exact.
+Some jobs have to come out the same way every time, for example making a
+release. That belongs in a skill: a folder with a markdown file that says when
+and how to do the job, and often a small program, called a script, for the part
+that must be exact. Part 2,
+[The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
+gave the AI agent a short markdown file to read at every start, and part 3 gave
+it a job of its own. A skill is about how that job gets done.
 
 ## A release that comes out differently each time
 
 A made-up example: the developer of the web app from the earlier parts makes a
-release. A release means that the version number in `package.json` goes up, that the
-changelog gets an entry for it, that the tests run and that the version is
-tagged. The changelog is a file, CHANGELOG.md, that lists what changed in each
-version. A tag is a name in git, such as `v1.4.0`, that marks the release.
+release. That means that the version number in `package.json` goes up, that the
+changelog — the file CHANGELOG.md, which lists what changed in each version —
+gets an entry for the new version, that the tests run and that the version is
+tagged: a name in git, such as `v1.4.0`, marks the release.
 
 The developer asks the agent: "Make a release." The agent does the work, but
 not the same way twice. One time it leaves out the changelog entry. Another
@@ -42,21 +39,23 @@ checklist or procedure into the chat.
 
 ## A skill is a folder
 
-A skill is a folder with a markdown file in it called SKILL.md. The file begins
-with a `name` and a `description`, the two fields every skill needs, and goes on
-with the instructions. Other fields are optional; "Advanced skills" near the end
-describes them.
+A skill works like a recipe card in a folder: a markdown file, SKILL.md, and any
+scripts it needs beside it. The file begins with a `name` and a `description`,
+the two fields every skill needs, and goes on with the instructions. Other
+fields are optional; "Advanced skills" near the end describes them.
 
 Next to the SKILL.md there can be a script, a short program that does one fixed
 thing, and other files that the instructions refer to. One kind is a template: a
 text with its fixed parts already written, such as the headings of a changelog
 entry, so that every entry has the same shape.
 
-The agent does not read the whole folder at the start. It keeps only the name
-and the description of each skill in view. When the task matches a
-description, the agent reads the instructions, and it runs the script when the
-instructions say so. The [Agent Skills standard](https://agentskills.io/home)
-describes the same three steps.
+A skill takes up little of the agent's working memory, its context window, until
+the agent needs it: the agent does not read the whole folder at the start but
+keeps only the name and the description of each skill in view. When the task
+matches a description, it reads the instructions, and it runs the script when
+the instructions say so. The
+[Agent Skills standard](https://agentskills.io/home) describes the same three
+steps.
 
 On 22 October 2026 Anthropic [donated the standard](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
 to the Agentic AI Foundation (AAIF), a foundation within the Linux Foundation
@@ -87,9 +86,9 @@ releases" gives the first but not the second, and the
 [Agent Skills specification](https://agentskills.io/specification) gives
 "Helps with PDFs." as its example of a poor description.
 
-The instructions are short on purpose. Once a skill is loaded, its text stays
-in the conversation and costs room on every turn, so Anthropic advises keeping
-it concise.
+The instructions are short on purpose. Once a skill is loaded, its text stays in
+the context window for the rest of the conversation, so Anthropic advises
+keeping it concise.
 
 ## Put what must be exact in a script
 
@@ -135,27 +134,26 @@ fi
 echo "OK: $version is ready to release."
 ```
 
-The script starts by moving to the project's top folder, which git can find from
-anywhere inside the project. It does not matter whether the agent starts the
-script from the skill's folder or from the top folder. Then it reads the version
-from `package.json` and the first heading of the changelog. If it cannot read
-one of them, it stops, so that a missing file is not mistaken for a pass.
-
-The script then compares the two and checks that git has no tag for the version
-yet. The changelog's heading may be written `## 1.4.0` or
-`## [1.4.0] - 2026-10-30`. If a check fails, the script prints what is wrong and
-stops. If all of them pass, it prints OK.
+The script would rather stop than guess. It first moves to the project's top
+folder, which git can find from anywhere inside the project, so it does not
+matter whether the agent starts it from the skill's folder or from the top
+folder. If it cannot read the version in `package.json` or the first heading of
+the changelog, it stops, so that a missing file is not mistaken for a pass. Then
+it compares the two and checks that git does not already have a tag for the
+version. The changelog's heading may be written `## 1.4.0` or
+`## [1.4.0] - 2026-10-30`. If a check fails, it prints what is wrong and stops.
+If all of them pass, it prints OK.
 
 The script's messages are written for the agent as well: "package.json says
 1.3.1, but the changelog starts with 1.4.0. Make them agree." says what is wrong
 and what to do about it, as the Agent Skills guide on scripts
 [advises](https://agentskills.io/skill-creation/using-scripts).
 
-Some of the work is better left to instructions. How to word the changelog
-entry for 1.4.0 depends on judgement. A few sentences of instruction are the
-right tool for that. The guides from Anthropic and OpenAI draw the same line.
+Some of the work is better left to instructions: how to word the changelog entry
+for 1.4.0 depends on judgement, and a few sentences are the right tool for that.
+The guides from Anthropic and OpenAI draw the same line from two sides.
 Anthropic advises a ready-made script for an operation that is fragile and must
-be done the same way each time. OpenAI advises
+be done the same way each time, and OpenAI advises
 [instructions rather than scripts, unless you need deterministic behaviour or outside tools](https://learn.chatgpt.com/docs/build-skills).
 Deterministic means that the same input always gives the same result.
 
@@ -169,17 +167,15 @@ rule that must hold every time into a hook, a command the tool runs by itself.
 
 Not everything belongs in a skill.
 
-The instruction file is the AGENTS.md from
-[part 2](/blog/the-instruction-file/) (Claude Code calls its file CLAUDE.md). It
-tells the agent how the project is installed and tested and which rules always
-apply. The agent reads it at every start, so it is kept short.
-
-A skill says how to do one kind of job, such as a release, a review or a
-translation. It is not a second agent like the one in part 3: it is text that
-the agent you are already talking to reads when the job comes up.
-
-Working out how a job should be done belongs in the chat. Once it comes out the
-way you want, the steps can become a skill.
+What the agent needs at every start, such as how the project is installed and
+tested and which rules always apply, goes in the instruction file, the AGENTS.md
+from [part 2](/blog/the-instruction-file/) (Claude Code calls its file
+CLAUDE.md); the agent reads it every time, so it is kept short. How to do one
+kind of job, such as a release, a review or a translation, goes in a skill. A
+skill is not a second agent like the one in part 3: it is text that the agent
+you are already talking to reads when the job comes up. And working out how a
+job should be done belongs in the chat. Once it comes out the way you want, the
+steps can become a skill.
 
 ## What the studies show
 
@@ -209,11 +205,11 @@ SkillsBench also let three of the combinations write skills for themselves
 before they solved each task. With their own skills they passed 8 to 12 fewer
 tasks in 100 than with no skill at all.
 
-SkillsBench did not separate what in a skill does the work: the paper names
+SkillsBench could not tell which parts of a skill do the work: the paper names
 "steps, examples, code resources" as the parts that future work has to isolate.
-A skill also makes the context longer, so the paper says part of the gain could
-come from "more context" and not from the steps. It lists "stronger
-length-matched baselines", such as random or irrelevant text, as future work.
+A skill also makes the context longer, so part of the gain could come from "more
+context" and not from the steps, and the paper lists "stronger length-matched
+baselines", such as random or irrelevant text, as future work.
 
 SWE-Skills-Bench measured whole skills too. So neither study shows that a script
 helps more than plain instructions do.
@@ -261,18 +257,18 @@ ln -s ../../.agents/skills/release .claude/skills/release
 
 ## Check that it works
 
-Start a fresh chat and first see that the tool found the skill. In Claude Code,
-ask which skills are available. In the Codex CLI or the IDE extension, run
+Start a fresh chat and first check that the tool found the skill. In Claude
+Code, ask which skills are available. In the Codex CLI or the IDE extension, run
 `/skills`. In VS Code, type `/` in the chat and look for the skill in the list.
 
-Then ask for the job in your own words, such as "Make a release". See whether
+Then ask for the job in your own words, such as "Make a release". Check whether
 the agent picks the skill. If it does not, start the skill by name. Either way,
 read what the agent did: whether it ran the script, followed the four steps and
 asked before it created the tag.
 
-Claude Code also has `/skill-doctor`, which shows what each skill costs in room
-and how often it is used. An add-on called skill-creator runs test cases for a
-skill with and without it.
+Claude Code also has `/skill-doctor`, which shows how much of the context window
+each skill takes and how often it is used. An add-on called skill-creator runs
+test cases for a skill with and without it.
 
 ## Troubleshooting
 
@@ -303,12 +299,13 @@ In Claude Code, a skills folder you created while it was running needs
 `/reload-skills`. In Codex, a skill that does not appear needs a restart.
 
 If the agent skips steps late in a long conversation, put the most important
-steps first in the SKILL.md. When Claude Code summarises a long conversation to
-free room, it keeps at most the start of each skill in use.
+steps first in the SKILL.md. When Claude Code summarises a long conversation
+because the context window is filling up, it keeps at most the start of each
+skill in use.
 
 If the script says OK when something is wrong, the fault is in the script:
 change the version in `package.json` without the changelog, run the script by
-hand and fix it until it stops.
+hand and fix it until it stops saying OK.
 
 ## Advanced skills
 
@@ -363,9 +360,9 @@ tool reads skills: `.claude/skills/release/` in Claude Code,
 Ask the agent to move the part that must be exact into a script, and keep what
 takes judgement in the instructions. Run the script by hand once where it should
 pass, once where it should fail and once without a file it needs. Read any
-script before you let an agent run it, also one that came from somebody else.
-VS Code's documentation warns that skills can include scripts that run tools or
-reach other systems.
+script before you let an agent run it, including one that came from somebody
+else. VS Code's documentation warns that skills can include scripts that run
+tools or reach other systems.
 
 Then check the skill as described above. The next time you correct the agent on
 that job, ask it to change the skill as well, so that the correction stays. Add

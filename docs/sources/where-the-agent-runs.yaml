@@ -142,7 +142,7 @@
 - id: P6-cc-instruction-travels
   article: where-the-agent-runs
   sentence:
-    sv: "I Claude Codes molnsessioner följer repots instruktionsfil från del 2 och dess skills från del 4 med, eftersom de är en del av kopian"
+    sv: "I Claude Codes molnsessioner följer det som ligger i repot med, eftersom det är en del av kopian: instruktionsfilen från del 2, skills från del 4"
     en: "In Claude Code's cloud sessions, the repository's instruction file from part 2 and its skills from part 4 go along, because they are part of the copy"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -154,7 +154,7 @@
 - id: P6-cc-skills-travel
   article: where-the-agent-runs
   sentence:
-    sv: "I Claude Codes molnsessioner följer repots instruktionsfil från del 2 och dess skills från del 4 med, eftersom de är en del av kopian"
+    sv: "I Claude Codes molnsessioner följer det som ligger i repot med, eftersom det är en del av kopian: instruktionsfilen från del 2, skills från del 4"
     en: "In Claude Code's cloud sessions, the repository's instruction file from part 2 and its skills from part 4 go along, because they are part of the copy"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -166,8 +166,8 @@
 - id: P6-cc-mcp-travels
   article: where-the-agent-runs
   sentence:
-    sv: "Det gör också dess .mcp.json från del 5, i en session med ett repo"
-    en: "So does its .mcp.json from part 5, in a session with one repository"
+    sv: "i en session med ett repo, .mcp.json från del 5"
+    en: "So does the repository's .mcp.json from part 5, in a session with one repository"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
@@ -178,8 +178,8 @@
 - id: P6-cc-home-instruction
   article: where-the-agent-runs
   sentence:
-    sv: "Versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare blir kvar."
-    en: "The versions in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
+    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
@@ -190,8 +190,8 @@
 - id: P6-cc-home-skills
   article: where-the-agent-runs
   sentence:
-    sv: "Versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare blir kvar."
-    en: "The versions in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
+    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
@@ -202,8 +202,8 @@
 - id: P6-cc-home-mcp
   article: where-the-agent-runs
   sentence:
-    sv: "Versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare blir kvar."
-    en: "The versions in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
+    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
@@ -214,8 +214,8 @@
 - id: P6-cc-signin-browser
   article: where-the-agent-runs
   sentence:
-    sv: "Versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare blir kvar."
-    en: "The versions in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
+    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
   final_url: https://code.claude.com/docs/en/cloud-environments
@@ -587,7 +587,7 @@
   article: where-the-agent-runs
   sentence:
     sv: "Då kan varken den här tokenen eller jobbets egen GITHUB_TOKEN, som raderna under permissions ovan begränsar till att läsa, skriva till ditt repo. Ett git-kommando som agenten kör kan alltså inte ändra det"
-    en: "Then neither this token nor the job's own GITHUB_TOKEN, which the permissions lines above limit to reading, can write to your repository, so a git command the agent runs cannot change it"
+    en: "Then neither this token nor the job's own GITHUB_TOKEN, which the permissions lines above limit to reading, can write to your repository. A git command the agent runs therefore cannot change it"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
@@ -611,7 +611,7 @@
   article: where-the-agent-runs
   sentence:
     sv: "Ett git-kommando som agenten kör kan alltså inte ändra det"
-    en: "so a git command the agent runs cannot change it"
+    en: "A git command the agent runs therefore cannot change it"
   vendor: GitHub
   url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
@@ -826,8 +826,8 @@
 - id: P6-ts-no-shell
   article: where-the-agent-runs
   sentence:
-    sv: "En prompt som bara är text ger Claude ingen shell- eller GitHub-åtkomst förrän filen ger de verktyg som prompten behöver"
-    en: "A plain-text prompt to Claude has no shell or GitHub access until the file grants the tools the prompt needs"
+    sv: "En prompt som bara är text ger Claude ingen shell- eller GitHub-åtkomst förrän filen tillåter de verktyg som prompten behöver"
+    en: "A plain-text prompt to Claude has no shell or GitHub access until the file allows the tools the prompt needs"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
@@ -935,7 +935,7 @@
   article: where-the-agent-runs
   sentence:
     sv: "Välj ett jobb som körs utan att någon är med, som upprepas och som har ett resultat du kan kontrollera"
-    en: "Choose a job that runs unattended, repeats and has a result you can check"
+    en: "For a first job we would choose one that runs unattended, repeats and has a result you can check"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/routines
   final_url: https://code.claude.com/docs/en/routines

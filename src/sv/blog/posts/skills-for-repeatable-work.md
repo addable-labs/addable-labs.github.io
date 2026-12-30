@@ -1,6 +1,6 @@
 ---
 title: Skills, när arbetet ska göras likadant varje gång
-description: "För att säkerställa att AI-agenten gör ett jobb likadant varje gång kan du skriva stegen som en skill: en mapp med en markdown-fil och ofta ett skript för det som måste bli exakt. Den här delen visar hur det fungerar, vad två studier fann och vad du gör först. Fjärde delen i serien \"Från AI-chatt till agentiskt arbete\"."
+description: "Vill du att AI-agenten gör ett jobb likadant varje gång kan du skriva stegen som en skill: en mapp med en markdown-fil och ofta ett skript för det som måste bli exakt. Den här delen visar hur det fungerar, vad två studier fann och vad du gör först. Fjärde delen i serien \"Från AI-chatt till agentiskt arbete\"."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: En AI-agent, en grön cirkel, står bredvid en mapp och tar ett receptkort ur den. I mappen ligger kortet – med en rubrik och tre steg – och ett litet kugghjul. Ur mappen kommer tre ark på rad, alla exakt likadana.
 date: 2026-10-31
@@ -11,25 +11,23 @@ aiGenerated: true                # AI har skrivit texten
 humanReviewed: true              # en person har läst den
 ---
 
-Seriens andra del, [Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/),
-gav AI-agenten en kort markdown-fil som den läser varje gång den startar. Filen
-talar om för agenten hur projektet installeras och testas och vilka regler som
-alltid gäller.
-
-Del 3 handlade om vad jobbet är. Den här delen handlar om hur jobbet ska göras,
-så att det görs på samma sätt varje gång, till exempel när en ny version av
-appen släpps (en release). Det hör hemma i en skill: en mapp med en markdown-fil som
-säger när och hur jobbet görs – och ofta ett litet program, ett skript, för det
-som måste bli exakt.
+Vissa jobb ska göras på samma sätt varje gång, till exempel när en ny version av
+appen släpps (en release). Det hör hemma i en skill: en mapp med en markdown-fil
+som säger när och hur jobbet görs – och ofta ett litet program, ett skript, för
+det som måste bli exakt.
+[Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/),
+seriens andra del, gav AI-agenten en kort markdown-fil som den läser varje gång
+den startar. Filen talar om för agenten hur projektet installeras och testas och
+vilka regler som alltid gäller. Del 3 handlade om vad jobbet är. Den här delen
+handlar om hur jobbet ska göras, så att det görs på samma sätt varje gång.
 
 ## En release som blir olika varje gång
 
 Ett påhittat exempel: utvecklaren av webbappen från de tidigare delarna gör en
-release. En release betyder att versionsnumret i `package.json` höjs, att
-ändringsloggen får en post om den nya versionen, att testerna körs och att
-versionen taggas. Ändringsloggen är en fil, CHANGELOG.md, som listar vad som
-ändrades i varje version. En tagg är ett namn i git, som `v1.4.0`, som
-markerar releasen.
+release. Det betyder att versionsnumret i `package.json` höjs, att
+ändringsloggen – filen CHANGELOG.md, som listar vad som ändrades i varje version
+– får en post om den nya versionen, att testerna körs och att versionen taggas:
+ett namn i git, som `v1.4.0`, markerar releasen.
 
 Utvecklaren ber agenten: "Gör en release." Agenten gör jobbet men aldrig
 likadant två gånger. En gång glömmer den posten i ändringsloggen. En annan gång
@@ -43,19 +41,21 @@ instruktioner, checklista eller arbetssätt i chatten.
 
 ## En skill är en mapp
 
-En skill är en mapp med en markdown-fil som heter SKILL.md. Filen börjar med ett namn
-(`name`) och en beskrivning (`description`) – de två fält som varje skill
-behöver – och fortsätter med instruktionerna. Andra fält är valfria; "Avancerade
-skills" nära slutet beskriver dem.
+En skill fungerar som ett receptkort i en mapp: markdown-filen SKILL.md och
+bredvid den de skript som behövs. Filen börjar med ett namn (`name`) och en
+beskrivning (`description`) – de två fält som varje skill behöver – och
+fortsätter med instruktionerna. Andra fält är valfria; "Avancerade skills" nära
+slutet beskriver dem.
 
 Bredvid SKILL.md kan det ligga ett skript – ett kort program som gör en bestämd
 sak – och andra filer som instruktionerna hänvisar till. En sort är en mall: en
 text med de fasta delarna redan skrivna, som rubrikerna i en post i
 ändringsloggen, så att varje post får samma form.
 
-Agenten läser inte hela mappen vid starten. Den har bara namn och beskrivning
-för varje skill framför sig. När uppgiften passar en beskrivning läser agenten
-instruktionerna och kör skriptet när instruktionerna säger det.
+En skill tar lite av agentens arbetsminne, kontextfönstret, tills agenten
+behöver den: agenten läser inte hela mappen vid starten utan har bara namn och
+beskrivning för varje skill framför sig. När uppgiften passar en beskrivning
+läser den instruktionerna och kör skriptet när instruktionerna säger det.
 [Standarden Agent Skills](https://agentskills.io/home) beskriver samma tre steg.
 
 Den 22 oktober 2026 [donerade Anthropic standarden](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
@@ -88,9 +88,9 @@ säger "hjälper till med releaser" ger det första men inte det andra.
 "hjälper till med PDF:er" (vår översättning) som exempel på en dålig
 beskrivning.
 
-Instruktionerna är korta med flit. När en skill har lästs in blir texten kvar
-och tar plats i samtalet för varje svar, så Anthropic rekommenderar att den
-hålls kort.
+Instruktionerna är korta med flit. När en skill har lästs in blir texten kvar i
+kontextfönstret resten av samtalet, så Anthropic rekommenderar att den hålls
+kort.
 
 ## Lägg det som måste bli exakt i ett skript
 
@@ -136,27 +136,26 @@ fi
 echo "OK: $version is ready to release."
 ```
 
-Skriptet börjar med att gå till projektets toppmapp, som git kan hitta var som
-helst inne i projektet. Det spelar ingen roll om agenten startar skriptet från
-skillens mapp eller från toppmappen. Sedan läser det versionen i
-`package.json` och den första rubriken i ändringsloggen. Kan det inte läsa någon
-av dem stannar det, så att en saknad fil inte tas för ett godkänt resultat.
-
-Därefter jämför skriptet de två och kontrollerar att git inte har någon tagg för
-versionen ännu. Rubriken i ändringsloggen får skrivas `## 1.4.0` eller
-`## [1.4.0] - 2026-10-30`. Misslyckas en kontroll skriver skriptet ut vad som är
-fel och stannar. Går allt igenom skriver det ut OK.
+Skriptet stannar hellre än gissar. Det går först till projektets toppmapp, som
+git kan hitta var som helst inne i projektet, så det spelar ingen roll om
+agenten startar det från skillens mapp eller från toppmappen. Kan det inte läsa
+versionen i `package.json` eller den första rubriken i ändringsloggen stannar
+det, så att en saknad fil inte tas för ett godkänt resultat. Sedan jämför det de
+två och kontrollerar att git inte redan har en tagg för versionen. Rubriken i
+ändringsloggen får skrivas `## 1.4.0` eller `## [1.4.0] - 2026-10-30`.
+Misslyckas en kontroll skriver det ut vad som är fel och stannar. Går allt
+igenom skriver det ut OK.
 
 Skriptets meddelanden är skrivna för agenten också: "package.json says 1.3.1,
 but the changelog starts with 1.4.0. Make them agree." talar om vad som är fel
 och vad som ska göras, som guiden om skript i Agent Skills
 [rekommenderar](https://agentskills.io/skill-creation/using-scripts).
 
-En del av arbetet lämpar sig bättre för instruktioner. Hur en post i
-ändringsloggen för 1.4.0 ska formuleras beror på omdöme. Några meningar
-instruktion är rätt verktyg för det. Guiderna från Anthropic och OpenAI drar
-gränsen på samma ställe. Anthropic rekommenderar ett färdigt skript för en
-åtgärd som är känslig och måste göras likadant varje gång. OpenAI rekommenderar
+En del av arbetet lämpar sig bättre för instruktioner: hur en post i
+ändringsloggen för 1.4.0 ska formuleras beror på omdöme och några meningar är
+rätt verktyg för det. Guiderna från Anthropic och OpenAI drar samma gräns från
+två håll. Anthropic rekommenderar ett färdigt skript för en åtgärd som är
+känslig och måste göras likadant varje gång, medan OpenAI rekommenderar
 [instruktioner före skript, om du inte behöver deterministiskt beteende eller externa verktyg](https://learn.chatgpt.com/docs/build-skills).
 Deterministiskt betyder att samma indata alltid ger samma resultat.
 
@@ -164,10 +163,10 @@ Ett skript hjälper bara när det körs: agenten måste välja skillen och följ
 första steget. Det som aldrig får hoppas över behöver ett skydd utanför skillen,
 på samma sätt som en regel i instruktionsfilen i del 2: ett test i projektet
 eller en inställning i verktyget som stoppar steget. Claude Codes dokumentation
-rekommenderar att en regel som måste gälla varje gång flyttas till en krok
-(hook), ett kommando som verktyget kör av sig självt.
+rekommenderar att en regel som måste gälla varje gång flyttas till en hook, ett
+kommando som verktyget kör av sig självt.
 
-## En skill, en instruktion eller en förfrågan
+## En skill, en instruktionsfil eller en uppgift i chatten
 
 Allt hör inte hemma i en skill.
 
@@ -213,11 +212,11 @@ de löste varje uppgift. Med sina egna skills klarade de 8 till 12 färre uppgif
 av 100 än utan någon skill alls.
 
 SkillsBench skilde inte ut vad i en skill som gör jobbet: forskarna nämner
-"steg, exempel, kodresurser" (vår översättning) som de delar som framtida arbete
+"steg, exempel, kodresurser" (vår översättning) som delar som framtida arbete
 måste isolera. En skill gör också kontexten längre, så en del av vinsten kan
 enligt forskarna komma från "mer kontext" (vår översättning) och inte från
-stegen. Den tar upp "starkare baslinjer med matchad längd" (vår översättning),
-till exempel slumpmässig eller irrelevant text, som framtida arbete.
+stegen. Som framtida arbete nämner de "starkare baslinjer med matchad längd"
+(vår översättning), till exempel slumpmässig eller irrelevant text.
 
 SWE-Skills-Bench mätte också hela skills. Därför visar ingen av studierna att
 ett skript hjälper mer än vanliga instruktioner.
@@ -234,10 +233,10 @@ dess. Alla tre följer samma format, Agent
 Skills, så mappen och dess SKILL.md ser likadana ut i var och en. Det som
 skiljer är var mappen ligger och hur du startar en skill.
 
-I **Claude Code** är en skill en mapp i `.claude/skills/` i projektet eller
-i `~/.claude/skills/` för alla dina projekt. Du startar skillen release
-genom att skriva `/release`. Claude kan också läsa in den själv när din
-förfrågan passar beskrivningen.
+I **Claude Code** är en skill en mapp i `.claude/skills/` i projektet eller i
+`~/.claude/skills/` för alla dina projekt. Du startar skillen release genom att
+skriva `/release`. Claude kan också läsa in den själv när det du ber om passar
+beskrivningen.
 
 I OpenAI:s **Codex** är en skill en mapp i `.agents/skills/`.
 [Codex CLI](https://learn.chatgpt.com/docs/cli) körs i en terminal och
@@ -274,9 +273,9 @@ skillen. Gör den inte det, starta skillen med namn. Läs i vilket fall vad
 agenten gjorde: om den körde skriptet, följde de fyra stegen och frågade innan
 den skapade taggen.
 
-Claude Code har också `/skill-doctor`, som visar vad varje skill kostar i
-utrymme och hur ofta den används. Ett tillägg som heter skill-creator kör
-testfall för en skill med och utan den.
+Claude Code har också `/skill-doctor`, som visar hur mycket av kontextfönstret
+varje skill tar och hur ofta den används. Ett tillägg som heter skill-creator
+kör testfall för en skill med och utan den.
 
 ## Felsökning
 
@@ -308,12 +307,13 @@ kördes kommandot `/reload-skills`. I Codex behöver en skill som inte dyker
 upp en omstart.
 
 Hoppar agenten över steg sent i ett långt samtal, lägg de viktigaste stegen
-först i SKILL.md. När Claude Code sammanfattar ett långt samtal för att få plats
-behåller det som mest början av varje skill som används.
+först i SKILL.md. När Claude Code sammanfattar ett långt samtal för att
+kontextfönstret börjar bli fullt behåller det som mest början av varje skill som
+används.
 
 Säger skriptet OK när något är fel ligger felet i skriptet: ändra versionen i
 `package.json` utan att ändra ändringsloggen, kör skriptet för hand och rätta
-det tills det stannar.
+det tills det slutar säga OK.
 
 ## Avancerade skills
 

@@ -22,11 +22,11 @@ några rader i filen om.
 
 ## En påhittad webbapp och dess fil
 
-Ett påhittat exempel: en utvecklare startar en webbapp med en databas och
-tester och har en AI-agent som hjälp. Agenten vet ingenting om projektet, så
-första dagen skriver utvecklaren ner det en ny kollega skulle behöva veta – och
-inget mer. Resultatet är en markdown-fil som heter AGENTS.md, i projektets
-översta mapp (roten):
+Tänk dig en utvecklare som startar en webbapp med en databas och tester och har
+en AI-agent som hjälp. Agenten vet ingenting om projektet, så första dagen
+skriver utvecklaren ner det en ny kollega skulle behöva veta – och inget mer.
+Resultatet är en markdown-fil som heter AGENTS.md, i projektets översta mapp
+(roten):
 
 ```text
 # Instructions for AI agents
@@ -90,8 +90,8 @@ dem:
 
 Då finns det två filer, två av de nivåer som del 1 beskrev: en för hela
 projektet och en för en enskild mapp. När agenten arbetar i `web/` läser den
-rotfilen först och filen i `web/` efter den. Den närmaste filen har sista ordet,
-som del 1 beskrev: i Codex till exempel
+rotfilen först och filen i `web/` efter den. Den närmaste filen har sista ordet:
+i Codex till exempel
 [går filer närmare den mapp det arbetar i före tidigare riktlinjer](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 {% figure "file-hierarchy", "wide" %}
@@ -129,10 +129,10 @@ alls var ingen av skillnaderna i andelen lösta uppgifter säkerställd. Filer s
 utvecklarna skrev klarade sig säkerställt bättre än filer som en språkmodell
 skrev.
 
-Filer som en språkmodell hade skrivit sänkte andelen något i genomsnitt och
-forskarna föreslår att man tills vidare undviker sådana filer. Filer av båda
-slagen gjorde körningarna dyrare, med ungefär en femtedel i genomsnitt.
-Ökningarna var säkerställda.
+Filer som en språkmodell hade skrivit sänkte andelen något i genomsnitt.
+Forskarna föreslår att sådana filer tills vidare undviks. Filer av båda slagen
+gjorde körningarna dyrare, med ungefär en femtedel i genomsnitt. Båda ökningarna
+var säkerställda.
 
 Studien tittade också på översikter av projektet, som det stycke utvecklaren
 tog bort. Forskarna fann att sådana översikter, fast populära, inte hjälpte i projekt som
@@ -142,22 +142,22 @@ När all annan dokumentation hade tagits bort fann forskarna att filer som en
 språkmodell hade skrivit "kan fungera som effektiva översikter när ingen
 dokumentation finns" (vår översättning). Sådana filer höjde andelen lösta
 uppgifter med 2,7 procentenheter i genomsnitt. Studien redovisar inget test av
-om höjningen är säkerställd och Claude Code lämnades utanför av kostnadsskäl.
+om höjningen är säkerställd. Claude Code lämnades utanför av kostnadsskäl.
 
 [En annan, mindre studie](https://arxiv.org/abs/2601.20404) tittade på 124 pull
 requests, alltså föreslagna ändringar i ett projekts kod. En typisk körning med
 en AGENTS.md gick mer än en fjärdedel snabbare.
 
-Studien mätte inte om svaren blev bättre. Forskarna granskade 50 av uppgifterna
-och fann riktiga kodändringar, inte avbrutna körningar. Studien visar alltså att
-agenten blev klar snabbare, inte att svaren var bättre eller sämre. Den mätte
-ingen kostnad i pengar, så den kan inte ställas mot den första studien.
+Studien mätte hur snabbt agenten blev klar, inte om svaren blev bättre:
+forskarna granskade 50 av uppgifterna och fann riktiga kodändringar, inte
+avbrutna körningar. Den mätte inte heller någon kostnad i pengar, så den kan
+inte ställas mot den första studien.
 
-Forskarna bakom den första studien finner en fil användbar för ett projekts
-arbetssätt som avviker från standard och rekommenderar att den bara innehåller
-det agenten inte kan få fram ur koden. Det stämmer med filen i exemplet: kommandona
-och de få reglerna är sådant agenten inte kan räkna ut själv. Studierna ger
-ingen anledning att lägga till mer.
+Forskarna bakom den första studien anser att en fil är användbar när ett projekt
+arbetar på ett sätt som avviker från standard. De rekommenderar att den bara
+innehåller det agenten inte kan få fram ur koden. Det stämmer med filen i
+exemplet: kommandona och de få reglerna är sådant agenten inte kan räkna ut
+själv. Studierna ger ingen anledning att lägga till mer.
 
 ## När agenten gör fel
 
@@ -178,12 +178,11 @@ sitt skäl och en utväg fungerar bättre, som regeln om `migrations/` efter
 omskrivningen. Där väntade utvecklaren inte på ett andra misstag, eftersom
 felet låg i raden: den saknade sitt skäl.
 
-Agenten försöker följa filen men även en bra rad fungerar för det mesta, inte
-varje gång.
-En regel som aldrig får brytas behöver därför något utanför filen. Ett sätt är
-ett test i projektet som misslyckas när regeln bryts: för `migrations/` ett test
-som misslyckas när en migrering som redan finns i projektet ändras. Agenten kan
-skriva testet åt dig om du ber den.
+Agenten försöker följa filen men lyckas inte varje gång. En regel som aldrig får
+brytas behöver därför något utanför filen. Ett sätt är ett test i projektet som
+misslyckas när regeln bryts: för `migrations/` ett test som misslyckas när en
+migrering som redan finns i projektet ändras. Agenten kan skriva testet åt dig
+om du ber den.
 
 Det andra sättet är en inställning i
 verktyget som blockerar ändringen. I Claude Code är en sådan inställning en
@@ -198,27 +197,30 @@ Det som aldrig får hända stoppas utanför modellen, som del 1 beskrev.
 ## En fil för tre verktyg
 
 Med flera verktyg i projektet räcker en AGENTS.md i översta mappen om varje
-verktyg hittar den. Det stämmer med VS Codes dokumentation, som rekommenderar ett gemensamt format som alla verktygen stöder, när det går.
-Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats sedan
-dess.
+verktyg hittar den.
+[VS Codes dokumentation](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_supported-formats-and-locations)
+rekommenderar samma sak: ett gemensamt format som alla verktygen stöder, när det
+går. Vi kontrollerade uppgifterna den 30 oktober 2026, och en del kan ha ändrats
+sedan dess.
 
 Filen i översta mappen läses vid varje start, som del 1 beskrev.
 
 {% figure "which-tool-reads-what", "wide" %}
 
 **Claude Code** har CLAUDE.md som egen instruktionsfil och läser som standard
-AGENTS.md bara där det inte finns någon CLAUDE.md.
-Där det läser AGENTS.md läser det en fil i en undermapp när det öppnar en fil
-där. Finns det en CLAUDE.md kan den hämta in AGENTS.md med en enda rad, så att
-AGENTS.md förblir den fil som alla verktyg delar:
+AGENTS.md bara där det inte finns någon CLAUDE.md. Läser Claude Code AGENTS.md
+läser det också filen i en undermapp när det öppnar en fil där. Finns det en
+CLAUDE.md kan den hämta in AGENTS.md med en enda rad, så att AGENTS.md förblir
+den fil som alla verktyg delar:
 
 ```text
 @AGENTS.md
 ```
 
-För den här regeln räknas en CLAUDE.local.md, en fil för egna anteckningar, som
-en CLAUDE.md. Lägger du till en i ett projekt som bara har en AGENTS.md slutar
-Claude Code därför läsa AGENTS.md, om inte en inställning säger något annat.
+En fälla: lägger du till en CLAUDE.local.md, en fil för egna anteckningar, i ett
+projekt som bara har en AGENTS.md slutar Claude Code läsa AGENTS.md, om inte en
+inställning säger något annat. För den här regeln räknas nämligen en
+CLAUDE.local.md som en CLAUDE.md.
 
 I OpenAI:s **Codex** är AGENTS.md själva instruktionsfilen: Codex läser den innan det gör något arbete,
 en fil per mapp från projektets rot ner till den mapp det arbetar i. Som
@@ -238,24 +240,26 @@ mapp: kommandona för att installera, bygga och testa först och sedan de få
 regler som agenten inte kan läsa ut ur koden, var och en med sitt skäl.
 Översikter och beskrivningar av vad varje fil gör skulle vi lämna utanför.
 
-Du kan skriva filen själv eller be agenten skriva ett utkast. Skriver ett
-verktyg ett utkast åt dig, redigera det: både
-Anthropic och OpenAI säger att utkastet ska redigeras. Studien ovan är ett skäl att korta ner utkastet till
-kommandona och de få reglerna, eftersom genererade filer ökade kostnaden och inte gav någon tydlig vinst där
-det fanns dokumentation.
+Du kan skriva filen själv eller be agenten skriva ett utkast. Både Anthropic och
+OpenAI säger att ett utkast som verktyget har skrivit ska redigeras. Studien
+ovan ger ett skäl att korta ner det till kommandona och de få reglerna:
+genererade filer ökade kostnaden och gav ingen tydlig vinst där det fanns
+dokumentation.
 
-När du byter till en nyare modell, läs filen igen. I oktober 2026 står det i
-Anthropics [promptguide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-att två av de modeller den nämner kan använda ett verktyg för ofta om betoning
-som MUST med versaler lades till för att få en äldre modell att använda det
-oftare. Guidens råd är att mjuka upp hårda formuleringar.
+Byter du till en nyare modell är det värt att läsa filen igen. I oktober 2026
+står det i Anthropics
+[promptguide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+att två av de modeller den nämner kan börja använda ett verktyg för ofta om
+filen har betoning som MUST med versaler. Sådan betoning lades till för att få
+en äldre modell att använda verktyget oftare. Guidens råd är att mjuka upp hårda
+formuleringar.
 
 ## Vad som kommer härnäst
 
 Arbetstitlarna kan ändras på vägen.
 
 1. [Från AI-chatt till agentiskt arbete](/sv/blog/what-makes-a-chat-an-ai-agent/)
-2. Instruktionsfilen (den här delen)
+2. Instruktionsfilen, det första en AI-agent läser (den här delen)
 3. [Ge varje AI-agent ett eget jobb](/sv/blog/agents-with-a-scope-each/)
 4. [Skills, när arbetet ska göras likadant varje gång](/sv/blog/skills-for-repeatable-work/)
 5. [MCP, så når AI-agenten andra system](/sv/blog/mcp-reaching-your-systems/)

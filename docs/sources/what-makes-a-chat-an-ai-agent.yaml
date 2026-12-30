@@ -7,8 +7,8 @@
 - id: F0
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "Addable Labs bygger mjukvara till stor del med AI-agenter och den här sajten byggs och underhålls av det vi kallar fabriken"
-    en: "Addable Labs builds software largely with AI agents, and this site is built and maintained by what we call the factory"
+    sv: "Addable Labs bygger mjukvara till stor del med AI-agenter. Den här sajten byggs och underhålls av det vi kallar fabriken"
+    en: "Addable Labs builds software largely with AI agents. This site is built and maintained by what we call the factory"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
   final_url: https://addablelabs.se/blog/why-we-run-an-agent-run-factory/
@@ -106,8 +106,8 @@
 - id: V5
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "Modellen körs ofta hos leverantören: en agent kan ändra filer lokalt och samtidigt skicka det den läser till en modell i molnet, om man inte har valt en lokal modell."
-    en: "The model often runs on the vendor's servers: an agent can change files locally while sending what it reads to a model in the cloud, unless a local model is chosen."
+    sv: "Modellen körs ofta hos leverantören: en agent kan ändra filer lokalt och samtidigt skicka det den läser till en modell i molnet, om du inte har valt en lokal modell."
+    en: "It often runs on the vendor's servers: an agent can change files locally while sending what it reads to a model in the cloud, unless a local model is chosen."
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/overview
   final_url: https://code.visualstudio.com/docs/agents/overview
@@ -260,7 +260,7 @@
 - id: V1
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "Dokumentationen för GitHub Copilot i VS Code definierar det som mjukvarulagret som kör en agentsession och gör en språkmodell till en agent genom att koppla den till kontext och verktyg, styra loopen och hålla reda på sessionen."
+    sv: "Det är mjukvarulagret som kör en agentsession och gör en språkmodell till en agent: det kopplar den till kontext och verktyg, styr loopen och håller reda på sessionen, som dokumentationen för GitHub Copilot i VS Code beskriver det."
     en: "The documentation for GitHub Copilot in VS Code defines it as the software layer that runs an agent session and turns a language model into an agent by connecting it to context and tools, coordinating the loop and keeping track of the session."
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/concepts/agent-harnesses
@@ -272,7 +272,7 @@
   article: what-makes-a-chat-an-ai-agent
   sentence:
     sv: "innan modellen läser projektets instruktioner har harnessen redan gett den sina egna, om vilka verktyg som finns och hur de ska användas"
-    en: "before the model reads the project's instructions, the harness has already given it its own, about which tools exist and how to use them"
+    en: "Before the model reads the project's instructions, the harness has already given it its own, about which tools exist and how to use them"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
@@ -283,7 +283,7 @@
   article: what-makes-a-chat-an-ai-agent
   sentence:
     sv: "innan modellen läser projektets instruktioner har harnessen redan gett den sina egna, om vilka verktyg som finns och hur de ska användas"
-    en: "before the model reads the project's instructions, the harness has already given it its own, about which tools exist and how to use them"
+    en: "Before the model reads the project's instructions, the harness has already given it its own, about which tools exist and how to use them"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/concepts/agent-harnesses
   final_url: https://code.visualstudio.com/docs/agents/concepts/agent-harnesses
@@ -392,8 +392,8 @@
 - id: F2
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "Varje grind har ett test som bevisar att den misslyckas när något medvetet har tagits sönder."
-    en: "Each gate has a test proving it fails when something has been deliberately broken."
+    sv: "Varje grind har ett test som medvetet tar sönder något och bevisar att grinden då misslyckas."
+    en: "Each gate has a test that deliberately breaks something and proves that the gate then fails."
   vendor: Addable Labs
   url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
   final_url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
@@ -403,8 +403,8 @@
 - id: F1
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "I båda byggena blev kraven numrerade påståenden med acceptanskriterier"
-    en: "In both builds, the requirements became numbered statements with acceptance criteria"
+    sv: "I båda byggena av sajten blev kraven numrerade påståenden med acceptanskriterier"
+    en: "In both builds of the site, the requirements became numbered statements with acceptance criteria"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
   final_url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
@@ -414,8 +414,8 @@
 - id: F1c
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "I båda byggena blev kraven numrerade påståenden med acceptanskriterier"
-    en: "In both builds, the requirements became numbered statements with acceptance criteria"
+    sv: "I båda byggena av sajten blev kraven numrerade påståenden med acceptanskriterier"
+    en: "In both builds of the site, the requirements became numbered statements with acceptance criteria"
   vendor: Addable Labs
   url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
   final_url: https://addablelabs.se/blog/how-this-site-was-built-by-agents/
@@ -458,8 +458,8 @@
 - id: F15
   article: what-makes-a-chat-an-ai-agent
   sentence:
-    sv: "Den 24 september kortades lägeskortet – som skrivs om varje gång en session lämnar över till nästa – och fick ett tak."
-    en: "On 24 September the state card — rewritten whenever a session hands over to the next — was trimmed and capped."
+    sv: "Lägeskortet, som skrivs om varje gång en session lämnar över till nästa, var en del av svaret. Den 24 september kortades det och fick ett tak."
+    en: "The state card, rewritten whenever a session hands over to the next, was part of the answer, and on 24 September it was trimmed and capped."
   vendor: Addable Labs
   url: https://addablelabs.se/blog/what-the-mayors-context-costs/
   final_url: https://addablelabs.se/blog/what-the-mayors-context-costs/

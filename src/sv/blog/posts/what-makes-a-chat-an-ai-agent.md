@@ -1,6 +1,6 @@
 ---
 title: Från AI-chatt till agentiskt arbete
-description: "En AI-agent körs ofta på samma modell som en chatt med AI. Det som skiljer dem åt är allt runt modellen: en agent får läsa projektet, ändra filer, köra kommandon och kontrollera sitt eget arbete. Den första delen i serien beskriver vad agenten består av och hur det ser ut i fabriken bakom den här sajten."
+description: "En AI-agent körs ofta på samma modell som en chatt med AI. Det som skiljer dem åt är allt runt modellen: en agent får läsa projektet, ändra filer, köra kommandon och kontrollera sitt eget arbete. Den första delen i serien går igenom vad en agent behöver runt modellen och hur det ser ut i fabriken bakom den här sajten."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: En utvecklare sedd bakifrån, delad i två halvor framför två skärmar. Den vänstra halvan är grå och lugnare framför en chatt. Den högra är grön och aktiv, med handen höjd mot en skärm med en graf av agenter.
 date: 2026-10-30
@@ -11,41 +11,39 @@ aiGenerated: true                # AI har skrivit texten
 humanReviewed: true              # en person har läst den
 ---
 
-Addable Labs bygger mjukvara till stor del med AI-agenter och den här sajten
-byggs och underhålls av det vi kallar fabriken, som vi beskrev i
+Mycket av arbetet med AI sker i en chatt: du klistrar in kod, får ett förslag
+och klistrar tillbaka det. Addable Labs bygger mjukvara till stor del med
+AI-agenter. Den här sajten byggs och underhålls av det vi kallar fabriken, som
+vi beskrev i
 [Därför driver vi en agentdriven mjukvarufabrik](/sv/blog/why-we-run-an-agent-run-factory/).
-Mycket av arbetet med AI sker i en chatt: man klistrar in kod, får ett
-förslag och klistrar tillbaka det.
 
-Den här serien beskriver vägen därifrån – en byggsten i taget – och börjar
-med vad som skiljer de två åt. Det korta svaret är att modellen ofta är
-densamma som i chatten. Det nya är allt runt omkring den: en AI-agent får
-läsa projektet, ändra filer, köra kommandon och kontrollera sitt eget
-arbete.
+Den här serien beskriver vägen från chatten – en byggsten i taget – och börjar
+med vad som skiljer de två åt. Det korta svaret är att modellen ofta är densamma
+som i chatten. Det nya är allt runt omkring den: en AI-agent får läsa projektet,
+ändra filer, köra kommandon och kontrollera sitt eget arbete.
 
 ## Samma bugg, två sätt att rätta den
 
 Ett påhittat exempel: ett datumfält i ett formulär godtar 31 februari.
 
-Så här går det till i en AI-chatt: man klistrar in koden och beskriver buggen. Man kopierar förslaget
-till editorn, kör testerna och ser ett annat test gå sönder. Man klistrar in
-felmeddelandet i chatten, får ett nytt förslag och efter några varv
-fungerar det. Modellen har aldrig sett projektet, bara de bitar man valde
+Så här går det till i en AI-chatt: du klistrar in koden och beskriver buggen. Du
+kopierar förslaget till editorn, kör testerna och ser ett annat test gå sönder.
+Du klistrar in felmeddelandet i chatten, får ett nytt förslag och efter några
+varv fungerar det. Modellen har aldrig sett projektet, bara de bitar du valde
 att visa den.
 
-Med en AI-agent ser det annorlunda ut. Agenten körs där koden redan finns:
-i editorn, till exempel som en panel i VS Code, eller som ett program i
-terminalen. Den kommer åt projektets filer och kan köra kommandon. Man
-skriver uppgiften i agentens ruta, ungefär som i en chatt: "Datumfältet
-godtar 31 februari. Rätta det och lägg till ett test." Agenten letar upp filen, läser koden runt omkring,
-gör ändringen och kör testerna. När ett annat test går sönder läser den
-felet och försöker igen. När alla tester går igenom visar den vad den har
-ändrat och användaren bestämmer om ändringen ska in.
+Med en AI-agent ser det annorlunda ut. Agenten körs där koden redan finns: i
+editorn, till exempel som en panel i VS Code, eller som ett program i
+terminalen. Den kommer åt projektets filer och kan köra kommandon. Du skriver
+uppgiften i agentens ruta, ungefär som i en chatt: "Datumfältet godtar 31
+februari. Rätta det och lägg till ett test." Agenten letar upp filen, läser
+koden runt omkring, gör ändringen och kör testerna. När ett annat test går
+sönder läser den felet och försöker igen. När alla tester går igenom visar den
+vad den har ändrat och du bestämmer om ändringen ska in.
 
-Skillnaden är vem som går varven. I chatten är det användaren som kör
-testerna, läser felet och kopierar det till chatten. Med en AI-agent sker det
-inne i verktyget och användarens del blir att ge uppgiften och granska
-resultatet.
+Skillnaden är vem som går varven. I chatten är det du som kör testerna, läser
+felet och kopierar det till chatten. Med en AI-agent sker det inne i verktyget
+och din del blir att ge uppgiften och granska resultatet.
 
 {% figure "chat-or-agent", "wide" %}
 
@@ -61,12 +59,12 @@ verktyg, en loop och ett lager som håller ihop det hela.
 
 {% figure "five-parts" %}
 
-**Modellen** är samma slags språkmodell som i chatten. Den resonerar och
-väljer nästa steg, men gör ingenting på egen hand – med Anthropics ord:
+**Modellen** är samma slags språkmodell som i chatten. Den resonerar och väljer
+nästa steg, men gör ingenting på egen hand – med Anthropics ord:
 ["Utan verktyg kan Claude bara svara med text"](https://code.claude.com/docs/en/how-claude-code-works)
 (vår översättning). Modellen körs ofta hos leverantören: en agent kan
 [ändra filer lokalt och samtidigt skicka det den läser till en modell i molnet](https://code.visualstudio.com/docs/agents/overview),
-om man inte har valt en lokal modell.
+om du inte har valt en lokal modell.
 
 **Instruktionerna** är en markdown-fil i projektet som agenten läser varje gång
 den startar: hur projektet byggs och testas, vilka regler som gäller och
@@ -106,24 +104,24 @@ standard för just sådana kopplingar.
 **Loopen** är varvet från exemplet med datumfältet: ta ett steg, titta på
 resultatet, välja nästa.
 [Anthropic beskriver den](https://code.claude.com/docs/en/how-claude-code-works)
-som tre faser – samla kontext, agera och kontrollera resultatet. Loopen är
-också där agenten tar sig förbi sina egna misstag. När ett annat test gick
-sönder i exemplet läste agenten felet, ändrade igen och körde testerna på
-nytt, utan att användaren behövde göra något.
+som tre faser – samla kontext, agera och kontrollera resultatet. Loopen är också
+där agenten tar sig förbi sina egna misstag. När ett annat test gick sönder i
+exemplet läste agenten felet, ändrade igen och körde testerna på nytt, utan att
+du behövde göra något.
 
-**Det som håller ihop allt** kallas på engelska harness, ungefär sele.
-[Dokumentationen för GitHub Copilot i VS Code definierar det](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses)
-som mjukvarulagret som kör en agentsession och gör en språkmodell till en
-agent genom att koppla den till kontext och verktyg, styra loopen och hålla
-reda på sessionen. Det kan köras
+**Det som håller ihop allt** kallas på engelska harness, ungefär sele. Det är
+mjukvarulagret som kör en agentsession och gör en språkmodell till en agent: det
+kopplar den till kontext och verktyg, styr loopen och håller reda på sessionen,
+som
+[dokumentationen för GitHub Copilot i VS Code beskriver det](https://code.visualstudio.com/docs/agents/concepts/agent-harnesses).
+Det kan köras
 [som ett tillägg i editorn eller som ett program i terminalen, i ett jobb i CI eller på schema](https://code.claude.com/docs/en/overview).
-I fabriken är Claude Code harness inne i varje session som borgmästaren
-kör – borgmästaren är agenten som samordnar fabriken. Runt sessionerna har
-fabriken dessutom ett eget lager som startar nya sessioner och lämnar över
-mellan dem. Det återkommer vi till senare i serien. En del av det en harness
-gör syns inte för användaren: innan modellen läser projektets instruktioner
-har harnessen redan gett den sina egna, om vilka verktyg som finns och hur
-de ska användas.
+En del av det en harness gör syns inte för dig: innan modellen läser projektets
+instruktioner har harnessen redan gett den sina egna, om vilka verktyg som finns
+och hur de ska användas. I fabriken är Claude Code harness inne i varje session
+som borgmästaren kör – borgmästaren är agenten som samordnar fabriken. Runt
+sessionerna har fabriken dessutom ett eget lager som startar nya sessioner och
+lämnar över mellan dem. Det återkommer vi till senare i serien.
 
 ## Vad som styr arbetet i fabriken
 
@@ -132,28 +130,27 @@ I fabriken är det fyra saker utanför modellen som styr arbetet.
 {% figure "four-things" %}
 
 **Grindar.** När sajten byggdes i september körde ett enda kommando tio
-kvalitetsgrindar på varje pull request. Varje grind har ett test som
-bevisar att den misslyckas när något medvetet har tagits sönder. Det beskrivs mer detaljerat i
+kvalitetsgrindar på varje pull request. Varje grind har ett test som medvetet
+tar sönder något och bevisar att grinden då misslyckas. Det berättar vi mer om i
 [Så byggdes den här sajten av agenter](/sv/blog/how-this-site-was-built-by-agents/).
 
-**Uppgifter med ett tydligt slut.** Uppgiften i exemplet har ett sådant
-slut: alla tester går igenom. I båda byggena blev kraven numrerade
+**Uppgifter med ett tydligt slut.** Uppgiften i exemplet har ett sådant slut:
+alla tester går igenom. I båda byggena av sajten blev kraven numrerade
 påståenden med acceptanskriterier och varje arbetspaket fick ett eget
 beviskommando.
 
 **Korta instruktioner.** Anthropic rekommenderar
 [under 200 rader per fil](https://code.claude.com/docs/en/memory), eftersom
-längre filer tar mer plats och följs sämre. Vi såg något liknande i
-september med borgmästarens anteckningar: loggen hade blivit för lång för
-att läsas i sin helhet, så nya sessioner hoppade över det mesta och tog
-gamla fakta för aktuella. Den 24 september kortades lägeskortet – som
-skrivs om varje gång en session lämnar över till nästa – och fick ett tak.
+längre filer tar mer plats och följs sämre. Vi såg något liknande i september
+med borgmästarens anteckningar: loggen hade blivit för lång för att läsas i sin
+helhet, så nya sessioner hoppade över det mesta och tog gamla fakta för
+aktuella. Lägeskortet, som skrivs om varje gång en session lämnar över till
+nästa, var en del av svaret. Den 24 september kortades det och fick ett tak.
 
-**En människa i början och i slutet.** Det första bygget kördes utan grind
-vid planen och grundarens omdöme om resultatet blev "en sida från
-90-talet". Sedan dess sitter grundarens grind vid planen. Ingen artikel och
-ingen ändring av det som står på sajten blir offentlig utan att grundaren
-har läst den först.
+**Grundaren i början och i slutet.** Det första bygget kördes utan grind vid
+planen och grundarens omdöme om resultatet blev "en sida från 90-talet". Sedan
+dess sitter grundarens grind vid planen. Ingen artikel och ingen ändring av det
+som står på sajten blir offentlig utan att grundaren har läst den först.
 
 ## Claude Code, Codex och GitHub Copilot
 
@@ -201,8 +198,8 @@ men inte kommandon som har körts eller ändringar i andra tjänster.
 Serien tar byggstenarna en i taget. Arbetstitlarna kan ändras på vägen.
 
 1. Från AI-chatt till agentiskt arbete (den här delen)
-2. [Instruktionsfilen](/sv/blog/the-instruction-file/)
-3. [Agenter med var sitt ansvarsområde](/sv/blog/agents-with-a-scope-each/)
+2. [Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/)
+3. [Ge varje AI-agent ett eget jobb](/sv/blog/agents-with-a-scope-each/)
 4. [Skills, när arbetet ska göras likadant varje gång](/sv/blog/skills-for-repeatable-work/)
 5. [MCP, så når AI-agenten andra system](/sv/blog/mcp-reaching-your-systems/)
 6. [Var AI-agenten körs och vem som startar den](/sv/blog/where-the-agent-runs/)
