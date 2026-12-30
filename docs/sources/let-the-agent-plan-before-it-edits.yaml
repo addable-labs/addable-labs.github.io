@@ -1,0 +1,245 @@
+# The sources of "Let the agent plan before it edits" (English only): one entry
+# per sentence that rests on a vendor's page, for the monthly source check. Our
+# own runs of 30 December 2026 and the factory's published article are not
+# listed. Every quote was taken from its page on 2026-12-30.
+
+- id: T1
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Plan mode is a setting of the harness: the agent researches and proposes changes before it starts the work."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Plan mode tells Claude to research and propose changes before starting the work."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T2
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Ask for one when a change spans several files or you are not sure how to make it, as VS Code's guide puts it."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Use a separate planning step when the approach is uncertain or a change spans multiple parts of your project."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T3
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Start with claude --permission-mode plan."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "To start a session in plan mode, pass the --permission-mode plan flag"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T4
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In a running session, press Shift+Tab until the status bar says \"plan mode on\" (three presses from auto mode), or begin a prompt with /plan."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "From auto, the first press switches to default, and the cycle then runs default → acceptEdits, then plan where available."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T5
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In a running session, press Shift+Tab until the status bar says \"plan mode on\" (three presses from auto mode), or begin a prompt with /plan."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "you can also enter plan mode by pressing Shift+Tab or prefixing a single prompt with /plan"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T6
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If /plan opens a sidebar (in fullscreen terminals 110 columns wide or more), the session keeps its mode and the agent can edit while it plans: use the flag."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "in a terminal at least 110 columns wide"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T7
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If /plan opens a sidebar (in fullscreen terminals 110 columns wide or more), the session keeps its mode and the agent can edit while it plans: use the flag."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "In a session where /plan opens a sidebar, you stay in your current permission mode when you run /plan or ask for a plan or plan mode in the terminal. Claude can take any action your current mode allows, including edits, while it plans."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T8
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If /plan opens a sidebar (in fullscreen terminals 110 columns wide or more), the session keeps its mode and the agent can edit while it plans: use the flag."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "For one session: start Claude Code with the --permission-mode plan flag"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T9
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "It shows the plan and asks whether to go ahead. Approve it, or tell it what to change."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "When the plan is ready, Claude presents it and asks how to proceed."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T10
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "It shows the plan and asks whether to go ahead. Approve it, or tell it what to change."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "No, keep planning: stay in plan mode and tell Claude what to change."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T11
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Ctrl+G opens the plan in your editor."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Press Ctrl+G to open the proposed plan in your default text editor"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T12
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In Claude Code, a shell command that runs during planning can still change your files."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "a shell command that runs during planning can change your files"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T13
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Type /plan, with your task after it if you like, or press Shift+Tab."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Optional: provide inline prompt text"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T14
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Type /plan, with your task after it if you like, or press Shift+Tab."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Toggle with /plan or Shift+Tab."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T15
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "It gathers context and asks clarifying questions before it builds the plan."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Plan mode lets Codex gather context, ask clarifying questions, and build a stronger plan before implementation."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T16
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "\"Yes, clear context and implement\" starts a fresh chat with the plan."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  final_url: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+  quote: "Choose Yes, clear context and implement to start a fresh chat with the complete plan."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T17
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Choose the Copilot session target and type /plan, then the outcome you want, the limits and how you will check it."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Open the Session Target control and choose Copilot."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T18
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Choose the Copilot session target and type /plan, then the outcome you want, the limits and how you will check it."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Enter /plan followed by the outcome you want, any constraints, and how you will verify success."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T19
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Answer its questions, then read the Review Plan card: Implement Plan, Approve Plan Only, Implement with Autopilot or Reject."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "Answer the agent's clarifying questions as it researches your project."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T20
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "Answer its questions, then read the Review Plan card: Implement Plan, Approve Plan Only, Implement with Autopilot or Reject."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "When Copilot presents a Review Plan card, read the full plan before starting implementation"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T21
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "In VS Code, such a request \"does not change the session's permissions\"."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "This request guides the agent's behavior but does not change the session's permissions."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T22
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If you do not yet know what you want, Anthropic and OpenAI both suggest asking the agent to interview you."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices
+  final_url: https://code.claude.com/docs/en/best-practices
+  quote: "Ask Claude to interview you instead"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T23
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "If you do not yet know what you want, Anthropic and OpenAI both suggest asking the agent to interview you."
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/guides/best-practices
+  final_url: https://learn.chatgpt.com/guides/best-practices
+  quote: "Ask Codex to interview you"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: T24
+  article: let-the-agent-plan-before-it-edits
+  sentence:
+    en: "For a small, clear edit, ask for it directly."
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/run/planning
+  final_url: https://code.visualstudio.com/docs/agents/run/planning
+  quote: "For a small, well-defined edit, you can ask an agent to implement it directly."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
