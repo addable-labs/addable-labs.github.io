@@ -3,12 +3,12 @@ title: Why your agent costs more after a break
 description: "Leave a coding agent for an hour and the next question can cost 17 times as much, although the conversation is the same. We tested it. Here is why it happens, how long the break can be in Claude Code, Codex and GitHub Copilot, and what to do before lunch, the next morning and overnight."
 image: cover.png                 # a 1200 × 630 PNG in the article's media directory
 imageAlt: "Two tall bars of the same height, one conversation drawn twice, with a clock between them. In the left bar nearly every layer is grey and only the top one is orange. In the right bar all of them are orange: after the break the whole conversation is read from scratch."
-date: 2026-12-29
+date: 2026-12-30
 category: ai-journey             # app-development | ai-journey
 translationKey: why-your-agent-costs-more-after-a-break
-draft: true                      # a draft — set false to publish it (see README)
+draft: false                     # published — set true to keep it out of the public build (see README)
 aiGenerated: true                # AI produced this text
-humanReviewed: false             # nobody has read it yet
+humanReviewed: true              # a person has read it
 ---
 
 You have worked with a coding agent all morning. You ask it one more thing, go to
@@ -187,6 +187,9 @@ waits. It sits in one long conversation and is woken by timers and messages. Fro
 November to 28 December 2026 it was woken 321 times. By a script's count, nothing
 came of 282 of them, and those 282 were 78% of what the agent cost. A wake-up after
 more than an hour of quiet typically cost $0.96, against $0.08 for the others.
+
+So we changed how it is woken. A small script now reads the routine alarms first and
+puts the harmless ones aside. Some still slip through, so we are not done.
 
 ## See it in your own conversation
 

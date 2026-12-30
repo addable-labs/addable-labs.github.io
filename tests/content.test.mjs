@@ -606,9 +606,9 @@ describe("content gate", () => {
 // same front matter the build reads (si-absd), so an article whose date
 // changes moves in both alike: only this table, written by hand, notices.
 const ARTICLES = [
+  ["/blog/why-your-agent-costs-more-after-a-break/", "2026-12-30"],
   ["/blog/memory-that-outlives-an-ai-agents-session/", "2026-12-29"],
   ["/blog/what-fills-an-ai-agents-context/", "2026-12-29"],
-  ["/blog/why-your-agent-costs-more-after-a-break/", "2026-12-29"],
   ["/blog/the-pivot-to-fluentor/", "2026-11-20"],
   ["/blog/set-the-limits-in-advance/", "2026-11-15"],
   ["/blog/where-the-agent-runs/", "2026-11-15"],
