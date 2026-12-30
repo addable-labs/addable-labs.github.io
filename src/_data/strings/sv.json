@@ -1804,6 +1804,55 @@
       "before": "ingen fil ändrad än",
       "after": "filer ändrade",
       "caption": "Med en plan stannade agenten innan någon fil hade ändrats, medan de andra körningarna gjorde valet och ändringen i ett svep."
+    },
+    "security-text-and-harm": {
+      "title": "Text når en agent som arbetar på egen hand från sex ställen: ett ärende, en webbsida, ett beroende, en ansluten tjänst, en annan agents anteckning och dess egen minnesfil. Ingen finns där och säger nej. Under agenten finns sex saker som kan skadas: filer, nycklar, repot, det som publiceras, andra system och räkningen.",
+      "head": "Text in, skada ut",
+      "sourcesHead": "Vem kan skriva text den läser",
+      "harmHead": "Vad den kan skada",
+      "agent": {
+        "label": "Agenten på egen hand",
+        "note": "ingen finns där och säger nej"
+      },
+      "sources": {
+        "issue": "ärende",
+        "page": "webbsida",
+        "dependency": "beroende",
+        "connection": "anslutning",
+        "agentNote": "agentnotis",
+        "memory": "minnesfil"
+      },
+      "harm": {
+        "files": "filer",
+        "keys": "nycklar",
+        "repository": "repot",
+        "published": "publicerat",
+        "systems": "system",
+        "bill": "räkningen"
+      },
+      "caption": "Den som kan skriva i någon av de sex rutorna överst kan lägga text framför agenten. Vad agenten når avgör hur mycket skada texten kan göra."
+    },
+    "security-three-setups": {
+      "title": "Tre upplägg sida vid sida. Bara harness har ingen vägg: en modell granskar varje åtgärd. Sandboxen begränsar filer och adresser med listor som sätts utifrån. Containern är en egen dator med ett repo och en lista med adresser. Från agenten i varje upplägg går en linje genom väggen till GitHub, utanför alla tre, där inloggningens rättigheter sätts.",
+      "head": "Tre väggar, en inloggning",
+      "harness": {
+        "label": "Harness",
+        "note": "Ingen vägg. En modell granskar varje åtgärd"
+      },
+      "sandbox": {
+        "label": "Sandbox",
+        "note": "Filer och adresser på listor, satta utifrån"
+      },
+      "container": {
+        "label": "Container",
+        "note": "En egen dator: ett repo och en lista med adresser"
+      },
+      "github": {
+        "label": "GitHub",
+        "note": "Vad inloggningen får göra sätts här"
+      },
+      "through": "Inloggningen når GitHub genom varje vägg",
+      "caption": "De tre uppläggen placerar väggen på olika ställen. I inget av dem avgör väggen vad agentens inloggning får göra på GitHub."
     }
   },
   "games": {

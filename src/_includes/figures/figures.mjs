@@ -4282,7 +4282,69 @@ function planFirstView(t, id, pid, view) {
   return { body, height: wide ? foot + 32 : start(files + 1) + CARD_H + 16 };
 }
 
-export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "break-cost": breakCost, "cache-hour": cacheHour, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups, "plan-first": planFirst };
+// (56) Text in, harm out — one panel for the article on security when agents
+// work on their own: six places where text that somebody else wrote can reach
+// an agent (orange: the agent reads it as it reads anything), the agent that
+// works on its own, and six things that can be harmed. The agent's access sets
+// how far text can reach: the figure shows the two lists and what lies
+// between, not a flow chart of one attack.
+function securityTextAndHarm(t, id, figureId) {
+  const pid = `${figureId}-p1`;
+  const TAG_W = 92;
+  const COLUMNS = [16, 114, 212];
+  const tag = (x, y, group, key, tone) => [
+    `<rect x="${x}" y="${y}" width="${TAG_W}" height="26" rx="6" class="fig-node"/>`,
+    tone ? `<rect x="${x}" y="${y}" width="${TAG_W}" height="26" rx="6" class="fig-wait-stroke"/>` : "",
+    text(x + TAG_W / 2, y + 17, fit(`${id}.${group}.${key}`, t[group][key], TAG_W - 8, "small"), "fig-label fig-small", "middle"),
+  ].join("");
+  const grid = (top, group, keys, tone) => keys.map((key, i) => tag(COLUMNS[i % 3], top + Math.floor(i / 3) * 34, group, key, tone));
+  const body = [
+    text(16, 58, fit(`${id}.sourcesHead`, t.sourcesHead, 288), "fig-note fig-strong"),
+    ...grid(66, "sources", ["issue", "page", "dependency", "connection", "agentNote", "memory"], true),
+    arrow(pid, 160, 130, 160, 150),
+    card(16, 152, 288, `${id}.agent`, t.agent, "ok"),
+    arrow(pid, 160, 194, 160, 212),
+    text(16, 230, fit(`${id}.harmHead`, t.harmHead, 288), "fig-note fig-strong"),
+    ...grid(238, "harm", ["files", "keys", "repository", "published", "systems", "bill"], false),
+  ].join("");
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: 316, body }] };
+}
+
+// (57) Three setups and one login — one panel for the same article: three
+// columns, each a wall round an agent (a dashed orange outline for the harness
+// alone, where a model judges and nothing stands round the agent; a green one
+// for the sandbox and the container), and from the agent in each a line down
+// through the wall to GitHub, outside all three, where the login's rights are
+// set. What the walls limit is in the words; the drawing says where the wall
+// stands and that the line to GitHub crosses it.
+function securityThreeSetups(t, id, figureId) {
+  const pid = `${figureId}-p1`;
+  const WALL_W = 92;
+  const TOP = 52;
+  const BOTTOM = 214;
+  const AGENT_Y = 190;
+  const GITHUB_Y = 240;
+  const COLUMNS = [
+    { key: "harness", x: 16, dashed: true },
+    { key: "sandbox", x: 114 },
+    { key: "container", x: 212 },
+  ];
+  const parts = [];
+  for (const { key, x, dashed } of COLUMNS) {
+    const mid = x + WALL_W / 2;
+    const box = `x="${x}" y="${TOP}" width="${WALL_W}" height="${BOTTOM - TOP}" rx="10"`;
+    parts.push(`<rect ${box} class="fig-node"/>`, `<rect ${box} class="${dashed ? "fig-wait-stroke fig-dashed" : "fig-accent-stroke"}"/>`);
+    parts.push(text(mid, TOP + 20, fit(`${id}.${key}.label`, t[key].label, WALL_W - 8, "label"), "fig-label fig-strong", "middle"));
+    wrap(`${id}.${key}.note`, t[key].note, WALL_W - 12, "note", 6).forEach((line, n) => parts.push(text(mid, TOP + 38 + n * 12, line, "fig-note", "middle")));
+    parts.push(`<circle cx="${mid}" cy="${AGENT_Y}" r="10" class="fig-node"/>`, `<circle cx="${mid}" cy="${AGENT_Y}" r="10" class="fig-accent-stroke"/>`);
+    parts.push(arrow(pid, mid, AGENT_Y + 11, mid, GITHUB_Y - 3));
+  }
+  parts.push(card(16, GITHUB_Y, 288, `${id}.github`, t.github, "wait"));
+  parts.push(text(160, GITHUB_Y + 62, fit(`${id}.through`, t.through, 288), "fig-note", "middle"));
+  return { caption: t.caption, panels: [{ title: t.title, head: t.head, height: GITHUB_Y + 78, body: parts.join("") }] };
+}
+
+export const FIGURES = { stages, gates, loop, assessment, team, harness, ledger, timeline, setup, build, words, bilingual, gauntlet, agents, critic, fleet, sources, merges, logos, connection, lifecycle, price, lock, "break-cost": breakCost, "cache-hour": cacheHour, "chat-or-agent": chatOrAgent, "five-parts": fiveParts, "four-things": fourThings, "file-before-after": fileBeforeAfter, "which-tool-reads-what": whichToolReadsWhat, "file-hierarchy": fileHierarchy, "agent-handover": agentHandover, "agent-file": agentFile, "skill-folder": skillFolder, "skill-locations": skillLocations, "mcp-server": mcpServer, "read-only-limits": readOnlyLimits, "what-goes-along": whatGoesAlong, "daily-summary": dailySummary, "limits-path": limitsPath, "limits-attempts": limitsAttempts, "reading-and-route": readingAndRoute, "context-before-you-type": contextBeforeYouType, "context-as-it-fills": contextAsItFills, "context-subagent": contextSubagent, "context-compaction": contextCompaction, "context-handoff": contextHandoff, "context-choices": contextChoices, "memory-written-and-loaded": memoryWrittenAndLoaded, "memory-file-or-memory": memoryFileOrMemory, "memory-where-it-lives": memoryWhereItLives, "memory-runner-starts-empty": memoryRunnerStartsEmpty, "memory-poisoned-entry": memoryPoisonedEntry, "memory-five-setups": memoryFiveSetups, "plan-first": planFirst, "security-text-and-harm": securityTextAndHarm, "security-three-setups": securityThreeSetups };
 
 /**
  * Render one figure as HTML: `<figure class="figure figure-inline|figure-wide">`

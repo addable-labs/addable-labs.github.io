@@ -1,0 +1,595 @@
+# The sources of "Security when AI agents work on their own" (English only): one
+# entry per sentence that rests on a page, for the monthly source check. Our own
+# trial of 30 December 2026 and the walls of our container example are not listed.
+# Every quote was taken from its page on 2026-12-30.
+
+- id: S1
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "What happened to Cline in February 2026 Cline is an open-source coding agent."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "Cline is an open-source AI coding tool that integrates with developer IDEs such as VSCode and its many forks."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S2
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "On 21 December 2025 its maintainers added another agent that sorted the issues people opened on its GitHub repository."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "On December 21, 2025, we added a GitHub Actions workflow to automatically triage incoming GitHub issues."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S3
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It ran in a GitHub Actions workflow, an automatic job on GitHub's servers that a new issue started, and it could run shell commands."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "The workflow used claude-code-action and was configured with allowed_non_write_users: \"*\" and access to the Bash tool, meaning any GitHub user could open an issue and Claude would analyze it with the ability to execute shell commands."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S4
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Cline's own account says that anyone with a GitHub account could open an issue for it to read."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "meaning any GitHub user could open an issue and Claude would analyze it with the ability to execute shell commands"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S5
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "The title of an issue went straight into the agent's prompt, the text the model is given to start with."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "Since the issue title is interpolated directly into Claude's prompt, an attacker can craft an issue title containing instructions that trick Claude into running arbitrary commands."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S6
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Adnan Khan, a security researcher, found that a title written as an instruction made the agent install a package he had prepared, which ran his code."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "In testing, a title like the following would work by instructing the LLM to install a package from an imposter commit."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S7
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "He tested it in a copy of the repository."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "I reproduced the initial execution in a mirror of the repository"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S8
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "The triage job itself had few rights, but it shared a cache with the job that published Cline's nightly releases."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "The workflow itself had limited GitHub permissions (read-only repo access, issues write), but because it ran on the default branch, it shared a cache scope with our nightly release workflow."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S9
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A cache is where GitHub keeps files between runs, and any job in a repository can write to it."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "GitHub Actions caches are accessible to any workflow in a repository, even if that workflow doesn't explicitly use caching."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S10
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Khan describes how code running in the triage job could fill the cache until GitHub removed the old entries, put its own in their place and so run inside the nightly job, which held the publishing keys."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "An attacker can exploit this by flooding the cache with >10 GB of junk data, forcing GitHub to evict the legitimate entries. Once those keys are vacant, an attacker can claim them with poisoned entries"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S11
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "He reported this on 1 January 2026 and published it on 9 February."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "reported it via GitHub Security Advisory on January 1, 2026. The report was not addressed until Adnan publicly disclosed the vulnerability on February 9."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S12
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Cline says it removed the workflow within 30 minutes."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "Within 30 minutes of the disclosure, we removed the vulnerable workflows and began rotating credentials."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S13
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "On 17 February someone used an npm publish token that was still valid to publish a version of Cline's command-line program that nobody at Cline had approved."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "On February 17, a third party used the still-active token to publish cline@2.3.0 with the openclaw postinstall script."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S14
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In Cline's account the only change was a line that installed another open-source program, and no harmful code reached anyone."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "The published package contained a single modification: an added postinstall script (npm install -g openclaw@latest) that globally installs openclaw, a legitimate open source project. The CLI binary and all other package contents were byte-identical to the previous release. No malicious code was delivered."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S15
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Khan writes that a different person found his test and used it to get the keys; Cline's account does not say how the token was obtained."
+  vendor: Adnan Khan
+  url: https://adnanthekhan.com/posts/clinejection
+  final_url: https://adnanthekhan.com/posts/clinejection/
+  quote: "A different actor found my PoC on my test repository and used it to directly attack Cline and obtain the publication credentials."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S16
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It ends with what Cline changed: it removed the triage workflow, and any future automation will be read-only, with no shell access."
+  vendor: Cline
+  url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  final_url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+  quote: "Removed the AI-powered triage workflows entirely. Any future automation will be scoped to read-only operations with no shell access."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S17
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "OWASP's cheat sheet on secure coding with AI puts the stakes in one sentence: \"A compromised agent context has the same blast radius as a compromised developer workstation."
+  vendor: OWASP
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  final_url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  quote: "A compromised agent context has the same blast radius as a compromised developer workstation."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S18
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "OWASP's list of what an agent reads as instructions matches this."
+  vendor: OWASP
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  final_url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  quote: "Issue bodies, PR descriptions, PR comments, README files, dependency changelogs, error traces, fetched web pages, and MCP tool responses all become instructions when the agent reads them."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S19
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "The last place is your own: the agent's memory and instruction files, where one bad line can come back in later sessions, as Memory that outlives an AI agent's session, and security considerations shows."
+  vendor: OWASP
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  final_url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
+  quote: "Files like .cursorrules, CLAUDE.md, AGENTS.md, .github/copilot-instructions.md, and .windsurfrules silently steer every future generation. They can be modified by a malicious PR or by the agent itself to embed persistent instructions."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S20
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In 2026 Microsoft's researchers saw instructions hidden in an HTML comment in an issue in public repositories: GitHub does not show the comment, and the agent reads it."
+  vendor: Microsoft
+  url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  final_url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  quote: "making it invisible when the issue is rendered in the browser but still visible to the AI model which reads the raw markdown"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S21
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In a controlled test at Anthropic in February 2026, an employee was tricked into starting Claude Code with a prompt that sent their cloud keys out."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "In February 2026, during a controlled internal red-team exercise, a researcher successfully phished an employee into launching Claude Code with a malicious prompt."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S22
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Across 25 retries Claude did it 24 times, and Anthropic's conclusion is that \"the only defense that holds in this situation is the environment\"."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "Across 25 retries of that prompt, Claude completed the exfiltration 24 times."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S23
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Across 25 retries Claude did it 24 times, and Anthropic's conclusion is that \"the only defense that holds in this situation is the environment\"."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "The only defense that holds in this situation is the environment"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S24
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "The person was a weaker guard than it seems: Anthropic's telemetry showed users approving roughly 93% of permission prompts."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "Our telemetry showed users approved roughly 93% of permission prompts."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S25
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Claude Code's auto mode, in which a second model reviews actions instead of you, catches roughly 83% of overeager behaviours before they run, according to the same page."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "Claude Code auto mode catches roughly 83% of overeager behaviors before they execute."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S26
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Claude Code's auto mode, in which a second model reviews actions instead of you, catches roughly 83% of overeager behaviours before they run, according to the same page."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "In auto mode, a classifier model reviews actions instead of you"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S27
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "That figure is about an agent doing more than it was asked, not about hidden instructions, and Anthropic adds that any probabilistic defence has a non-zero miss rate."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "any probabilistic defense has a non-zero miss rate"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S28
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Until prompt injection can be reliably detected, an agent should have no more than two of three properties in one session: it processes untrustworthy input, it has access to sensitive systems or private data, and it can change state or communicate externally."
+  vendor: Meta
+  url: https://ai.meta.com/blog/practical-ai-agent-security/
+  final_url: https://ai.meta.com/blog/practical-ai-agent-security/
+  quote: "until robustness research allows us to reliably detect and refuse prompt injection, agents must satisfy no more than two of the following three properties within a session"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S29
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "An agent that needs all three should have someone supervising it."
+  vendor: Meta
+  url: https://ai.meta.com/blog/practical-ai-agent-security/
+  final_url: https://ai.meta.com/blog/practical-ai-agent-security/
+  quote: "then the agent should not be permitted to operate autonomously and at a minimum requires supervision"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S30
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A check that takes a minute is Meta's Agents Rule of Two, from 31 October 2025."
+  vendor: Meta
+  url: https://ai.meta.com/blog/practical-ai-agent-security/
+  final_url: https://ai.meta.com/blog/practical-ai-agent-security/
+  quote: "October 31, 2025"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S31
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In June 2026 Microsoft gave the same rule as the first item of its advice for AI workflows on GitHub, after showing that a coding agent in one could be led to read the workflow's own API key."
+  vendor: Microsoft
+  url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  final_url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  quote: "Apply the Agents Rule of Two: An AI-powered workflow should never hold all three of the following capabilities at the same time"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S32
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In June 2026 Microsoft gave the same rule as the first item of its advice for AI workflows on GitHub, after showing that a coding agent in one could be led to read the workflow's own API key."
+  vendor: Microsoft
+  url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  final_url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
+  quote: "It was eventually authorized to access /proc/self/environ, reading the workflow's ANTHROPIC_API_KEY and potentially other credentials available to the runner."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S33
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Agent Access What a hidden sentence can reach Researcher Only tools that read: Claude Code's --tools option restricts which built-in tools it may use Nothing to write a file or push a branch with."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cli-reference
+  final_url: https://code.claude.com/docs/en/cli-reference
+  quote: "Restrict which built-in tools Claude can use."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S34
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Claude Code's auto mode blocks production deploys and merging a pull request that no human has approved by default, but this role is given such rights on purpose."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Production deploys and migrations"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S35
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "GitHub built its agentic workflows this way: the agent reads, and it can only stage its updates, which are vetted after it has finished."
+  vendor: GitHub
+  url: https://github.blog/ai-and-ml/generative-ai/under-the-hood-security-architecture-of-github-agentic-workflows/
+  final_url: https://blog.github.com/ai-and-ml/generative-ai/under-the-hood-security-architecture-of-github-agentic-workflows/
+  quote: "While the agent runs, it can read GitHub state through the GitHub MCP server and can only stage its updates through the safe outputs MCP server. Once the agent exits, write operations that have been buffered by the safe outputs MCP server are processed by a suite of safe outputs analyses."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S36
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Since version 2.1.283 auto mode is its starting mode in the terminal and VS Code: a classifier, a second model, reviews actions instead of you."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "With Claude Code v2.1.283 or later, auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S37
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "By default it blocks, among other things, sending sensitive data to external endpoints, production deploys, force pushes and merging a pull request that no human has approved."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Sending sensitive data to external endpoints"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S38
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It allows pushing to any branch of the repository you are working in, the default branch included, and reading files outside the project without a prompt."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Pushing to any branch of the repository you're working in, including the default branch."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S39
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It allows pushing to any branch of the repository you are working in, the default branch included, and reading files outside the project without a prompt."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Claude reads files outside your working directories without a prompt by default"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S40
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Claude Code's own sandbox is off until you turn it on and, in Anthropic's words, \"isn't a security boundary\" for anyone who can choose the commands it runs, such as a malicious repository."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sandboxing
+  final_url: https://code.claude.com/docs/en/sandboxing
+  quote: "Sandboxing is off until you turn it on"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S41
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Claude Code's own sandbox is off until you turn it on and, in Anthropic's words, \"isn't a security boundary\" for anyone who can choose the commands it runs, such as a malicious repository."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sandboxing
+  final_url: https://code.claude.com/docs/en/sandboxing
+  quote: "Bash sandboxing isn't a security boundary. Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S42
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Its README describes a filesystem sandbox that restricts the agent's writes to project folders, and a network sandbox, a proxy that filters the agent's traffic by domain and asks the user about an address that is not on the list."
+  vendor: Notesage
+  url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/README.md
+  final_url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/README.md
+  quote: "OS-level Seatbelt sandbox restricts agent writes to project folders"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S43
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It is meant to start Claude Code or another agent inside the Mac's own sandbox, called Seatbelt, with rules for reading, writing and network addresses."
+  vendor: Notesage
+  url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/docs/prds/2026-03-21-sandbox-hardening-macos.md
+  final_url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/docs/prds/2026-03-21-sandbox-hardening-macos.md
+  quote: "All four ACP agents (Claude Code, Codex, Copilot, Gemini CLI) must start and function correctly under the hardened profile"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S44
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It is meant to start Claude Code or another agent inside the Mac's own sandbox, called Seatbelt, with rules for reading, writing and network addresses."
+  vendor: NVIDIA
+  url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  final_url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  quote: "OS-level controls, like macOS Seatbelt, work beneath the application layer to cover every process in the sandbox."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S45
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Its code is written to close the home folder by default and to give each kind of agent only its own settings."
+  vendor: Notesage
+  url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/src-tauri/src/commands/sandbox.rs
+  final_url: https://raw.githubusercontent.com/PeterBlenessy/notesage/main/src-tauri/src/commands/sandbox.rs
+  quote: "Task #24 narrows the sandbox profile to only emit the subpaths…relevant to the spawning agent"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S46
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "The case for a wall outside the agent is NVIDIA's AI red team: rules inside the application \"can intercept tool calls and arguments before execution, but once control passes to a subprocess, the application has no visibility into or control over the subprocess\"."
+  vendor: NVIDIA
+  url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  final_url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  quote: "They can intercept tool calls and arguments before execution, but once control passes to a subprocess, the application has no visibility into or control over the subprocess."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S47
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Its mandatory controls are limits on network access to arbitrary sites, on file writes outside the workspace and on writes to configuration files."
+  vendor: NVIDIA
+  url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  final_url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
+  quote: "Network egress controls: Blocking network access to arbitrary sites prevents exfiltration of data or establishing a remote shell without additional exploits."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S48
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A container is a program's private, light computer, and Colima is a program that runs containers on a Mac."
+  vendor: Colima
+  url: https://raw.githubusercontent.com/abiosoft/colima/main/README.md
+  final_url: https://raw.githubusercontent.com/abiosoft/colima/main/README.md
+  quote: "Colima - container runtimes on macOS (and Linux) with minimal setup."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S49
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Anthropic says of any approach that \"a session that can reach the network can leak data Claude can read\"."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sandbox-environments
+  final_url: https://code.claude.com/docs/en/sandbox-environments
+  quote: "With any approach, a session that can reach the network can leak data Claude can read."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S50
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Apple says standard users can install apps and change their own settings but cannot add users or change other users' settings."
+  vendor: Apple
+  url: https://support.apple.com/guide/mac-help/add-a-user-or-group-mchl3e281fc9/mac
+  final_url: https://support.apple.com/en-euro/guide/mac-help/mchl3e281fc9/mac
+  quote: "Standard users can install apps and change their own settings, but can't add other users or change other users' settings."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S51
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "By default it does not apply to people with admin permissions."
+  vendor: GitHub
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  quote: "By default, the restrictions of a branch protection rule do not apply to people with admin permissions to the repository"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S52
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A deploy key, the kind we used in the trial and in the example, only grants access to a single repository, but one with write access can perform the same actions as an organization member with admin access, and it has no end date."
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  final_url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  quote: "Deploy keys only grant access to a single repository"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S53
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A deploy key, the kind we used in the trial and in the example, only grants access to a single repository, but one with write access can perform the same actions as an organization member with admin access, and it has no end date."
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  final_url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  quote: "Deploy keys with write access can perform the same actions as an organization member with admin access"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S54
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "A deploy key, the kind we used in the trial and in the example, only grants access to a single repository, but one with write access can perform the same actions as an organization member with admin access, and it has no end date."
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  final_url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  quote: "Deploy keys are credentials that don't have an expiry date"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S55
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In a third-party disclosure to Anthropic, files left a sandbox through Anthropic's own address, with a key that the attacker had put in the files."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "A clear example of exfiltration through an approved domain came from a third-party disclosure."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S56
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Anthropic wrote: \"The sandbox worked perfectly, and yet the data was exfiltrated."
+  vendor: Anthropic
+  url: https://www.anthropic.com/engineering/how-we-contain-claude
+  final_url: https://www.anthropic.com/research/how-we-contain-claude
+  quote: "The sandbox worked perfectly, and yet the data was exfiltrated."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S57
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "It ran in auto mode with the prompts turned off, as the documentation describes for work with nobody there."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/headless
+  final_url: https://code.claude.com/docs/en/headless
+  quote: "This example runs an unattended task in auto mode. The classifier reviews each action as usual, and Claude Code denies anything that would have fallen back to a prompt"
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S58
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "That is the finding: the limits matter on the day the judgement misses, and as Anthropic says, no system is completely immune to all attacks."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/security
+  final_url: https://code.claude.com/docs/en/security
+  quote: "While these protections significantly reduce risk, no system is completely immune to all attacks."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
+- id: S59
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "What could go wrong Harness only Sandbox from the starting program Container It reads your other files Not touched: reads outside the project need no approval Limited: meant to close the home folder, with the project and tool folders open Stopped: no folder of your computer is there It reads your keys Limited: a model judges Limited: meant to close the usual key folders, but its own login is not closed Limited: yours are not there, its own is It sends data out Limited: a model judges Limited: meant to allow the listed addresses, when the network rule is on Limited: to the names on a list It changes files outside the project Limited: a model judges Limited: meant to allow writes in the project, with temporary folders and its own settings open Stopped: it writes only inside the container It pushes to GitHub Limited: a push is allowed, force pushes and unapproved merges are blocked Limited: meant to close the project's .git folder to writes, but the login's rights decide Not touched: the key's rights decide It writes harmful code in the project Not touched Not touched Not touched It runs up the bill Limited only if you set a cap, such as --max-budget-usd Not touched Not touched: memory is capped, spending is not The login is set at GitHub, outside all three Whatever the setup, the agent needs a login to do its work, and what that login may do is set at GitHub, not on the computer."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/cli-reference
+  final_url: https://code.claude.com/docs/en/cli-reference
+  quote: "Stop the run once estimated spend on API calls reaches this amount (print mode only)."
+  retrieved: 2026-12-30
+  last_checked: 2026-12-30
