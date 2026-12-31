@@ -59,6 +59,9 @@
 //     listed nowhere (si-gxyg), and every article page ends with the "More
 //     from the blog" band listing other articles of its language, never
 //     itself (founder feedback 2026-09-22)
+//   - every code block of an article stands on its page as in its source,
+//     character for character, without the source's {% raw %} tags and a
+//     list's indentation (si-l6u7)
 //   - each blog index lists exactly the listed articles of its language,
 //     newest first (si-absd), and each category page, in both languages,
 //     those of its category: none of another category and none of its own
@@ -77,6 +80,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PUBLIC_REPOS, PUBLIC_URL_PREFIX, entryUrl, githubRepos, publicRepo } from "../lib/apps.mjs";
+import { codeBlockProblems, fencedBlocks } from "../lib/code-blocks.mjs";
 import { articlesShownIn, fallbackPages } from "../lib/fallback.mjs";
 import { gamePagePaths } from "../lib/games.mjs";
 import { attr, loadPage, text } from "../lib/html.mjs";
@@ -625,6 +629,15 @@ for (const lang of site.languages.codes) {
       const underSummary = built.doc.querySelector(".article-header .article-summary + img.article-image") === hero[0];
       report.check(hero.length === 1 && underSummary && attr(hero[0], "alt") === article.imageAlt && attr(hero[0], "loading") !== "lazy" && heroUrls.length > 0 && heroUrls.every((url) => url.startsWith(`/blog/${article.slug}/`)), `${rel}: shows its image, /blog/${article.slug}/, under its summary, described as its imageAlt and loaded at once${hero.length === 1 ? "" : ` (${hero.length} images in its header)`}`);
     }
+    // Its code blocks as its source has them (si-l6u7): the build renders an
+    // article with Nunjucks before Markdown, which takes the braces of a
+    // GitHub Actions secret in a code block for its own and prints nothing.
+    // An English article on the Swedish side is held to its English source.
+    const source = path.relative(path.dirname(src), article.file).split(path.sep).join("/");
+    const blocks = fencedBlocks(await readFile(article.file, "utf8"));
+    const blockProblems = codeBlockProblems(blocks, built.doc.querySelectorAll(".article-body pre").map((pre) => pre.textContent), source);
+    for (const problem of blockProblems) report.fail(`${rel}: ${problem}`);
+    if (blockProblems.length === 0) report.ok(`${rel}: shows every code block of ${source} as it stands there (${blocks.length})`);
     if (lang === site.languages.default) {
       // The prose only: a figure's caption and the labels inside its SVG
       // panels are removed before counting (founder feedback 2026-09-21,

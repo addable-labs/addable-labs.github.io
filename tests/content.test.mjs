@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { appendFile, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { promisify } from "node:util";
@@ -1270,5 +1270,40 @@ describe("app card articles", () => {
     assert.equal(status, 1);
     assert.match(output, /FAIL {2}index\.html: Gaimer entry does not link its article \/blog\/app-draft\/ \(a draft, and this is the production build\)/);
     assert.match(output, /FAIL {2}index\.html: Gaimer entry has one link, its repository, and no other/);
+  });
+});
+
+// Nunjucks renders an article before Markdown does, and prints nothing for
+// the braces of a GitHub Actions secret in a code block: part 6 of the series
+// was published so from 15 November to 31 December 2026 (si-l6u7). Two
+// articles carry the same block, one between the raw tags and one without.
+describe("code blocks", () => {
+  let tmp;
+  let built;
+  let builtSrc;
+  before(async () => {
+    tmp = await tempDir("code-blocks-");
+    const project = await copyProject(path.join(tmp.dir, "project"));
+    builtSrc = path.join(project, "src");
+    const block = ["1. The step:", "", "   ```yaml", "   with:", "     api_key: ${{ secrets.API_KEY }}", "   ```"];
+    for (const [slug, lines] of [["block-in-raw", ["{% raw %}", ...block, "{% endraw %}"]], ["block-not-in-raw", block]]) {
+      await writeArticlePair(project, slug, utcDate(0), `The ${slug}`, `Den ${slug}`);
+      for (const lang of ["en", "sv"]) await appendFile(path.join(builtSrc, lang, "blog", "posts", `${slug}.md`), `\n${lines.join("\n")}\n`);
+    }
+    built = buildSite(path.join(tmp.dir, "site"), {}, project);
+  });
+  after(() => tmp.cleanup());
+
+  it("fails the article whose block lost its braces, naming the line, and passes the one with the block in raw tags, in both languages (si-l6u7)", async () => {
+    const { status, output } = runGate("content", built, builtSrc, { CHECK_QUIET: "0" });
+    assert.equal(status, 1);
+    const want = [];
+    for (const [lang, prefix] of [["en", ""], ["sv", "sv/"]]) {
+      const source = `src/${lang}/blog/posts/block-not-in-raw.md`;
+      const line = (await readFile(path.join(tmp.dir, "project", source), "utf8")).split("\n").findIndex((text) => text.includes("secrets.API_KEY")) + 1;
+      want.push(`FAIL  ${prefix}blog/block-not-in-raw/index.html: ${source}:${line}: the code block reads "  api_key: \${{ secrets.API_KEY }}" here, on the page it reads "  api_key: $"; the build takes {{, {% and {# for its own: put {% raw %} and {% endraw %} around the block, each on a line of its own`);
+      assert.ok(output.includes(`ok    ${prefix}blog/block-in-raw/index.html: shows every code block of src/${lang}/blog/posts/block-in-raw.md as it stands there (1)\n`), output);
+    }
+    assert.deepEqual(output.match(/^FAIL .*$/gm), [...want, "FAIL content (2 problems)"]);
   });
 });
