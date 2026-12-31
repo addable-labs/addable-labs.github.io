@@ -1283,7 +1283,7 @@
       "caption": "The made-up example file on its first day and a few weeks later. The story and the file are made up."
     },
     "which-tool-reads-what": {
-      "title": "Three tools and the files they read. Codex reads AGENTS.md. GitHub Copilot reads AGENTS.md and .github/copilot-instructions.md. Claude Code reads AGENTS.md too when there is no CLAUDE.md. Where there is one, a single line in it, @AGENTS.md, pulls in the shared file.",
+      "title": "Three agents and the files they read. Codex reads AGENTS.md. GitHub Copilot reads AGENTS.md and .github/copilot-instructions.md. Claude Code reads AGENTS.md too when there is no CLAUDE.md. Where there is one, a single line in it, @AGENTS.md, pulls in the shared file.",
       "head": "Files in the project",
       "files": {
         "agents": "AGENTS.md",
@@ -1298,10 +1298,10 @@
       },
       "ifNone": "if there is no CLAUDE.md",
       "ifClaude": "if the project has a CLAUDE.md",
-      "caption": "Which of the project's files each tool reads. Checked in December 2026."
+      "caption": "Which of the project's files each agent reads. Checked in December 2026."
     },
     "file-hierarchy": {
-      "title": "A project as a folder tree, and the tools that read each file. The top folder holds AGENTS.md, which Codex and GitHub Copilot read, and Claude Code reads when there is no CLAUDE.md; an optional CLAUDE.md, which Claude Code reads and whose one line, @AGENTS.md, pulls in the AGENTS.md; and a .github folder with copilot-instructions.md, which GitHub Copilot reads. The web folder has an AGENTS.md of its own, read when the tool works in that folder, by Codex, by GitHub Copilot in VS Code and by Claude Code when there is no CLAUDE.md. The closest file has the last word.",
+      "title": "A project as a folder tree, and the agents that read each file. The top folder holds AGENTS.md, which Codex and GitHub Copilot read, and Claude Code reads when there is no CLAUDE.md; an optional CLAUDE.md, which Claude Code reads and whose one line, @AGENTS.md, pulls in the AGENTS.md; and a .github folder with copilot-instructions.md, which GitHub Copilot reads. The web folder has an AGENTS.md of its own, read when the agent works in that folder, by Codex, by GitHub Copilot in VS Code and by Claude Code when there is no CLAUDE.md. The closest file has the last word.",
       "head": "The project's folders",
       "root": "the project",
       "files": {
@@ -1320,11 +1320,11 @@
       "atStart": "read at every start",
       "optional": "optional",
       "pulls": "pulls in",
-      "inWeb": "read when the tool works here",
+      "inWeb": "read when the agent works here",
       "lastWord": "last word",
       "ifNoClaude": "if no CLAUDE.md",
       "inVsCode": "in VS Code",
-      "caption": "Which tool reads which file in a project's folders. The closest file has the last word. Checked in December 2026."
+      "caption": "Which agent reads which file in a project's folders. The closest file has the last word. Checked in December 2026."
     },
     "agent-handover": {
       "title": "A main agent that has written a change hands a review task to a reviewer subagent. The reviewer has a context of its own and may read and search, but may not edit files or run commands. It hands comments back, and the developer reads them and decides.",
