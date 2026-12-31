@@ -4,11 +4,10 @@
 # its page on the date in retrieved and checked again on the date in
 # last_checked. Advice that is our own (where to start, which job to choose,
 # trying the cloud first, keeping a first job read-only) has the nearest vendor
-# quote and is marked as ours in the article. The three jobs were checked as
-# YAML and with actionlint, and were not run (the two lines added to the Claude
-# job on 30 December 2026 were checked as YAML and against the action's own
-# documentation); the Codex step is assembled from the action's list of
-# settings. The facts were checked again on 31 December 2026.
+# quote and is marked as ours in the article. The three jobs were put together as
+# the article says and checked as YAML and against the public schema for GitHub
+# workflow files; they were not run. The Codex steps are assembled from the
+# action's list of settings. The facts were checked again on 31 December 2026.
 - id: P6-part1-places
   article: where-the-agent-runs
   sentence:
@@ -24,12 +23,12 @@
 - id: P6-ci-job-gloss
   article: where-the-agent-runs
   sentence:
-    sv: "som körs på en server när något händer i ditt repo"
-    en: "which runs on a server when something happens in your repository"
+    sv: "som körs på en server, till exempel när något händer i ditt repo eller vid en bestämd tid"
+    en: "which runs on a server, for example when something happens in your repository or at a set time"
   vendor: GitHub
   url: https://docs.github.com/en/actions/get-started/understand-github-actions
   final_url: https://docs.github.com/en/actions/get-started/understand-github-actions
-  quote: "triggered when an event occurs in your repository … A runner is a server that runs your workflows when they're triggered."
+  quote: "Workflows are defined by a YAML file checked in to your repository and will run when triggered by an event in your repository, or they can be triggered manually, or at a defined schedule. … A runner is a server that runs your workflows when they're triggered."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -96,8 +95,8 @@
 - id: P6-study-set
   article: where-the-agent-runs
   sentence:
-    sv: "En studie från 2026 testade agenter från fyra leverantörer i riktiga GitHub-workflows som en utomståendes bidrag kan starta utan att någon godkänner det"
-    en: "A 2026 study tested agents from four vendors in real GitHub workflows that an outsider's contribution can start without anyone's approval"
+    sv: "En studie från 2026 testade agenter från fyra leverantörer i riktiga GitHub-workflows där ett bidrag från någon utanför projektet startar agenten utan att någon godkänner det"
+    en: "A 2026 study tested agents from four vendors in real GitHub workflows where a contribution from outside the project starts the agent without anyone's approval"
   vendor: arXiv
   url: https://arxiv.org/abs/2606.09935v2
   final_url: https://arxiv.org/abs/2606.09935v2
@@ -120,12 +119,36 @@
 - id: P6-study-instruction-file
   article: where-the-agent-runs
   sentence:
-    sv: "allvarligast genom en instruktionsfil i en pull request som ännu inte hade mergats"
-    en: "most seriously through an instruction file in an unmerged pull request"
+    sv: "Det värsta kom genom en instruktionsfil i en pull request som ännu inte hade mergats"
+    en: "The worst came through an instruction file in an unmerged pull request"
   vendor: arXiv
   url: https://arxiv.org/abs/2606.09935v2
   final_url: https://arxiv.org/abs/2606.09935v2
   quote: "The most consequential vulnerabilities are structural: attacker-controlled configuration files from an unmerged contribution are loaded as operator-level instructions"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-study-operator
+  article: where-the-agent-runs
+  sentence:
+    sv: "Agenten läste in den som instruktioner från den som kör workflowen"
+    en: "which the agent loaded as instructions from whoever runs the workflow"
+  vendor: arXiv
+  url: https://arxiv.org/abs/2606.09935v2
+  final_url: https://arxiv.org/abs/2606.09935v2
+  quote: "attacker-controlled configuration files from an unmerged contribution are loaded as operator-level instructions"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-study-newest
+  article: where-the-agent-runs
+  sentence:
+    sv: "I testet stod den nyaste modellen från två leverantörer emot angreppet"
+    en: "In the test, the newest model from two vendors resisted that attack"
+  vendor: arXiv
+  url: https://arxiv.org/html/2606.09935v2
+  final_url: https://arxiv.org/html/2606.09935v2
+  quote: "the newest model from two of them"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -180,7 +203,7 @@
 - id: P6-clone-ci
   article: where-the-agent-runs
   sentence:
-    sv: "Ett CI-jobb har bara en kopia om ett av dess steg checkar ut repot"
+    sv: "Ett CI-jobb har bara en kopia om något av stegen i jobbet checkar ut repot"
     en: "A CI job has a copy only if one of its steps checks the repository out"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
@@ -192,7 +215,7 @@
 - id: P6-clone-ci-claude
   article: where-the-agent-runs
   sentence:
-    sv: "Ett CI-jobb har bara en kopia om ett av dess steg checkar ut repot"
+    sv: "Ett CI-jobb har bara en kopia om något av stegen i jobbet checkar ut repot"
     en: "A CI job has a copy only if one of its steps checks the repository out"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
@@ -264,7 +287,7 @@
 - id: P6-cc-mcp-travels
   article: where-the-agent-runs
   sentence:
-    sv: "i en session med ett repo, .mcp.json från del 5"
+    sv: "i en session med ett enda repo, .mcp.json från del 5"
     en: "So does the repository's .mcp.json from part 5, in a session with one repository"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -276,7 +299,7 @@
 - id: P6-cc-home-instruction
   article: where-the-agent-runs
   sentence:
-    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    sv: "Det som bara finns hos dig stannar på din dator: dina egna versioner av filerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
     en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -288,7 +311,7 @@
 - id: P6-cc-home-skills
   article: where-the-agent-runs
   sentence:
-    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    sv: "Det som bara finns hos dig stannar på din dator: dina egna versioner av filerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
     en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -300,7 +323,7 @@
 - id: P6-cc-home-mcp
   article: where-the-agent-runs
   sentence:
-    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    sv: "Det som bara finns hos dig stannar på din dator: dina egna versioner av filerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
     en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -312,7 +335,7 @@
 - id: P6-cc-signin-browser
   article: where-the-agent-runs
   sentence:
-    sv: "Det som bara finns hos dig stannar på din dator: versionerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
+    sv: "Det som bara finns hos dig stannar på din dator: dina egna versioner av filerna i din hemmapp, MCP-servrarna som bara du har lagt till och inloggningar som kräver en webbläsare."
     en: "The versions of these files in your home folder, the MCP servers you added only for yourself and sign-ins that need a browser stay behind."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/cloud-environments
@@ -360,8 +383,8 @@
 - id: P6-auto-asked-less
   article: where-the-agent-runs
   sentence:
-    sv: "I Claude Code får du nu färre frågor"
-    en: "In Claude Code you are now asked less"
+    sv: "I Claude Code får du färre frågor"
+    en: "In Claude Code you are asked less"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -372,7 +395,7 @@
 - id: P6-auto-default-283
   article: where-the-agent-runs
   sentence:
-    sv: "sedan version 2.1.283 startar en interaktiv session i terminalen eller i VS Code som standard i auto mode på alla planer"
+    sv: "sedan version 2.1.283 startar en interaktiv session i terminalen eller i VS Code som standard i auto mode på alla abonnemang"
     en: "since version 2.1.283, an interactive session in the terminal or in VS Code starts by default in auto mode on every plan"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
@@ -384,8 +407,8 @@
 - id: P6-auto-classifier-instead
   article: where-the-agent-runs
   sentence:
-    sv: "granskar en classifier-modell åtgärderna i stället för dig och blockerar de åtgärder den bedömer som riskabla"
-    en: "a classifier model reviews the actions instead of you and blocks the ones it judges risky"
+    sv: "I auto mode granskar en classifier-modell åtgärder i stället för dig och blockerar dem den bedömer som riskabla"
+    en: "In auto mode a classifier model reviews actions instead of you and blocks the ones it judges risky"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -396,8 +419,8 @@
 - id: P6-auto-classifier-blocks
   article: where-the-agent-runs
   sentence:
-    sv: "granskar en classifier-modell åtgärderna i stället för dig och blockerar de åtgärder den bedömer som riskabla"
-    en: "a classifier model reviews the actions instead of you and blocks the ones it judges risky"
+    sv: "I auto mode granskar en classifier-modell åtgärder i stället för dig och blockerar dem den bedömer som riskabla"
+    en: "In auto mode a classifier model reviews actions instead of you and blocks the ones it judges risky"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -408,8 +431,8 @@
 - id: P6-auto-earlier-plans
   article: where-the-agent-runs
   sentence:
-    sv: "Tidigare versioner startade i auto mode bara på vissa planer"
-    en: "Earlier versions started in auto mode only on some plans"
+    sv: "I tidigare versioner var auto mode standard bara på vissa abonnemang"
+    en: "In earlier versions auto mode was the default only on some plans"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -420,8 +443,8 @@
 - id: P6-auto-before-228
   article: where-the-agent-runs
   sentence:
-    sv: "Versioner före 2.1.228 gjorde det aldrig"
-    en: "versions before 2.1.228 never did"
+    sv: "Före 2.1.228 var det inte standard på något"
+    en: "and before 2.1.228 on none"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -432,8 +455,8 @@
 - id: P6-manual-otherwise
   article: where-the-agent-runs
   sentence:
-    sv: "En session som inte startade i auto mode startade i Manual mode"
-    en: "Where a session did not start in auto mode, it started in Manual mode"
+    sv: "Annars var det Manual mode"
+    en: "Otherwise the default was Manual mode"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -444,7 +467,7 @@
 - id: P6-manual-asks
   article: where-the-agent-runs
   sentence:
-    sv: "Då frågar Claude Code innan de flesta åtgärder som ändrar filer, kör kommandon eller når nätverket"
+    sv: "där Claude Code frågar innan de flesta åtgärder som ändrar filer, kör kommandon eller använder nätverket"
     en: "in which Claude Code asks before most actions that edit files, run commands or reach the network"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
@@ -463,6 +486,18 @@
   final_url: https://code.claude.com/docs/en/permission-modes
   quote: "Calls needing approval are denied unless you approve them with an allow rule, hook, canUseTool callback, or --permission-prompt-tool."
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P6-claude-p-one-prompt
+  article: where-the-agent-runs
+  sentence:
+    sv: "som kör en prompt och avslutas"
+    en: "which runs one prompt and exits"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/headless
+  final_url: https://code.claude.com/docs/en/headless
+  quote: "To run Claude Code in non-interactive mode, pass -p with your prompt"
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-codex-exec-readonly
@@ -540,8 +575,8 @@
 - id: P6-gha-name
   article: where-the-agent-runs
   sentence:
-    sv: "name är det som fliken Actions i repot visar för jobbet"
-    en: "name is what the repository's Actions tab shows for the job"
+    sv: "name är workflowens namn i fliken Actions i repot"
+    en: "name is the workflow's name in the repository's Actions tab"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
@@ -552,8 +587,8 @@
 - id: P6-cron-utc
   article: where-the-agent-runs
   sentence:
-    sv: "startar jobbet 09:30 UTC varje dag (30 9 * * *; 10:30 eller 11:30 i Sverige)"
-    en: "start the job at 09:30 UTC every day (30 9 * * *; 10:30 or 11:30 in Sweden)"
+    sv: "så jobbet startar 09:30 UTC varje dag (10:30 eller 11:30 i Sverige)"
+    en: "so the job starts at 09:30 UTC every day (10:30 or 11:30 in Sweden)"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
@@ -561,16 +596,52 @@
   retrieved: 2026-10-30
   last_checked: 2026-12-31
 
+- id: P6-cron-fields
+  article: where-the-agent-runs
+  sentence:
+    sv: "De två första talen i 30 9 * * * är minut och timme"
+    en: "The first two numbers of 30 9 * * * are the minute and the hour"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  quote: "Cron syntax has five fields separated by a space, and each field represents a unit of time."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-timezone-line
+  article: where-the-agent-runs
+  sentence:
+    sv: "Vill du ha en annan tidszon lägger du en rad som timezone: \"Europe/Stockholm\" direkt under cron, i linje med den"
+    en: "For another time zone, put a line such as timezone: \"Europe/Stockholm\" directly under cron, lined up with it"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  quote: "You can optionally specify a timezone using an IANA timezone string for timezone-aware scheduling."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-dispatch
   article: where-the-agent-runs
   sentence:
-    sv: "workflow_dispatch lägger till knappen Run workflow på GitHub, för att starta det för hand"
-    en: "workflow_dispatch adds a Run workflow button to GitHub, for starting it by hand"
+    sv: "workflow_dispatch lägger till en knapp Run workflow, för att starta den för hand"
+    en: "workflow_dispatch adds a Run workflow button, for starting it by hand"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   quote: "To enable a workflow to be triggered manually, you need to configure the workflow_dispatch event. On the GitHub UI, the \"Run workflow\" button will be present if the workflow file exists on the default branch."
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P6-gha-jobs
+  article: where-the-agent-runs
+  sentence:
+    sv: "jobs innehåller jobben, här summary"
+    en: "jobs holds the jobs, here summary"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  quote: "A workflow run is made up of one or more jobs, which run in parallel by default."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-gha-runner
@@ -600,8 +671,8 @@
 - id: P6-gha-timeout
   article: where-the-agent-runs
   sentence:
-    sv: "timeout-minutes får GitHub att avbryta jobbet efter tio minuter"
-    en: "timeout-minutes makes GitHub cancel the job after ten minutes"
+    sv: "timeout-minutes avbryter jobbet efter tio minuter"
+    en: "timeout-minutes cancels the job after ten minutes"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
@@ -612,13 +683,25 @@
 - id: P6-permissions-token
   article: where-the-agent-runs
   sentence:
-    sv: "permissions begränsar jobbets GITHUB_TOKEN, den token som GitHub ger varje jobb, till att läsa repot"
-    en: "permissions limits the job's GITHUB_TOKEN, the token that GitHub gives each job, to reading the repository"
+    sv: "permissions begränsar jobbets GITHUB_TOKEN, den token som GitHub ger varje jobb för att nå repot"
+    en: "permissions limits the job's GITHUB_TOKEN, the token that GitHub gives each job for reaching the repository"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   quote: "The permissions block defines the scope granted to the built-in GITHUB_TOKEN. Because this workflow reads repository data and prints a summary to the logs, it requires contents: read."
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P6-contents-read
+  article: where-the-agent-runs
+  sentence:
+    sv: "contents: read låter den läsa repot"
+    en: "contents: read lets it read the repository"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  quote: "contents: read permits an action to list the commits"
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-github-token-each-job
@@ -636,8 +719,8 @@
 - id: P6-gha-checkout
   article: where-the-agent-runs
   sentence:
-    sv: "Det första steget checkar ut repot till runnern"
-    en: "The first step checks the repository out onto the runner"
+    sv: "deras steg börjar med en checkout av hela den"
+    en: "their steps start with a checkout of all of it"
   vendor: GitHub
   url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
@@ -648,56 +731,20 @@
 - id: P6-gha-fetch-depth
   article: where-the-agent-runs
   sentence:
-    sv: "med fetch-depth: 0 så att git log kan se gårdagens commits"
-    en: "with fetch-depth: 0 so that git log can see yesterday's commits"
+    sv: "fetch-depth: 0, eftersom en checkout annars bara hämtar den senaste committen"
+    en: "fetch-depth: 0, because a checkout otherwise fetches only the latest commit"
   vendor: GitHub
   url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
-  quote: "Set fetch-depth: 0 to fetch all history for all branches and tags."
-  retrieved: 2026-10-31
-  last_checked: 2026-12-31
-
-- id: P6-cc-action
-  article: where-the-agent-runs
-  sentence:
-    sv: "kör GitHub Action agenten i CI, antingen när någon nämner @claude i en kommentar eller, med en prompt, vid vilken GitHub-händelse som helst, till exempel ett schema"
-    en: "runs the agent in CI, either when someone mentions @claude in a comment or, with a prompt, on any GitHub event, such as a schedule"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/github-actions
-  final_url: https://code.claude.com/docs/en/github-actions
-  quote: "Mention @claude in a pull request or issue comment to have Claude analyze code, implement changes, and push commits. You can also give the Claude Code GitHub Action a prompt to run automatically on any GitHub event."
-  retrieved: 2026-10-30
-  last_checked: 2026-12-31
-
-- id: P6-cc-action-cron
-  article: where-the-agent-runs
-  sentence:
-    sv: "kör GitHub Action agenten i CI, antingen när någon nämner @claude i en kommentar eller, med en prompt, vid vilken GitHub-händelse som helst, till exempel ett schema"
-    en: "runs the agent in CI, either when someone mentions @claude in a comment or, with a prompt, on any GitHub event, such as a schedule"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/github-actions
-  final_url: https://code.claude.com/docs/en/github-actions
-  quote: "To run the Claude Code GitHub Action on a cron schedule, add a schedule trigger and a prompt input."
+  quote: "Only a single commit is fetched by default, for the ref/SHA that triggered the workflow. Set fetch-depth: 0 to fetch all history for all branches and tags."
   retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
-- id: P6-cc-app-installed
-  article: where-the-agent-runs
-  sentence:
-    sv: "Den kräver att Claudes GitHub-app är installerad i repot"
-    en: "It needs the Claude GitHub app installed on the repository"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/github-actions
-  final_url: https://code.claude.com/docs/en/github-actions
-  quote: "Verify the GitHub App is installed on the repository"
-  retrieved: 2026-10-31
   last_checked: 2026-12-31
 
 - id: P6-id-token
   article: where-the-agent-runs
   sentence:
-    sv: "en andra rad under permissions, id-token: write, som actionen använder för att logga in på GitHub som appen"
-    en: "a second line under permissions, id-token: write, which it uses to sign in to GitHub as that app"
+    sv: "id-token: write låter Claudes action logga in på GitHub som Claudes GitHub-app"
+    en: "id-token: write lets Claude's action sign in to GitHub as the Claude GitHub app"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
@@ -705,11 +752,35 @@
   retrieved: 2026-10-30
   last_checked: 2026-12-31
 
+- id: P6-id-token-no-write
+  article: where-the-agent-runs
+  sentence:
+    sv: "Den ger ingen skrivåtkomst till repot"
+    en: "It gives no write access to the repository"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  quote: "If you specify the access for any of these permissions, all of those that are not specified are set to none."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-gha-steps
+  article: where-the-agent-runs
+  sentence:
+    sv: "steps listar vad jobbet gör, varje steg antingen uses, en färdig action, eller run, ett kommando"
+    en: "steps lists what the job does, each step either uses, a ready-made action, or run, a command"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  quote: "Steps can run commands, run setup tasks, or run an action in your repository"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-cc-list-commits
   article: where-the-agent-runs
   sentence:
-    sv: "Steget tillåter ett MCP-verktyg från GitHub, mcp__github__list_commits, som låter Claude läsa commits via GitHubs API"
-    en: "The step allows one GitHub MCP tool, mcp__github__list_commits, which lets Claude read the commits through GitHub's API"
+    sv: "--allowedTools tillåter ett MCP-verktyg från GitHub, mcp__github__list_commits, för att läsa commits"
+    en: "--allowedTools allows one GitHub MCP tool, mcp__github__list_commits, for reading the commits"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
@@ -717,11 +788,47 @@
   retrieved: 2026-10-31
   last_checked: 2026-12-31
 
+- id: P6-cc-no-checkout
+  article: where-the-agent-runs
+  sentence:
+    sv: "Jobbet checkar inte ut repot, eftersom Claude läser commits via GitHubs API"
+    en: "It does not check the repository out, because Claude reads the commits through GitHub's API"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  quote: "Claude reads commits and issues through the GitHub API with those tools, so you can omit the checkout step."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-cc-claude-args
+  article: where-the-agent-runs
+  sentence:
+    sv: "claude_args skickar två flaggor till Claude Code"
+    en: "claude_args passes two flags to Claude Code"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
+  quote: "The workflow's claude_args line passes CLI arguments"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-cc-api-key-input
+  article: where-the-agent-runs
+  sentence:
+    sv: "anthropic_api_key ger actionen nyckeln"
+    en: "anthropic_api_key hands the action the key"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/github-actions
+  final_url: https://code.claude.com/docs/en/github-actions
+  quote: "pass the secret to the matching input: anthropic_api_key for an API key"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-cc-example
   article: where-the-agent-runs
   sentence:
-    sv: "Det är anpassat från Anthropics eget exempel: vi har tagit bort ärendena och modellinställningen, skrivit prompten själva och lagt till två rader"
-    en: "It is adapted from Anthropic's own example: we left out the issues and the model setting, wrote the prompt ourselves and added two lines"
+    sv: "Det följer Anthropics exempel för ett schema: vi har tagit bort exemplets andra verktyg – det för ärenden – och modellinställningen, skrivit prompten själva och lagt till --permission-mode default och display_report"
+    en: "It follows Anthropic's example for a schedule: we left out its second tool, for issues, and the model setting, wrote the prompt ourselves and added --permission-mode default and display_report"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions
   final_url: https://code.claude.com/docs/en/github-actions
@@ -732,13 +839,25 @@
 - id: P6-mode-default
   article: where-the-agent-runs
   sentence:
-    sv: "--permission-mode default gör att Claude Code nekar ändringar som filen inte tillåter."
-    en: "--permission-mode default makes Claude Code refuse changes that the file does not allow."
+    sv: "--permission-mode default är Manual mode: när ingen är där och kan godkänna nekar Claude Code det som filen inte tillåter"
+    en: "--permission-mode default is Manual mode: with nobody there to approve, Claude Code refuses what the file does not allow"
   vendor: Anthropic
   url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
   final_url: https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode
   quote: "For workflows with a prompt: deny what no rule covers"
   retrieved: 2026-12-30
+  last_checked: 2026-12-31
+
+- id: P6-manual-config-value
+  article: where-the-agent-runs
+  sentence:
+    sv: "--permission-mode default är Manual mode"
+    en: "--permission-mode default is Manual mode"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Manual mode appears under its config value, default."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-mode-strict
@@ -805,7 +924,7 @@
   article: where-the-agent-runs
   sentence:
     sv: "Actionens sida visar bara ett exempel som startar vid en pull request"
-    en: "The action's page shows only an example that starts on a pull request"
+    en: "Its page shows only an example that starts on a pull request"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
   final_url: https://learn.chatgpt.com/docs/github-action
@@ -816,8 +935,8 @@
 - id: P6-codex-action-inputs
   article: where-the-agent-runs
   sentence:
-    sv: "det här steget är satt ihop av actionens lista över inställningar"
-    en: "this step is assembled from the action's list of settings"
+    sv: "de här stegen bygger på actionens lista över inställningar"
+    en: "these steps are assembled from the action's list of settings"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
   final_url: https://learn.chatgpt.com/docs/github-action
@@ -828,13 +947,37 @@
 - id: P6-codex-action-sandbox
   article: where-the-agent-runs
   sentence:
-    sv: "Inställningen read-only låter Codex läsa filerna men inte ändra dem"
-    en: "The read-only setting lets Codex look at the files and change none"
+    sv: "Med read-only kan Codex bara läsa dem"
+    en: "With read-only Codex can only read them"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "read-only keeps Codex from changing files or using the network"
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P6-codex-default-writes
+  article: where-the-agent-runs
+  sentence:
+    sv: "Som standard låter actionen Codex ändra filerna"
+    en: "By default the action lets Codex change the files"
+  vendor: OpenAI
+  url: https://github.com/openai/codex-action/blob/v1/action.yml
+  final_url: https://github.com/openai/codex-action/blob/v1/action.yml
+  quote: "Leave empty to use the legacy `workspace-write` fallback unless `permission-profile` is set."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-codex-needs-checkout
+  article: where-the-agent-runs
+  sentence:
+    sv: "deras steg börjar med en checkout av hela den"
+    en: "their steps start with a checkout of all of it"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/github-action
+  final_url: https://learn.chatgpt.com/docs/github-action
+  quote: "Check out your code before invoking the action so Codex can read the repository contents."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-codex-output-file
@@ -852,8 +995,8 @@
 - id: P6-copilot-runner
   article: where-the-agent-runs
   sentence:
-    sv: "körs i CI med copilot -p, som kör en prompt och avslutas"
-    en: "runs in CI with copilot -p, which runs one prompt and exits"
+    sv: "GitHub Copilot körs i CI med copilot -p, som fungerar som claude -p"
+    en: "GitHub Copilot runs in CI with copilot -p, which works like claude -p"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
@@ -864,8 +1007,8 @@
 - id: P6-copilot-example
   article: where-the-agent-runs
   sentence:
-    sv: "Det här steget är anpassat från exemplet på GitHubs sida om att automatisera det med Actions: vi har kortat prompten och låter svaret gå till loggen i stället för till en fil"
-    en: "This step is adapted from the example on GitHub's page about automating it with Actions: we shortened the prompt and let the answer go to the log instead of a file"
+    sv: "De här stegen bygger på exemplet på GitHubs sida om att automatisera Copilot med Actions: vi har kortat prompten och låter svaret gå till loggen i stället för till en fil"
+    en: "These steps are adapted from the example on GitHub's page about automating it with Actions: we shortened the prompt and let the answer go to the log instead of a file"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
@@ -873,11 +1016,23 @@
   retrieved: 2026-10-31
   last_checked: 2026-12-31
 
+- id: P6-copilot-install
+  article: where-the-agent-runs
+  sentence:
+    sv: "installerar de Node.js och Copilots kommandoradsprogram och kör sedan prompten"
+    en: "they install Node.js and Copilot's command-line program, then run the prompt"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
+  quote: "Install Copilot CLI on the runner so your workflow can invoke it as a command."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-copilot-allow-tool
   article: where-the-agent-runs
   sentence:
-    sv: "Flaggan --allow-tool tillåter git-kommandon"
-    en: "The --allow-tool flag allows git commands"
+    sv: "--allow-tool tillåter git-kommandon"
+    en: "--allow-tool allows git commands"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
@@ -888,8 +1043,8 @@
 - id: P6-copilot-neither-token
   article: where-the-agent-runs
   sentence:
-    sv: "Då kan varken den här tokenen eller jobbets egen GITHUB_TOKEN, som raderna under permissions ovan begränsar till att läsa, skriva till ditt repo. Ett git-kommando som agenten kör kan alltså inte ändra det"
-    en: "Then neither this token nor the job's own GITHUB_TOKEN, which the permissions lines above limit to reading, can write to your repository. A git command the agent runs therefore cannot change it"
+    sv: "Då kan varken den här tokenen eller jobbets egen GITHUB_TOKEN skriva till ditt repo. Ett git-kommando som agenten kör kan alltså inte ändra det"
+    en: "Then neither this token nor the job's own GITHUB_TOKEN can write to your repository, so a git command the agent runs cannot change it"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
@@ -900,8 +1055,8 @@
 - id: P6-copilot-org-token
   article: where-the-agent-runs
   sentence:
-    sv: "I ett repo som en organisation äger rekommenderar GitHub i stället jobbets egen GITHUB_TOKEN, med copilot-requests: write under permissions och ingen lagrad secret"
-    en: "In a repository that an organisation owns, GitHub recommends the job's own GITHUB_TOKEN instead, with copilot-requests: write under permissions and no stored secret"
+    sv: "I ett repo som ägs av en organisation rekommenderar GitHub i stället jobbets egen GITHUB_TOKEN. Då lagras ingen secret. Sidan har ett komplett exempel"
+    en: "In a repository that an organisation owns, GitHub recommends the job's own GITHUB_TOKEN instead: no secret is stored, and that page has a complete example"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
@@ -912,8 +1067,8 @@
 - id: P6-copilot-org-token-permission
   article: where-the-agent-runs
   sentence:
-    sv: "I ett repo som en organisation äger rekommenderar GitHub i stället jobbets egen GITHUB_TOKEN, med copilot-requests: write under permissions och ingen lagrad secret"
-    en: "In a repository that an organisation owns, GitHub recommends the job's own GITHUB_TOKEN instead, with copilot-requests: write under permissions and no stored secret"
+    sv: "I ett repo som ägs av en organisation rekommenderar GitHub i stället jobbets egen GITHUB_TOKEN. Då lagras ingen secret. Sidan har ett komplett exempel"
+    en: "In a repository that an organisation owns, GitHub recommends the job's own GITHUB_TOKEN instead: no secret is stored, and that page has a complete example"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions
@@ -924,8 +1079,8 @@
 - id: P6-copilot-pat-only-requests
   article: where-the-agent-runs
   sentence:
-    sv: "Då kan varken den här tokenen eller jobbets egen GITHUB_TOKEN, som raderna under permissions ovan begränsar till att läsa, skriva till ditt repo"
-    en: "Then neither this token nor the job's own GITHUB_TOKEN, which the permissions lines above limit to reading, can write to your repository"
+    sv: "Då kan varken den här tokenen eller jobbets egen GITHUB_TOKEN skriva till ditt repo"
+    en: "Then neither this token nor the job's own GITHUB_TOKEN can write to your repository"
   vendor: GitHub
   url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
   final_url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
@@ -937,7 +1092,7 @@
   article: where-the-agent-runs
   sentence:
     sv: "Ett git-kommando som agenten kör kan alltså inte ändra det"
-    en: "A git command the agent runs therefore cannot change it"
+    en: "so a git command the agent runs cannot change it"
   vendor: GitHub
   url: https://raw.githubusercontent.com/actions/checkout/main/README.md
   final_url: https://raw.githubusercontent.com/actions/checkout/main/README.md
@@ -948,8 +1103,8 @@
 - id: P6-copilot-no-ask-user
   article: where-the-agent-runs
   sentence:
-    sv: "--no-ask-user stänger av Copilots frågeprompt"
-    en: "--no-ask-user turns off Copilot's interactive question prompt"
+    sv: "--no-ask-user hindrar Copilot från att ställa frågor, eftersom ingen är där och kan svara"
+    en: "--no-ask-user stops Copilot from asking questions, since nobody is there to answer them"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
@@ -960,8 +1115,8 @@
 - id: P6-copilot-pat
   article: where-the-agent-runs
   sentence:
-    sv: "Tokenen är en fine-grained personal access token, som du skapar i dina GitHub-inställningar, med behörigheten \"Copilot Requests\""
-    en: "The token is a fine-grained personal access token, which you create in your GitHub settings, with the \"Copilot Requests\" permission"
+    sv: "Ge den behörigheten \"Copilot Requests\" och ingen annan"
+    en: "Give it the \"Copilot Requests\" permission and nothing else"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
@@ -969,11 +1124,23 @@
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
+- id: P6-copilot-pat-gloss
+  article: where-the-agent-runs
+  sentence:
+    sv: "en fine-grained personal access token, en nyckel som bara har de behörigheter du ger den"
+    en: "a fine-grained personal access token, a key that has only the permissions you give it"
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  final_url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  quote: "is further limited by any scopes or permissions granted to the token"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-codex-key
   article: where-the-agent-runs
   sentence:
     sv: "Att köra dem kräver en nyckel eller en token från leverantören och ett eget repo"
-    en: "Running them takes a key or a token from the vendor and a repository of our own"
+    en: "which takes a key or a token from the vendor and a repository of our own"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
   final_url: https://learn.chatgpt.com/docs/github-action
@@ -1032,7 +1199,7 @@
 - id: P6-copilot-28oct
   article: where-the-agent-runs
   sentence:
-    sv: "om din plan och din organisation tillåter det"
+    sv: "om ditt abonnemang och din organisation tillåter det"
     en: "if your plan and your organisation allow it"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
@@ -1044,8 +1211,8 @@
 - id: P6-log-claude
   article: where-the-agent-runs
   sentence:
-    sv: "För Claude Code står svaret på körningens sida Summary."
-    en: "For Claude Code, the answer is on the run's summary page."
+    sv: "för Claude Code på körningens sida Summary"
+    en: "for Claude Code on the run's summary page"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
   final_url: https://code.claude.com/docs/en/github-actions#run-on-a-schedule
@@ -1056,8 +1223,8 @@
 - id: P6-log-copilot
   article: where-the-agent-runs
   sentence:
-    sv: "För Codex och Copilot öppnar du jobbet summary och läser loggen för det sista steget i filen."
-    en: "For Codex and Copilot, open the job summary and read the log of the last step in the file."
+    sv: "för Codex och Copilot i loggen för det sista steget i jobbet summary"
+    en: "for Codex and Copilot in the log of the last step of the job summary"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
@@ -1173,10 +1340,22 @@
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
+- id: P6-yesterday-utc
+  article: where-the-agent-runs
+  sentence:
+    sv: "Jobbets gårdag är en UTC-dag och din är en lokal dag"
+    en: "The job's \"yesterday\" is a UTC day and yours is a local day"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  quote: "By default, scheduled workflows run in UTC."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P6-ts-delay
   article: where-the-agent-runs
   sentence:
-    sv: "ett schema kan försenas när många workflows startar samtidigt, till exempel vid början av varje timme"
+    sv: "ett schema kan försenas när många workflows startar samtidigt, till exempel i början av varje timme"
     en: "a schedule can be delayed when many workflows start at once, such as at the start of every hour"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
@@ -1188,8 +1367,8 @@
 - id: P6-ts-delay-advice
   article: where-the-agent-runs
   sentence:
-    sv: "GitHub rekommenderar en annan tid på timmen"
-    en: "advises another time of the hour"
+    sv: "Därför använder filen 09:30"
+    en: "that is why the file uses 09:30"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
@@ -1212,8 +1391,8 @@
 - id: P6-adv-federation
   article: where-the-agent-runs
   sentence:
-    sv: "En workflow kan logga in utan en nyckel som är lagrad som secret, med workload identity federation: Claudes action växlar in workflowens OpenID Connect-token, som GitHub skapar för varje körning för att identifiera workflowen, mot åtkomst till Claude API"
-    en: "A workflow can sign in without a key stored as a secret, through workload identity federation: Claude's action exchanges the workflow's GitHub OpenID Connect token, which GitHub generates for each run to identify the workflow, for access to the Claude API"
+    sv: "En workflow kan logga in utan en nyckel som är lagrad som secret"
+    en: "A workflow can sign in without a key stored as a secret"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/github-actions#set-up-for-an-organization
   final_url: https://code.claude.com/docs/en/github-actions#set-up-for-an-organization
@@ -1224,8 +1403,8 @@
 - id: P6-adv-federation-oidc
   article: where-the-agent-runs
   sentence:
-    sv: "som GitHub skapar för varje körning för att identifiera workflowen"
-    en: "which GitHub generates for each run to identify the workflow"
+    sv: "GitHub skapar den för varje körning för att identifiera workflowen"
+    en: "For each run GitHub generates an OpenID Connect token that identifies the workflow"
   vendor: GitHub
   url: https://docs.github.com/en/actions/concepts/security/openid-connect
   final_url: https://docs.github.com/en/actions/concepts/security/openid-connect
@@ -1236,7 +1415,7 @@
 - id: P6-adv-agentic-markdown
   article: where-the-agent-runs
   sentence:
-    sv: "GitHub Agentic Workflows är automation som du skriver i markdown"
+    sv: "GitHub Agentic Workflows är automatisering som du skriver i markdown"
     en: "GitHub Agentic Workflows are automation that you write in markdown"
   vendor: GitHub
   url: https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/
@@ -1260,8 +1439,8 @@
 - id: P6-adv-agentic-recommend
   article: where-the-agent-runs
   sentence:
-    sv: "GitHub rekommenderar dem framför att anropa copilot i ett eget steg"
-    en: "GitHub recommends them over calling copilot in a step of your own"
+    sv: "För de flesta automatiseringar rekommenderar GitHub dem framför att anropa copilot i ett eget steg"
+    en: "for most automation GitHub recommends them over calling copilot in a step of your own"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions#recommended-approach-github-agentic-workflows
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions#recommended-approach-github-agentic-workflows
@@ -1272,13 +1451,13 @@
 - id: P6-small-clear-outcome
   article: where-the-agent-runs
   sentence:
-    sv: "Välj ett jobb som körs utan att någon är med, som upprepas och som har ett resultat du kan kontrollera"
-    en: "For a first job we would choose one that runs unattended, repeats and has a result you can check"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/routines
-  final_url: https://code.claude.com/docs/en/routines
-  quote: "the kind of work scheduled tasks are suited to: unattended, repeatable, and tied to a clear outcome"
-  retrieved: 2026-10-30
+    sv: "Vi skulle inte ge det första jobbet någon möjlighet att skriva"
+    en: "We would give the first job no way to write"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/github-action#manage-privileges
+  final_url: https://learn.chatgpt.com/docs/github-action#manage-privileges
+  quote: "`sandbox` limits filesystem and network access within Codex itself. Choose the narrowest option that still lets the task complete."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-create-file
@@ -1308,8 +1487,8 @@
 - id: P6-create-file-box
   article: where-the-agent-runs
   sentence:
-    sv: "Klistra in filen ovan i textrutan"
-    en: "In the text box, paste the file from above"
+    sv: "Klistra in filen för Claude Code i textrutan, eller filen med ändringarna för Codex eller Copilot"
+    en: "In the text box, paste the file for Claude Code, or the file with the changes for Codex or Copilot"
   vendor: GitHub
   url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
   final_url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
@@ -1320,8 +1499,8 @@
 - id: P6-create-file-commit
   article: where-the-agent-runs
   sentence:
-    sv: "Tryck på Commit changes och committa till default branch, oftast main"
-    en: "Press Commit changes and commit to the default branch, usually main"
+    sv: "Tryck på Commit changes och välj att committa direkt till default branch, oftast main"
+    en: "Press Commit changes and choose to commit directly to the default branch, usually main"
   vendor: GitHub
   url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
   final_url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
@@ -1332,8 +1511,8 @@
 - id: P6-secret-gloss
   article: where-the-agent-runs
   sentence:
-    sv: "Spara nyckeln som en secret, som är GitHubs sätt att lagra ett känsligt värde åt sina jobb"
-    en: "Store the key as a secret, which is how GitHub keeps a sensitive value for its jobs"
+    sv: "en secret: GitHubs sätt att lagra ett känsligt värde åt jobben"
+    en: "a secret: GitHub's way of keeping a sensitive value for its jobs"
   vendor: GitHub
   url: https://docs.github.com/en/actions/concepts/security/secrets
   final_url: https://docs.github.com/en/actions/concepts/security/secrets
@@ -1344,24 +1523,60 @@
 - id: P6-key-claude
   article: where-the-agent-runs
   sentence:
-    sv: "För Claude Code är det en API-nyckel för Claude"
-    en: "For Claude Code that is a Claude API key"
+    sv: "Claude Code: en API-nyckel för Claude, skapad i Claude Console, sparad som ANTHROPIC_API_KEY"
+    en: "Claude Code: a Claude API key, made in the Claude Console, stored as ANTHROPIC_API_KEY"
   vendor: Anthropic
-  url: https://github.com/anthropics/claude-code-action/blob/v1/docs/setup.md
-  final_url: https://github.com/anthropics/claude-code-action/blob/v1/docs/setup.md
-  quote: "Either ANTHROPIC_API_KEY for API key authentication"
+  url: https://code.claude.com/docs/en/github-actions
+  final_url: https://code.claude.com/docs/en/github-actions
+  quote: "ANTHROPIC_API_KEY: a Claude API key from the Claude Console"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-key-claude-console
+  article: where-the-agent-runs
+  sentence:
+    sv: "Claude Code: en API-nyckel för Claude, skapad i Claude Console, sparad som ANTHROPIC_API_KEY"
+    en: "Claude Code: a Claude API key, made in the Claude Console, stored as ANTHROPIC_API_KEY"
+  vendor: Anthropic
+  url: https://platform.claude.com/docs/en/manage-claude/api-keys
+  final_url: https://platform.claude.com/docs/en/manage-claude/api-keys
+  quote: "A Developer API key is a secret that you create in the Claude Console"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-key-codex
   article: where-the-agent-runs
   sentence:
-    sv: "för Codex en API-nyckel från OpenAI"
-    en: "for Codex an OpenAI API key"
+    sv: "Codex: en API-nyckel från OpenAI, skapad på OpenAIs plattform, sparad som OPENAI_API_KEY"
+    en: "Codex: an OpenAI API key, made on OpenAI's platform, stored as OPENAI_API_KEY"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/github-action
   final_url: https://learn.chatgpt.com/docs/github-action
   quote: "Store your OpenAI key as a GitHub secret (for example OPENAI_API_KEY) and reference it in the workflow."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-key-codex-platform
+  article: where-the-agent-runs
+  sentence:
+    sv: "Codex: en API-nyckel från OpenAI, skapad på OpenAIs plattform, sparad som OPENAI_API_KEY"
+    en: "Codex: an OpenAI API key, made on OpenAI's platform, stored as OPENAI_API_KEY"
+  vendor: OpenAI
+  url: https://developers.openai.com/api/docs/quickstart
+  final_url: https://developers.openai.com/api/docs/quickstart
+  quote: "create an API key in the dashboard"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-key-copilot
+  article: where-the-agent-runs
+  sentence:
+    sv: "Copilot: en fine-grained personal access token med behörigheten \"Copilot Requests\", skapad i GitHubs tokeninställningar, sparad som PERSONAL_ACCESS_TOKEN"
+    en: "Copilot: a fine-grained personal access token with the \"Copilot Requests\" permission, made in GitHub's token settings, stored as PERSONAL_ACCESS_TOKEN"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions
+  quote: "In this example we're using PERSONAL_ACCESS_TOKEN as the name of the secret."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -1375,6 +1590,18 @@
   final_url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
   quote: "select Secrets and variables, then click Actions. Click the Secrets tab. Click New repository secret."
   retrieved: 2026-10-31
+  last_checked: 2026-12-31
+
+- id: P6-secret-add
+  article: where-the-agent-runs
+  sentence:
+    sv: "Skriv namnet, klistra in nyckeln som värde och tryck på Add secret"
+    en: "Type the name, paste the key as its value and press Add secret"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  final_url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  quote: "Click Add secret."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P6-key-never-file
@@ -1434,5 +1661,17 @@
   url: https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history
   final_url: https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history
   quote: "From the list of workflow runs, click the name of the run to see the workflow run summary."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P6-disable-workflow
+  article: where-the-agent-runs
+  sentence:
+    sv: "trycker du på Disable workflow i workflowens meny i fliken Actions"
+    en: "press Disable workflow in the workflow's menu in the Actions tab"
+  vendor: GitHub
+  url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  final_url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  quote: "Disabling a workflow allows you to stop a workflow from being triggered without having to delete the file from the repo."
   retrieved: 2026-12-31
   last_checked: 2026-12-31

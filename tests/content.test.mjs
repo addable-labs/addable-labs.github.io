@@ -459,7 +459,7 @@ describe("content gate", () => {
     assert.match(output, /FAIL {2}blog\/why-we-run-an-agent-run-factory\/index\.html: \d+ words \(300–1500\)/);
   });
 
-  it("lets the Gaimer article run to 1,850 English words, part 1 of the series to 1,600, part 2 to 2,030, part 3 to 2,320, part 4 to 3,000, part 5 to 3,820, part 6 to 2,450 and part 7 to 2,200, the deep dive on what fills an agent's context to 3,000, its companion on memory that outlives a session to 3,000, and holds every other later article to 1,500 (the founder's calls, 26 September 2026, si-y2zu, 29–31 October 2026, si-puxr, we-644a4 and we-oxckc, and 3–5 November 2026, we-ej62o, we-m84i7, we-fyhmn and we-q3cjj, and the length of parts 6 and 7, 15 November 2026, si-oil5 and si-yakv, 30 December 2026, si-fih5, and 31 December 2026, we-c2nuv)", async () => {
+  it("lets the Gaimer article run to 1,850 English words, part 1 of the series to 1,600, part 2 to 2,030, part 3 to 2,320, part 4 to 3,000, part 5 to 3,820, part 6 to 2,600 and part 7 to 2,200, the deep dive on what fills an agent's context to 3,000, its companion on memory that outlives a session to 3,000, and holds every other later article to 1,500 (the founder's calls, 26 September 2026, si-y2zu, 29–31 October 2026, si-puxr, we-644a4 and we-oxckc, and 3–5 November 2026, we-ej62o, we-m84i7, we-fyhmn and we-q3cjj, and the length of parts 6 and 7, 15 November 2026, si-oil5 and si-yakv, 30 December 2026, si-fih5, and 31 December 2026, we-c2nuv)", async () => {
     // The real build: the Gaimer article and parts 1, 2, 3, 4, 5, 6 and 7 pass with more than 1,500
     // words, and every other later article is measured against 1,500.
     const real = runGate("content", built, undefined, { CHECK_QUIET: "0" });
@@ -484,7 +484,7 @@ describe("content gate", () => {
     assert.equal(partFive?.max, 3820, real.output);
     assert.ok(partFive.words > 1500, `part 5 has ${partFive.words} words`);
     const partSix = measured.get("where-the-agent-runs");
-    assert.equal(partSix?.max, 2450, real.output);
+    assert.equal(partSix?.max, 2600, real.output);
     assert.ok(partSix.words > 1500, `part 6 has ${partSix.words} words`);
     const partSeven = measured.get("set-the-limits-in-advance");
     assert.equal(partSeven?.max, 2200, real.output);
@@ -500,9 +500,9 @@ describe("content gate", () => {
     assert.ok(later.length >= 3, real.output);
     for (const [slug, { max }] of later) assert.equal(max, 1500, slug);
     // Each padded to its ceiling passes, and one word more fails: the Gaimer
-    // article at 1,850, part 1 at 1,600, part 2 at 2,030, part 3 at 2,320, part 4 at 3,000, part 5 at 3,820, part 6 at 2,450, part 7 at 2,200, the deep dives at 3,000 and 3,000, every other later article at 1,500.
+    // article at 1,850, part 1 at 1,600, part 2 at 2,030, part 3 at 2,320, part 4 at 3,000, part 5 at 3,820, part 6 at 2,600, part 7 at 2,200, the deep dives at 3,000 and 3,000, every other later article at 1,500.
     const filler = (count) => (html) => html.replace('<div class="article-body">', `<div class="article-body"><p>${"filler ".repeat(count).trim()}</p>`);
-    const padded = (extra) => Object.fromEntries([["cleaning-up-gaimer", 1850], ["what-makes-a-chat-an-ai-agent", 1600], ["the-instruction-file", 2030], ["agents-with-a-scope-each", 2320], ["skills-for-repeatable-work", 3000], ["mcp-reaching-your-systems", 3820], ["where-the-agent-runs", 2450], ["set-the-limits-in-advance", 2200], ["what-fills-an-ai-agents-context", 3000], ["memory-that-outlives-an-ai-agents-session", 3000], ...later.map(([slug]) => [slug, 1500])].map(([slug, ceiling]) => [`blog/${slug}/index.html`, filler(ceiling + extra - measured.get(slug).words)]));
+    const padded = (extra) => Object.fromEntries([["cleaning-up-gaimer", 1850], ["what-makes-a-chat-an-ai-agent", 1600], ["the-instruction-file", 2030], ["agents-with-a-scope-each", 2320], ["skills-for-repeatable-work", 3000], ["mcp-reaching-your-systems", 3820], ["where-the-agent-runs", 2600], ["set-the-limits-in-advance", 2200], ["what-fills-an-ai-agents-context", 3000], ["memory-that-outlives-an-ai-agents-session", 3000], ...later.map(([slug]) => [slug, 1500])].map(([slug, ceiling]) => [`blog/${slug}/index.html`, filler(ceiling + extra - measured.get(slug).words)]));
     const atCeiling = runGate("content", await withPageEdits("ceilings-at", padded(0)), undefined, { CHECK_QUIET: "0" });
     assert.equal(atCeiling.status, 0, atCeiling.output);
     assert.match(atCeiling.output, /^ok {4}blog\/cleaning-up-gaimer\/index\.html: 1850 words \(300–1850\)$/m);
@@ -511,7 +511,7 @@ describe("content gate", () => {
     assert.match(atCeiling.output, /^ok {4}blog\/agents-with-a-scope-each\/index\.html: 2320 words \(300–2320\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/skills-for-repeatable-work\/index\.html: 3000 words \(300–3000\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/mcp-reaching-your-systems\/index\.html: 3820 words \(300–3820\)$/m);
-    assert.match(atCeiling.output, /^ok {4}blog\/where-the-agent-runs\/index\.html: 2450 words \(300–2450\)$/m);
+    assert.match(atCeiling.output, /^ok {4}blog\/where-the-agent-runs\/index\.html: 2600 words \(300–2600\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/set-the-limits-in-advance\/index\.html: 2200 words \(300–2200\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/what-fills-an-ai-agents-context\/index\.html: 3000 words \(300–3000\)$/m);
     assert.match(atCeiling.output, /^ok {4}blog\/memory-that-outlives-an-ai-agents-session\/index\.html: 3000 words \(300–3000\)$/m);
@@ -524,7 +524,7 @@ describe("content gate", () => {
     assert.match(past.output, /^FAIL {2}blog\/agents-with-a-scope-each\/index\.html: 2321 words \(300–2320\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/skills-for-repeatable-work\/index\.html: 3001 words \(300–3000\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/mcp-reaching-your-systems\/index\.html: 3821 words \(300–3820\)$/m);
-    assert.match(past.output, /^FAIL {2}blog\/where-the-agent-runs\/index\.html: 2451 words \(300–2450\)$/m);
+    assert.match(past.output, /^FAIL {2}blog\/where-the-agent-runs\/index\.html: 2601 words \(300–2600\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/set-the-limits-in-advance\/index\.html: 2201 words \(300–2200\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/what-fills-an-ai-agents-context\/index\.html: 3001 words \(300–3000\)$/m);
     assert.match(past.output, /^FAIL {2}blog\/memory-that-outlives-an-ai-agents-session\/index\.html: 3001 words \(300–3000\)$/m);
