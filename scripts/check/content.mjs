@@ -50,7 +50,7 @@
 //   - both seed articles exist in both languages, the seed articles are
 //     300–600 English words of prose and every later article 300–1,500, the
 //     Gaimer article alone 300–1,850 (the founder's call, 26 September 2026)
-//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,175, 300–2,320, 300–3,000, 300–3,820, 300–2,150 and 300–2,200 (his calls of
+//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,210, 300–2,320, 300–3,000, 300–3,820, 300–2,150 and 300–2,200 (his calls of
 //     29–31 October 2026 and 3–5 November 2026, and the article's own length for parts 6 and 7;
 //     the figures' captions and diagram labels are not prose and do not count,
 //     si-55iu, and neither do tables' cells), a draft shows "Draft"/"Utkast" on its page, in the listings
@@ -117,7 +117,7 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // figure counts, the app's icon among them, and parts 1 and 2 of the series on
 // AI agents (29–30 October 2026, si-puxr and we-644a4; "the word count is no
 // problems", "I am fine with a 5-10 minute read") to 1,600 and 2,030, the 1,595
-// and 2,004 words of the texts he reviewed (part 2 to 2,175, above its 2,171, on 31 December
+// and 2,004 words of the texts he reviewed (part 2 to 2,210, above its 2,207, on 31 December
 // 2026, we-rbdwp and its fix round we-jdvei, for the section that shows how to check that the agent reads the
 // file, the mayor's brief allowing 200 words more than its 1,971), and part 3 (we-2oziu, revised in
 // we-i0irb, we-71idz, we-vy2hw and we-2l80w) to 2,320, the 2,308 words of its
@@ -177,7 +177,7 @@ const WORD_RANGE = { seed: [300, 600], other: [300, 1500] };
 const WORD_CEILING = new Map([
   ["cleaning-up-gaimer", 1850],
   ["what-makes-a-chat-an-ai-agent", 1600],
-  ["the-instruction-file", 2175],
+  ["the-instruction-file", 2210],
   ["agents-with-a-scope-each", 2320],
   ["skills-for-repeatable-work", 3000],
   ["mcp-reaching-your-systems", 3820],

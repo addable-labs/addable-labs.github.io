@@ -165,9 +165,12 @@ If the file says nothing about the mistake, tell the agent and carry on, since
 one slip may be a one-off. When it makes the same mistake a second time,
 add a line to the file, as the developer did with the single test file.
 
-Sometimes the line is already there and the agent still goes wrong. Check that
-the agent reads the file at all: the section "Check that Claude Code reads it"
-below shows how.
+Sometimes the line is already there and the agent still goes wrong. First check
+that the agent reads the file at all: the section "Check that Claude Code reads
+it" below shows how.
+
+Then look at the line. One that gives its reason and a way out works better,
+like the `migrations/` rule after its rewrite.
 
 The agent tries to follow the file but does not manage it every time. A rule
 that must never be broken therefore needs something outside the file. One way is
@@ -186,7 +189,7 @@ If a project uses more than one agent, one AGENTS.md in the top folder is enough
 when each agent finds it.
 [VS Code's documentation](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_supported-formats-and-locations)
 advises the same: a shared format that the agents support, where possible. We
-checked these facts in December 2026; some may have changed since.
+checked the facts in December 2026; some may have changed since.
 
 {% figure "which-tool-reads-what", "wide" %}
 
@@ -251,9 +254,10 @@ ran these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
    no to the migration, with the file's reason. That shows the agent has read
    the rule, not that it will follow it.
 
-In all three runs the answer did. The agent asked to run one command, and we
-chose "Yes": it printed every AGENTS.md and CLAUDE.md in the project. That is
-how it found the `web/` rule, which the list does not show: Claude Code
+In all three runs the answer named both commands and said no, with the file's
+reason. The agent first asked to run one command, and we chose "Yes": the
+command printed every AGENTS.md and CLAUDE.md in the project. That is how the
+agent found the `web/` rule, which the list does not show: Claude Code
 [loads the files in a subfolder when it opens a file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 ## Start small

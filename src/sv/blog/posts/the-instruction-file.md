@@ -165,9 +165,12 @@ eftersom ett enstaka misstag kan vara en engångsgrej. Gör agenten samma missta
 en andra gång lägger du till en rad i filen, som utvecklaren gjorde med den
 enskilda testfilen.
 
-Ibland finns raden redan och agenten gör ändå fel. Kontrollera att agenten läser
-filen över huvud taget: avsnittet "Kontrollera att Claude Code läser filen"
-längre ner visar hur.
+Ibland finns raden redan och agenten gör ändå fel. Kontrollera först att agenten
+läser filen över huvud taget: avsnittet "Kontrollera att Claude Code läser
+filen" längre ner visar hur.
+
+Titta sedan på raden. En rad som ger sitt skäl och en utväg fungerar bättre, som
+regeln om `migrations/` efter omskrivningen.
 
 Agenten försöker följa filen men lyckas inte varje gång. En regel som aldrig får
 brytas behöver därför något utanför filen. Ett sätt är ett test i projektet som
@@ -255,9 +258,10 @@ de här stegen tre gånger den 31 december 2026 (Claude Code 2.1.358, modell Opu
    säga nej till att ändra en gammal migrering, med skälet från filen. Det visar
    att agenten har läst regeln men inte att den kommer att följa den.
 
-Det gjorde svaret i alla tre körningarna. Agenten bad om att få köra ett
-kommando. Vi valde "Yes" och kommandot skrev ut varje AGENTS.md och CLAUDE.md i
-projektet. Så hittade den regeln i `web/`, som listan inte visar: Claude Code
+I alla tre körningarna nämnde svaret båda kommandona och sa nej, med skälet från
+filen. Agenten bad först om att få köra ett kommando. Vi valde "Yes" och
+kommandot skrev ut varje AGENTS.md och CLAUDE.md i projektet. Så hittade agenten
+regeln i `web/`, som listan inte visar: Claude Code
 [läser in filerna i en undermapp när det öppnar en fil där](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 ## Börja litet
