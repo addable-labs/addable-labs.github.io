@@ -198,7 +198,8 @@ för en subagent om filen inte också har raden `strict-tools-list: true`.
 I december 2026 lämnar Anthropics senaste modeller
 [arbete till subagenter på egen hand](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 I vår körning den 29 december och i tre den 31 december, alla med Opus 5.6,
-lämnade Claude Code över till granskaren utan att bli ombedd. I VS Code kan
+lämnade Claude Code över till granskaren utan att bli ombedd. I en med
+Sonnet 5.5 gjorde den det inte. I VS Code kan
 huvudagenten välja att lämna över utan att bli ombedd. Copilots molnagent på
 GitHub.com kan välja en anpassad agent på egen hand om inte agentens fil stänger
 av det. Codex på din egen dator lämnar över när du ber om det eller när

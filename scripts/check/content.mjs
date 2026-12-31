@@ -122,7 +122,7 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // text, and, once its update of 31 December 2026 (we-gxywm: the cost of a
 // hand-over, our own run of the example, the model and the effort level in a
 // section of their own) had been written under the mayor's limit of 2,500, to
-// 2,500, above its 2,493, and part 4 (skills-for-repeatable-work, we-hmwn1, revised in we-t3iqq,
+// 2,500, above its 2,496, and part 4 (skills-for-repeatable-work, we-hmwn1, revised in we-t3iqq,
 // we-ym21w and we-48y5j) to 3,000, the 2,965 it has;
 // and part 5 (30 October 2026,
 // we-oxckc; "up to 3,000 words is fine") to 2,050 and, once the founder's third

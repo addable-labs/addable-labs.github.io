@@ -193,10 +193,11 @@ to a subagent unless its file also says `strict-tools-list: true`.
 In December 2026 Anthropic's latest models
 [hand work to subagents on their own](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 In our run on 29 December and in three on 31 December, all with Opus 5.6, Claude
-Code called the reviewer without being asked. In VS Code the main agent can
-decide to hand over without being asked. Copilot's cloud agent on GitHub.com can
-pick a custom agent on its own unless the agent's file switches that off. Codex
-on your own computer hands over when you ask or when instructions such as
+Code called the reviewer without being asked. In one with Sonnet 5.5 it did not.
+In VS Code the main agent can decide to hand over without being asked. Copilot's
+cloud agent on GitHub.com can pick a custom agent on its own unless the agent's
+file switches that off. Codex on your own computer hands over when you ask or
+when instructions such as
 [AGENTS.md, which Codex reads before doing any work](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
 say so.
 
@@ -236,11 +237,11 @@ them three times on 31 December 2026 (Claude Code 2.1.358, model Opus 5.6).
 3. At the prompt, ask: "Add an optional phone number to the sign-up form." Our
    questions were all about commands. Read each one before you say yes; say no
    to anything outside the folder. In all three runs the main agent then called
-   the reviewer by itself, naming the changed files in its task.
+   the reviewer, naming the changed files in its task.
 
 4. Ask for the review by name anyway: "Use the reviewer subagent to review the
    change in the sign-up form." While it works, a row below the prompt shows
-   `reviewer` and a short title for its task. The comments come back as a list,
+   `reviewer` and a short title. The comments come back as a list,
    most serious first, each with a file and a line. Look them up and ask the
    main agent to fix those you agree with.
 
