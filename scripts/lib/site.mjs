@@ -119,7 +119,7 @@ export async function exists(file) {
 }
 
 /**
- * Articles of a language from the source tree: slug, draft flag, title,
+ * Articles of a language from the source tree: file, slug, draft flag, title,
  * category, translationKey, url path, date, image and its alt text (si-awlu),
  * and what this
  * build owes each one. The gates read the source tree, so they see every
@@ -169,6 +169,7 @@ export async function readArticleSources(srcDir, site, lang) {
     const scheduled = isScheduled(data.date);
     const omitted = isOmitted({ draft });
     articles.push({
+      file,
       slug,
       lang,
       draft,
