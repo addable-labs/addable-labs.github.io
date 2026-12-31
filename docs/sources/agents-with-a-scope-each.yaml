@@ -4,17 +4,18 @@
 # (30 October, 21 November, 5 December, 30 December or 31 December 2026, the day
 # the quote was last taken again) and checked again on the date in last_checked.
 # The facts were checked again on 31 December 2026.
-# Not in the list: the results of our own runs of the example (29 and 31
-# December 2026: what the main agent did, what the reviewer found, the row in
-# the transcript, the trust question's preselected answer, the three tries of
-# the check in step 5), the steps' own advice (where to type, which file name,
-# what to look for) and the sentences that are ours: the rule of thumb for
-# choosing a model, the line for the instruction file and the principle of
-# least privilege as the word we give VS Code's advice.
+# Not in the list: the results of our own runs of the example (29 December and
+# three runs on 31 December 2026: what the main agent did, what the reviewer
+# found, the questions asked, the row below the prompt, the trust question's
+# preselected answer, what the reviewer answered when asked to write a file),
+# the steps' own advice (where to type, which file name, what to look for) and
+# the sentences that are ours: the rule of thumb for choosing a model, the
+# lines for the instruction file and the principle of least privilege as the
+# word we give VS Code's advice.
 - id: P3-cost-sub-requests
   article: agents-with-a-scope-each
   sentence:
-    sv: "i Claude Code räknas en subagents egna anrop mot samma användningsgränser som din huvudkonversation"
+    sv: "i Claude Code räknas en subagents egna anrop mot samma användningsgränser som konversationen med huvudagenten"
     en: "in Claude Code a subagent's own requests count toward the same usage limits as your main conversation"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
@@ -58,7 +59,7 @@
 - id: P3-cost-cc
   article: agents-with-a-scope-each
   sentence:
-    sv: "En andra agent kan kosta mer än att göra allt med en enda"
+    sv: "Ytterligare en agent kan kosta mer än att göra allt med en enda"
     en: "A second agent can cost more than doing it all with one"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices
@@ -69,7 +70,7 @@
 - id: P3-cost-cx
   article: agents-with-a-scope-each
   sentence:
-    sv: "En andra agent kan kosta mer än att göra allt med en enda"
+    sv: "Ytterligare en agent kan kosta mer än att göra allt med en enda"
     en: "A second agent can cost more than doing it all with one"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -80,7 +81,7 @@
 - id: P3-cost-vs-concepts
   article: agents-with-a-scope-each
   sentence:
-    sv: "En andra agent kan kosta mer än att göra allt med en enda"
+    sv: "Ytterligare en agent kan kosta mer än att göra allt med en enda"
     en: "A second agent can cost more than doing it all with one"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/subagents
@@ -124,7 +125,7 @@
 - id: P3-cost-fresh
   article: agents-with-a-scope-each
   sentence:
-    sv: "den vet inte heller vad ändringen är till för, så det du ber om bör nämna ändringen och dess syfte"
+    sv: "den vet inte vad ändringen är till för, så det du ber om bör nämna ändringen och syftet med den"
     en: "it does not know what the change is for, so your request should name the change and its purpose"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
@@ -146,19 +147,19 @@
 - id: P3-gh-cli-instructions
   article: agents-with-a-scope-each
   sentence:
-    sv: "I GitHub Copilots kommandoradsversion når de inte en egen subagent som standard"
-    en: "In GitHub Copilot's command-line version they do not reach a subagent of your own by default"
+    sv: "I GitHub Copilot CLI når reglerna inte en subagent som du har skapat själv som standard"
+    en: "In GitHub Copilot CLI the rules do not reach a subagent of your own by default"
   vendor: GitHub
-  url: https://docs.github.com/en/copilot/concepts/customizations/custom-agents
-  final_url: https://docs.github.com/en/copilot/concepts/customizations/custom-agents
-  quote: "In Copilot CLI, repository instructions are included for the session agent but are not included for a custom subagent by default."
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#applying-your-repositorys-custom-instructions-to-a-custom-agent
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#applying-your-repositorys-custom-instructions-to-a-custom-agent
+  quote: "When Copilot runs your custom agent as a subagent—to handle part of a larger task—the subagent does not follow your repository's custom instructions by default."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 - id: P3-contexts-caveat
   article: agents-with-a-scope-each
   sentence:
-    sv: "VS Codes dokumentation råder dig att kontrollera filhänvisningar och antaganden i det som en subagent lämnar tillbaka innan du går vidare med arbetet"
-    en: "VS Code's documentation tells you to check the file references and assumptions in what a subagent returns before you go on with the work"
+    sv: "kontrollera filhänvisningarna och antagandena innan du går vidare"
+    en: "check its file references and assumptions before you go on"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/subagents#_delegate-a-task
   final_url: https://code.visualstudio.com/docs/agents/run/subagents#_delegate-a-task
@@ -201,7 +202,7 @@
 - id: P3-body
   article: agents-with-a-scope-each
   sentence:
-    sv: "Under den kommer subagentens instruktioner"
+    sv: "Under frontmatter kommer subagentens instruktioner"
     en: "Below it come the subagent's instructions"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
@@ -223,8 +224,8 @@
 - id: P3-model-effort-ptr
   article: agents-with-a-scope-each
   sentence:
-    sv: "Modellen och ansträngningsnivån går också att ställa in"
-    en: "The model and the effort level can be set too"
+    sv: "Modellen och ansträngningsnivån (hur mycket modellen resonerar) går också att ställa in"
+    en: "The model and the effort level (how much the model reasons) can be set too"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -278,8 +279,8 @@
 - id: P3-gh-all-tools
   article: agents-with-a-scope-each
   sentence:
-    sv: "I GitHubs anpassade agenter (custom agents) är det likadant: ingen tools-rad betyder alla verktyg"
-    en: "In GitHub's custom agents it is the same: no tools line means all tools"
+    sv: "är det likadant: ingen tools-rad betyder alla verktyg"
+    en: "it is the same: no tools line means all tools"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
   final_url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
@@ -311,8 +312,8 @@
 - id: P3-least-privilege
   article: agents-with-a-scope-each
   sentence:
-    sv: "VS Codes dokumentation råder dig att anpassa verktygen efter uppgiften: en granskare som bara läser kod behöver inga verktyg för att ändra filer, använda terminalen eller lämna över arbete"
-    en: "VS Code's documentation advises you to match the tools to the task: a reviewer that only reads code does not need tools for editing, the terminal or handing work over"
+    sv: "Anpassa verktygen efter uppgiften: en granskare som bara läser kod behöver inga verktyg för att ändra filer, använda terminalen eller lämna över arbete"
+    en: "Match the tools to the task: a reviewer that only reads code does not need tools for editing, the terminal or handing work over"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_write-effective-agent-instructions
   final_url: https://code.visualstudio.com/docs/agent-customization/custom-agents#_write-effective-agent-instructions
@@ -322,8 +323,8 @@
 - id: P3-permissions-separate-cc
   article: agents-with-a-scope-each
   sentence:
-    sv: "Behörigheter är en egen inställning, som del 7 i serien tar upp"
-    en: "Permissions are a separate setting, which part 7 of the series comes back to"
+    sv: "Behörigheter, som avgör när en agent måste fråga först, är en egen inställning som del 7 i serien tar upp"
+    en: "Permissions, which decide when an agent must ask first, are a separate setting that part 7 comes back to"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -333,8 +334,8 @@
 - id: P3-permissions-separate-cx
   article: agents-with-a-scope-each
   sentence:
-    sv: "Behörigheter är en egen inställning, som del 7 i serien tar upp"
-    en: "Permissions are a separate setting, which part 7 of the series comes back to"
+    sv: "Behörigheter, som avgör när en agent måste fråga först, är en egen inställning som del 7 i serien tar upp"
+    en: "Permissions, which decide when an agent must ask first, are a separate setting that part 7 comes back to"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -378,7 +379,7 @@
   article: agents-with-a-scope-each
   sentence:
     sv: "Filen innehåller ett namn, en beskrivning och subagentens instruktioner, men ingen tools-rad"
-    en: "This file holds a name, a description and the subagent's instructions, but no tools line"
+    en: "The file holds a name, a description and the subagent's instructions, but no tools line"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -388,8 +389,8 @@
 - id: P3-cx-narrow
   article: agents-with-a-scope-each
   sentence:
-    sv: "Den kan begränsa subagenten med inställningar: dokumentationen listar några, till exempel features.shell_tool, som du sätter till false för att minska vad en anpassad agent kan göra"
-    en: "It can narrow the subagent with settings: the documentation lists some, such as features.shell_tool, that you set to false to reduce what a custom agent can do"
+    sv: "Du begränsar subagenten med inställningar i filen, till exempel genom att sätta features.shell_tool till false"
+    en: "You narrow the subagent with settings in the file, such as setting features.shell_tool to false"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -465,8 +466,8 @@
 - id: P3-gh-tools-list
   article: agents-with-a-scope-each
   sentence:
-    sv: "som aktiverar bara verktygen på listan"
-    en: "which enables only the tools on the list"
+    sv: "som aktiverar verktygen på listan"
+    en: "which enables the tools on the list"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools-processing
   final_url: https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools-processing
@@ -476,8 +477,8 @@
 - id: P3-latest-models
   article: agents-with-a-scope-each
   sentence:
-    sv: "att företagets senaste modeller lämnar arbete till subagenter på egen hand"
-    en: "says that its latest models hand work to subagents on their own"
+    sv: "I december 2026 lämnar Anthropics senaste modeller arbete till subagenter på egen hand"
+    en: "In December 2026 Anthropic's latest models hand work to subagents on their own"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
@@ -509,8 +510,8 @@
 - id: P3-cx-asks
   article: agents-with-a-scope-each
   sentence:
-    sv: "Codex på din egen dator lämnar över när du ber om det eller när instruktioner som AGENTS.md säger det"
-    en: "Codex on your own computer hands over when you ask or when instructions such as the AGENTS.md say so"
+    sv: "Codex på din egen dator lämnar över när du ber om det eller när instruktioner som AGENTS.md, som Codex läser innan det börjar arbeta, säger det"
+    en: "Codex on your own computer hands over when you ask or when instructions such as AGENTS.md, which Codex reads before doing any work, say so"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -539,28 +540,6 @@
   quote: "In an interactive session, Claude Code shows the workspace trust dialog when you start it in a folder you haven't trusted."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
-- id: P3-ctrl-o
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Tryck Ctrl+O för att öppna transkriptet"
-    en: "Press Ctrl+O to open the transcript"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/interactive-mode
-  final_url: https://code.claude.com/docs/en/interactive-mode
-  quote: "Toggle transcript viewer"
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-- id: P3-transcript-row
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Det har en rad med subagentens namn och en kort titel på uppgiften"
-    en: "It has a row with the subagent's name and a short title for the task"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/sub-agents
-  final_url: https://code.claude.com/docs/en/sub-agents
-  quote: "In the transcript, the delegation appears as a tool call row showing the subagent's name followed by a short task description"
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
 - id: P3-cc-mention
   article: agents-with-a-scope-each
   sentence:
@@ -586,7 +565,7 @@
 - id: P3-gh-disable-vs
   article: agents-with-a-scope-each
   sentence:
-    sv: "I Copilot är en andra orsak raden disable-model-invocation: true i filen, som hindrar huvudagenten från att välja subagenten på egen hand"
+    sv: "I Copilot är en annan orsak raden disable-model-invocation: true i filen, som hindrar huvudagenten från att välja subagenten på egen hand"
     en: "In Copilot, a second cause is the line disable-model-invocation: true in the file, which stops the main agent from picking the subagent on its own"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
@@ -597,7 +576,7 @@
 - id: P3-gh-disable-gh
   article: agents-with-a-scope-each
   sentence:
-    sv: "I Copilot är en andra orsak raden disable-model-invocation: true i filen, som hindrar huvudagenten från att välja subagenten på egen hand"
+    sv: "I Copilot är en annan orsak raden disable-model-invocation: true i filen, som hindrar huvudagenten från att välja subagenten på egen hand"
     en: "In Copilot, a second cause is the line disable-model-invocation: true in the file, which stops the main agent from picking the subagent on its own"
   vendor: GitHub
   url: https://docs.github.com/en/copilot/reference/custom-agents-configuration
@@ -619,8 +598,8 @@
 - id: P3-restart
   article: agents-with-a-scope-each
   sentence:
-    sv: "Hittar du inte subagenten ändå, starta om Claude Code och försök igen"
-    en: "If it cannot find the subagent, restart it and try again"
+    sv: "Om Claude Code ändå inte hittar subagenten, starta om Claude Code och försök igen"
+    en: "If Claude Code cannot find the subagent, restart Claude Code and try again"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -641,8 +620,8 @@
 - id: P3-adv-default-cc
   article: agents-with-a-scope-each
   sentence:
-    sv: "Om du inte väljer en kör en subagent på modellen i den konversation som startar den"
-    en: "Unless you set one, a subagent runs on the model of the conversation that starts it"
+    sv: "Om du inte väljer någon modell kör en subagent som du har skapat själv på modellen i den konversation som startar den"
+    en: "Unless you set one, a subagent of your own runs on the model of the conversation that starts it"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sub-agents
   final_url: https://code.claude.com/docs/en/sub-agents
@@ -652,8 +631,8 @@
 - id: P3-adv-default-cx
   article: agents-with-a-scope-each
   sentence:
-    sv: "Om du inte väljer en kör en subagent på modellen i den konversation som startar den"
-    en: "Unless you set one, a subagent runs on the model of the conversation that starts it"
+    sv: "Om du inte väljer någon modell kör en subagent som du har skapat själv på modellen i den konversation som startar den"
+    en: "Unless you set one, a subagent of your own runs on the model of the conversation that starts it"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -663,8 +642,8 @@
 - id: P3-model-rule
   article: agents-with-a-scope-each
   sentence:
-    sv: "är en bra tumregel att anpassa den efter hur svårt jobbet är"
-    en: "a good rule of thumb is to match it to how hard the job is"
+    sv: "anpassa den efter hur svårt jobbet är"
+    en: "match it to how hard the job is"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -704,32 +683,10 @@
   quote: "Control costs by routing tasks to faster, lower-cost models like Haiku"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
-- id: P3-model-reverse
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Görs det tvärtom kostar en stark modell mer än ett enkelt jobb kräver."
-    en: "Used the other way round, a strong model costs more than an easy job needs."
-  vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  quote: "Use gpt-6-luna for lighter, lower-cost work."
-  retrieved: 2026-11-21
-  last_checked: 2026-12-31
-- id: P3-model-shallow
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "En liten kan ge ett ytligt svar på ett svårt jobb"
-    en: "A small one may give a shallow answer to a hard job"
-  vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  quote: "use gpt-6-luna for fast scans or increase Sol’s reasoning effort for a more demanding task."
-  retrieved: 2026-11-21
-  last_checked: 2026-12-31
 - id: P3-effort
   article: agents-with-a-scope-each
   sentence:
-    sv: "Ansträngningsnivån (effort level) är en andra inställning, som styr hur mycket modellen resonerar"
+    sv: "Ansträngningsnivån (effort level) är ytterligare en inställning, som styr hur mycket modellen resonerar"
     en: "The effort level is a second setting, which controls how much the model reasons"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/model-config#adjust-effort-level
@@ -773,8 +730,8 @@
 - id: P3-adv-effort-reviewer
   article: agents-with-a-scope-each
   sentence:
-    sv: "Codex guide nämner granskare bland de agenter som passar för hög nivå, eftersom de följer komplex logik och kontrollerar antaganden"
-    en: "Codex's guide names reviewers among the agents that suit high effort, because they trace complex logic and check assumptions"
+    sv: "Codex föreslår hög nivå för granskare, som följer komplex logik och kontrollerar antaganden"
+    en: "Codex suggests high effort for reviewers, which trace complex logic and check assumptions"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/subagents
   final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
@@ -812,39 +769,6 @@
   url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "Supported values depend on the model."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-- id: P3-adv-values-cc
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Claude Codes sida och Codex guide anger namnen"
-    en: "Claude Code's page and Codex's guide give the names"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/sub-agents
-  final_url: https://code.claude.com/docs/en/sub-agents
-  quote: "set the model field in its definition to one of these values"
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-- id: P3-adv-values-cx
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "Claude Codes sida och Codex guide anger namnen"
-    en: "Claude Code's page and Codex's guide give the names"
-  vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  final_url: https://learn.chatgpt.com/docs/agent-configuration/subagents
-  quote: "gpt-6.2-sol: Use Sol for everyday agents that plan, use tools, and check their work."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-- id: P3-adv-values-vsc
-  article: agents-with-a-scope-each
-  sentence:
-    sv: "VS Code föreslår dem när du skriver filen"
-    en: "VS Code suggests them as you write the file"
-  vendor: Microsoft
-  url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
-  final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
-  quote: "Use the model identifiers inserted by completions for the intended harness."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 - id: P3-adv-paste-cc-model
@@ -900,5 +824,126 @@
   url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   final_url: https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference
   quote: "Initial reasoning effort for the selected model, when supported."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-gh-cli-default-tools
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "Copilot CLI kan lägga till standardverktyg för en subagent om filen inte också har raden strict-tools-list: true"
+    en: "Copilot CLI can add default tools to a subagent unless its file also says strict-tools-list: true"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#creating-a-custom-agent
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#creating-a-custom-agent
+  quote: "The CLI can still add default tools to a restricted list. For delegated subagents, add `strict-tools-list: true` to the agent's frontmatter to omit those defaults."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-gh-gh-include
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "subagentens fil måste ha raden include-custom-instructions: true"
+    en: "its file has to say include-custom-instructions: true"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#applying-your-repositorys-custom-instructions-to-a-custom-agent
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#applying-your-repositorys-custom-instructions-to-a-custom-agent
+  quote: "If you want a subagent to follow your repository's conventions—for example, an agent that reviews or edits code—add `include-custom-instructions: true` to the agent file's frontmatter"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-gh-gloss
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "alltså agenter som du definierar i en fil"
+    en: "the agents you define in a file"
+  vendor: GitHub
+  url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli
+  final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli
+  quote: "Each custom agent is defined by a Markdown file with an `.agent.md` or `.md` extension."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-agents-md
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "Codex på din egen dator lämnar över när du ber om det eller när instruktioner som AGENTS.md, som Codex läser innan det börjar arbeta, säger det"
+    en: "Codex on your own computer hands over when you ask or when instructions such as AGENTS.md, which Codex reads before doing any work, say so"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
+  final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
+  quote: "Codex reads AGENTS.md files before doing any work."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-claudemd-file
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "instruktionsfilen från del 2 (CLAUDE.md i Claude Code)"
+    en: "the instruction file from part 2 (CLAUDE.md in Claude Code)"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "CLAUDE.md files are markdown files that give Claude persistent instructions for a project, your personal workflow, or your entire organization."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-effort-gloss
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "Modellen och ansträngningsnivån (hur mycket modellen resonerar) går också att ställa in"
+    en: "The model and the effort level (how much the model reasons) can be set too"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/model-config#adjust-effort-level
+  final_url: https://code.claude.com/docs/en/model-config#adjust-effort-level
+  quote: "Effort levels control adaptive reasoning, which lets the model decide whether and how much to think on each step based on task complexity."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-quickstart
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "Claude Code, installerat och inloggat"
+    en: "Claude Code, installed and signed in"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/quickstart
+  final_url: https://code.claude.com/docs/en/quickstart
+  quote: "Install Claude Code in your terminal, sign in, and use the CLI to explore your codebase and make your first code change."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-manual
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "så att den frågar före varje ändring och varje kommando som inte bara läser"
+    en: "so that it asks before each edit and each command that is not read-only"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/best-practices#change-the-permission-mode
+  final_url: https://code.claude.com/docs/en/best-practices#change-the-permission-mode
+  quote: "you approve every edit and every command that isn't read-only yourself"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-manual-flag
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "claude --permission-mode manual"
+    en: "claude --permission-mode manual"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "The CLI accepts `manual` as an alias for `default` wherever you type the value, for example `claude --permission-mode manual` or `\"defaultMode\": \"manual\"`."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-agent-flag
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "starta Claude Code som granskaren med claude --agent reviewer"
+    en: "start Claude Code as the reviewer with claude --agent reviewer"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly
+  final_url: https://code.claude.com/docs/en/sub-agents#invoke-subagents-explicitly
+  quote: "to start a session where the main thread itself takes on that subagent's tool restrictions and model"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: P3-git-diff
+  article: agents-with-a-scope-each
+  sentence:
+    sv: "Utan det kan granskaren inte köra git diff för att se vad som ändrats"
+    en: "Without it the reviewer cannot run git diff to see what changed"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sub-agents
+  final_url: https://code.claude.com/docs/en/sub-agents
+  quote: "Run git diff to see recent changes"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
