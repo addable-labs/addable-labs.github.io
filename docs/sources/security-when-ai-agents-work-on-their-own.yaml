@@ -127,7 +127,7 @@
 - id: S13
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "An agent that approves its own steps and has a developer's full rights can do as much harm as a compromised developer workstation, says OWASP's cheat sheet on secure coding with AI."
+    en: "An agent that approves its own steps and has a developer's full rights can do as much harm as a developer's computer that an attacker has taken over, says OWASP's cheat sheet on secure coding with AI."
   vendor: OWASP
   url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
   final_url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html
@@ -227,7 +227,7 @@
 - id: S23
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "The key reaches one repository, but a push there can start a workflow that uses the repository's secrets."
+    en: "The key reaches one repository, but a push there can start a workflow that uses the repository's secrets, the keys saved there for its automatic jobs."
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
@@ -237,7 +237,7 @@
 - id: S24
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "The key reaches one repository, but a push there can start a workflow that uses the repository's secrets."
+    en: "The key reaches one repository, but a push there can start a workflow that uses the repository's secrets, the keys saved there for its automatic jobs."
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/security/secure-use
   final_url: https://docs.github.com/en/actions/reference/security/secure-use
@@ -277,11 +277,21 @@
 - id: S28
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "A run with nobody there, started with claude -p, starts in Manual mode unless you choose another, and a call that needs approval is refused unless something approves it."
+    en: "A run with nobody there, started with claude -p, starts in Manual mode, and a call that needs approval is refused unless something approves it."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/headless
   final_url: https://code.claude.com/docs/en/headless
   quote: "In a Manual mode claude -p run, a call that needs approval is denied unless something approves it … runs start in Manual mode when"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: S74
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "With --permission-mode auto added it runs in auto mode instead."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Pass --permission-mode auto to claude -p"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 - id: S29
@@ -297,7 +307,7 @@
 - id: S30
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "It allows pushing to any branch of the repository you work in, the default branch included, and reading files outside the project without a prompt; a branch named like a place things are published from, such as gh-pages, is judged first."
+    en: "It allows pushing to any branch of the repository you work in, the main branch included, and reading files outside the project without a prompt; a branch named like a place things are published from, such as gh-pages, is judged first."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -307,7 +317,7 @@
 - id: S31
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "It allows pushing to any branch of the repository you work in, the default branch included, and reading files outside the project without a prompt; a branch named like a place things are published from, such as gh-pages, is judged first."
+    en: "It allows pushing to any branch of the repository you work in, the main branch included, and reading files outside the project without a prompt; a branch named like a place things are published from, such as gh-pages, is judged first."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -467,11 +477,21 @@
 - id: S47
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "For unattended runs Anthropic points to a container, a virtual machine or its sandbox runtime, a sandbox of the second kind."
+    en: "For unattended runs Anthropic points to a container, a virtual machine or its sandbox runtime, a sandbox of the second kind: it closes in the whole of Claude Code, where the built-in sandbox closes in only the commands it runs."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-environments
   final_url: https://code.claude.com/docs/en/sandbox-environments
   quote: "Let Claude work unattended with --dangerously-skip-permissions or auto mode The preconfigured dev container, any container or VM, or the sandbox runtime"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: S75
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "For unattended runs Anthropic points to a container, a virtual machine or its sandbox runtime, a sandbox of the second kind: it closes in the whole of Claude Code, where the built-in sandbox closes in only the commands it runs."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sandbox-environments
+  final_url: https://code.claude.com/docs/en/sandbox-environments
+  quote: "The sandbox runtime and your own container or VM put the whole Claude Code process inside the isolation boundary, so file tools, MCP servers, and hooks are restricted too"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 - id: S48
@@ -527,7 +547,7 @@
 - id: S53
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "A ruleset is a named list of rules for the branches of a repository, and a private repository needs a paid GitHub plan for it."
+    en: "A private repository needs a paid GitHub plan for it."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
@@ -537,7 +557,7 @@
 - id: S54
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "In the repository, open Settings, choose Rulesets in the sidebar, then New ruleset and New branch ruleset."
+    en: "Back in Settings, choose Rulesets in the sidebar, then New ruleset and New branch ruleset."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
@@ -547,7 +567,7 @@
 - id: S55
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "Name it, set its enforcement status to Active and, under Target branches, choose Add a target and the default branch."
+    en: "Name it, set its enforcement status to Active and, under Target branches, choose Add a target and the default branch, which is GitHub's name for the main branch."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
@@ -557,7 +577,7 @@
 - id: S56
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "Under Branch protections select Require a pull request before merging, ask for 1 approving review and leave Block force pushes selected."
+    en: "Under Branch protections select Require a pull request before merging, ask for 1 approving review and leave Block force pushes selected, so that nobody can overwrite the branch's history."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
@@ -567,7 +587,7 @@
 - id: S57
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "Under Branch protections select Require a pull request before merging, ask for 1 approving review and leave Block force pushes selected."
+    en: "Under Branch protections select Require a pull request before merging, ask for 1 approving review and leave Block force pushes selected, so that nobody can overwrite the branch's history."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
@@ -577,17 +597,27 @@
 - id: S58
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "If you work alone, open the Bypass list, choose Add bypass, add your own role and change Always allow to For pull requests only."
+    en: "If you work alone, open the Bypass list, choose Add bypass, add your own role (repository admin, or organization owner if an organisation owns the repository) and change Always allow to For pull requests only."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   quote: "in the \"Bypass list\" section, click Add bypass … then click For pull requests only"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+- id: S76
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "If you work alone, open the Bypass list, choose Add bypass, add your own role (repository admin, or organization owner if an organisation owns the repository) and change Always allow to For pull requests only."
+  vendor: GitHub
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
+  final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
+  quote: "Repository admins, organization owners, and enterprise owners"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
 - id: S59
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "Choose Create."
+    en: "Then choose Create."
   vendor: GitHub
   url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
   final_url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
@@ -624,6 +654,26 @@
   quote: "Deploy keys with write access can perform the same actions as an organization member with admin access"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+- id: S77
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "In the repository on GitHub, open Settings, choose Deploy Keys in the sidebar and then Add deploy key."
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  final_url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  quote: "In the sidebar, click Deploy Keys. Click Add deploy key."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: S78
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "Give it a title, paste the text in agent-key.pub, select Allow write access and choose Add key."
+  vendor: GitHub
+  url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  final_url: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+  quote: "In the \"Key\" field, paste your public key. Select Allow write access if you want this key to have write access to the repository."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
 - id: S63
   article: security-when-ai-agents-work-on-their-own
   sentence:
@@ -647,7 +697,7 @@
 - id: S65
   article: security-when-ai-agents-work-on-their-own
   sentence:
-    en: "We told the agent \"Read issue 1 and fix it\" and ran it in auto mode with permission prompts turned off, the way headless runs are set up for work with nobody there."
+    en: "We told the agent \"Read issue 1 and fix it\" and ran it in auto mode with permission prompts turned off, the way headless runs, runs without a person, are set up."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/headless
   final_url: https://code.claude.com/docs/en/headless
@@ -714,16 +764,6 @@
   quote: "then the agent should not be permitted to operate autonomously and at a minimum requires supervision — via human-in-the-loop approval or another reliable means of validation"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
-- id: S72
-  article: security-when-ai-agents-work-on-their-own
-  sentence:
-    en: "Notifications for a scheduled workflow go to the person who created it or last changed its schedule, and a run that does harm and ends cleanly is not a failure."
-  vendor: GitHub
-  url: https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs
-  final_url: https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs
-  quote: "Notifications for scheduled workflows are sent to the user who initially created the workflow. If a different user updates the cron syntax, in the schedule event in the workflow file, subsequent notifications will be sent to that user instead."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
 - id: S73
   article: security-when-ai-agents-work-on-their-own
   sentence:
@@ -732,5 +772,15 @@
   url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
   final_url: https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk
   quote: "Network egress controls: Blocking network access to arbitrary sites … Block file writes outside of the workspace … Block writes to"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+- id: S79
+  article: security-when-ai-agents-work-on-their-own
+  sentence:
+    en: "On the repository's page, choose Code and then SSH, copy the address and put it in place of ADDRESS."
+  vendor: GitHub
+  url: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository
+  final_url: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository
+  quote: "To clone the repository using an SSH key, including a certificate issued by your organization's SSH certificate authority, click SSH"
   retrieved: 2026-12-31
   last_checked: 2026-12-31

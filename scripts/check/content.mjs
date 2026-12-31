@@ -166,9 +166,10 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // after the fact check, the English read and the reader panel and made it shorter; 3,850,
 // above 3,842, on 22 November, we-6p0jq; 3,800, above 3,759, on 21 November, we-7bswi;
 // asked for the same way), and the long read on security when agents work on
-// their own, outside the series, 3,400 (3,000 on 30 December 2026, we-yadnu, the founder's call for
+// their own, outside the series, 3,700 (3,000 on 30 December 2026, we-yadnu, the founder's call for
 // long reads; 3,400, above 3,387, on 31 December 2026, we-j89rp, after the fix round that added the
-// first limit at GitHub, the trial's setup and the table of what each setup suits); every other article keeps 1,500.
+// first limit at GitHub, the trial's setup and the table of what each setup suits; 3,700 the same day, after a beginner's
+// read: how to make the agent's key and how to check the rule); every other article keeps 1,500.
 const SEED_ARTICLES = new Set([ARTICLE_SLUG, "lessons-from-building-niva"]);
 const WORD_RANGE = { seed: [300, 600], other: [300, 1500] };
 const WORD_CEILING = new Map([
@@ -182,7 +183,7 @@ const WORD_CEILING = new Map([
   ["set-the-limits-in-advance", 2200],
   ["what-fills-an-ai-agents-context", 3000],
   ["memory-that-outlives-an-ai-agents-session", 3000],
-  ["security-when-ai-agents-work-on-their-own", 3400],
+  ["security-when-ai-agents-work-on-their-own", 3700],
 ]);
 
 async function page(relPath) {
