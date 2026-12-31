@@ -321,8 +321,8 @@ token from the vendor and a repository of our own.
    ```
 
    Check that every commit the summary names is in the list and that none is
-   made up. The job's "yesterday" is a UTC day and yours is a local day, so
-   commits close to midnight can differ. If the run failed, see Troubleshooting.
+   made up. The job may count "yesterday" in UTC, while your command uses your
+   own time zone, so commits close to midnight can differ. If the run failed, see Troubleshooting.
 
 6. Leave the schedule on when the answer is right. After a few mornings, check
    that the Actions tab shows one run for each morning. To stop it, press

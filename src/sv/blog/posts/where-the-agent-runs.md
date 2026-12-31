@@ -34,9 +34,10 @@ teamets chatt.
 
 {% figure "daily-summary" %}
 
-Jobbet ändrar ingenting i projektet. Det läser historiken och skriver några rader, vilket gör det till ett tryggt första jobb att flytta ut ur editorn.
-Utvecklaren ska köra det som ett CI-jobb som startar på schema. Sammanfattningen får
-vänta på en sida i GitHub. Att skicka den vidare till teamets chatt är ett
+Jobbet ändrar ingenting i projektet. Det läser historiken och skriver några
+rader, vilket gör det till ett tryggt första jobb att flytta ut ur editorn.
+Utvecklaren ska köra det som ett CI-jobb som startar på schema. Sammanfattningen
+får vänta på en sida i GitHub. Att skicka den vidare till teamets chatt är ett
 senare steg.
 
 ## Samma agent på fem ställen
@@ -149,7 +150,8 @@ jobbet för Claude Code. Det följer
 [Anthropics exempel för ett schema](https://code.claude.com/docs/en/github-actions#run-on-a-schedule):
 vi har tagit bort exemplets andra verktyg – det för ärenden – och
 modellinställningen, skrivit prompten själva och lagt till
-`--permission-mode default` och `display_report`. Behåll varje rads inledande mellanrum.
+`--permission-mode default` och `display_report`. Behåll varje rads inledande
+mellanrum.
 
 {% raw %}
 ```text
@@ -322,8 +324,9 @@ köra dem kräver en nyckel eller en token från leverantören och ett eget repo
    ```
 
    Kontrollera att varje commit som sammanfattningen nämner finns i listan och
-   att ingen är påhittad. Jobbets gårdag är en UTC-dag och din är en lokal dag,
-   så commits nära midnatt kan hamna olika. Om körningen misslyckades, se
+   att ingen är påhittad. Jobbet kan räkna gårdagen i UTC, medan ditt
+   kommando använder din egen tidszon. Commits nära midnatt kan därför hamna
+   olika. Om körningen misslyckades, se
    Felsökning.
 
 6. Låt schemat stå kvar när svaret stämmer. Efter några morgnar kontrollerar du

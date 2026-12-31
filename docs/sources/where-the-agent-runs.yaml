@@ -1343,8 +1343,8 @@
 - id: P6-yesterday-utc
   article: where-the-agent-runs
   sentence:
-    sv: "Jobbets gårdag är en UTC-dag och din är en lokal dag"
-    en: "The job's \"yesterday\" is a UTC day and yours is a local day"
+    sv: "Jobbet kan räkna gårdagen i UTC, medan ditt kommando använder din egen tidszon"
+    en: "The job may count \"yesterday\" in UTC, while your command uses your own time zone"
   vendor: GitHub
   url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
   final_url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
