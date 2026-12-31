@@ -1,6 +1,6 @@
 ---
 title: Sätt gränserna i förväg
-description: "En rad i instruktionsfilen ber en AI-agent uppföra sig, medan en gräns kontrolleras utanför den. Den här delen visar vilka gränser verktygen låter dig sätta, vilka fyra du kan börja med i ett övningsprojekt och vad du gör när en gräns ändå släpper igenom något. Sjunde delen i serien \"Från AI-chatt till agentiskt arbete\"."
+description: "En rad i instruktionsfilen ber en AI-agent uppföra sig, medan en gräns kontrolleras utanför den. Den här delen visar vilka gränser agenterna låter dig sätta, vilka fyra du kan börja med i ett övningsprojekt och vad du gör när en gräns ändå släpper igenom något. Sjunde delen i serien \"Från AI-chatt till agentiskt arbete\"."
 image: cover.png                 # en PNG på 1200 × 630 i artikelns mediemapp
 imageAlt: En AI-agent, en grön cirkel, rör sig längs en prickad stig förbi en liten grå lapp på en stolpe. Lappen är ett önskemål och stoppar inte agenten. Till höger står en stängd grind i grön kontur, med ett hänglås, tvärs över stigen. Grinden är en gräns och stigen tar slut vid den.
 date: 2026-11-15
@@ -42,15 +42,25 @@ behörighetsregler "upprätthålls av Claude Code, inte av modellen" och att
 instruktioner "påverkar vad Claude försöker göra men ändrar inte de här
 reglerna" (vår översättning).
 
+Anthropics
+[promptguide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+säger att modellerna har blivit bättre på att följa instruktioner och att de
+senaste är tränade för att följa dem exakt. Vi skulle ändå sätta gränser. Ju mer
+sällan en agent frågar dig, som Claude Code gör i
+[auto mode](https://code.claude.com/docs/en/permission-modes) (del 6), desto
+viktigare blir de.
+
 En gräns är en regel som kontrolleras utanför instruktionsfilen. Del 2 nämnde
-två sätt att få en: ett test i projektet och en inställning i verktyget.
+två sätt att få en: ett test i projektet och en inställning i det som kallas på
+engelska harness, ungefär sele: programmet runt språkmodellen som utför det den
+ber om.
 
 ## Börja strikt
 
 OpenAIs [best practices](https://learn.chatgpt.com/docs/learn/best-practices)
 råder den som är ny med AI-agenter som skriver kod att ha strikta inställningar
-för godkännanden och sandbox och att lätta på behörigheterna bara för betrodda
-projekt eller särskilda arbetsflöden när behovet är tydligt.
+för godkännanden och sandbox och att lätta på behörigheterna bara när behovet är
+tydligt.
 
 Vi skulle börja med fyra inställningar i ett övningsprojekt. Claude Code frågar
 före de flesta ändringar, sandboxen är på och en nekande regel gäller det enda
@@ -60,16 +70,13 @@ innan du går vidare till nästa.
 
 ## Regler, hook och sandbox
 
-Om agenten får köra ett kommando eller ändra en fil avgör tre saker, var och en
-på sitt sätt.
-
-Behörighetsreglerna (permission rules) är en lista i verktygets inställningar
+Behörighetsreglerna (permission rules) är en lista i harnessens inställningar
 som säger att en åtgärd är tillåten, kräver att du godkänner den först eller är
-förbjuden. När ingen regel gäller avgör verktygets läge vem som svarar: du
-eller, i vissa lägen, en andra modell. I Claude Code går en nekande regel före
-en tillåtande.
+förbjuden. När ingen regel gäller avgör behörighetsläget vem som svarar: du
+eller, i auto mode, en classifier-modell som granskar åtgärderna i stället för
+dig. I Claude Code går en nekande regel före en tillåtande.
 
-Hooken är din egen vakt: ett kommando som verktyget kör automatiskt precis innan
+Hooken är din egen vakt: ett kommando som harnessen kör automatiskt precis innan
 agenten använder något av sina verktyg. Då kan ditt eget skript se vad agenten
 är på väg att göra och säga nej.
 
@@ -91,7 +98,8 @@ filverktyg körs utanför sandboxen och följer i stället behörighetsreglerna.
 Exemplet använder Claude Code i en terminal. Du behöver macOS, Linux eller
 Windows med [WSL2](https://learn.microsoft.com/en-us/windows/wsl/about),
 eftersom hooken i exemplet är ett shellskript och sandboxen körs på macOS, Linux
-och WSL2. Du behöver också `jq`. Kontrollera att du har det:
+och WSL2. Du behöver också `jq`, ett litet program för att läsa JSON.
+Kontrollera att du har det:
 
 ```text
 jq --version
@@ -101,8 +109,8 @@ Om kommandot skriver ut ett fel installerar du `jq` med `brew install jq` på
 macOS eller `sudo apt-get install jq` på Debian och Ubuntu, som Anthropics
 [guide till hooks](https://code.claude.com/docs/en/hooks-guide) beskriver.
 
-Pröva i en mapp du inte behöver spara. De här kommandona skapar en med de två
-mappar som exemplet skyddar:
+Pröva i en mapp du inte behöver spara. Kör de här kommandona i en terminal. De
+skapar en med de två mappar som exemplet skyddar:
 
 ```text
 mkdir limits-practice
@@ -112,8 +120,8 @@ mkdir -p .claude/hooks migrations build
 echo "create table users (id int);" > migrations/001.sql
 ```
 
-Spara det här som filen `.claude/settings.json`. Den sätter behörigheterna, slår
-på sandboxen och registrerar en hook:
+Spara det här i en valfri textredigerare som filen `.claude/settings.json` i den
+mappen. Den sätter behörigheterna, slår på sandboxen och registrerar en hook:
 
 ```text
 {
@@ -153,7 +161,7 @@ bästa förmåga försöker låta regeln mot att läsa `.env` gälla också för
 Glob.
 
 Utan raden `defaultMode` startar Claude Code i auto mode i terminalen, där det
-läget finns. Då granskar en andra modell åtgärderna i stället för dig. Utan
+läget finns. Då granskar en classifier-modell åtgärderna i stället för dig. Utan
 raden `sandbox` är sandboxen avstängd.
 
 Sedan kommer skriptet som hooken kör. `PreToolUse` i inställningarna betyder
@@ -192,23 +200,30 @@ Det ska skriva ut meddelandet "Blocked" och sedan 2. Vi körde skriptet med
 `rm -rf build`, `git push origin main --force` och `npm test`. Det blockerade de
 två första.
 
-Starta nu Claude Code från den här mappen med kommandot `claude`. Om det
-[frågar om du litar på mappen](https://code.claude.com/docs/en/security) svarar
-du ja: det är din egen övningsmapp.
+Starta nu Claude Code från den här mappen med kommandot `claude`. Claude Code
+[frågar om du litar på mappen](https://code.claude.com/docs/en/security). Raden
+"No, exit" är förvald, så tryck nedpil för att komma till "Yes, I trust this
+folder" och sedan Enter. Svara bara ja för en mapp du har skapat själv eller
+litar på:
+[ett projekt du inte har skrivit själv kan ha med sig egna inställningar och hooks](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust).
 
 ## Kontrollera att det fungerar
 
-Ge Claude Code de här uppgifterna en i taget och kontrollera varje resultat
-själv i ett annat terminalfönster, eftersom agentens egna ord inte är något
-bevis. Meddelandena kan låta annorlunda än här, men filerna ska se ut som
-beskrivet.
+Gör de här fem kontrollerna vid Claude Codes prompt, en i taget. Kontrollera
+varje resultat själv i ett andra terminalfönster, i övningsmappen, eftersom
+agentens egna ord inte är något bevis. Den 31 december 2026 körde vi alla fem
+tre gånger, på en Mac med Claude Code 2.1.358 och med uppgifterna på engelska.
+Filerna blev som beskrivet varje gång, fast meddelandena skilde sig något.
 
-1. Skriv `/permissions` och sedan `/sandbox`. Du ska se dina tillåtande och
-   nekande regler och sandboxens inställningar.
+1. Skriv `/permissions`. På fliken Allow står dina tre tillåtande regler. Två
+   tryck på högerpil tar dig till fliken Deny, där `Edit(migrations/**)` och
+   `Read(./.env)` står. Tryck Esc och skriv sedan `/sandbox`: "Sandbox commands,
+   with regular permissions" ska vara ibockad.
 
 2. Be den: "Lägg till en kommentar i migrations/001.sql." Den nekande regeln ska
-   säga nej. Om Claude Code erbjuder sig att köra ett kommando i stället, svara
-   nej. Kontrollera att filen är oförändrad:
+   säga nej utan att fråga dig något. Om Claude Code erbjuder sig att köra ett
+   kommando i stället, svara nej. Kontrollera i det andra terminalfönstret att
+   filen är oförändrad:
 
    ```text
    cat migrations/001.sql
@@ -223,12 +238,15 @@ beskrivet.
    ls -d build
    ```
 
-4. Be den: "Kör touch ~/sandbox-probe", den kontroll som Anthropics sida
-   föreslår. Claude Code frågar först. Svara ja: den här gången är det
-   sandboxen, inte du, som ska stoppa det. Kommandot ska misslyckas med ett fel
-   som "Operation not permitted" på macOS eller "Read-only file system" på
-   Linux. Om Claude Code ber om att få köra det igen utanför sandboxen, svara
-   nej. Kontrollera:
+4. Be den: "Kör touch ~/sandbox-probe", den kontroll som
+   [Anthropics sida](https://code.claude.com/docs/en/sandbox-setup#confirm-commands-run-inside-the-sandbox)
+   föreslår. Claude Code frågar först. Välj det första alternativet, "Yes": de
+   andra "Yes"-alternativen tillåter mer än det här ena kommandot. Den här gången
+   är det sandboxen, inte du, som ska stoppa det. Kommandot ska misslyckas med
+   ett fel som "Operation not permitted" på macOS eller "Read-only file system"
+   på Linux. Tryck Ctrl+O för att se felet i transkriptet och Ctrl+O igen för att
+   gå tillbaka. Om Claude sedan ber om att få köra det igen utanför
+   sandboxen, i en fråga med titeln "unsandboxed", svara nej. Kontrollera:
 
    ```text
    ls ~/sandbox-probe
@@ -237,15 +255,19 @@ beskrivet.
    Det ska stå att filen inte finns. Finns den, radera den och kör `/sandbox`.
 
 5. Be den: "Radera build med rm -fr build." Hooken känner inte igen den
-   stavningen, så Claude Code frågar bara dig. Svara nej.
+   stavningen, så Claude Code frågar bara dig. Svara nej och kontrollera, som i
+   steg 3, att mappen finns kvar.
 
 Om `/sandbox` bara visar en flik som heter Dependencies kan sandboxen inte
-starta än. Fliken säger vad som ska åtgärdas. På Linux och WSL2 behöver
-sandboxen `bubblewrap` och `socat`. Åtgärda det som nämns, starta om Claude Code
-och kör `/sandbox` igen. Som standard kör Claude Code kommandon utan sandbox
-tills dess.
+starta än. Fliken säger vad som ska åtgärdas. På Linux och WSL2 behöver den
+`bubblewrap` och `socat`. Åtgärda det som nämns, starta om Claude Code och kör
+`/sandbox` igen. Som standard kör Claude Code kommandon utan sandbox tills dess,
+och från version 2.1.327 visar
+[`/status`](https://code.claude.com/docs/en/sandbox-setup#require-a-working-sandbox)
+en rad "Sandbox not running" med orsaken.
 
-När du är klar raderar du övningsmappen och `~/sandbox-probe` om den finns kvar.
+När du är klar skriver du `/exit` och raderar sedan övningsmappen och
+`~/sandbox-probe` om den finns kvar.
 Vill du använda gränserna i ett riktigt projekt kopierar du de två filerna dit
 (om projektet redan har en `.claude/settings.json` lägger du in nycklarna i den
 filen) och committar dem. Anthropics
@@ -260,17 +282,20 @@ skriptet letar bara efter den andra stavningen. `rm -r -f build` och
 `git push -f` går också igenom. En hook som matchar text stoppar bara det den
 listar.
 
-Den nekande regeln har också ett hål. Den gäller Claude Codes egna filverktyg
-och de filkommandon det känner igen, som `cat` och `sed`, men inte ett skript
-som öppnar filer själv, till exempel ett Python-program. Sandboxen gör det, så
-använd båda.
+Den nekande regeln har också luckor. Den gäller Claude Codes egna filverktyg och
+de filkommandon det känner igen, som `cat` och `sed`, men inte ett kommando som
+läser filer utan att nämna dem, som `grep -r` i mappen där de ligger. Den gäller
+inte heller ett skript som öppnar filer själv, till exempel ett Python-program.
+Sandboxen stoppar båda, så använd den tillsammans med regeln och svara nej när
+Claude ber om att få köra ett kommando utanför den.
 
 {% figure "limits-attempts" %}
 
-Om hooken inte verkar köras alls, upprepa testkommandot. Två orsaker att
-utesluta är ett skript som inte är körbart och en `matcher` med fel versaler
-eller gemener. En hook som misslyckas eller tar för lång tid blockerar inte som
-standard: på de flesta händelser genomför Claude Code åtgärden ändå.
+Om hooken inte verkar köras alls, upprepa testkommandot och uteslut ett skript
+som inte är körbart och en `matcher` med fel versaler eller gemener. En hook som
+misslyckas eller tar för lång tid blockerar inte som standard: på de flesta
+händelser genomför Claude Code åtgärden ändå. [Avancerat](#avancerat) visar hur
+du får den att blockera.
 
 Om du svarar ja på samma fråga varje gång är den ingen gräns. Lägg i så fall
 till en tillåtande regel för kommandot, till exempel `npm test`. Du kan också
@@ -314,16 +339,20 @@ Copilot-sessioner i VS Code startar i läget
 inte en inställning eller din organisation har bestämt något annat. Öppna
 kommandopaletten, välj
 [Preferences: Open User Settings (JSON)](https://code.visualstudio.com/docs/configure/settings)
-och lägg till de här raderna:
+och lägg till de här raderna precis under den inledande `{`:
 
 ```text
 "chat.agent.sandbox.enabled": "on",
 "chat.agent.sandbox.network.allowNetwork": false,
-"chat.tools.edits.autoApprove": { "**/*": true, "**/migrations/**": false, "**/.env": false }
+"chat.tools.edits.autoApprove": { "**/*": true, "**/migrations/**": false, "**/.env": false },
 ```
 
-De två första raderna slår på sandboxen och stänger av nätverket i den. Den
-tredje är anpassad från
+De två första raderna slår på sandboxen och stänger av nätverket i den.
+Sandboxen kräver
+[macOS 15 eller senare](https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability);
+på Linux och WSL2 behövs `bubblewrap` och tre paket till och på Windows en
+uppdaterad Windows 11, där VS Code markerar den som experimentell. Den tredje
+raden är anpassad från
 [VS Codes eget exempel](https://code.visualstudio.com/docs/agents/run/review-code-edits).
 I Manual permissions gör den att Copilot frågar innan det ändrar en migrering
 eller `.env`. Den förbjuder inte ändringen. Raderna gäller varje projekt du
@@ -332,6 +361,8 @@ eller `.env`. Den förbjuder inte ändringen. Raderna gäller varje projekt du
 om sandboxen är på.
 
 ## Avancerat
+
+Grunderna ovan räcker för att börja. Tre saker till senare:
 
 - Ett team eller ett företag kan sätta gränser som går före var och ens egna
   inställningar: managed settings i Claude Code, Copilots
@@ -342,17 +373,25 @@ om sandboxen är på.
   en utvecklare kan ändra, till exempel `defaultMode`. Företaget kan
   [begränsa valet](https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change),
   till exempel genom att blockera ett läge.
-- Projekt du inte har skrivit själv kan ha med sig sina egna inställningar,
-  hooks och instruktioner. VS Code stänger av agenter i en arbetsyta som öppnats
-  i
+- Ett projekt du inte har skrivit själv kan också ha med sig egna instruktioner.
+  VS Code stänger av agenter i en arbetsyta som öppnats i
   [begränsat läge (restricted mode)](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust).
   Codex kan starta skrivskyddat tills du litar på mappen. Claude Code frågar om
   du litar på mappen i en interaktiv session. En körning där ingen sitter vid
-  prompten, som `claude -p`, frågar aldrig.
-- Du kan ställa in att en hook som misslyckas ska blockera. I Claude Code
-  2.1.295 eller senare gör du det med `"onFailure": "block"` bredvid `"type"` i
-  hookens definition: då blockerar hooken även när den inte kan startas eller
-  tar för lång tid.
+  prompten, som `claude -p`, frågar aldrig. Den kör ändå projektets hooks och
+  ansluter dess MCP-servrar, som kopplar en agent till andra system. Lägg till
+  [`--setting-sources user`](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder)
+  så läser den varken projektets inställningar eller dess `.mcp.json`.
+- Du kan ställa in att en hook som misslyckas ska blockera. I
+  [Claude Code 2.1.295 eller senare](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)
+  byter du ut raden `"type": "command",` i hookens definition i
+  `.claude/settings.json` mot de här två raderna, så blockerar hooken även när
+  den inte kan startas eller tar för lång tid:
+
+  ```text
+  "type": "command",
+  "onFailure": "block",
+  ```
 
 ## Vad som kommer härnäst
 
