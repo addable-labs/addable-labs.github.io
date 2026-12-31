@@ -1544,7 +1544,7 @@
     },
     "limits-path": {
       "title": "Instruktionsfilen når bara agenten. Uppifrån möter ett kommando hooken, sedan behörighetsreglerna och läget och sist sandboxen. Längre ned visas en del av det som körs utanför sandboxen: agentens filverktyg, MCP-servrar och hooks.",
-      "head": "Ett kommando och kontrollerna",
+      "head": "Ett kommando och gränserna",
       "instruction": {
         "label": "Instruktionsfil",
         "note": "ber bara agenten"
@@ -1570,11 +1570,11 @@
       "fileTools": "Filverktyg",
       "mcp": "MCP-servrar",
       "hooks": "Hooks",
-      "caption": "Kontrollerna som ett kommando möter i Claude Code, i den ordning dokumentationen anger dem i december 2026."
+      "caption": "Gränserna som ett kommando möter i Claude Code, i den ordning dokumentationen anger dem i december 2026."
     },
     "limits-attempts": {
-      "title": "Fem försök mot den nekande regeln, hooken och sandboxen i övningsmappen. Att ändra en fil under migrations/ med agentens filverktyg: den nekande regeln stoppar det, hooken och sandboxen släpper igenom det. rm -rf build: hooken stoppar det, den nekande regeln släpper igenom det. touch ~/sandbox-probe: sandboxen stoppar det, den nekande regeln och hooken släpper igenom det. rm -fr build: den nekande regeln och hooken släpper igenom det och Claude Code frågar bara dig. Ett Python-program som öppnar filer själv: sandboxen täcker det, den nekande regeln och hooken släpper igenom det. Ingen enskild kontroll täcker allt.",
-      "head": "Fem försök, tre begränsningar",
+      "title": "Fem försök mot den nekande regeln, hooken och sandboxen i övningsmappen. Att ändra en fil under migrations/ med agentens filverktyg: den nekande regeln stoppar det, hooken och sandboxen släpper igenom det. rm -rf build: hooken stoppar det, den nekande regeln släpper igenom det. touch ~/sandbox-probe: sandboxen stoppar det, den nekande regeln och hooken släpper igenom det. rm -fr build: den nekande regeln och hooken släpper igenom det och Claude Code frågar bara dig. Ett Python-program som öppnar filer själv: sandboxen täcker det, den nekande regeln och hooken släpper igenom det. Ingen enskild gräns täcker allt.",
+      "head": "Fem försök, tre gränser",
       "columns": {
         "deny": "Nekande regel",
         "hook": "Hook",
@@ -1593,7 +1593,7 @@
         "covers": "täcker",
         "pass": "går igenom"
       },
-      "note": "Ingen enskild kontroll täcker allt.",
+      "note": "Ingen enskild gräns täcker allt.",
       "caption": "Vad den nekande regeln, hooken och sandboxen i övningsmappen gör med fem försök. De fyra första är kontrollerna 2 till 5 i den här delen."
     },
     "reading-and-route": {

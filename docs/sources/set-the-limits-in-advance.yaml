@@ -4,12 +4,14 @@
 # retrieved (31 October, 15 November, 21 November, 30 December or 31 December
 # 2026, the day the quote was last taken again) and checked again on the date in
 # last_checked. The facts were checked again on 31 December 2026.
-# Not in the list: the results of our own runs (the script's, and the five
-# checks of the example on 31 December 2026), which key to press at the trust
-# question and which "Yes" to choose in step 4, the order of limits in "Start
-# strict" and the advice in the checks (answer yes, answer no, delete the
-# practice folder), which are our own, and the sentence that part 6 told the
-# study (no longer in this article).
+# Not in the list: the results of our own runs (the script's, the five checks
+# of the example on 31 December 2026, the Mode tab and the Esc key in step 1,
+# the `rmdir build` offer in step 3 and the merge into a real project's
+# settings), which key to press at the trust question and which "Yes" to choose
+# in step 4, the order of limits in "Start strict", the advice in the checks and
+# in "Take the limits to a real project" (answer yes, answer no, add the limits
+# one at a time, keep or delete the practice folder), which are our own, and the
+# sentence that part 6 told the study (no longer in this article).
 - id: L-default-claude
   article: set-the-limits-in-advance
   sentence:
@@ -44,6 +46,18 @@
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
   quote: "requests that still require your approval are denied in unattended runs"
   retrieved: 2026-10-31
+  last_checked: 2026-12-31
+
+- id: L-claude-refuses
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "Claude Code vägrar ett anrop som skulle kräva ditt godkännande"
+    en: "Claude Code refuses a call that would need your approval"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/permission-modes
+  final_url: https://code.claude.com/docs/en/permission-modes
+  quote: "Calls needing approval are denied unless you approve them with an allow rule, hook, canUseTool callback, or --permission-prompt-tool."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: L-reads-at-start
@@ -85,8 +99,8 @@
 - id: L-instruction-following
   article: set-the-limits-in-advance
   sentence:
-    sv: "de senaste är tränade för att följa dem exakt"
-    en: "the latest models are trained to follow instructions precisely"
+    sv: "De senaste är tränade att följa dem exakt"
+    en: "says the latest are trained to follow them precisely"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
@@ -97,8 +111,8 @@
 - id: L-instruction-advanced
   article: set-the-limits-in-advance
   sentence:
-    sv: "Anthropics promptguide säger att modellerna har blivit bättre på att följa instruktioner"
-    en: "Instruction following has advanced, says Anthropic's prompting guide"
+    sv: "Claude-modellerna har blivit bättre på att följa instruktioner"
+    en: "Claude's models follow instructions better than they used to"
   vendor: Anthropic
   url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   final_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
@@ -109,8 +123,8 @@
 - id: L-auto-fewer-prompts
   article: set-the-limits-in-advance
   sentence:
-    sv: "Ju mer sällan en agent frågar dig, som Claude Code gör i auto mode (del 6), desto viktigare blir de"
-    en: "The less an agent asks you, as Claude Code does in auto mode (part 6), the more they matter"
+    sv: "ju mer sällan en agent frågar dig, desto viktigare blir de"
+    en: "the less an agent asks you, the more they matter"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -133,8 +147,8 @@
 - id: S-openai-best
   article: set-the-limits-in-advance
   sentence:
-    sv: "råder den som är ny med AI-agenter som skriver kod att ha strikta inställningar för godkännanden och sandbox och att lätta på behörigheterna bara när behovet är tydligt"
-    en: "tell anyone new to coding agents to keep approval and sandboxing tight and to loosen permissions only once the need is clear"
+    sv: "råder den som är ny med AI-agenter som skriver kod att hålla godkännanden och sandbox strikta och att lätta på behörigheterna bara för betrodda repon eller särskilda arbetsflöden när behovet är tydligt"
+    en: "tell anyone new to coding agents to keep approval and sandboxing tight and to loosen permissions only for trusted repositories or specific workflows once the need is clear"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/learn/best-practices
   final_url: https://learn.chatgpt.com/docs/learn/best-practices
@@ -145,25 +159,13 @@
 - id: K-mode
   article: set-the-limits-in-advance
   sentence:
-    sv: "När ingen regel gäller avgör behörighetsläget vem som svarar: du eller, i auto mode, en classifier-modell som granskar åtgärderna i stället för dig"
-    en: "When no rule applies, the permission mode decides who answers: you or, in auto mode, a classifier model that reviews the actions instead of you"
+    sv: "När ingen regel gäller avgör behörighetsläget vem som svarar: du eller, i auto mode, classifier-modellen"
+    en: "When no rule applies, the permission mode decides who answers: you or, in auto mode, the classifier"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
   quote: "A permission mode sets which actions Claude can take in a session without asking you first."
   retrieved: 2026-10-31
-  last_checked: 2026-12-31
-
-- id: K-mode-model
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "När ingen regel gäller avgör behörighetsläget vem som svarar: du eller, i auto mode, en classifier-modell som granskar åtgärderna i stället för dig"
-    en: "When no rule applies, the permission mode decides who answers: you or, in auto mode, a classifier model that reviews the actions instead of you"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/permission-modes
-  final_url: https://code.claude.com/docs/en/permission-modes
-  quote: "In auto mode, a classifier model reviews actions instead of you"
-  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: K-deny-wins
@@ -205,7 +207,7 @@
 - id: K-sandbox-os
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen är ett staket som operativsystemet sätter runt ett kommando och de program det startar"
+    sv: "Operativsystemet sätter ett staket runt ett kommando och de program det startar"
     en: "The operating system puts a fence around a command and the programs it starts"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
@@ -220,9 +222,9 @@
     sv: "Innanför staketet avgör inställningarna vilka filer kommandot kan ändra och vilka nätverksadresser det kan nå"
     en: "Inside the fence, the settings say which files the command can change and which network addresses it can reach"
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/sandboxing
-  final_url: https://code.claude.com/docs/en/sandboxing
-  quote: "Programs that Bash, PowerShell, or Monitor commands start run in the sandbox too."
+  url: https://code.claude.com/docs/en/sandbox-setup
+  final_url: https://code.claude.com/docs/en/sandbox-setup
+  quote: "limits where Claude's shell commands can write and which websites and servers they can connect to."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -241,8 +243,8 @@
 - id: D-anthropic-risk
   article: set-the-limits-in-advance
   sentence:
-    sv: "den inte är någon säkerhetsgräns: den som kan välja vilka kommandon Claude kör, till exempel genom ett skadligt repo, kan ta sig runt den"
-    en: "is not a security boundary: anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it"
+    sv: "inte är någon säkerhetsgräns: den som kan välja vilka kommandon Claude Code kör, till exempel genom ett skadligt repo, kan ta sig runt den"
+    en: "is not a security boundary: anyone who can choose the commands Claude Code runs, for example through a malicious repository, can get around it"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
   final_url: https://code.claude.com/docs/en/sandboxing
@@ -262,35 +264,11 @@
   retrieved: 2026-12-30
   last_checked: 2026-12-31
 
-- id: K-order-hook
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "Hooken kommer först, eftersom den kan stoppa ett kommando innan någon regel läses"
-    en: "A command meets the hook first, because the hook can stop it before any rule is read"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/hooks-guide
-  final_url: https://code.claude.com/docs/en/hooks-guide
-  quote: "`PreToolUse` hooks fire before any permission-mode check, in every permission mode"
-  retrieved: 2026-10-31
-  last_checked: 2026-12-31
-
-- id: K-order-sandbox
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "Sandboxen kommer sist, eftersom den omger själva kommandot"
-    en: "the sandbox last, because it wraps the command itself"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/sandboxing
-  final_url: https://code.claude.com/docs/en/sandboxing
-  quote: "A shell command that Claude wants to run goes through permissions first, then sandboxing"
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
 - id: K-covers-shell
   article: set-the-limits-in-advance
   sentence:
-    sv: "Agentens filverktyg körs utanför sandboxen och följer i stället behörighetsreglerna"
-    en: "The agent's file tools run outside the sandbox, under the permission rules"
+    sv: "Hooks och lokala MCP-servrar, som kopplar en agent till andra system, körs också utanför sandboxen"
+    en: "Hooks and local MCP servers, which link an agent to other systems, run outside it too"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
   final_url: https://code.claude.com/docs/en/sandboxing
@@ -301,8 +279,8 @@
 - id: K-file-tools-rules
   article: set-the-limits-in-advance
   sentence:
-    sv: "Agentens filverktyg körs utanför sandboxen och följer i stället behörighetsreglerna"
-    en: "The agent's file tools run outside the sandbox, under the permission rules"
+    sv: "Agentens filverktyg, som ändrar filer utan ett shellkommando, körs utanför sandboxen och följer i stället behörighetsreglerna"
+    en: "The agent's file tools, which edit files without a shell command, run outside the sandbox, under the permission rules"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
   final_url: https://code.claude.com/docs/en/sandboxing
@@ -314,7 +292,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "sandboxen körs på macOS, Linux och WSL2"
-    en: "the sandbox runs on macOS, Linux and WSL2"
+    en: "the sandbox runs on those three"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
   final_url: https://code.claude.com/docs/en/sandboxing
@@ -398,7 +376,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "autoAllowBashIfSandboxed: false gör att det frågar även innan ett kommando körs i sandboxen"
-    en: "autoAllowBashIfSandboxed: false keeps it asking even for a command inside the sandbox"
+    en: "autoAllowBashIfSandboxed: false keeps it asking inside the sandbox too"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
   final_url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
@@ -409,8 +387,8 @@
 - id: X-deny-every-mode
   article: set-the-limits-in-advance
   sentence:
-    sv: "En nekande regel stoppar Claude Codes filverktyg från att ändra en fil under migrations/ i alla lägen"
-    en: "A deny rule stops Claude Code's file tools from editing a file under migrations/ in every mode"
+    sv: "En nekande regel gäller i alla lägen"
+    en: "A deny rule applies in every mode"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -418,23 +396,11 @@
   retrieved: 2026-10-31
   last_checked: 2026-12-31
 
-- id: X-file-tools
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "En nekande regel stoppar Claude Codes filverktyg från att ändra en fil under migrations/ i alla lägen"
-    en: "A deny rule stops Claude Code's file tools from editing a file under migrations/ in every mode"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/permissions
-  final_url: https://code.claude.com/docs/en/permissions
-  quote: "`Edit` rules apply to all built-in tools that edit files."
-  retrieved: 2026-11-15
-  last_checked: 2026-12-31
-
 - id: X-file-tools-read
   article: set-the-limits-in-advance
   sentence:
-    sv: "Claude Code efter bästa förmåga försöker låta regeln mot att läsa .env gälla också för Grep och Glob"
-    en: "Claude Code makes a best-effort attempt to apply a rule against reading .env to Grep and Glob"
+    sv: "För Claude Codes sökverktyg, Grep och Glob, försöker den efter bästa förmåga"
+    en: "for its search tools, Grep and Glob, it tries its best"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
   final_url: https://code.claude.com/docs/en/permissions
@@ -445,8 +411,8 @@
 - id: T-cc-auto
   article: set-the-limits-in-advance
   sentence:
-    sv: "Utan raden defaultMode startar Claude Code i auto mode i terminalen, där det läget finns"
-    en: "Without the defaultMode line, a terminal session starts in auto mode where that mode is available"
+    sv: "Utan raden defaultMode kan en session i terminalen starta i auto mode"
+    en: "Without the defaultMode line, a terminal session may start in auto mode"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -457,8 +423,8 @@
 - id: T-cc-auto-available
   article: set-the-limits-in-advance
   sentence:
-    sv: "Utan raden defaultMode startar Claude Code i auto mode i terminalen, där det läget finns"
-    en: "Without the defaultMode line, a terminal session starts in auto mode where that mode is available"
+    sv: "Utan raden defaultMode kan en session i terminalen starta i auto mode"
+    en: "Without the defaultMode line, a terminal session may start in auto mode"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -481,8 +447,8 @@
 - id: T-classifier
   article: set-the-limits-in-advance
   sentence:
-    sv: "startar Claude Code i auto mode i terminalen, där det läget finns. Då granskar en classifier-modell åtgärderna i stället för dig"
-    en: "in auto mode a classifier model reviews the actions instead of you"
+    sv: "granskar en classifier-modell åtgärderna i stället för dig"
+    en: "a classifier model reviews the actions instead of you"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
@@ -505,7 +471,7 @@
 - id: X-matcher
   article: set-the-limits-in-advance
   sentence:
-    sv: "matcher: Bash begränsar hooken till kommandon i terminalen"
+    sv: "matcher: Bash begränsar hooken till shellkommandon"
     en: "matcher: Bash limits the hook to shell commands"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks
@@ -517,8 +483,8 @@
 - id: X-before-every
   article: set-the-limits-in-advance
   sentence:
-    sv: "Skriptet läser händelsen som JSON på stdin och letar efter rm -rf och efter git push med --force"
-    en: "The script reads the event as JSON on stdin and looks for rm -rf and for git push with --force"
+    sv: "Skriptet som hooken kör läser en JSON-beskrivning av kommandot på stdin och letar efter rm -rf och efter git push med --force"
+    en: "The script the hook runs reads a JSON description of the command on stdin and looks for rm -rf and for git push with --force"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
   final_url: https://code.claude.com/docs/en/hooks-guide
@@ -553,8 +519,8 @@
 - id: X-exit0
   article: set-the-limits-in-advance
   sentence:
-    sv: "I alla andra fall avslutas det med kod 0, vilket släpper igenom kommandot"
-    en: "anything else exits with 0 and goes through"
+    sv: "Annars avslutas det med kod 0 och kommandot går igenom"
+    en: "Otherwise it exits with 0 and the command goes through"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks
   final_url: https://code.claude.com/docs/en/hooks
@@ -577,7 +543,7 @@
 - id: X-sample-input
   article: set-the-limits-in-advance
   sentence:
-    sv: "som guiden till hooks gör"
+    sv: "Som i guiden till hooks matar testet det med ett påhittat kommando"
     en: "As in the hooks guide"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
@@ -613,8 +579,8 @@
 - id: T-permissions-cmd
   article: set-the-limits-in-advance
   sentence:
-    sv: "På fliken Allow står dina tre tillåtande regler. Två tryck på högerpil tar dig till fliken Deny"
-    en: "The Allow tab lists your three allow rules, and two presses of the right arrow reach the Deny tab"
+    sv: "På fliken Allow står dina tre tillåtande regler och de du redan hade"
+    en: "The Allow tab lists your three allow rules and any you already had"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
   final_url: https://code.claude.com/docs/en/permissions
@@ -625,8 +591,8 @@
 - id: T-sandbox-cmd
   article: set-the-limits-in-advance
   sentence:
-    sv: "Tryck Esc och skriv sedan /sandbox: \"Sandbox commands, with regular permissions\" ska vara ibockad"
-    en: "Press Esc, then type /sandbox: \"Sandbox commands, with regular permissions\" should be ticked"
+    sv: "Tryck Esc och skriv sedan /sandbox"
+    en: "Press Esc, then type /sandbox"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup
   final_url: https://code.claude.com/docs/en/sandbox-setup
@@ -637,8 +603,8 @@
 - id: T-sandbox-label
   article: set-the-limits-in-advance
   sentence:
-    sv: "Tryck Esc och skriv sedan /sandbox: \"Sandbox commands, with regular permissions\" ska vara ibockad"
-    en: "Press Esc, then type /sandbox: \"Sandbox commands, with regular permissions\" should be ticked"
+    sv: "på fliken Mode ska \"Sandbox commands, with regular permissions\" vara ibockad"
+    en: "in the Mode tab, \"Sandbox commands, with regular permissions\" should be ticked"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
   final_url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
@@ -649,7 +615,7 @@
 - id: C-hook-message
   article: set-the-limits-in-advance
   sentence:
-    sv: "Hooken ska blockera det. Agenten får hookens \"Blocked\"-meddelande"
+    sv: "Hooken ska blockera det och agenten får meddelandet \"Blocked\""
     en: "The hook should block it, and the agent gets its \"Blocked\" message"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
@@ -662,7 +628,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "den kontroll som Anthropics sida föreslår"
-    en: "the check that Anthropic's page suggests"
+    en: "Anthropic's suggested check"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup#confirm-commands-run-inside-the-sandbox
   final_url: https://code.claude.com/docs/en/sandbox-setup#confirm-commands-run-inside-the-sandbox
@@ -685,8 +651,8 @@
 - id: C-decline-retry
   article: set-the-limits-in-advance
   sentence:
-    sv: "Om Claude sedan ber om att få köra det igen utanför sandboxen, i en fråga med titeln \"unsandboxed\", svara nej"
-    en: "If Claude then asks to run it again outside the sandbox, in a question titled \"unsandboxed\", answer no"
+    sv: "Om Claude Code sedan ber om att få köra det igen utanför sandboxen, i en fråga märkt \"unsandboxed\", svara nej"
+    en: "If Claude Code then asks to run it again outside the sandbox, in a question marked \"unsandboxed\", answer no"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup
   final_url: https://code.claude.com/docs/en/sandbox-setup
@@ -697,24 +663,12 @@
 - id: C-deps-tab
   article: set-the-limits-in-advance
   sentence:
-    sv: "Om /sandbox bara visar en flik som heter Dependencies kan sandboxen inte starta än"
+    sv: "Om /sandbox bara visar fliken Dependencies kan sandboxen inte starta än"
     en: "If /sandbox shows only a Dependencies tab, the sandbox cannot start yet"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup
   final_url: https://code.claude.com/docs/en/sandbox-setup
   quote: "the /sandbox panel shows only the Dependencies tab."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
-- id: C-deps-names
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "Fliken säger vad som ska åtgärdas"
-    en: "and the tab says what to fix"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/sandbox-setup
-  final_url: https://code.claude.com/docs/en/sandbox-setup
-  quote: "The tab lists each program and marks the missing ones."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -730,11 +684,23 @@
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
+- id: C-deps-install
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "På Debian och Ubuntu installerar sudo apt-get install bubblewrap socat båda"
+    en: "on Debian or Ubuntu sudo apt-get install bubblewrap socat installs both"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/sandbox-setup#prerequisites
+  final_url: https://code.claude.com/docs/en/sandbox-setup#prerequisites
+  quote: "On Debian or Ubuntu, install both with this command, then restart Claude Code."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: C-deps-restart
   article: set-the-limits-in-advance
   sentence:
-    sv: "Åtgärda det som nämns, starta om Claude Code och kör /sandbox igen"
-    en: "Fix what is named, restart Claude Code and run /sandbox again"
+    sv: "Starta sedan om Claude Code"
+    en: "Then restart Claude Code"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup
   final_url: https://code.claude.com/docs/en/sandbox-setup
@@ -745,8 +711,8 @@
 - id: C-deps-default
   article: set-the-limits-in-advance
   sentence:
-    sv: "Som standard kör Claude Code kommandon utan sandbox tills dess"
-    en: "Until then, Claude Code runs commands without the sandbox by default"
+    sv: "Tills dess körs kommandon utan sandbox som standard"
+    en: "Until then, commands run without the sandbox by default"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup
   final_url: https://code.claude.com/docs/en/sandbox-setup
@@ -754,23 +720,11 @@
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
-- id: C-status-line
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "från version 2.1.327 visar /status en rad \"Sandbox not running\" med orsaken"
-    en: "from version 2.1.327 /status shows a \"Sandbox not running\" line with the reason"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/sandbox-setup#require-a-working-sandbox
-  final_url: https://code.claude.com/docs/en/sandbox-setup#require-a-working-sandbox
-  quote: "Type /status to see a Sandbox not running line with the reason. That line requires Claude Code v2.1.327 or later."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
 - id: C-commit-settings
   article: set-the-limits-in-advance
   sentence:
-    sv: "Anthropics sida om inställningar säger att den filen ska committas så att alla som klonar repot får samma behörigheter och hooks"
-    en: "Anthropic's page on settings says to commit that file so that everyone who clones the repository gets the same permissions and hooks"
+    sv: "Anthropics sida om inställningar rekommenderar att committa .claude/settings.json"
+    en: "Anthropic's page on settings advises committing .claude/settings.json"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/settings
   final_url: https://code.claude.com/docs/en/settings
@@ -781,7 +735,7 @@
 - id: G-rules-apply
   article: set-the-limits-in-advance
   sentence:
-    sv: "Den gäller Claude Codes egna filverktyg och de filkommandon det känner igen, som cat och sed"
+    sv: "Den gäller Claude Codes egna filverktyg och de filkommandon den känner igen, som cat och sed"
     en: "It covers Claude Code's own file tools and the file commands it recognises, such as cat and sed"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
@@ -793,8 +747,8 @@
 - id: G-rules-not-1
   article: set-the-limits-in-advance
   sentence:
-    sv: "men inte ett kommando som läser filer utan att nämna dem, som grep -r i mappen där de ligger"
-    en: "not a command that reads files without naming them, such as grep -r run in the folder that holds them"
+    sv: "Den gäller inte ett kommando som läser filer utan att nämna dem, som grep -r i mappen där de ligger"
+    en: "It does not cover a command that reads files without naming them, such as grep -r run in the folder that holds them"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions#read-and-edit
   final_url: https://code.claude.com/docs/en/permissions#read-and-edit
@@ -806,7 +760,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "Den gäller inte heller ett skript som öppnar filer själv, till exempel ett Python-program"
-    en: "Nor does it cover a script that opens files itself, for example a Python program"
+    en: "or a script that opens files itself, for example a Python program"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
   final_url: https://code.claude.com/docs/en/permissions
@@ -817,8 +771,8 @@
 - id: G-sandbox-covers
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen stoppar båda, så använd den tillsammans med regeln och svara nej när Claude ber om att få köra ett kommando utanför den"
-    en: "The sandbox stops both, so use it together with the rule, and answer no when Claude asks to run a command outside it"
+    sv: "Sandboxen stoppar båda, eftersom Claude Code tillämpar de nekande reglernas sökvägar också på kommandon i sandboxen"
+    en: "The sandbox stops both, because Claude Code applies the paths of the deny rules to sandboxed commands too"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandboxing
   final_url: https://code.claude.com/docs/en/sandboxing
@@ -829,20 +783,20 @@
 - id: G-sandbox-read-deny
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen stoppar båda, så använd den tillsammans med regeln och svara nej när Claude ber om att få köra ett kommando utanför den"
-    en: "The sandbox stops both, so use it together with the rule, and answer no when Claude asks to run a command outside it"
+    sv: "Sandboxen stoppar båda, eftersom Claude Code tillämpar de nekande reglernas sökvägar också på kommandon i sandboxen"
+    en: "The sandbox stops both, because Claude Code applies the paths of the deny rules to sandboxed commands too"
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/sandbox-reference
-  final_url: https://code.claude.com/docs/en/sandbox-reference
-  quote: "Read paths: Read(path) deny rules"
+  url: https://code.claude.com/docs/en/sandbox-reference#permission-rules-that-change-sandbox-access
+  final_url: https://code.claude.com/docs/en/sandbox-reference#permission-rules-that-change-sandbox-access
+  quote: "Claude Code can apply the following permission rules from your settings files to sandboxed commands:"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: G-unsandboxed-retry
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen stoppar båda, så använd den tillsammans med regeln och svara nej när Claude ber om att få köra ett kommando utanför den"
-    en: "The sandbox stops both, so use it together with the rule, and answer no when Claude asks to run a command outside it"
+    sv: "svara nej när Claude Code ber om att få köra ett kommando utanför sandboxen"
+    en: "answer no when Claude Code asks to run a command outside the sandbox"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions#read-and-edit
   final_url: https://code.claude.com/docs/en/permissions#read-and-edit
@@ -853,8 +807,8 @@
 - id: G-cause-exec
   article: set-the-limits-in-advance
   sentence:
-    sv: "uteslut ett skript som inte är körbart och en matcher med fel versaler eller gemener"
-    en: "rule out a script that is not executable and a matcher spelled with the wrong case"
+    sv: "det misslyckas om skriptet inte är körbart"
+    en: "it fails if the script is not executable"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
   final_url: https://code.claude.com/docs/en/hooks-guide
@@ -865,8 +819,8 @@
 - id: G-cause-case
   article: set-the-limits-in-advance
   sentence:
-    sv: "uteslut ett skript som inte är körbart och en matcher med fel versaler eller gemener"
-    en: "rule out a script that is not executable and a matcher spelled with the wrong case"
+    sv: "Kontrollera sedan att matcher är stavad Bash, med stort B"
+    en: "check that matcher is spelled Bash, with a capital B"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
   final_url: https://code.claude.com/docs/en/hooks-guide
@@ -889,8 +843,8 @@
 - id: G-ask-allow
   article: set-the-limits-in-advance
   sentence:
-    sv: "Lägg i så fall till en tillåtande regel för kommandot, till exempel npm test"
-    en: "make an allow rule for the command, for example npm test"
+    sv: "Lägg i stället till en tillåtande regel för kommandot, till exempel npm test"
+    en: "make an allow rule for the command instead, for example npm test"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions
   final_url: https://code.claude.com/docs/en/permissions
@@ -914,7 +868,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "också sådana som raderar filer i projektet, till exempel rm -fr build i steg 5"
-    en: "also those that delete files in the project, such as rm -fr build in step 5"
+    en: "including those that delete files in the project, such as rm -fr build in step 5"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
   final_url: https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
@@ -997,8 +951,8 @@
 - id: T-codex-leave
   article: set-the-limits-in-advance
   sentence:
-    sv: "svara nej om Codex frågar om det får lämna sandboxen"
-    en: "answer no if Codex asks to leave the sandbox"
+    sv: "svara nej när Codex frågar om det får lämna sandboxen"
+    en: "answer no if it asks to leave the sandbox"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-approvals-security
   final_url: https://learn.chatgpt.com/docs/agent-approvals-security
@@ -1033,8 +987,8 @@
 - id: T-copilot-manual
   article: set-the-limits-in-advance
   sentence:
-    sv: "Copilot-sessioner i VS Code startar i läget Manual permissions om inte en inställning eller din organisation har bestämt något annat"
-    en: "Copilot sessions in VS Code start in Manual permissions unless a setting or your organisation says otherwise"
+    sv: "Copilot-sessioner i VS Code startar i läget Manual permissions"
+    en: "Copilot sessions in VS Code start in Manual permissions"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/approvals
   final_url: https://code.visualstudio.com/docs/agents/run/approvals
@@ -1042,11 +996,23 @@
   retrieved: 2026-10-31
   last_checked: 2026-12-31
 
+- id: T-copilot-manual-gloss
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "där du granskar åtgärder som inte redan är godkända"
+    en: "where you review actions that are not already approved"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/approvals
+  final_url: https://code.visualstudio.com/docs/agents/run/approvals
+  quote: "With Manual permissions, you review actions that aren't already approved."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: T-copilot-default
   article: set-the-limits-in-advance
   sentence:
-    sv: "Copilot-sessioner i VS Code startar i läget Manual permissions om inte en inställning eller din organisation har bestämt något annat"
-    en: "Copilot sessions in VS Code start in Manual permissions unless a setting or your organisation says otherwise"
+    sv: "om inte en inställning eller din organisation har bestämt något annat"
+    en: "unless a setting or your organisation says otherwise"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/approvals
   final_url: https://code.visualstudio.com/docs/agents/run/approvals
@@ -1069,7 +1035,7 @@
 - id: T-copilot-settings-on
   article: set-the-limits-in-advance
   sentence:
-    sv: "De två första raderna slår på sandboxen och stänger av nätverket i den"
+    sv: "De två första raderna slår på sandboxen och stänger nätverket i den"
     en: "The first two lines turn the sandbox on and close its network"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing
@@ -1081,7 +1047,7 @@
 - id: T-copilot-settings-net
   article: set-the-limits-in-advance
   sentence:
-    sv: "De två första raderna slår på sandboxen och stänger av nätverket i den"
+    sv: "De två första raderna slår på sandboxen och stänger nätverket i den"
     en: "The first two lines turn the sandbox on and close its network"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing
@@ -1093,8 +1059,8 @@
 - id: T-copilot-os-mac
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen kräver macOS 15 eller senare; på Linux och WSL2 behövs bubblewrap och tre paket till och på Windows en uppdaterad Windows 11, där VS Code markerar den som experimentell"
-    en: "The sandbox needs macOS 15 or later; on Linux and WSL2 it needs bubblewrap and three more packages, and on Windows an updated Windows 11, where VS Code marks it as experimental"
+    sv: "Sandboxen kräver macOS 15 eller senare"
+    en: "The sandbox needs macOS 15 or later"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
   final_url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
@@ -1105,36 +1071,12 @@
 - id: T-copilot-os-linux
   article: set-the-limits-in-advance
   sentence:
-    sv: "Sandboxen kräver macOS 15 eller senare; på Linux och WSL2 behövs bubblewrap och tre paket till och på Windows en uppdaterad Windows 11, där VS Code markerar den som experimentell"
-    en: "The sandbox needs macOS 15 or later; on Linux and WSL2 it needs bubblewrap and three more packages, and on Windows an updated Windows 11, where VS Code marks it as experimental"
+    sv: "listar vad Linux, WSL2 och Windows kräver"
+    en: "lists what Linux, WSL2 and Windows need"
   vendor: Microsoft
   url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
   final_url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
   quote: "bubblewrap 0.5.0 or later, slirp4netns, util-linux 2.35 or later, and compatible iptables tools."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
-- id: T-copilot-os-windows
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "Sandboxen kräver macOS 15 eller senare; på Linux och WSL2 behövs bubblewrap och tre paket till och på Windows en uppdaterad Windows 11, där VS Code markerar den som experimentell"
-    en: "The sandbox needs macOS 15 or later; on Linux and WSL2 it needs bubblewrap and three more packages, and on Windows an updated Windows 11, where VS Code marks it as experimental"
-  vendor: Microsoft
-  url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
-  final_url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
-  quote: "Windows 11 with BaseContainer and the required OS updates listed below."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
-- id: T-copilot-os-experimental
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "Sandboxen kräver macOS 15 eller senare; på Linux och WSL2 behövs bubblewrap och tre paket till och på Windows en uppdaterad Windows 11, där VS Code markerar den som experimentell"
-    en: "The sandbox needs macOS 15 or later; on Linux and WSL2 it needs bubblewrap and three more packages, and on Windows an updated Windows 11, where VS Code marks it as experimental"
-  vendor: Microsoft
-  url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
-  final_url: https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_check-platform-availability
-  quote: "Windows (Experimental)"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -1150,11 +1092,23 @@
   retrieved: 2026-11-21
   last_checked: 2026-12-31
 
+- id: T-copilot-edits-all
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "\"/\": true låter Copilot ändra vilken annan fil som helst utan att fråga"
+    en: "\"/\": true lets Copilot edit any other file without asking"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/agents/run/review-code-edits
+  final_url: https://code.visualstudio.com/docs/agents/run/review-code-edits
+  quote: "the following configuration automatically approves edits except to JSON files in `.vscode` folders and files named `.env`:"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: T-copilot-edits-ask
   article: set-the-limits-in-advance
   sentence:
-    sv: "I Manual permissions gör den att Copilot frågar innan det ändrar en migrering eller .env. Den förbjuder inte ändringen"
-    en: "In Manual permissions it makes Copilot ask before it edits a migration or .env; it does not forbid the edit"
+    sv: "De två false-posterna gör att det frågar innan det ändrar en migrering eller .env. Det förbjuder inte ändringen"
+    en: "the two false entries make it ask before it edits a migration or .env; it does not forbid the edit"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/run/review-code-edits
   final_url: https://code.visualstudio.com/docs/agents/run/review-code-edits
@@ -1162,11 +1116,23 @@
   retrieved: 2026-11-21
   last_checked: 2026-12-31
 
+- id: T-copilot-trailing-comma
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "I en tom fil är det sista kommatecknet ett så kallat trailing comma, som VS Code godtar med en varning"
+    en: "In an empty file the last comma is a trailing one, which VS Code accepts with a warning"
+  vendor: Microsoft
+  url: https://code.visualstudio.com/docs/languages/json#_json-with-comments
+  final_url: https://code.visualstudio.com/docs/languages/json#_json-with-comments
+  quote: "The mode also accepts trailing commas, but they are discouraged and the editor will display a warning."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: X-vs-user-scope
   article: set-the-limits-in-advance
   sentence:
     sv: "Raderna gäller varje projekt du öppnar"
-    en: "The lines apply to every project you open"
+    en: "They apply to every project you open"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/configure/settings
   final_url: https://code.visualstudio.com/docs/configure/settings
@@ -1234,30 +1200,6 @@
   retrieved: 2026-11-15
   last_checked: 2026-12-31
 
-- id: H-managed-start
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "I Claude Code är en del av de inställningarna bara ett startvärde som en utvecklare kan ändra, till exempel defaultMode."
-    en: "In Claude Code some of these settings are only a starting value that a developer can change, such as defaultMode."
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change
-  final_url: https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change
-  quote: "Some managed keys set a default that a developer can change with a flag, a command, or an environment variable."
-  retrieved: 2026-12-30
-  last_checked: 2026-12-31
-
-- id: H-managed-mode
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "I Claude Code är en del av de inställningarna bara ett startvärde som en utvecklare kan ändra, till exempel defaultMode. Företaget kan begränsa valet, till exempel genom att blockera ett läge."
-    en: "In Claude Code some of these settings are only a starting value that a developer can change, such as defaultMode. The company can limit the choice, for example by blocking a mode."
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change
-  final_url: https://code.claude.com/docs/en/managed-settings#what-a-developer-can-change
-  quote: "permissions.defaultMode … --permission-mode, --dangerously-skip-permissions, Shift+Tab during a session … A key that blocks one mode, such as permissions.disableBypassPermissionsMode"
-  retrieved: 2026-12-30
-  last_checked: 2026-12-31
-
 - id: H-restricted
   article: set-the-limits-in-advance
   sentence:
@@ -1286,7 +1228,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "Claude Code frågar om du litar på mappen i en interaktiv session. En körning där ingen sitter vid prompten, som claude -p, frågar aldrig"
-    en: "Claude Code asks whether you trust the folder in an interactive session, but a run without a person at the prompt, such as claude -p, never asks"
+    en: "Claude Code asks whether you trust the folder in an interactive session"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/security
   final_url: https://code.claude.com/docs/en/security
@@ -1298,7 +1240,7 @@
   article: set-the-limits-in-advance
   sentence:
     sv: "Claude Code frågar om du litar på mappen i en interaktiv session. En körning där ingen sitter vid prompten, som claude -p, frågar aldrig"
-    en: "Claude Code asks whether you trust the folder in an interactive session, but a run without a person at the prompt, such as claude -p, never asks"
+    en: "claude -p, which runs without a person at the prompt, never asks"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/security
   final_url: https://code.claude.com/docs/en/security
@@ -1309,20 +1251,20 @@
 - id: H-claude-p-hooks
   article: set-the-limits-in-advance
   sentence:
-    sv: "Den kör ändå projektets hooks och ansluter dess MCP-servrar"
-    en: "It still runs the project's hooks and connects its MCP servers"
+    sv: "Den kör ändå projektets hooks och ansluter projektets MCP-servrar"
+    en: "still runs the project's hooks and connects its MCP servers"
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
-  final_url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
-  quote: "Start with --bare so Claude Code skips hooks, skills, custom commands, subagents, and .mcp.json servers from the project."
+  url: https://code.claude.com/docs/en/headless
+  final_url: https://code.claude.com/docs/en/headless
+  quote: "claude -p runs the hooks in a project's .claude/settings.json and connects the MCP servers in its .mcp.json, even in a folder you've never trusted."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: H-claude-p-mcp
   article: set-the-limits-in-advance
   sentence:
-    sv: "Den kör ändå projektets hooks och ansluter dess MCP-servrar"
-    en: "It still runs the project's hooks and connects its MCP servers"
+    sv: "Den kör ändå projektets hooks och ansluter projektets MCP-servrar"
+    en: "still runs the project's hooks and connects its MCP servers"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
   final_url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
@@ -1333,8 +1275,8 @@
 - id: H-setting-sources
   article: set-the-limits-in-advance
   sentence:
-    sv: "Lägg till --setting-sources user så läser den varken projektets inställningar eller dess .mcp.json"
-    en: "Add --setting-sources user and it reads neither the project's settings nor its .mcp.json"
+    sv: "Lägg till --setting-sources user i kommandot så läser den varken projektets inställningar eller .mcp.json"
+    en: "Add --setting-sources user to the command and it reads neither the project's settings nor its .mcp.json"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
   final_url: https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder
@@ -1345,8 +1287,8 @@
 - id: G-on-failure
   article: set-the-limits-in-advance
   sentence:
-    sv: "I Claude Code 2.1.295 eller senare byter du ut raden \"type\": \"command\", i hookens definition i .claude/settings.json mot de här två raderna, så blockerar hooken även när den inte kan startas eller tar för lång tid"
-    en: "In Claude Code 2.1.295 or later, replace the line \"type\": \"command\", in the hook's entry in .claude/settings.json with these two lines, and the hook blocks when it cannot start or times out"
+    sv: "I Claude Code 2.1.295 eller senare lägger du raden \"onFailure\": \"block\", under \"type\": \"command\", i hookens definition i .claude/settings.json, så blockerar hooken även när den inte kan startas eller tar för lång tid"
+    en: "In Claude Code 2.1.295 or later, add the line \"onFailure\": \"block\", below \"type\": \"command\", in the hook's entry in .claude/settings.json, and the hook blocks when it cannot start or times out"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks
   final_url: https://code.claude.com/docs/en/hooks
@@ -1357,8 +1299,8 @@
 - id: G-on-failure-start
   article: set-the-limits-in-advance
   sentence:
-    sv: "I Claude Code 2.1.295 eller senare byter du ut raden \"type\": \"command\", i hookens definition i .claude/settings.json mot de här två raderna, så blockerar hooken även när den inte kan startas eller tar för lång tid"
-    en: "In Claude Code 2.1.295 or later, replace the line \"type\": \"command\", in the hook's entry in .claude/settings.json with these two lines, and the hook blocks when it cannot start or times out"
+    sv: "I Claude Code 2.1.295 eller senare lägger du raden \"onFailure\": \"block\", under \"type\": \"command\", i hookens definition i .claude/settings.json, så blockerar hooken även när den inte kan startas eller tar för lång tid"
+    en: "In Claude Code 2.1.295 or later, add the line \"onFailure\": \"block\", below \"type\": \"command\", in the hook's entry in .claude/settings.json, and the hook blocks when it cannot start or times out"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks
   final_url: https://code.claude.com/docs/en/hooks
