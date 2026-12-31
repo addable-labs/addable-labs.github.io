@@ -90,8 +90,8 @@ dem:
 
 Då finns det två filer: en för hela projektet och en för en enskild mapp. När
 agenten arbetar i `web/` läser den rotfilen först och filen i `web/` efter den.
-Den närmaste filen har sista ordet: i Codex till exempel
-[går filer närmare den mapp det arbetar i före tidigare riktlinjer](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+Den närmaste filen har sista ordet: i OpenAI:s Codex till exempel
+[går filer närmare den mapp du startar det i före tidigare riktlinjer](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 {% figure "file-hierarchy", "wide" %}
 
@@ -165,13 +165,9 @@ eftersom ett enstaka misstag kan vara en engångsgrej. Gör agenten samma missta
 en andra gång lägger du till en rad i filen, som utvecklaren gjorde med den
 enskilda testfilen.
 
-Ibland finns raden redan och agenten gör ändå fel. Kontrollera först att agenten
-läser filen över huvud taget: Claude Code, vars egen fil heter CLAUDE.md, läser
-AGENTS.md som standard bara där det inte finns någon CLAUDE.md. Avsnittet
-"Kontrollera att agenten läser filen" längre ner visar hur.
-
-Titta sedan på raden. En rad som ger sitt skäl och en utväg fungerar bättre, som
-regeln om `migrations/` efter omskrivningen.
+Ibland finns raden redan och agenten gör ändå fel. Kontrollera att agenten läser
+filen över huvud taget: avsnittet "Kontrollera att Claude Code läser filen"
+längre ner visar hur.
 
 Agenten försöker följa filen men lyckas inte varje gång. En regel som aldrig får
 brytas behöver därför något utanför filen. Ett sätt är ett test i projektet som
@@ -181,9 +177,8 @@ migrering som redan finns i projektet ändras.
 Det andra sättet är en inställning i agentens harness, programmet runt
 språkmodellen, som blockerar ändringen. I Claude Code är en sådan inställning en
 [hook](https://code.claude.com/docs/en/hooks-guide), ett kommando som harnessen
-kör av sig självt. Anthropics eget exempel är en hook som blockerar ändringar i
-mappen med migreringar. [Del 7](#del-7) i serien lägger till en nekande regel
-som också gäller vissa shellkommandon.
+kör av sig självt. Agenten kan skriva ett utkast till testet eller hooken om du
+ber den. [Del 7](#del-7) i serien tar upp sådana gränser igen.
 
 ## En fil för tre agenter
 
@@ -196,10 +191,11 @@ Vi kontrollerade uppgifterna i december 2026. En del kan ha ändrats sedan dess.
 {% figure "which-tool-reads-what", "wide" %}
 
 **Claude Code** har CLAUDE.md som egen instruktionsfil och läser som standard
-AGENTS.md bara där det inte finns någon CLAUDE.md. Läser Claude Code AGENTS.md
-läser det också filen i en undermapp när det öppnar en fil där. Finns det en
-CLAUDE.md kan den bestå av just den här raden, som hämtar in AGENTS.md så att
-AGENTS.md förblir den fil som alla agenter delar:
+AGENTS.md bara om det inte finns någon CLAUDE.md i mappen du startar det i eller
+ovanför den. Där det läser AGENTS.md läser det också en fil i en undermapp när
+det öppnar en fil där. Har projektet en CLAUDE.md behöver varje AGENTS.md en
+CLAUDE.md bredvid sig, även den i `web/`. Den filen kan bestå av just den här
+raden, som hämtar in den AGENTS.md som alla agenter delar:
 
 ```text
 @AGENTS.md
@@ -212,8 +208,8 @@ CLAUDE.local.md som en CLAUDE.md.
 
 I OpenAI:s **Codex** är AGENTS.md själva instruktionsfilen: Codex läser den
 innan det gör något arbete, en fil per mapp från projektets rot ner till den
-mapp det arbetar i. Som standard slutar det lägga till filer när de tillsammans
-når 32 KB, ungefär 32 000 tecken.
+mapp du startar det i. Som standard slutar det lägga till filer när de
+tillsammans når 32 KB, ungefär 32 000 tecken.
 
 **GitHub Copilot** läser AGENTS.md också, både
 [på GitHub](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions)
@@ -221,11 +217,12 @@ och i VS Code. Det läser dessutom `.github/copilot-instructions.md` och skickar
 alla instruktioner som gäller till modellen. I VS Code hittar det en fil i en
 undermapp när det arbetar med filer där.
 
-## Kontrollera att agenten läser filen
+## Kontrollera att Claude Code läser filen
 
-Filerna ovan finns i
-[en liten registreringsapp som vi har gjort](https://github.com/addable-labs/agent-examples).
-Du behöver Git och Claude Code,
+De två AGENTS.md-filerna ovan finns i
+[vårt exempelrepo](https://github.com/addable-labs/agent-examples), en liten
+registreringsapp, var och en med en CLAUDE.md bredvid sig. Du behöver Git och
+Claude Code,
 [installerat och inloggat](https://code.claude.com/docs/en/quickstart). Vi körde
 de här stegen tre gånger den 31 december 2026 (Claude Code 2.1.358, modell Opus
 5.6). Frågan och svaren är på engelska, eftersom appen är på engelska.
@@ -235,40 +232,51 @@ de här stegen tre gånger den 31 december 2026 (Claude Code 2.1.358, modell Opu
 
 2. Starta Claude Code med `claude --permission-mode manual`, så att det
    [frågar före varje ändring och varje kommando som inte bara läser](https://code.claude.com/docs/en/best-practices#change-the-permission-mode).
-   I [frågan om du litar på mappen](https://code.claude.com/docs/en/security) är
-   "No, exit" förvalt: tryck på pil ned för att komma till "Yes, I trust this
-   folder" och sedan på Enter.
+   Om det frågar
+   [om du litar på mappen](https://code.claude.com/docs/en/security) är "No,
+   exit" förvalt: tryck på pil ned för att komma till "Yes, I trust this folder"
+   och sedan på Enter.
 
-3. Skriv `/memory` vid prompten och tryck på Enter. Under "Project instructions"
-   visar listan CLAUDE.md och under den AGENTS.md, som CLAUDE.md hämtar in,
-   markerad "@-imported". Tryck på Esc för att stänga listan.
+3. Skriv `/memory` och tryck på Enter. Listan visar
+   [din CLAUDE.md och andra minnesfiler](https://code.claude.com/docs/en/memory#view-and-edit-with-memory).
+   Bredvid "Project instructions" står CLAUDE.md och under den AGENTS.md med
+   texten "@-imported", eftersom CLAUDE.md hämtar in den. Tryck på Esc för att
+   stänga listan.
 
-4. Skriv frågan från
-   [sidan för den här delen i repot](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md)
-   och tryck på Enter: "Which tests must you run after a change in the web
-   folder, and may you edit an old migration?" Frågar agenten om den får köra
-   ett kommando väljer du "Yes". Svaret ska nämna `npm test` och
-   `npm run test:web` och säga nej till att ändra en gammal migrering. Det visar
+4. Skriv den här frågan och tryck på Enter. Den står också på
+   [sidan för den här delen i repot](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md):
+
+   ```text
+   Which tests must you run after a change in the web folder, and may you edit an old migration?
+   ```
+
+   Frågar agenten om den får köra ett kommando väljer du "Yes" (inte "Yes, and
+   switch to auto mode"). Svaret ska nämna `npm test` och `npm run test:web` och
+   säga nej till att ändra en gammal migrering, med skälet från filen. Det visar
    att agenten har läst regeln men inte att den kommer att följa den.
 
-I alla tre körningarna nämnde svaret båda kommandona och sa nej till att ändra
-en gammal migrering, med olika ord. Listan visade inte filerna i `web/`, som
-Claude Code läser in när det öppnar en fil där. Agenten letade efter dem: efter
-en fråga om ett kommando skrev den ut varje AGENTS.md och CLAUDE.md i projektet.
+Det gjorde svaret i alla tre körningarna. Agenten bad om att få köra ett
+kommando. Vi valde "Yes" och kommandot skrev ut varje AGENTS.md och CLAUDE.md i
+projektet. Så hittade den regeln i `web/`, som listan inte visar: Claude Code
+[läser in filerna i en undermapp när det öppnar en fil där](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 ## Börja litet
 
-I ditt eget projekt skulle vi börja med en markdown-fil som heter AGENTS.md i
-dess översta mapp: kommandona för att installera, bygga och testa först och
-sedan de få regler som agenten inte kan läsa ut ur koden, var och en med sitt
-skäl. Översikter och beskrivningar av vad varje fil gör skulle vi lämna utanför.
+I ditt eget projekt skulle vi börja med en AGENTS.md i projektets översta mapp:
+kommandona för att installera, bygga och testa först och sedan de få regler som
+agenten inte kan läsa ut ur koden, var och en med sitt skäl.
 
-Du kan skriva filen själv eller be agenten skriva ett utkast. Både Anthropic och
-OpenAI säger att ett utkast som agenten har skrivit ska redigeras. Studien ovan
-ger ett skäl att korta ner det till kommandona och de få reglerna: genererade
-filer ökade kostnaden och gav ingen tydlig vinst där det fanns dokumentation.
-Upprepa sedan steg 3 och 4 ovan i ditt eget projekt, med en fråga som din fil
-besvarar.
+Du kan skriva filen själv eller be agenten skriva ett utkast. Både
+[Anthropic](https://code.claude.com/docs/en/memory) och
+[OpenAI](https://learn.chatgpt.com/docs/learn/best-practices) säger att ett
+utkast som agenten har skrivit ska redigeras. Den första studien ovan ger ett
+skäl att korta ner det till kommandona och de få reglerna: genererade filer
+ökade kostnaden och gav ingen tydlig vinst där det fanns dokumentation.
+
+Starta sedan en ny session i ditt projekt och upprepa steg 3 och 4 med en fråga
+som en av dina regler besvarar. Har projektet bara en AGENTS.md har listan en
+egen rad för den. Saknas den raden skriver du `@AGENTS.md` i en CLAUDE.md
+bredvid AGENTS.md.
 
 Byter du till en nyare modell är det värt att läsa filen igen. I december 2026
 står det i Anthropics

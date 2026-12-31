@@ -90,8 +90,8 @@ line that adds them:
 
 That makes two files: one for the whole project and one for a single folder.
 When the agent works in `web/`, it reads the root file first and the `web/` file
-after it. The closest file has the last word: in Codex, for example, files
-closer to the folder it works in
+after it. The closest file has the last word: in OpenAI's Codex, for example,
+files closer to the folder you start it in
 [override earlier guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 {% figure "file-hierarchy", "wide" %}
@@ -165,13 +165,9 @@ If the file says nothing about the mistake, tell the agent and carry on, since
 one slip may be a one-off. When it makes the same mistake a second time,
 add a line to the file, as the developer did with the single test file.
 
-Sometimes the line is already there and the agent still goes wrong. First check
-that the agent reads the file at all: Claude Code, whose own file is CLAUDE.md,
-reads AGENTS.md by default only where there is no CLAUDE.md. The section "Check
-that the agent reads it" below shows how.
-
-Then look at the line. One that gives its reason and a way out works better,
-like the `migrations/` rule after its rewrite.
+Sometimes the line is already there and the agent still goes wrong. Check that
+the agent reads the file at all: the section "Check that Claude Code reads it"
+below shows how.
 
 The agent tries to follow the file but does not manage it every time. A rule
 that must never be broken therefore needs something outside the file. One way is
@@ -179,11 +175,10 @@ a test in the project that fails when the rule is broken: for `migrations/`, a
 test that fails when a migration already in the project is changed.
 
 The other way is a setting in the harness (the program around the language
-model) that blocks the change. In Claude Code such a setting is called a
-[hook](https://code.claude.com/docs/en/hooks-guide): a command the harness runs
-by itself. Anthropic's own example is a hook that blocks edits to the migrations
-folder. [Part 7](#part-7) of the series adds a deny rule that covers some shell
-commands too.
+model) that blocks the change. In Claude Code one such setting is a
+[hook](https://code.claude.com/docs/en/hooks-guide), a command the harness runs
+by itself. The agent can draft the test or the hook if you ask it to.
+[Part 7](#part-7) of the series comes back to such limits.
 
 ## One file for three agents
 
@@ -191,15 +186,15 @@ If a project uses more than one agent, one AGENTS.md in the top folder is enough
 when each agent finds it.
 [VS Code's documentation](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_supported-formats-and-locations)
 advises the same: a shared format that the agents support, where possible. We
-checked the facts in December 2026, and some of them may have changed since.
+checked these facts in December 2026; some may have changed since.
 
 {% figure "which-tool-reads-what", "wide" %}
 
 **Claude Code** has CLAUDE.md as its own instruction file and by default reads
-AGENTS.md only where there is no CLAUDE.md. Where it does read AGENTS.md, it
-reads one in a subfolder when it opens a file there. If the project has a
-CLAUDE.md, that file can hold just this line, which pulls in the AGENTS.md so
-that the AGENTS.md stays the one file every agent shares:
+AGENTS.md only if there is no CLAUDE.md in the folder you start it in or above,
+and then one in a subfolder when it opens a file there. If the project has a
+CLAUDE.md, each AGENTS.md needs one beside it, in `web/` too. That file can hold
+just this line, which pulls in the AGENTS.md that every agent shares:
 
 ```text
 @AGENTS.md
@@ -211,7 +206,7 @@ a setting says otherwise. For this rule a CLAUDE.local.md counts as a CLAUDE.md.
 
 In OpenAI's **Codex**, AGENTS.md is the instruction file itself: Codex reads it
 before doing any work, one file per folder from the project's root down to the
-folder it works in. By default it stops adding files once they reach 32 KB
+folder you start it in. By default it stops adding files once they reach 32 KB
 together, about 32,000 characters.
 
 **GitHub Copilot** reads AGENTS.md too,
@@ -220,13 +215,13 @@ and in VS Code. It also reads `.github/copilot-instructions.md` and sends the
 model all relevant instructions. In VS Code it finds a file in a subfolder as
 it works with files there.
 
-## Check that the agent reads it
+## Check that Claude Code reads it
 
-The files above are in
-[a small sign-up app of ours](https://github.com/addable-labs/agent-examples).
-You need Git and Claude Code,
-[installed and signed in](https://code.claude.com/docs/en/quickstart). We ran
-these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
+The two AGENTS.md files above are in
+[our example repository](https://github.com/addable-labs/agent-examples), a
+small sign-up app, each with a CLAUDE.md beside it. You need Git and Claude
+Code, [installed and signed in](https://code.claude.com/docs/en/quickstart). We
+ran these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
 5.6).
 
 1. In a terminal, run `git clone https://github.com/addable-labs/agent-examples`
@@ -234,41 +229,50 @@ these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
 
 2. Start Claude Code with `claude --permission-mode manual`, so that it
    [asks before each edit and each command that is not read-only](https://code.claude.com/docs/en/best-practices#change-the-permission-mode).
-   At
-   [its question whether you trust the folder](https://code.claude.com/docs/en/security),
+   If it asks
+   [whether you trust the folder](https://code.claude.com/docs/en/security),
    "No, exit" is selected: press the down arrow to reach "Yes, I trust this
    folder", then Enter.
 
-3. At the prompt, type `/memory` and press Enter. Under "Project instructions"
-   the list shows CLAUDE.md and, below it, the AGENTS.md that it pulls in,
-   marked "@-imported". Press Esc to close the list.
+3. At the prompt, type `/memory` and press Enter. The list shows
+   [your CLAUDE.md and other memory files](https://code.claude.com/docs/en/memory#view-and-edit-with-memory).
+   Beside "Project instructions" it has CLAUDE.md and, below it, the AGENTS.md
+   that it pulls in, marked "@-imported". Press Esc to close it.
 
-4. Type the question from the repository's
-   [page for this part](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md)
-   and press Enter: "Which tests must you run after a change in the web folder,
-   and may you edit an old migration?" If the agent asks to run a command,
-   choose "Yes". The answer should name `npm test` and `npm run test:web` and
-   say no to the migration, which shows that the agent has read the rule, not
-   that it will follow it.
+4. Type this question and press Enter, as on the repository's
+   [page for this part](https://github.com/addable-labs/agent-examples/blob/main/articles/2-an-instruction-file.md):
 
-In all three runs the answer named both commands and said no to editing an old
-migration, in different words. The list did not show the files in `web/`, which
-Claude Code loads when it opens a file there. The agent looked for them: after
-one question about a command, it printed every AGENTS.md and CLAUDE.md in the
-project.
+   ```text
+   Which tests must you run after a change in the web folder, and may you edit an old migration?
+   ```
+
+   If the agent asks to run a command, choose "Yes" (not "Yes, and switch to
+   auto mode"). The answer should name `npm test` and `npm run test:web` and say
+   no to the migration, with the file's reason. That shows the agent has read
+   the rule, not that it will follow it.
+
+In all three runs the answer did. The agent asked to run one command, and we
+chose "Yes": it printed every AGENTS.md and CLAUDE.md in the project. That is
+how it found the `web/` rule, which the list does not show: Claude Code
+[loads the files in a subfolder when it opens a file there](https://code.claude.com/docs/en/memory#how-claude-md-files-load).
 
 ## Start small
 
 In your own project, we would start with an AGENTS.md in its top folder: the
 commands to install, build and test first, then the few rules the agent cannot
-work out from the code, each with its reason. We would leave out overviews and
-descriptions of what each file does.
+work out from the code, each with its reason.
 
-You can write the file yourself or ask the agent to draft it. Anthropic and
-OpenAI both say to edit a draft that the agent has written. The study above
-gives a reason to cut it down to the commands and the few rules: generated files
-added cost and brought no clear gain where documentation existed. Then repeat
-steps 3 and 4 above in your own project, with a question that your file answers.
+You can write the file yourself or ask the agent for a draft.
+[Anthropic](https://code.claude.com/docs/en/memory) and
+[OpenAI](https://learn.chatgpt.com/docs/learn/best-practices) both say to edit a
+draft that the agent has written. The first study above gives a reason to cut it
+down to the commands and the few rules: generated files added cost and brought
+no clear gain where documentation existed.
+
+Then start a new session in your project and repeat steps 3 and 4 with a
+question that one of your rules answers. With an AGENTS.md alone, the list has a
+row for it; if the row is missing, put the line `@AGENTS.md` in a CLAUDE.md
+beside it.
 
 When you move to a newer model, read the file again. If emphasis such as MUST in
 capitals was added to make an older model use a tool more, a newer one may use

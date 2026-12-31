@@ -117,8 +117,8 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // figure counts, the app's icon among them, and parts 1 and 2 of the series on
 // AI agents (29–30 October 2026, si-puxr and we-644a4; "the word count is no
 // problems", "I am fine with a 5-10 minute read") to 1,600 and 2,030, the 1,595
-// and 2,004 words of the texts he reviewed (part 2 to 2,175, above its 2,169, on 31 December
-// 2026, we-rbdwp, for the section that shows how to check that the agent reads the
+// and 2,004 words of the texts he reviewed (part 2 to 2,175, above its 2,171, on 31 December
+// 2026, we-rbdwp and its fix round we-jdvei, for the section that shows how to check that the agent reads the
 // file, the mayor's brief allowing 200 words more than its 1,971), and part 3 (we-2oziu, revised in
 // we-i0irb, we-71idz, we-vy2hw and we-2l80w) to 2,320, the 2,308 words of its
 // text, and part 4 (skills-for-repeatable-work, we-hmwn1, revised in we-t3iqq,

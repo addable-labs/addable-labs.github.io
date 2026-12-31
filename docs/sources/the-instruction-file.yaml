@@ -20,6 +20,7 @@
   quote: "We therefore suggest omitting LLM-generated context files for the time being"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: S8-uncertain
   article: the-instruction-file
   sentence:
@@ -31,6 +32,7 @@
   quote: "while developer-written ones provide a marginal performance gain, neither statistically significant"
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: S2-chance
   article: the-instruction-file
   sentence:
@@ -42,6 +44,7 @@
   quote: "developer-written ones provide a marginal performance gain, neither statistically significant"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: B1-commands
   article: the-instruction-file
   sentence:
@@ -53,6 +56,7 @@
   quote: "the exact test, typecheck, and lint commands, and how to run a single test file"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: B1-build
   article: the-instruction-file
   sentence:
@@ -64,6 +68,7 @@
   quote: "add instructions that apply to anyone working on the project: build and test commands"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: V1-reason
   article: the-instruction-file
   sentence:
@@ -75,6 +80,7 @@
   quote: "Providing context or motivation behind your instructions, such as explaining to Claude why such behavior is important, can give Claude more information about your goals"
   retrieved: 2026-12-30
   last_checked: 2026-12-31
+
 - id: V2-edge
   article: the-instruction-file
   sentence:
@@ -86,6 +92,7 @@
   quote: "Claude can generalize from the explanation."
   retrieved: 2026-12-30
   last_checked: 2026-12-31
+
 - id: B3-infer
   article: the-instruction-file
   sentence:
@@ -97,17 +104,7 @@
   quote: "Only write down what Claude can’t find by reading the repo, or what it would otherwise spend time rediscovering every session."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
-- id: B4-exclude
-  article: the-instruction-file
-  sentence:
-    sv: "Översikter och beskrivningar av vad varje fil gör skulle vi lämna utanför."
-    en: "We would leave out overviews and descriptions of what each file does."
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/best-practices
-  final_url: https://code.claude.com/docs/en/best-practices
-  quote: "Could it find this by reading the code? Would it actually go and look? If both are yes, leave it out."
-  retrieved: 2026-10-30
-  last_checked: 2026-12-31
+
 - id: C2-mistake
   article: the-instruction-file
   sentence:
@@ -119,6 +116,7 @@
   quote: "Claude makes the same mistake a second time"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: O7-start
   article: the-instruction-file
   sentence:
@@ -130,6 +128,7 @@
   quote: "Start with the basics, then add new rules only after you notice repeated mistakes."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: C4-removing
   article: the-instruction-file
   sentence:
@@ -141,6 +140,7 @@
   quote: "A good test before you write anything down for Claude: Could it find this by reading the code? Would it actually go and look? If both are yes, leave it out."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: C4-removing-b
   article: the-instruction-file
   sentence:
@@ -152,6 +152,7 @@
   quote: "A good test before you write anything down for Claude: Could it find this by reading the code? Would it actually go and look? If both are yes, leave it out."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: C6-advisory
   article: the-instruction-file
   sentence:
@@ -163,6 +164,7 @@
   quote: "Claude reads it and tries to follow it, but there’s no guarantee of strict compliance"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: C6-advisory-b
   article: the-instruction-file
   sentence:
@@ -174,6 +176,7 @@
   quote: "Claude will follow these almost every time."
   retrieved: 2026-12-30
   last_checked: 2026-12-31
+
 - id: S1-eth
   article: the-instruction-file
   sentence:
@@ -185,6 +188,7 @@
   quote: "arXiv:2602.11988v3 [cs.SE] 29 Sep 2026"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: S1-eth-b
   article: the-instruction-file
   sentence:
@@ -196,6 +200,7 @@
   quote: "Department of Computer Science Affiliation: ETH Zurich"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: S2-dev
   article: the-instruction-file
   sentence:
@@ -207,6 +212,7 @@
   quote: "Developer-provided context files improve agent performance by"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: S3-generated
   article: the-instruction-file
   sentence:
@@ -218,6 +224,7 @@
   quote: "LLM-generated context files have a marginal negative effect on task success rates"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S3-not-significant
   article: the-instruction-file
   sentence:
@@ -229,6 +236,7 @@
   quote: "this indicates that they have no significant effect on performance"
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: S3-not-significant-b
   article: the-instruction-file
   sentence:
@@ -240,6 +248,7 @@
   quote: "We observe that including context files does not significantly affect performance."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: S3-hand-beats-generated
   article: the-instruction-file
   sentence:
@@ -251,6 +260,7 @@
   quote: "significantly outperforming LLM-generated ones"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S3-generated-cost
   article: the-instruction-file
   sentence:
@@ -262,6 +272,7 @@
   quote: "cost increase of 20% and 23% on average, respectively"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: S3-cost-all
   article: the-instruction-file
   sentence:
@@ -273,6 +284,7 @@
   quote: "all context files consistently increase the cost and number of steps required to complete tasks"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S3-dev-cost
   article: the-instruction-file
   sentence:
@@ -284,6 +296,7 @@
   quote: "developer-provided context files also increase the average number of steps and the cost"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S3-cost-significant
   article: the-instruction-file
   sentence:
@@ -295,6 +308,7 @@
   quote: "context files systematically and significantly increase the average number of steps and the cost required to solve instances"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S11-only-beyond-code
   article: the-instruction-file
   sentence:
@@ -306,6 +320,7 @@
   quote: "should only contain specific additional instructions beyond what is already available in the codebase"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S11-nonstandard
   article: the-instruction-file
   sentence:
@@ -317,6 +332,7 @@
   quote: "context files are useful for specifying non-standard coding practices"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S13-generated-reason
   article: the-instruction-file
   sentence:
@@ -328,6 +344,7 @@
   quote: "LLM-generated context files have a marginal negative effect on task success rates"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S13-redundant
   article: the-instruction-file
   sentence:
@@ -339,6 +356,7 @@
   quote: "LLM-generated context files are mostly redundant with existing documentation"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: D1-anthropic-init
   article: the-instruction-file
   sentence:
@@ -350,6 +368,7 @@
   quote: "Run /init to generate a starting CLAUDE.md automatically."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: D1-anthropic-refine
   article: the-instruction-file
   sentence:
@@ -361,6 +380,7 @@
   quote: "Refine from there with instructions Claude wouldn’t discover on its own."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: D2-openai-init
   article: the-instruction-file
   sentence:
@@ -372,6 +392,7 @@
   quote: "The /init slash command in the CLI is the quick-start command to scaffold a starter AGENTS.md in the current directory."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: D2-openai-edit
   article: the-instruction-file
   sentence:
@@ -383,6 +404,7 @@
   quote: "you should edit the result to match how your team actually builds, tests, reviews, and ships code"
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: S7-backs
   article: the-instruction-file
   sentence:
@@ -394,6 +416,7 @@
   quote: "Human-written context files should only include instructions required for coding agents that are not already present in the README"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: V7-shared
   article: the-instruction-file
   sentence:
@@ -405,6 +428,7 @@
   quote: "If your team uses multiple harnesses, choose a shared supported format where possible and keep any separate copies consistent."
   retrieved: 2026-11-21
   last_checked: 2026-12-31
+
 - id: O4-reads
   article: the-instruction-file
   sentence:
@@ -416,6 +440,7 @@
   quote: "Codex reads AGENTS.md files before doing any work."
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: G2-reads
   article: the-instruction-file
   sentence:
@@ -427,6 +452,7 @@
   quote: "You can create one or more AGENTS.md files, stored anywhere within the repository."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: V8-supported
   article: the-instruction-file
   sentence:
@@ -438,28 +464,43 @@
   quote: "Copilot .github/copilot-instructions.md or AGENTS.md"
   retrieved: 2026-11-21
   last_checked: 2026-12-31
+
 - id: C10-reads
   article: the-instruction-file
   sentence:
-    sv: "läser som standard AGENTS.md bara där det inte finns någon CLAUDE.md"
-    en: "by default reads AGENTS.md only where there is no CLAUDE.md"
+    sv: "läser som standard AGENTS.md bara om det inte finns någon CLAUDE.md i mappen du startar det i eller ovanför den"
+    en: "by default reads AGENTS.md only if there is no CLAUDE.md in the folder you start it in or above"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "By default, Claude reads AGENTS.md only when you have no CLAUDE.md in your working directory or above it."
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: C13-import
   article: the-instruction-file
   sentence:
-    sv: "Finns det en CLAUDE.md kan den bestå av just den här raden, som hämtar in AGENTS.md så att AGENTS.md förblir den fil som alla agenter delar"
-    en: "If the project has a CLAUDE.md, that file can hold just this line, which pulls in the AGENTS.md so that the AGENTS.md stays the one file every agent shares"
+    sv: "Den filen kan bestå av just den här raden, som hämtar in den AGENTS.md som alla agenter delar"
+    en: "That file can hold just this line, which pulls in the AGENTS.md that every agent shares"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "you can still keep it as the one file every tool shares by putting an @AGENTS.md import in a CLAUDE.md next to it"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
+- id: C13-import-each
+  article: the-instruction-file
+  sentence:
+    sv: "Har projektet en CLAUDE.md behöver varje AGENTS.md en CLAUDE.md bredvid sig, även den i `web/`"
+    en: "If the project has a CLAUDE.md, each AGENTS.md needs one beside it, in `web/` too"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "by putting an @AGENTS.md import in a CLAUDE.md next to it. Do this when your project also has a CLAUDE.md"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: C11-local-counts
   article: the-instruction-file
   sentence:
@@ -471,6 +512,7 @@
   quote: "Because CLAUDE.local.md counts"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: C12-local-stops
   article: the-instruction-file
   sentence:
@@ -482,6 +524,7 @@
   quote: "adding one to keep your own uncommitted instructions in a project that relies on AGENTS.md stops Claude from reading AGENTS.md for you"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: C14-local-fix
   article: the-instruction-file
   sentence:
@@ -493,6 +536,7 @@
   quote: "To keep your CLAUDE.local.md and still have Claude read AGENTS.md, set Project instructions to claude-md-and-agents-md."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: G4-all
   article: the-instruction-file
   sentence:
@@ -504,6 +548,7 @@
   quote: "However, all sets of relevant instructions are provided to Copilot."
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: G4-all-b
   article: the-instruction-file
   sentence:
@@ -515,6 +560,7 @@
   quote: "Whenever possible, try to avoid providing conflicting sets of instructions."
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: G5-file
   article: the-instruction-file
   sentence:
@@ -526,6 +572,7 @@
   quote: "create a file named .github/copilot-instructions.md"
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: V5-cross
   article: the-instruction-file
   sentence:
@@ -537,50 +584,55 @@
   quote: "AGENTS.md is a cross-agent format, not a Codex-only file."
   retrieved: 2026-11-21
   last_checked: 2026-12-31
+
 - id: C5-nested
   article: the-instruction-file
   sentence:
-    sv: "Läser Claude Code AGENTS.md läser det också filen i en undermapp när det öppnar en fil där."
-    en: "Where it does read AGENTS.md, it reads one in a subfolder when it opens a file there."
+    sv: "Där det läser AGENTS.md läser det också en fil i en undermapp när det öppnar en fil där"
+    en: "and then one in a subfolder when it opens a file there"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "a subdirectory's AGENTS.md, when Claude opens a file there with the Read tool"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: C5-nested-b
   article: the-instruction-file
   sentence:
-    sv: "Läser Claude Code AGENTS.md läser det också filen i en undermapp när det öppnar en fil där."
-    en: "Where it does read AGENTS.md, it reads one in a subfolder when it opens a file there."
+    sv: "Där det läser AGENTS.md läser det också en fil i en undermapp när det öppnar en fil där"
+    en: "and then one in a subfolder when it opens a file there"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "when Claude opens a file there with the Read tool and that subdirectory has none of the three CLAUDE.md files of its own"
   retrieved: 2026-12-30
   last_checked: 2026-12-31
+
 - id: O2-stops
   article: the-instruction-file
   sentence:
-    sv: "en fil per mapp från projektets rot ner till den mapp det arbetar i"
-    en: "one file per folder from the project's root down to the folder it works in"
+    sv: "en fil per mapp från projektets rot ner till den mapp du startar det i"
+    en: "one file per folder from the project's root down to the folder you start it in"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   quote: "Codex stops searching once it reaches your current directory"
   retrieved: 2026-10-12
   last_checked: 2026-12-31
+
 - id: O5-root-b
   article: the-instruction-file
   sentence:
-    sv: "en fil per mapp från projektets rot ner till den mapp det arbetar i"
-    en: "one file per folder from the project's root down to the folder it works in"
+    sv: "en fil per mapp från projektets rot ner till den mapp du startar det i"
+    en: "one file per folder from the project's root down to the folder you start it in"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   quote: "Starting at the project root (typically the Git root), Codex walks down to your current working directory."
   retrieved: 2026-10-13
   last_checked: 2026-12-31
+
 - id: V10-nested
   article: the-instruction-file
   sentence:
@@ -592,6 +644,7 @@
   quote: "Copilot Discovers AGENTS.md at the repository root, working directory, intermediate directories, and along paths to files it works with."
   retrieved: 2026-11-21
   last_checked: 2026-12-31
+
 - id: C4-200
   article: the-instruction-file
   sentence:
@@ -603,6 +656,7 @@
   quote: "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: O1-short
   article: the-instruction-file
   sentence:
@@ -614,6 +668,7 @@
   quote: "A short, accurate AGENTS.md is more useful than a long file full of vague rules."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews
   article: the-instruction-file
   sentence:
@@ -625,6 +680,7 @@
   quote: "repository overviews, although popular and recommended by model providers, are not helpful"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews-docs
   article: the-instruction-file
   sentence:
@@ -636,6 +692,7 @@
   quote: "we show that context files can act as effective overviews when no documentation is present"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews-none
   article: the-instruction-file
   sentence:
@@ -647,6 +704,7 @@
   quote: "where context files are the only source of documentation available, we find that LLM-generated context files not only consistently improve performance"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews-can
   article: the-instruction-file
   sentence:
@@ -658,6 +716,7 @@
   quote: "context files can act as effective overviews when no documentation is present"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews-gain
   article: the-instruction-file
   sentence:
@@ -669,6 +728,7 @@
   quote: "LLM-generated context files not only consistently improve performance by"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S5-overviews-untested
   article: the-instruction-file
   sentence:
@@ -680,6 +740,7 @@
   quote: "excluding Claude Code for cost reasons, and show the results in Figure 12"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-pr
   article: the-instruction-file
   sentence:
@@ -691,6 +752,7 @@
   quote: "We analyze 10 repositories and 124 pull requests"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-time
   article: the-instruction-file
   sentence:
@@ -702,6 +764,7 @@
   quote: "is associated with a lower median runtime ($\\Delta 28.64$%)"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-pr-def
   article: the-instruction-file
   sentence:
@@ -713,6 +776,7 @@
   quote: "Pull requests are proposals to merge code changes into a project."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-not-measured
   article: the-instruction-file
   sentence:
@@ -724,6 +788,7 @@
   quote: "A comprehensive evaluation of the output quality, e.g., the semantic correctness or the functional equivalence to the merged PR, is beyond the scope of this paper."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-checked-50
   article: the-instruction-file
   sentence:
@@ -735,6 +800,7 @@
   quote: "we randomly sampled 50 PR tasks and inspected the corresponding agent outputs"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-checked-50-b
   article: the-instruction-file
   sentence:
@@ -746,6 +812,7 @@
   quote: "non-empty, non-trivial code changes consistent with the intended task, rather than aborted runs or random edits"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-not-worse
   article: the-instruction-file
   sentence:
@@ -757,6 +824,7 @@
   quote: "these metrics do not capture whether agent-produced changes are correct, maintainable, or aligned with developer intent"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-faster
   article: the-instruction-file
   sentence:
@@ -768,6 +836,7 @@
   quote: "Agents provided with an AGENTS.md file complete tasks faster than agents operating without it."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: S6-no-money
   article: the-instruction-file
   sentence:
@@ -779,6 +848,7 @@
   quote: "We measure wall-clock execution time and token usage during agent execution."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: H2-move
   article: the-instruction-file
   sentence:
@@ -790,50 +860,31 @@
   quote: "move them out of CLAUDE.md and into configuration that Claude Code (the harness) applies itself"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
-- id: H3-block
-  article: the-instruction-file
-  sentence:
-    sv: "Anthropics eget exempel är en hook som blockerar ändringar i mappen med migreringar"
-    en: "Anthropic's own example is a hook that blocks edits to the migrations folder"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/best-practices
-  final_url: https://code.claude.com/docs/en/best-practices
-  quote: "The migrations rule becomes a PreToolUse hook that exits with code 2 for paths under migrations/."
-  retrieved: 2026-12-30
-  last_checked: 2026-12-31
-- id: P2-deny-shell
-  article: the-instruction-file
-  sentence:
-    sv: "lägger till en nekande regel som också gäller vissa shellkommandon"
-    en: "adds a deny rule that covers some shell commands too"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/best-practices
-  final_url: https://code.claude.com/docs/en/best-practices
-  quote: "To block edits by some shell commands too, add an Edit(./migrations/**) deny rule."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
+
 - id: H4-gloss
   article: the-instruction-file
   sentence:
     sv: "I Claude Code är en sådan inställning en hook, ett kommando som harnessen kör av sig självt"
-    en: "In Claude Code such a setting is called a hook: a command the harness runs by itself"
+    en: "In Claude Code one such setting is a hook, a command the harness runs by itself"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
   final_url: https://code.claude.com/docs/en/hooks-guide
   quote: "Hooks are user-defined shell commands"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: H4-gloss-b
   article: the-instruction-file
   sentence:
     sv: "I Claude Code är en sådan inställning en hook, ett kommando som harnessen kör av sig självt"
-    en: "In Claude Code such a setting is called a hook: a command the harness runs by itself"
+    en: "In Claude Code one such setting is a hook, a command the harness runs by itself"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/hooks-guide
   final_url: https://code.claude.com/docs/en/hooks-guide
   quote: "certain actions always happen rather than relying on the LLM to choose to run them"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: O3-32k
   article: the-instruction-file
   sentence:
@@ -845,6 +896,7 @@
   quote: "stops adding files once the combined size reaches the limit defined by project_doc_max_bytes (32 KiB by default)"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: O3-32k-chars
   article: the-instruction-file
   sentence:
@@ -856,6 +908,7 @@
   quote: "stops adding files once the combined size reaches the limit defined by project_doc_max_bytes (32 KiB by default)"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: V7-shared-b
   article: the-instruction-file
   sentence:
@@ -867,6 +920,7 @@
   quote: "If your team uses multiple harnesses, choose a shared supported format where possible and keep any separate copies consistent."
   retrieved: 2026-11-21
   last_checked: 2026-12-31
+
 - id: E1-overtrigger
   article: the-instruction-file
   sentence:
@@ -878,6 +932,7 @@
   quote: "If your prompts were designed to reduce undertriggering on tools or skills, these models might now overtrigger."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: E1-two-models
   article: the-instruction-file
   sentence:
@@ -889,6 +944,7 @@
   quote: "are also more responsive to the system prompt than previous models"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: E1-fix
   article: the-instruction-file
   sentence:
@@ -900,6 +956,7 @@
   quote: "The fix is to soften any aggressive language."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: E1-critical
   article: the-instruction-file
   sentence:
@@ -911,43 +968,35 @@
   quote: "Where you might have said “CRITICAL: You MUST use this tool when...,” you can use more normal prompting such as “Use this tool when...”"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: O8-closer
   article: the-instruction-file
   sentence:
-    sv: "i Codex till exempel går filer närmare den mapp det arbetar i före tidigare riktlinjer"
-    en: "in Codex, for example, files closer to the folder it works in override earlier guidance"
+    sv: "i OpenAI:s Codex till exempel går filer närmare den mapp du startar det i före tidigare riktlinjer"
+    en: "in OpenAI's Codex, for example, files closer to the folder you start it in override earlier guidance"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   final_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md
   quote: "Files closer to your current directory override earlier guidance because they appear later in the combined prompt."
   retrieved: 2026-10-30
   last_checked: 2026-12-31
-- id: C10-reads-b
-  article: the-instruction-file
-  sentence:
-    sv: "Claude Code, vars egen fil heter CLAUDE.md, läser AGENTS.md som standard bara där det inte finns någon CLAUDE.md"
-    en: "Claude Code, whose own file is CLAUDE.md, reads AGENTS.md by default only where there is no CLAUDE.md"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/memory
-  final_url: https://code.claude.com/docs/en/memory
-  quote: "By default, Claude reads AGENTS.md only when you have no CLAUDE.md in your working directory or above it."
-  retrieved: 2026-10-30
-  last_checked: 2026-12-31
+
 - id: C10-own-file
   article: the-instruction-file
   sentence:
-    sv: "Claude Code, vars egen fil heter CLAUDE.md"
-    en: "Claude Code, whose own file is CLAUDE.md"
+    sv: "har CLAUDE.md som egen instruktionsfil"
+    en: "has CLAUDE.md as its own instruction file"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
   quote: "Claude can also read a repository’s AGENTS.md files in place of CLAUDE.md"
   retrieved: 2026-10-30
   last_checked: 2026-12-31
+
 - id: M1-memory-list
   article: the-instruction-file
   sentence:
-    sv: "Skriv `/memory` vid prompten och tryck på Enter"
+    sv: "Skriv `/memory` och tryck på Enter"
     en: "type `/memory` and press Enter"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
@@ -955,6 +1004,43 @@
   quote: "To check whether Claude read your AGENTS.md, run /memory and look for its path in the list."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
+- id: M2-memory-shows
+  article: the-instruction-file
+  sentence:
+    sv: "Listan visar din CLAUDE.md och andra minnesfiler"
+    en: "The list shows your CLAUDE.md and other memory files"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory#view-and-edit-with-memory
+  final_url: https://code.claude.com/docs/en/memory#view-and-edit-with-memory
+  quote: "The /memory command lists your CLAUDE.md, CLAUDE.local.md, and other memory file locations across user and project scopes."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: M1-memory-row
+  article: the-instruction-file
+  sentence:
+    sv: "Har projektet bara en AGENTS.md har listan en egen rad för den"
+    en: "With an AGENTS.md alone, the list has a row for it"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "To check whether Claude read your AGENTS.md, run /memory and look for its path in the list."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: M3-add-claude-md
+  article: the-instruction-file
+  sentence:
+    sv: "Saknas den raden skriver du `@AGENTS.md` i en CLAUDE.md bredvid AGENTS.md"
+    en: "if the row is missing, put the line `@AGENTS.md` in a CLAUDE.md beside it"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/memory
+  final_url: https://code.claude.com/docs/en/memory
+  quote: "add a CLAUDE.md next to your AGENTS.md that imports it"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
 - id: P2-check-quickstart
   article: the-instruction-file
   sentence:
@@ -966,6 +1052,7 @@
   quote: "Install Claude Code in your terminal, sign in, and use the CLI to explore your codebase and make your first code change."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: P2-check-manual
   article: the-instruction-file
   sentence:
@@ -977,6 +1064,7 @@
   quote: "you approve every edit and every command that isn't read-only yourself"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: P2-check-manual-flag
   article: the-instruction-file
   sentence:
@@ -988,36 +1076,27 @@
   quote: "The CLI accepts `manual` as an alias for `default` wherever you type the value, for example `claude --permission-mode manual` or `\"defaultMode\": \"manual\"`."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: P2-check-trust
   article: the-instruction-file
   sentence:
-    sv: "frågan om du litar på mappen"
-    en: "its question whether you trust the folder"
+    sv: "Om det frågar om du litar på mappen"
+    en: "If it asks whether you trust the folder"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/security
   final_url: https://code.claude.com/docs/en/security
   quote: "In an interactive session, Claude Code shows the workspace trust dialog when you start it in a folder you haven't trusted."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
+
 - id: P2-check-subfolder
   article: the-instruction-file
   sentence:
-    sv: "som Claude Code läser in när det öppnar en fil där"
-    en: "which Claude Code loads when it opens a file there"
+    sv: "Claude Code läser in filerna i en undermapp när det öppnar en fil där"
+    en: "Claude Code loads the files in a subfolder when it opens a file there"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory#how-claude-md-files-load
   final_url: https://code.claude.com/docs/en/memory#how-claude-md-files-load
   quote: "Instead of loading them at launch, Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-- id: P2-check-not-listed
-  article: the-instruction-file
-  sentence:
-    sv: "Listan visade inte filerna i `web/`"
-    en: "The list did not show the files in `web/`"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/memory#claude-isnt-following-my-claude-md
-  final_url: https://code.claude.com/docs/en/memory#claude-isnt-following-my-claude-md
-  quote: "A CLAUDE.md in a subdirectory of your working directory doesn't appear under Memory files, because it loads on demand rather than at launch."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
