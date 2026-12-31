@@ -373,12 +373,12 @@ change or be removed".
 
 Can a skill choose the model? In
 [Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference) it
-can, when you start the skill yourself: `model` and `effort` then set the model
-and the effort level for that answer only. When Claude Code loads the skill by
-itself, the session keeps its model. The specification, the pages of Codex and
-VS Code, and GitHub's page on
+can, when you start the skill yourself: `model` then sets the model for that
+answer only. When Claude Code loads the skill by itself, the session keeps its
+model. `effort` sets the effort level for the rest of the answer. The
+specification, the pages of Codex and VS Code, and GitHub's page on
 [adding skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
-list no such field.
+list no such fields.
 
 Claude Code ignores a field name it does not recognise, so a typo does nothing.
 Copy the names from its page.

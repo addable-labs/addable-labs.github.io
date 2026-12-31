@@ -1128,8 +1128,8 @@
 - id: P4-adv-model
   article: skills-for-repeatable-work
   sentence:
-    sv: "kan den det när du själv startar skillen: model och effort anger då modellen och ansträngningsnivån bara för det svaret"
-    en: "it can, when you start the skill yourself: model and effort then set the model and the effort level for that answer only"
+    sv: "kan den det när du själv startar skillen: model anger då modellen bara för det svaret"
+    en: "it can, when you start the skill yourself: model then sets the model for that answer only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -1152,8 +1152,8 @@
 - id: P4-adv-effort
   article: skills-for-repeatable-work
   sentence:
-    sv: "model och effort anger då modellen och ansträngningsnivån bara för det svaret"
-    en: "model and effort then set the model and the effort level for that answer only"
+    sv: "effort anger ansträngningsnivån för resten av svaret"
+    en: "effort sets the effort level for the rest of the answer"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -1164,8 +1164,8 @@
 - id: P4-adv-nomodel-spec
   article: skills-for-repeatable-work
   sentence:
-    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inget sådant fält."
-    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such field."
+    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inga sådana fält."
+    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such fields."
   vendor: agentskills.io
   url: https://agentskills.io/specification
   final_url: https://agentskills.io/specification
@@ -1176,8 +1176,8 @@
 - id: P4-adv-nomodel-codex
   article: skills-for-repeatable-work
   sentence:
-    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inget sådant fält."
-    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such field."
+    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inga sådana fält."
+    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such fields."
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills
   final_url: https://learn.chatgpt.com/docs/build-skills
@@ -1188,8 +1188,8 @@
 - id: P4-adv-nomodel-vsc
   article: skills-for-repeatable-work
   sentence:
-    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inget sådant fält."
-    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such field."
+    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inga sådana fält."
+    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such fields."
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
@@ -1200,8 +1200,8 @@
 - id: P4-adv-nomodel-gh
   article: skills-for-repeatable-work
   sentence:
-    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inget sådant fält."
-    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such field."
+    sv: "Specifikationen, sidorna för Codex och VS Code och GitHubs sida om att lägga till skills listar inga sådana fält."
+    en: "The specification, the pages of Codex and VS Code, and GitHub's page on adding skills list no such fields."
   vendor: GitHub
   url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
   final_url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills

@@ -383,12 +383,12 @@ och som "kan ändras eller tas bort" (vår översättning).
 
 Kan en skill välja modell? I
 [Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference) kan
-den det när du själv startar skillen: `model` och `effort` anger då modellen och
-ansträngningsnivån bara för det svaret. När Claude Code läser in skillen själv
-behåller sessionen sin modell. Specifikationen, sidorna för Codex och VS Code
-och GitHubs sida om
+den det när du själv startar skillen: `model` anger då modellen bara för det
+svaret. När Claude Code läser in skillen själv behåller sessionen sin modell.
+`effort` anger ansträngningsnivån för resten av svaret. Specifikationen, sidorna
+för Codex och VS Code och GitHubs sida om
 [att lägga till skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
-listar inget sådant fält.
+listar inga sådana fält.
 
 Claude Code ignorerar ett fältnamn det inte känner igen, så ett felstavat fält
 har ingen verkan. Kopiera namnen från Claude Codes sida.
