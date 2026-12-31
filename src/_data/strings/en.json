@@ -1397,8 +1397,8 @@
       "caption": "A skill is a folder. Claude Code and Copilot keep the name and description in view, Codex only the name. The agent reads the instructions when the task needs them and runs the script as the instructions say."
     },
     "skill-locations": {
-      "title": "Three folders in a project where skills are kept, and the tools that look in each. Claude Code looks in .claude/skills. Codex looks in .agents/skills. GitHub Copilot looks in all three: .claude/skills, .agents/skills and .github/skills.",
-      "head": "Where each tool looks",
+      "title": "Three folders in a project where skills are kept, and the agents that look in each. Claude Code looks in .claude/skills. Codex looks in .agents/skills. GitHub Copilot looks in all three: .claude/skills, .agents/skills and .github/skills.",
+      "head": "Where each agent looks",
       "folders": {
         "claude": ".claude/skills/",
         "agents": ".agents/skills/",
@@ -1410,7 +1410,7 @@
         "copilot": "Copilot"
       },
       "same": "The skill's folder and its SKILL.md are the same in all three.",
-      "caption": "The project folders in which each tool looks for skills. Checked in December 2026."
+      "caption": "The project folders in which each agent looks for skills. Checked in December 2026."
     },
     "mcp-server": {
       "title": "Three ways for the agent, such as Claude Code, Codex or GitHub Copilot in VS Code, to reach a system, here GitHub. All three end at GitHub's API. Through an MCP server, the agent calls the tools that the MCP server offers: list issues and read an issue, which only read, and create an issue, which changes things. A local MCP server runs on your computer, started by the agent, and is spoken to over stdio. A remote MCP server runs somewhere else and is reached over HTTP at a web address, with the token in a header. Through the CLI, the agent runs the command-line tool, here gh, in the terminal. Directly, the agent calls the API itself with an HTTP request and a token.",

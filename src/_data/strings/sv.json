@@ -1397,8 +1397,8 @@
       "caption": "En skill är en mapp. Claude Code och Copilot har namn och beskrivning framför sig, Codex bara namnet. Agenten läser instruktionerna när uppgiften kräver dem och kör skriptet enligt instruktionerna."
     },
     "skill-locations": {
-      "title": "Tre mappar i ett projekt där skills förvaras och verktygen som letar i var och en. Claude Code letar i .claude/skills. Codex letar i .agents/skills. GitHub Copilot letar i alla tre: .claude/skills, .agents/skills och .github/skills.",
-      "head": "Var varje verktyg letar",
+      "title": "Tre mappar i ett projekt där skills förvaras och agenterna som letar i var och en. Claude Code letar i .claude/skills. Codex letar i .agents/skills. GitHub Copilot letar i alla tre: .claude/skills, .agents/skills och .github/skills.",
+      "head": "Var varje agent letar",
       "folders": {
         "claude": ".claude/skills/",
         "agents": ".agents/skills/",
@@ -1410,7 +1410,7 @@
         "copilot": "Copilot"
       },
       "same": "Skillens mapp och dess SKILL.md är likadana i alla tre.",
-      "caption": "Projektmapparna där varje verktyg letar efter skills. Kontrollerat i december 2026."
+      "caption": "Projektmapparna där varje agent letar efter skills. Kontrollerat i december 2026."
     },
     "mcp-server": {
       "title": "Tre sätt för agenten, till exempel Claude Code, Codex eller GitHub Copilot i VS Code, att nå ett system, här GitHub. Alla tre slutar i GitHubs API. Via en MCP-server anropar agenten de verktyg som MCP-servern erbjuder: lista ärenden och läsa ett ärende, som bara läser, samt skapa ett ärende, som ändrar saker. En lokal MCP-server körs på din dator, startas av agenten och nås via stdio. En MCP-server på distans körs någon annanstans och nås via HTTP på en webbadress, med tokenen i en header. Via CLI-verktyget kör agenten kommandoradsverktyget, här gh, i terminalen. Direkt anropar agenten API:et självt med ett HTTP-anrop och en token.",
