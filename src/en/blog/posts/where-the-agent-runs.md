@@ -165,6 +165,7 @@ and the model setting, wrote the prompt ourselves and added two lines:
   [advises the line](https://code.claude.com/docs/en/github-actions#run-on-a-schedule)
   only if you trust everyone who writes the commits that Claude reads.
 
+{% raw %}
 ```text
       - uses: anthropics/claude-code-action@v1
         with:
@@ -175,6 +176,7 @@ and the model setting, wrote the prompt ourselves and added two lines:
             --permission-mode default
             --allowedTools "mcp__github__list_commits"
 ```
+{% endraw %}
 
 In OpenAI's **Codex**, the
 [Codex action](https://learn.chatgpt.com/docs/github-action) runs the agent in
@@ -183,6 +185,7 @@ this step is assembled from the action's list of settings. The `read-only`
 setting lets Codex look at the files and change none, and `output-file` saves
 its answer in a file that the last line prints.
 
+{% raw %}
 ```text
       - uses: openai/codex-action@v1
         with:
@@ -192,6 +195,7 @@ its answer in a file that the last line prints.
           output-file: summary.md
       - run: cat summary.md
 ```
+{% endraw %}
 
 **GitHub Copilot** runs in CI with `copilot -p`, which runs one prompt and
 exits. This step is adapted from the example on GitHub's
@@ -204,6 +208,7 @@ neither this token nor the job's own `GITHUB_TOKEN`, which the `permissions`
 lines above limit to reading, can write to your repository. A git command the
 agent runs therefore cannot change it.
 
+{% raw %}
 ```text
       - uses: actions/setup-node@v7
       - run: npm install -g @github/copilot
@@ -211,6 +216,7 @@ agent runs therefore cannot change it.
           COPILOT_GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
         run: copilot -p "Summarise yesterday's commits in ten lines" --allow-tool='shell(git:*)' --no-ask-user
 ```
+{% endraw %}
 
 We have checked that each file is valid YAML and that its settings are on the
 tool's page, but we have not run the jobs. Running them takes a key or a token
