@@ -1807,7 +1807,7 @@
     },
     "security-text-and-harm": {
       "title": "Text reaches an agent that works on its own from six places: an issue, a web page, a dependency, a connected service, another agent's note and its own memory file. The agent has no one there to say no. Below it are six things that can be harmed: files, keys, the repository, what is published, other systems and the bill.",
-      "head": "Text in, harm out",
+      "head": "Who writes the text, and what it harms",
       "sourcesHead": "Who can write text it reads",
       "harmHead": "What it can harm",
       "agent": {
@@ -1833,11 +1833,11 @@
       "caption": "Anyone who can write into one of the six places at the top can put text in front of the agent. What the agent can reach decides how much harm the text can do."
     },
     "security-three-setups": {
-      "title": "Three setups side by side. The harness alone has no wall: a model judges each action. The sandbox limits files and addresses with lists set from outside. The container is a computer of its own with one repository and a list of addresses. From the agent in each setup a line crosses the wall to GitHub, outside all three, where the login's rights are set.",
-      "head": "Three walls, one login",
+      "title": "Three setups side by side. The harness alone has no wall: a model judges most actions. The sandbox limits files and addresses with lists set from outside. The container is a computer of its own with one repository and a list of addresses. From the agent in each setup a line reaches GitHub, outside all three, where the login's rights are set.",
+      "head": "Three setups, one login",
       "harness": {
         "label": "Harness",
-        "note": "No wall. A model judges each action"
+        "note": "No wall. A model judges most actions"
       },
       "sandbox": {
         "label": "Sandbox",
@@ -1851,8 +1851,8 @@
         "label": "GitHub",
         "note": "What the login may do is set here"
       },
-      "through": "The login reaches GitHub through each wall",
-      "caption": "The three setups put the wall in different places. In none of them does the wall decide what the agent's login may do at GitHub."
+      "through": "The login reaches GitHub from each setup",
+      "caption": "The three setups put the limit in different places. In none of them does it decide what the agent's login may do at GitHub."
     }
   },
   "games": {

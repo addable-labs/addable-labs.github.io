@@ -365,8 +365,8 @@ Brödtext i Markdown.
   read; for part 5 a longer read is fine when a topic needs it; parts 6 and 7
   get 2,150 and 2,200, each the article's own length, 15 November and 30 December 2026; the deep dives
   `what-fills-an-ai-agents-context`, `memory-that-outlives-an-ai-agents-session` and
-  `security-when-ai-agents-work-on-their-own`, outside the series, get 3,000 each, 21 and 22 November,
-  29 and 30 December 2026). The Swedish
+  `security-when-ai-agents-work-on-their-own`, outside the series, get 3,000, 3,000 and 3,400, 21 and 22 November,
+  29, 30 and 31 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
   labels) or the tables' cells: they are not prose.
 - **Figures.** An article can carry custom SVG illustrations (REQ-008): put
