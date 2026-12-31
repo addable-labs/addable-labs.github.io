@@ -1375,7 +1375,7 @@
       "caption": "Granskarens fil i fyra delar. Den inramade delen, beskrivningen, är det huvudagenten läser för att avgöra om en uppgift ska gå till granskaren."
     },
     "skill-folder": {
-      "title": "En skill som ett mappträd. Mappen release innehåller en SKILL.md och en mapp scripts med check-release.sh. I SKILL.md ligger namn och beskrivning framför agenten från start i Claude Code och Copilot, i Codex bara namnet. Instruktionerna läses när uppgiften kräver dem. Skriptet körs enligt instruktionerna och bara dess utskrift läses.",
+      "title": "En skill som ett mappträd. Mappen release innehåller en SKILL.md och en mapp scripts med check-release.sh. I SKILL.md ligger namn och beskrivning framför agenten från start i Claude Code och Copilot, i Codex bara namnet. Instruktionerna läses när uppgiften kräver dem. Skriptet körs enligt instruktionerna och behöver inte läsas först.",
       "head": "Skillen release",
       "files": {
         "root": "release/",
@@ -1392,7 +1392,7 @@
         "codex": "i Codex bara namnet",
         "needed": "läses när uppgiften kräver dem",
         "run": "körs enligt instruktionerna",
-        "output": "bara dess utskrift läses"
+        "output": "behöver inte läsas först"
       },
       "caption": "En skill är en mapp. Claude Code och Copilot har namn och beskrivning framför sig, Codex bara namnet. Agenten läser instruktionerna när uppgiften kräver dem och kör skriptet enligt instruktionerna."
     },
@@ -1409,7 +1409,7 @@
         "codex": "Codex",
         "copilot": "Copilot"
       },
-      "same": "Skillens mapp och dess SKILL.md är likadana i alla tre.",
+      "same": "Skillens mapp och filen SKILL.md är likadana i alla tre.",
       "caption": "Projektmapparna där varje agent letar efter skills. Kontrollerat i december 2026."
     },
     "mcp-server": {

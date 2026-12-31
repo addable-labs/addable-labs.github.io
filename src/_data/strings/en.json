@@ -1375,7 +1375,7 @@
       "caption": "The reviewer's file as four parts. The framed part, the description, is what the main agent reads to decide whether to hand a task to the reviewer."
     },
     "skill-folder": {
-      "title": "A skill as a folder tree. The folder release holds a SKILL.md and a scripts folder with check-release.sh. In SKILL.md the name and description are in view from the start in Claude Code and Copilot, in Codex only the name, and the instructions are read when the task needs them. The script is run as the instructions say, and only its output is read.",
+      "title": "A skill as a folder tree. The folder release holds a SKILL.md and a scripts folder with check-release.sh. In SKILL.md the name and description are in view from the start in Claude Code and Copilot, in Codex only the name, and the instructions are read when the task needs them. The script is run as the instructions say and need not be read first.",
       "head": "The release skill",
       "files": {
         "root": "release/",
@@ -1392,7 +1392,7 @@
         "codex": "in Codex only the name",
         "needed": "read when the task needs them",
         "run": "run as the instructions say",
-        "output": "only its output is read"
+        "output": "need not be read first"
       },
       "caption": "A skill is a folder. Claude Code and Copilot keep the name and description in view, Codex only the name. The agent reads the instructions when the task needs them and runs the script as the instructions say."
     },

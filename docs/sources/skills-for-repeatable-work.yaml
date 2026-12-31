@@ -84,8 +84,8 @@
 - id: P4-view-claude
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Code och Copilot har namn och beskrivning för varje skill framför sig"
-    en: "Claude Code and Copilot keep the name and description of each skill in view"
+    sv: "Claude Code och Copilot har namnen och beskrivningarna på dina skills framför sig"
+    en: "Claude Code and Copilot keep the names and descriptions of your skills in view"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -96,20 +96,20 @@
 - id: P4-view-copilot
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Code och Copilot har namn och beskrivning för varje skill framför sig"
-    en: "Claude Code and Copilot keep the name and description of each skill in view"
+    sv: "Claude Code och Copilot har namnen och beskrivningarna på dina skills framför sig"
+    en: "Claude Code and Copilot keep the names and descriptions of your skills in view"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
-  quote: "can be loaded automatically when the request matches their description"
-  retrieved: 2026-12-30
+  quote: "Copilot reads the skill's name and description from the YAML frontmatter"
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-view-codex
   article: skills-for-repeatable-work
   sentence:
-    sv: "Codex bara namnet"
-    en: "Codex only the name"
+    sv: "Codex bara namnen"
+    en: "Codex only the names"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
   final_url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
@@ -145,12 +145,36 @@
   article: skills-for-repeatable-work
   sentence:
     sv: "beskriver samma tre steg"
-    en: "The Agent Skills standard describes the same three steps."
+    en: "describes the same three steps"
   vendor: agentskills.io
   url: https://agentskills.io/home
   final_url: https://agentskills.io/home
   quote: "Discovery: At startup, agents load only the name and description of each available skill … Activation: When a task matches a skill's description, the agent reads the full SKILL.md instructions into context. … Execution: The agent follows the instructions, optionally executing bundled code"
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P4-standard-all-claude
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "som Claude Code, Codex och Copilot alla följer"
+    en: "which Claude Code, Codex and Copilot all follow"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "Claude Code skills follow the Agent Skills open standard, which works across multiple AI tools."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P4-standard-all-vscode
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "som Claude Code, Codex och Copilot alla följer"
+    en: "which Claude Code, Codex and Copilot all follow"
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills
+  quote: "Agent Skills is an open standard that works across multiple AI agents, including GitHub Copilot in VS Code, GitHub Copilot CLI, the GitHub Copilot app, and the OpenAI Codex integration."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-spec-description
@@ -168,8 +192,8 @@
 - id: P4-concise
   article: skills-for-repeatable-work
   sentence:
-    sv: "När en skill har lästs in blir texten kvar i kontextfönstret resten av konversationen, så Anthropic rekommenderar att den hålls kort."
-    en: "Once a skill is loaded, its text stays in the context window for the rest of the conversation, so Anthropic advises keeping it concise."
+    sv: "När en skill har lästs in blir texten kvar i kontextfönstret resten av konversationen, så den bör hållas kort."
+    en: "Once a skill is loaded, its text stays in the context window for the rest of the conversation, so it should be kept concise."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -228,8 +252,8 @@
 - id: P4-messages
   article: skills-for-repeatable-work
   sentence:
-    sv: "de talar om vad som är fel och vad som ska göras, som guiden om skript i Agent Skills rekommenderar"
-    en: "they say what is wrong and what to do about it, as the Agent Skills guide on scripts advises"
+    sv: "Två av skriptets tre felmeddelanden talar om för agenten vad den ska göra härnäst, som guiden om skript i Agent Skills rekommenderar"
+    en: "Two of the script's three error messages tell the agent what to do next, as the Agent Skills guide on scripts advises"
   vendor: agentskills.io
   url: https://agentskills.io/skill-creation/using-scripts
   final_url: https://agentskills.io/skill-creation/using-scripts
@@ -264,13 +288,13 @@
 - id: P4-claude-hook
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Codes dokumentation rekommenderar att en regel som måste gälla varje gång flyttas till en hook"
-    en: "Claude Code's documentation advises moving a rule that must hold every time into a hook"
+    sv: "I Claude Code kan ett sådant skydd vara en hook"
+    en: "In Claude Code, such a guard can be a hook"
   vendor: Anthropic
-  url: https://code.claude.com/docs/en/skills
-  final_url: https://code.claude.com/docs/en/skills
+  url: https://code.claude.com/docs/en/skills#claude-stops-following-a-skill
+  final_url: https://code.claude.com/docs/en/skills#claude-stops-following-a-skill
   quote: "Claude skipped a rule that must hold every time: move the rule into a hook"
-  retrieved: 2026-10-30
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-claude-hook-gloss
@@ -283,6 +307,18 @@
   final_url: https://code.claude.com/docs/en/hooks-guide
   quote: "Hooks are user-defined shell commands"
   retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
+- id: P4-check-slash-release
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Väljer agenten inte skillen, skriver du /release."
+    en: "If the agent does not choose the skill, type /release."
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills
+  final_url: https://code.claude.com/docs/en/skills
+  quote: "Claude loads the skill automatically when you ask about your changes, or you can invoke it directly with /summarize-changes."
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-instr-claude
@@ -384,8 +420,8 @@
 - id: P4-sb-every
   article: skills-for-repeatable-work
   sentence:
-    sv: "Vinsten skilde sig mycket, från ungefär 4 fler uppgifter av 100 till ungefär 26 fler."
-    en: "The gain differed a lot, from about 4 more tasks in 100 to about 26 more."
+    sv: "Vinsten skilde sig mycket mellan kombinationerna, från ungefär 4 fler uppgifter av 100 till ungefär 26 fler."
+    en: "The gain differed a lot between the combinations, from about 4 more tasks in 100 to about 26 more."
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -420,7 +456,7 @@
 - id: P4-swe-setup
   article: skills-for-repeatable-work
   sentence:
-    sv: "körde 98 offentliga skills för programvaruarbete, var och en på ett riktigt kodförråd, en gång utan skillen och en gång med den."
+    sv: "körde 98 offentliga skills för programvaruarbete, var och en på ett riktigt repo, en gång utan skillen och en gång med den."
     en: "ran 98 public skills for software work, each on a real code repository, once without the skill and once with it."
   vendor: arXiv
   url: https://arxiv.org/abs/2603.15401
@@ -465,6 +501,18 @@
   retrieved: 2026-10-30
   last_checked: 2026-12-31
 
+- id: P4-swe-helped
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "De få skills som hjälpte gav agenten steg som den annars skulle ha lämnat bort."
+    en: "The few skills that helped gave the agent steps that it would otherwise have left out."
+  vendor: arXiv
+  url: https://arxiv.org/abs/2603.15401
+  final_url: https://arxiv.org/abs/2603.15401
+  quote: "The few helpful skills supply procedures that the agent would otherwise omit"
+  retrieved: 2026-10-30
+  last_checked: 2026-12-31
+
 - id: P4-sb-self-before
   article: skills-for-repeatable-work
   sentence:
@@ -480,7 +528,7 @@
 - id: P4-sb-self
   article: skills-for-repeatable-work
   sentence:
-    sv: "Med dem klarade de 8 till 12 färre uppgifter av 100 än utan någon skill alls."
+    sv: "Med sina egna skills klarade de 8 till 12 färre uppgifter av 100 än utan någon skill alls."
     en: "with those they passed 8 to 12 fewer tasks in 100 than with no skill at all"
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
@@ -504,8 +552,8 @@
 - id: P4-sb-context
   article: skills-for-repeatable-work
   sentence:
-    sv: "En del av vinsten kan enligt forskarna komma från \"mer kontext\" (vår översättning) och inte från stegen."
-    en: "part of the gain could come from \"more context\" and not from the steps"
+    sv: "En del av vinsten kan enligt forskarna komma från att skillen gör texten längre – \"mer kontext\" (vår översättning) – och inte från stegen."
+    en: "part of the gain could come from the skill making the text longer (\"more context\") and not from the steps"
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -576,8 +624,8 @@
 - id: P4-swe-test
   article: skills-for-repeatable-work
   sentence:
-    sv: "Det är värt att testa en skill med den modell och den agent du använder"
-    en: "It is worth testing a skill with the model and the agent you use"
+    sv: "så det är värt att testa en skill med din egen modell och agent"
+    en: "so it is worth testing a skill with your own model and agent"
   vendor: arXiv
   url: https://arxiv.org/html/2603.15401v2
   final_url: https://arxiv.org/html/2603.15401v2
@@ -588,8 +636,8 @@
 - id: P4-same-format
   article: skills-for-repeatable-work
   sentence:
-    sv: "Alla tre följer samma format, Agent Skills"
-    en: "All three follow the same Agent Skills format"
+    sv: "Alla tre följer standarden Agent Skills"
+    en: "All three follow the Agent Skills standard"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills
   final_url: https://learn.chatgpt.com/docs/build-skills
@@ -600,7 +648,7 @@
 - id: P4-claude-follows-standard
   article: skills-for-repeatable-work
   sentence:
-    sv: "så mappen och dess SKILL.md ser likadana ut i var och en."
+    sv: "så mappen och filen SKILL.md ser likadana ut i var och en."
     en: "so the folder and its SKILL.md look the same in each."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
@@ -612,7 +660,7 @@
 - id: P4-vscode-standard
   article: skills-for-repeatable-work
   sentence:
-    sv: "mappen och dess SKILL.md ser likadana ut i var och en."
+    sv: "mappen och filen SKILL.md ser likadana ut i var och en."
     en: "the folder and its SKILL.md look the same in each."
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/agent-skills
@@ -648,8 +696,8 @@
 - id: P4-claude-start
   article: skills-for-repeatable-work
   sentence:
-    sv: "Du startar skillen release genom att skriva /release. Claude kan också läsa in den själv när det du ber om passar beskrivningen."
-    en: "You start the release skill by typing /release, and Claude can also load it by itself when your request matches the description."
+    sv: "Du startar skillen release genom att skriva /release. Claude Code kan också läsa in den själv när det du ber om passar beskrivningen."
+    en: "You start the release skill by typing /release, and Claude Code can also load it by itself when your request matches the description."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -696,7 +744,7 @@
 - id: P4-codex-start
   article: skills-for-repeatable-work
   sentence:
-    sv: "I båda startar du en skill genom att skriva $ och dess namn eller köra /skills."
+    sv: "I båda startar du en skill genom att skriva $ och skillens namn eller köra /skills."
     en: "In both you start a skill by typing $ and its name, or by running /skills."
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills
@@ -732,13 +780,25 @@
 - id: P4-codex-rename
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Codex lägger du dem i stället i namnet."
-    en: "In Codex, put them in the name instead."
+    sv: "I Codex lägger du dem i stället i namnet"
+    en: "In Codex, put them in the name instead"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
   final_url: https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli
   quote: "give it a name that describes the task"
   retrieved: 2026-12-30
+  last_checked: 2026-12-31
+
+- id: P4-codex-rename-folder
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Döp om mappen så att den heter likadant, vilket specifikationen kräver"
+    en: "and rename the folder to match, which the specification requires"
+  vendor: agentskills.io
+  url: https://agentskills.io/specification
+  final_url: https://agentskills.io/specification
+  quote: "Must match the parent directory name"
+  retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-copilot-folders
@@ -777,18 +837,6 @@
   retrieved: 2026-10-30
   last_checked: 2026-12-31
 
-- id: P4-vscode-github-folder
-  article: skills-for-repeatable-work
-  sentence:
-    sv: "Syns inte en skill där flyttar du den till .github/skills/, mappen som VS Codes egen sida anger för Copilot."
-    en: "If a skill does not show up there, move it to .github/skills/, the folder that VS Code's own page names for Copilot."
-  vendor: GitHub
-  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations
-  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations
-  quote: "The following table gives a supported project and personal location for each harness, not every directory it recognizes."
-  retrieved: 2026-12-31
-  last_checked: 2026-12-31
-
 - id: P4-symlink-claude
   article: skills-for-repeatable-work
   sentence:
@@ -813,27 +861,15 @@
   retrieved: 2026-10-30
   last_checked: 2026-12-31
 
-- id: P4-skill-creator
-  article: skills-for-repeatable-work
-  sentence:
-    sv: "I Claude Code kör ett tillägg som heter skill-creator också testfall för en skill med och utan den"
-    en: "In Claude Code, an add-on called skill-creator also runs test cases for a skill with and without it"
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/skills
-  final_url: https://code.claude.com/docs/en/skills
-  quote: "The plugin walks you through writing test cases and runs the loop … spawns a subagent per test case so each run starts with a clean context … with-skill versus without-skill"
-  retrieved: 2026-10-30
-  last_checked: 2026-12-31
-
 - id: P4-check-skills-cmd
   article: skills-for-repeatable-work
   sentence:
-    sv: "Skriv /skills vid prompten och sedan release för att filtrera listan."
-    en: "At the prompt, type /skills, then release to narrow the list."
+    sv: "Skriv /skills och tryck på Enter."
+    en: "At the prompt, type /skills and press Enter."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/commands
   final_url: https://code.claude.com/docs/en/commands
-  quote: "List available skills. Type to filter the list by name, description, or source."
+  quote: "List available skills."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
@@ -852,7 +888,7 @@
 - id: P4-check-manual
   article: skills-for-repeatable-work
   sentence:
-    sv: "så att den frågar före varje ändring och varje kommando som inte bara läser"
+    sv: "så att det frågar före varje ändring och varje kommando som inte bara läser"
     en: "so that it asks before each edit and each command that is not read-only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/best-practices#change-the-permission-mode
@@ -888,8 +924,8 @@
 - id: P4-deploy
   article: skills-for-repeatable-work
   sentence:
-    sv: "Ett jobb som du vill starta själv, som en driftsättning, kan säga det."
-    en: "A job that you want to start yourself, such as a deploy, can say so."
+    sv: "Ett jobb med följder, som en driftsättning, ska bara starta när du säger till."
+    en: "A job with consequences, such as a deploy, should start only when you say so."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -900,8 +936,8 @@
 - id: P4-claude-disable
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Claude Code och VS Code gör den här raden högst upp i SKILL.md, under beskrivningen, att bara du kan starta skillen:"
-    en: "In Claude Code and VS Code, this line at the top of the SKILL.md, under the description, lets only you start the skill:"
+    sv: "I Claude Code och VS Code gör den här raden högst upp i SKILL.md, mellan de två raderna med ---, att bara du kan starta skillen:"
+    en: "In Claude Code and VS Code, this line at the top of the SKILL.md, between the two --- lines, lets only you start the skill:"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -912,8 +948,8 @@
 - id: P4-vscode-disable
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Claude Code och VS Code gör den här raden högst upp i SKILL.md, under beskrivningen, att bara du kan starta skillen:"
-    en: "In Claude Code and VS Code, this line at the top of the SKILL.md, under the description, lets only you start the skill:"
+    sv: "I Claude Code och VS Code gör den här raden högst upp i SKILL.md, mellan de två raderna med ---, att bara du kan starta skillen:"
+    en: "In Claude Code and VS Code, this line at the top of the SKILL.md, between the two --- lines, lets only you start the skill:"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
@@ -960,7 +996,7 @@
 - id: P4-claude-compaction
   article: skills-for-repeatable-work
   sentence:
-    sv: "När Claude Code sammanfattar en lång konversation för att kontextfönstret börjar bli fullt behåller det som mest början av varje skill som används."
+    sv: "När Claude Code komprimerar en lång konversation för att kontextfönstret börjar bli fullt behåller det högst början av varje skill som används."
     en: "When Claude Code summarises a long conversation because the context window is filling up, it keeps at most the start of each skill in use."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
@@ -984,20 +1020,20 @@
 - id: P4-adv-cc-tools
   article: skills-for-repeatable-work
   sentence:
-    sv: "specifikationens allowed-tools: de verktyg som fältet listar får användas utan att fråga, tillfälligt, när skillen har startat"
-    en: "uses the specification's allowed-tools: the tools it lists can be used without asking you, temporarily, once the skill has started"
+    sv: "när skillen har startat får agenten använda verktygen som fältet listar utan att fråga, fram till ditt nästa meddelande"
+    en: "once the skill has started, the tools it lists can be used without asking you, until your next message"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills#frontmatter-reference
   final_url: https://code.claude.com/docs/en/skills#frontmatter-reference
-  quote: "Tools Claude can temporarily use without asking permission once this skill is invoked."
+  quote: "Tools Claude can temporarily use without asking permission once this skill is invoked. … the grant clears when you send a message after the turn that invokes the skill ends"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-adv-cc-broad
   article: skills-for-repeatable-work
   sentence:
-    sv: "En skill kan ge sig själv bred tillgång till verktyg, så läs fältet i en skill som följer med ett förråd innan du kör Claude Code där."
-    en: "A skill can grant itself broad tool access, so read the field in a skill that comes with a repository before you run Claude Code there."
+    sv: "En skill som följer med ett repo kan ge sig själv rätt till mycket på det sättet, så läs fältet innan du startar Claude Code där."
+    en: "A skill that comes with a repository can let itself do a lot this way, so read the field before you start Claude Code there."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill
   final_url: https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill
@@ -1032,20 +1068,20 @@
 - id: P4-adv-vscode-fork
   article: skills-for-repeatable-work
   sentence:
-    sv: "har fältet också, som ett experiment som \"kan ändras eller tas bort\""
-    en: "has the field too, as an experiment that \"might change or be removed\""
+    sv: "har fältet också, som ett experiment som kräver att du slår på en inställning och som \"kan ändras eller tas bort\""
+    en: "has the field too, as an experiment that needs a setting turned on and \"might change or be removed\""
   vendor: GitHub
-  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
-  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
-  quote: "Forked skill context is experimental and might change or be removed."
+  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_run-a-skill-in-a-forked-context
+  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_run-a-skill-in-a-forked-context
+  quote: "Forked skill context is experimental and might change or be removed. … To run a skill in a forked context, enable the github.copilot.chat.skillTool.enabled"
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-adv-vscode
   article: skills-for-repeatable-work
   sentence:
-    sv: "VS Code har också user-invocable: false, som håller en skill utanför /-menyn, samt argument-hint, som i chattfältet visar vad du ska skriva efter skillens namn"
-    en: "VS Code also has user-invocable: false, which keeps a skill out of the / menu, and argument-hint, which shows in the chat field what to type after the skill's name"
+    sv: "Claude Code och VS Code har också user-invocable: false, som håller en skill utanför /-menyn"
+    en: "Claude Code and VS Code also have user-invocable: false, which keeps a skill out of the / menu"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
   final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
@@ -1053,23 +1089,47 @@
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
-- id: P4-adv-codex
+- id: P4-adv-vscode-hint
   article: skills-for-repeatable-work
   sentence:
-    sv: "Codex filen agents/openai.yaml"
-    en: "Codex has the file agents/openai.yaml"
-  vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/build-skills
-  final_url: https://learn.chatgpt.com/docs/build-skills
-  quote: "to set invocation policy, and to declare tool dependencies"
+    sv: "Båda har även argument-hint, som visar vad du ska skriva efter skillens namn"
+    en: "and argument-hint, which shows what to type after the skill's name"
+  vendor: GitHub
+  url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
+  final_url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required
+  quote: "argument-hint No Hint text shown in the chat input field when the skill is invoked as a slash command."
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P4-adv-cc-menu
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Claude Code och VS Code har också user-invocable: false, som håller en skill utanför /-menyn"
+    en: "Claude Code and VS Code also have user-invocable: false, which keeps a skill out of the / menu"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills#frontmatter-reference
+  final_url: https://code.claude.com/docs/en/skills#frontmatter-reference
+  quote: "Claude Code hides it from the / menu and doesn't run it when you type /name"
+  retrieved: 2026-12-31
+  last_checked: 2026-12-31
+
+- id: P4-adv-cc-hint
+  article: skills-for-repeatable-work
+  sentence:
+    sv: "Båda har även argument-hint, som visar vad du ska skriva efter skillens namn"
+    en: "and argument-hint, which shows what to type after the skill's name"
+  vendor: Anthropic
+  url: https://code.claude.com/docs/en/skills#frontmatter-reference
+  final_url: https://code.claude.com/docs/en/skills#frontmatter-reference
+  quote: "Hint shown during autocomplete to indicate expected arguments."
   retrieved: 2026-12-31
   last_checked: 2026-12-31
 
 - id: P4-adv-model
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Claude Code kan den det när du själv startar skillen, till exempel genom att skriva /release: då anger model modellen för det svaret och din egen modell är tillbaka vid ditt nästa meddelande."
-    en: "In Claude Code it can, when you start the skill yourself, for example by typing /release: model then sets the model for that answer, and your own model returns with your next message."
+    sv: "kan den det när du själv startar skillen: model och effort anger då modellen och ansträngningsnivån bara för det svaret"
+    en: "it can, when you start the skill yourself: model and effort then set the model and the effort level for that answer only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -1080,8 +1140,8 @@
 - id: P4-adv-model-claude
   article: skills-for-repeatable-work
   sentence:
-    sv: "När Claude läser in skillen själv behåller sessionen sin modell. Det kan också hända i plan mode, i auto mode eller när modellvalet är begränsat."
-    en: "When Claude loads the skill by itself, the session keeps its model, and the same can happen in plan mode, in auto mode or under model restrictions."
+    sv: "När Claude Code läser in skillen själv behåller sessionen sin modell."
+    en: "When Claude Code loads the skill by itself, the session keeps its model."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -1089,23 +1149,11 @@
   retrieved: 2026-12-05
   last_checked: 2026-12-31
 
-- id: P4-adv-resume
-  article: skills-for-repeatable-work
-  sentence:
-    sv: "I Claude Code kan den det när du själv startar skillen, till exempel genom att skriva /release: då anger model modellen för det svaret och din egen modell är tillbaka vid ditt nästa meddelande."
-    en: "In Claude Code it can, when you start the skill yourself, for example by typing /release: model then sets the model for that answer, and your own model returns with your next message."
-  vendor: Anthropic
-  url: https://code.claude.com/docs/en/skills
-  final_url: https://code.claude.com/docs/en/skills
-  quote: "Model for the turn when you run this skill with /name."
-  retrieved: 2026-12-05
-  last_checked: 2026-12-31
-
 - id: P4-adv-effort
   article: skills-for-repeatable-work
   sentence:
-    sv: "effort anger ansträngningsnivån för resten av svaret."
-    en: "effort sets the effort level for the rest of the answer."
+    sv: "model och effort anger då modellen och ansträngningsnivån bara för det svaret"
+    en: "model and effort then set the model and the effort level for that answer only"
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
   final_url: https://code.claude.com/docs/en/skills
@@ -1164,7 +1212,7 @@
 - id: P4-adv-ignored
   article: skills-for-repeatable-work
   sentence:
-    sv: "Claude Code ignorerar ett fältnamn det inte känner igen, så ett stavfel gör ingenting."
+    sv: "Claude Code ignorerar ett fältnamn det inte känner igen, så ett felstavat fält har ingen verkan."
     en: "Claude Code ignores a field name it does not recognise, so a typo does nothing."
   vendor: Anthropic
   url: https://code.claude.com/docs/en/skills
@@ -1176,8 +1224,8 @@
 - id: P4-session-practice
   article: skills-for-repeatable-work
   sentence:
-    sv: "de skills som agenterna skrev åt sig själva i SkillsBench skrevs innan de började uppgiften, inte efter en session som gått bra"
-    en: "the skills that the agents wrote for themselves in SkillsBench were written before they started the task, not after a session that went well"
+    sv: "i SkillsBench skrev agenterna sina skills innan de började uppgiften, inte efter en session som gått bra"
+    en: "in SkillsBench the agents wrote their skills before they started the task, not after a session that went well"
   vendor: arXiv
   url: https://arxiv.org/html/2602.12670v4
   final_url: https://arxiv.org/html/2602.12670v4
@@ -1188,8 +1236,8 @@
 - id: P4-codex-creator
   article: skills-for-repeatable-work
   sentence:
-    sv: "I Codex är det $skill-creator"
-    en: "$skill-creator in Codex"
+    sv: "Codex har $skill-creator för att skriva utkastet"
+    en: "Codex has $skill-creator for drafting"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/build-skills
   final_url: https://learn.chatgpt.com/docs/build-skills
@@ -1212,8 +1260,8 @@
 - id: P4-vscode-scripts
   article: skills-for-repeatable-work
   sentence:
-    sv: "VS Codes dokumentation varnar för att skills kan innehålla skript som kör verktyg eller når andra system."
-    en: "VS Code's documentation warns that skills can include scripts that run tools or reach other systems."
+    sv: "en skill kan innehålla skript som kör verktyg eller når andra system"
+    en: "a skill can include scripts that run tools or reach other systems"
   vendor: GitHub
   url: https://code.visualstudio.com/docs/agent-customization/agent-skills
   final_url: https://code.visualstudio.com/docs/agent-customization/agent-skills

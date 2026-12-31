@@ -17,7 +17,7 @@ and how to do the job, and often a small program, called a script, for the part
 that must be exact. Part 2,
 [The instruction file, the first thing an AI agent reads](/blog/the-instruction-file/),
 gave the AI agent a short markdown file to read at every start, and part 3 gave
-it a job of its own. A skill is about how that job gets done.
+it a job of its own.
 
 ## A release that comes out differently each time
 
@@ -46,11 +46,11 @@ instructions. Other fields are optional; "Advanced" near the end describes them.
 
 A skill takes up little of the agent's working memory, its context window, until
 the agent needs it: the agent does not read the whole folder at the start.
-Claude Code and Copilot keep the name and description of each skill in view,
-Codex only the name. When the task matches, the agent reads the instructions and
-runs the script when they say so. The
-[Agent Skills standard](https://agentskills.io/home) describes the same three
-steps.
+Claude Code and Copilot keep the names and descriptions of your skills in view,
+Codex only the names. When the task matches, the agent reads the instructions
+and runs the script when they say so. The
+[Agent Skills standard](https://agentskills.io/home), which Claude Code, Codex
+and Copilot all follow, describes the same three steps.
 
 {% figure "skill-folder", "wide" %}
 
@@ -72,14 +72,14 @@ description: Prepares a release of the web app. Checks that the version number a
 ```
 
 In Claude Code and Copilot, the `description` is the line the agent reads to
-decide whether to use the skill, so it says what the skill does and when to use
-it. "Helps with releases" gives the first but not the second, and the
+decide whether to use the skill, so it should say what the skill does and when
+to use it. The
 [Agent Skills specification](https://agentskills.io/specification) gives "Helps
 with PDFs." as its example of a poor description.
 
 The instructions are short on purpose. Once a skill is loaded, its text stays in
-the context window for the rest of the conversation, so Anthropic advises
-keeping it concise.
+the context window for the rest of the conversation, so it should be kept
+[concise](https://code.claude.com/docs/en/skills).
 
 ## Put what must be exact in a script
 
@@ -126,12 +126,13 @@ echo "OK: $version is ready to release."
 ```
 
 The script would rather stop than guess. It first moves to the project's top
-folder, so it works wherever the agent starts it. If it cannot read the version
-in `package.json` or the first heading of the changelog, it stops, so that a
-missing file is not mistaken for a pass.
+folder, so it works from any folder in the project. If it cannot read the
+version in `package.json` or the first heading of the changelog, it stops, so
+that a missing file is not mistaken for a pass. The changelog's heading may be
+written `## 1.4.0` or `## [1.4.0] - 2026-10-30`.
 
-The script's messages are written for the agent as well: they say what is wrong
-and what to do about it, as the Agent Skills guide on scripts
+Two of the script's three error messages tell the agent what to do next, as the
+Agent Skills guide on scripts
 [advises](https://agentskills.io/skill-creation/using-scripts).
 
 Some of the work is better left to instructions: how to word the changelog entry
@@ -142,11 +143,12 @@ advises
 Deterministic means that the same input always gives the same result.
 
 A script helps only when it runs: the agent has to choose the skill and follow
-its first step. What must never be skipped needs a guard outside the skill, as a
-rule in the instruction file did in part 2: a test in the project, or a setting
-in the harness (the program around the language model) that blocks the step.
-Claude Code's documentation advises moving a rule that must hold every time into
-a hook, a command the harness runs by itself.
+its first step. What must never be skipped needs a guard outside the skill, as
+in part 2: a test in the project, or a setting in the harness (the program
+around the language model) that blocks the step. In Claude Code, such a guard
+can be a
+[hook](https://code.claude.com/docs/en/skills#claude-stops-following-a-skill), a
+command the harness runs by itself.
 
 ## A skill, an instruction or a request
 
@@ -163,8 +165,8 @@ job should be done belongs in the chat.
 
 ## What the studies show
 
-The two studies found different things: a skill helped a lot in one and hardly
-at all in the other.
+Two studies ran the same tasks with and without a skill and found different
+things: on average, a skill helped a lot in one and hardly at all in the other.
 
 [SkillsBench](https://arxiv.org/html/2602.12670v4) gave AI agents 87 tasks that
 ran in a terminal, each with tests that score the result. Experts had put
@@ -172,36 +174,38 @@ together skills for the tasks. Averaged over 18 combinations of a model and a
 harness, the agents passed about 34 tasks in 100 without the skill and about 51
 with it.
 
-The gain differed a lot, from about 4 more tasks in 100 to about 26 more. On 13
-of the 87 tasks the average result was worse with the skill. The paper calls its
-high-quality skills "an optimistic scenario". Three of the combinations also
-wrote skills for themselves before they solved each task, and with those they
-passed 8 to 12 fewer tasks in 100 than with no skill at all. SkillsBench could
-not tell which parts of a skill do the work, and part of the gain could come
-from "more context" and not from the steps.
+The gain differed a lot between the combinations, from about 4 more tasks in 100
+to about 26 more. On 13 of the 87 tasks the average result was worse with the
+skill. The paper calls its high-quality skills "an optimistic scenario".
+
+Three of the combinations also wrote skills for themselves before they solved
+each task, and with those they passed 8 to 12 fewer tasks in 100 than with no
+skill at all. SkillsBench could not tell which parts of a skill do the work, and
+part of the gain could come from the skill making the text longer ("more
+context") and not from the steps.
 
 [SWE-Skills-Bench](https://arxiv.org/html/2603.15401v2) ran 98 public skills for
 software work, each on a real code repository, once without the skill and once
 with it. The average share of checks passed went from 76.6% to 76.9%. For 92 of
 the 98 skills the paper found no statistically significant effect, that is, no
 difference that could be told apart from chance. The paper adds that this means
-no effect was detected, not that the effect is zero.
+no effect was detected, not that the effect is zero. The few skills that helped
+gave the agent steps that it would otherwise have left out.
 
 Both studies measured whole skills, so neither shows that a script helps more
 than plain instructions do. Both found that how much a skill helps depends on
-the model and the agent. It is worth testing a skill with the model and the
-agent you use, and reading what an agent wrote for you before you rely on it.
+the model and the agent, so it is worth testing a skill with your own model and
+agent, and reading what an agent wrote for you before you rely on it.
 
 ## Claude Code, Codex and GitHub Copilot
 
 We checked the facts in December 2026, and some of them may have changed since.
-All three follow the same Agent Skills format, so the folder and its SKILL.md
-look the same in each. What differs is where the folder is kept and how you
-start a skill.
+All three follow the Agent Skills standard, so the folder and its SKILL.md look
+the same in each.
 
 In **Claude Code** a skill is a folder in `.claude/skills/` in the project, or
 in `~/.claude/skills/` for all your projects. You start the release skill by
-typing `/release`, and Claude can also load it by itself when your request
+typing `/release`, and Claude Code can also load it by itself when your request
 matches the description.
 
 In OpenAI's **Codex** a skill is a folder in `.agents/skills/`. The
@@ -217,9 +221,6 @@ by default
 They work in VS Code, in the Copilot CLI and in Copilot's cloud agent on GitHub.
 In VS Code the skills you can start yourself show up when you
 [type `/` in the chat](https://code.visualstudio.com/docs/agent-customization/agent-skills).
-If a skill does not show up there, move it to `.github/skills/`, the folder that
-[VS Code's own page](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations)
-names for Copilot.
 
 {% figure "skill-locations", "wide" %}
 
@@ -233,13 +234,15 @@ mkdir -p .claude/skills
 ln -s ../../.agents/skills/release .claude/skills/release
 ```
 
+Then `ls .claude/skills/release/` should list SKILL.md and scripts. If not, the
+link points at nothing.
+
 ## Check that it works
 
 The release skill from above is in
 [a small sign-up app of ours](https://github.com/addable-labs/agent-examples),
-where its version and its changelog disagree on purpose: `package.json` says
-1.3.1, but the changelog starts with 1.4.0. You need Git, Node 22.18 or later
-and Claude Code,
+where its version and its changelog disagree on purpose. You need Git, Node
+22.18 or later and Claude Code,
 [installed and signed in](https://code.claude.com/docs/en/quickstart). We ran
 these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
 5.6).
@@ -252,72 +255,72 @@ these steps three times on 31 December 2026 (Claude Code 2.1.358, model Opus
    At
    [its question whether you trust the folder](https://code.claude.com/docs/en/security),
    "No, exit" is selected, so press the down arrow to reach "Yes, I trust this
-   folder", then Enter.
+   folder", then Enter. The line under the prompt says "manual mode on".
 
-3. At the prompt, type `/skills`, then `release` to narrow the list. The line
-   for `release` says that it is a project skill. Press Esc until the list
-   closes.
+3. At the prompt, type `/skills` and press Enter. The line for `release` says
+   "project". Press Esc until the list closes.
 
-4. At the prompt, type "Make a release." Read each question before you say yes;
-   ours were all about commands. In all three runs the agent chose the skill by
-   itself. Its first command printed the script, `scripts/check-release.sh`, and
-   ran it, so the agent read the script and not only its output, unlike what the
-   first figure says. The script stopped it: "package.json says 1.3.1, but the
-   changelog starts with 1.4.0. Make them agree." The agent then changed the
-   version in `package.json` to 1.4.0, ran the script again, got "OK: 1.4.0 is
-   ready to release." and ran the tests. In two of the runs it also read
-   `articles/4-two-skills.md` and said that the mismatch was there on purpose;
-   in the third it did not.
+4. At the prompt, type "Make a release." When the agent asks to run a command,
+   choose "Yes", not "Yes, and switch to auto mode", unless the command commits,
+   tags or pushes. The agent should choose the release skill by itself and run
+   its script, which stops with "package.json says 1.3.1, but the changelog
+   starts with 1.4.0. Make them agree." The agent then raises the version in
+   `package.json` to 1.4.0, runs the script again and, when it prints "OK: 1.4.0
+   is ready to release.", runs the tests. If the agent does not choose the
+   skill, type `/release`.
 
 5. When the agent asks whether to commit and tag v1.4.0, answer "No." In a
    second terminal, in the same folder, `git status` shows only `package.json`
    as changed, and `git tag` lists only v1.3.1.
 
+In all three of our runs the agent chose the skill by itself and asked three
+questions, all about commands. Its first command printed the script,
+`scripts/check-release.sh`, and ran it, so the agent read the script as well as
+its output.
+
 ## Start small
 
-We would start with one job that you already ask the agent to do and that you
-correct in the same way each time. Do it once with the agent in a chat. When it
-has gone the way you want, ask the agent to write a skill from the steps of that
-session:
+Next, make a skill of your own. Start with one job that you already ask the
+agent to do and that you correct in the same way each time. Do it once with the
+agent in a chat. When it has gone the way you want, ask the agent to write a
+skill from the steps of that session:
 
 ```text
 Write a skill from the steps we have just taken in this session.
 ```
 
-This is a practice, not a measured result: the skills that the agents wrote for
-themselves in SkillsBench were written before they started the task, not after a
-session that went well.
+This is a practice, not a measured result: in SkillsBench the agents wrote their
+skills before they started the task, not after a session that went well.
 
-For the draft there are helpers: `$skill-creator` in Codex, and in VS Code you
-can
+Codex has `$skill-creator` for drafting, and in VS Code you can
 [ask the agent in the chat](https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai)
-to create the skill from a description. Read the draft and cut it down to what
-the job needs. Put the folder where your agent reads skills:
-`.claude/skills/release/` in Claude Code, `.agents/skills/release/` in Codex or
-any of the three folders above in Copilot.
+to create the skill from a description. Read the draft, cut it down to what the
+job needs and put the folder where your agent reads skills.
 
 Ask the agent to move the part that must be exact into a script, and keep what
-takes judgement in the instructions. Run the script by hand once where it should
-pass, once where it should fail and once without a file it needs. Read any
-script before you let an agent run it, including one that came from somebody
-else. VS Code's documentation warns that skills can include scripts that run
-tools or reach other systems.
+takes judgement in the instructions. Run the script by hand from the project's
+top folder, as in `sh .agents/skills/release/scripts/check-release.sh`, once
+where it should pass, once where it should fail and once without a file it
+needs. Read any script before you let an agent run it, including one that came
+from somebody else: a skill can include scripts that
+[run tools or reach other systems](https://code.visualstudio.com/docs/agent-customization/agent-skills).
 
-Then check the skill the way you checked the release skill. In Claude Code, an
-add-on called skill-creator also runs test cases for a skill with and without
-it. The next time you correct the agent on that job, ask it to change the skill
-as well, so that the correction stays. Add the next skill only when this one has
-proved useful.
+Then check it as in steps 3 and 4 above: list the skills, ask for the job in
+your own words and read what the agent did. The next time you correct the agent
+on that job, ask it to change the skill as well, so that the correction stays.
+Add the next skill only when this one has proved useful.
 
 ## Troubleshooting
 
 If the agent does not use the skill, look at the description first: add the
-words you use when you ask for the work. In Codex, put them in the name instead.
+words you use when you ask for the work. In Codex, put them in the name instead,
+for example `prepare-release`, and rename the folder to match, which
+[the specification requires](https://agentskills.io/specification).
 
 If the skill starts when it should not, make the description, or in Codex the
-name, narrower. A job that you want to start yourself, such as a deploy, can say
-so. In Claude Code and VS Code, this line at the top of the SKILL.md, under the
-description, lets only you start the skill:
+name, narrower. A job with consequences, such as a deploy, should start only
+when you say so. In Claude Code and VS Code, this line at the top of the
+SKILL.md, between the two `---` lines, lets only you start the skill:
 
 ```yaml
 disable-model-invocation: true
@@ -348,38 +351,34 @@ section at first. The [specification](https://agentskills.io/specification) adds
 the optional fields `license`, `compatibility` and `metadata`, and
 `allowed-tools`, which it marks as experimental.
 
-To let only you start a skill, Claude Code and VS Code have
-`disable-model-invocation` and Codex has the file `agents/openai.yaml`;
-Troubleshooting shows both. VS Code also has `user-invocable: false`, which
-keeps a skill out of the `/` menu, and `argument-hint`, which shows in the chat
-field what to type after the skill's name.
+Troubleshooting shows how to let only you start a skill. Claude Code and VS Code
+also have `user-invocable: false`, which keeps a skill out of the `/` menu, and
+`argument-hint`, which shows what to type after the skill's name.
 
 To approve a skill's tools in advance,
 [Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference) uses
-the specification's `allowed-tools`: the tools it lists can be used without
-asking you, temporarily, once the skill has started. A skill can grant itself
-broad tool access, so read the field in a skill that comes with a repository
-before you run Claude Code there.
+the specification's `allowed-tools`: once the skill has started, the tools it
+lists can be used without asking you, until your next message. A skill that
+comes with a repository can let itself do a lot this way, so read the field
+before you start Claude Code there.
 
 To run a skill in a subagent, a helper agent that works on its own and sends
 back the result, add `context: fork` in
 [Claude Code](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent).
 The subagent does not see your conversation, so the instructions have to stand
 on their own.
-[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_header-required)
-has the field too, as an experiment that "might change or be removed".
+[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_run-a-skill-in-a-forked-context)
+has the field too, as an experiment that needs a setting turned on and "might
+change or be removed".
 
 Can a skill choose the model? In
 [Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference) it
-can, when you start the skill yourself, for example by typing `/release`:
-`model` then sets the model for that answer, and your own model returns with
-your next message. When Claude loads the skill by itself, the session keeps its
-model, and the same can happen in plan mode, in auto mode or under model
-restrictions. `effort` sets the effort level for the rest of the answer. The
-specification, the pages of Codex and VS Code, and GitHub's page on
+can, when you start the skill yourself: `model` and `effort` then set the model
+and the effort level for that answer only. When Claude Code loads the skill by
+itself, the session keeps its model. The specification, the pages of Codex and
+VS Code, and GitHub's page on
 [adding skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
-list no such field. Part 3 gave a rule of thumb for choosing the model and the
-effort level.
+list no such field.
 
 Claude Code ignores a field name it does not recognise, so a typo does nothing.
 Copy the names from its page.
