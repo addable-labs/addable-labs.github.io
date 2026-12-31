@@ -21,8 +21,8 @@ och följt dess steg i chatten eller i editorn. Det gällde också efter att del
 gav den ett sätt att nå system utanför dina filer, till exempel ett
 ärendesystem. Del 1,
 [Från AI-chatt till agentiskt arbete](/sv/blog/what-makes-a-chat-an-ai-agent/),
-beskrev att en agent kan köras i en editor, i en terminal, i ett CI-jobb eller
-på schema.
+beskrev att en agent kan köras i en editor, i en terminal, på schema eller i ett
+CI-jobb, som körs på en server när något händer i ditt repo.
 
 ## En sammanfattning som ingen behöver be om
 
@@ -57,13 +57,20 @@ terminalen. Flytta ut ett jobb när du ber om samma sak gång på gång och kan
 bedöma resultatet genom att läsa det. Ett jobb som ska köras av sig självt varje
 morgon hör hemma på ett schema. Leverantörens moln kan ändå vara det enklaste
 första försöket, eftersom du startar det från en webbläsare och inte skriver
-någon fil. Oavsett vilket ställe du väljer bör en agent som körs obevakad inte
-få mer än den behöver och inte agera på text från personer du inte känner. Som
-standard startar
+någon fil.
+
+Oavsett vilket ställe du väljer bör en agent som körs obevakad inte få mer än
+den behöver och inte agera på text från personer du inte känner. Som standard
+startar
 [Claude Code](https://code.claude.com/docs/en/github-actions#who-can-trigger-runs)
 och [Codex](https://learn.chatgpt.com/docs/github-action#manage-privileges) på
 GitHub bara för personer med skrivbehörighet till repot. Men texten de läser där
 kan ändå komma från någon utomstående och innehålla instruktioner till agenten.
+En [studie från 2026](https://arxiv.org/abs/2606.09935v2) testade agenter från
+fyra leverantörer i riktiga GitHub-workflows som en utomståendes bidrag kan
+starta utan att någon godkänner det. Varje leverantörs agent var sårbar för
+minst ett allvarligt angrepp i de konfigurationer som testades, allvarligast
+genom en instruktionsfil i en pull request som ännu inte hade mergats.
 
 ## Det som följer med till en körning i molnet
 
@@ -90,9 +97,19 @@ molnuppgifter. Personliga skills från din dator synkas inte.
 
 ## När ingen är med
 
-I editorn finns du där och kan svara när agenten stannar och frågar. Ett jobb
-som startar på schema har ingen som kan svara. Som standard kan en obevakad
-körning av Claude Code (startad med
+I editorn finns du där och kan svara när agenten stannar och frågar. I Claude
+Code får du nu färre frågor: sedan version 2.1.283 startar en interaktiv session
+i terminalen eller i VS Code som standard i
+[auto mode](https://code.claude.com/docs/en/permission-modes) på alla planer. I
+auto mode granskar en classifier-modell åtgärderna i stället för dig och
+blockerar de åtgärder den bedömer som riskabla. Tidigare versioner startade i
+auto mode bara på vissa planer. Versioner före 2.1.228 gjorde det aldrig. En
+session som inte startade i auto mode startade i Manual mode. Då frågar Claude
+Code innan de flesta åtgärder som ändrar filer, kör kommandon eller når
+nätverket.
+
+Ett jobb som startar på schema har ingen som kan svara. Som standard kan en
+obevakad körning av Claude Code (startad med
 [`claude -p`](https://code.claude.com/docs/en/permission-modes)),
 [Codex](https://learn.chatgpt.com/docs/non-interactive-mode) eller
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
@@ -105,14 +122,14 @@ du sätter de gränserna och vad mer som kan svara åt dig.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi kontrollerade uppgifterna i december 2026, och en del kan ha ändrats sedan
-dess.
+Vi kontrollerade uppgifterna i december 2026. En del kan ha ändrats sedan dess.
 
 Alla tre kan köras i
-[GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions).
-Ett jobb där beskrivs av en workflow-fil, en YAML-fil som ligger i repots mapp
-`.github/workflows`. De tre jobben nedan delar en fil och skiljer sig åt i ett
-steg, så filen kommer först, med en plats kvar för verktygets steg:
+[GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions),
+GitHubs egen tjänst för CI-jobb. Ett jobb där beskrivs av en workflow-fil, en
+YAML-fil som ligger i repots mapp `.github/workflows`. De tre jobben nedan delar
+en fil och skiljer sig åt i ett steg, så filen kommer först, med en plats kvar
+för agentens steg:
 
 ```text
 name: Daily summary
@@ -130,22 +147,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      # the step for your tool goes here
+      # the step for your agent goes here
 ```
 
-Läst uppifrån:
-
-- `name` är det som fliken Actions i repot visar för jobbet.
-- `on` säger vad som startar det. `schedule` startar det vid fasta tider.
-  [`cron`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
-  anger dem: `30 9 * * *` är 09:30 varje dag, i UTC (10:30 eller 11:30 i
-  Sverige). `workflow_dispatch` lägger till knappen Run workflow på GitHub, för
-  att starta jobbet för hand.
-- `runs-on` väljer runnern.
-- `timeout-minutes` får GitHub att avbryta jobbet efter tio minuter.
-- `permissions` anger vad jobbets `GITHUB_TOKEN` får göra: här bara läsa repot.
-- Det första steget checkar ut repot till runnern. `fetch-depth: 0` hämtar hela
-  historiken så att `git log` kan se gårdagens commits.
+`schedule` och
+[`cron`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+startar jobbet 09:30 UTC varje dag (`30 9 * * *`; 10:30 eller 11:30 i Sverige).
+`workflow_dispatch` lägger till knappen Run workflow på GitHub, för att starta
+det för hand. `permissions` begränsar jobbets `GITHUB_TOKEN`, den token som
+GitHub ger varje jobb, till att läsa repot. `timeout-minutes` får GitHub att
+avbryta jobbet efter tio minuter. `name` är det som fliken Actions i repot visar
+för jobbet. `runs-on` väljer runnern, maskinen som kör det. Det första steget
+checkar ut repot till runnern, med `fetch-depth: 0` så att `git log` kan se
+gårdagens commits.
 
 I **Claude Code** kör
 [GitHub Action](https://code.claude.com/docs/en/github-actions) agenten i CI,
@@ -203,11 +217,14 @@ Det här steget är anpassat från exemplet på GitHubs
 [sida om att automatisera det med Actions](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions):
 vi har kortat prompten och låter svaret gå till loggen i stället för till en
 fil. Flaggan `--allow-tool` tillåter git-kommandon. `--no-ask-user` stänger av
-Copilots frågeprompt. Tokenen är en fine-grained personal access token med
-behörigheten "Copilot Requests". Ge den bara den behörigheten. Då kan varken
-den här tokenen eller jobbets egen `GITHUB_TOKEN`, som raderna under
-`permissions` ovan begränsar till att läsa, skriva till ditt repo. Ett
-git-kommando som agenten kör kan alltså inte ändra det.
+Copilots frågeprompt. Tokenen är en fine-grained personal access token, som du
+skapar i dina GitHub-inställningar, med behörigheten "Copilot Requests". Ge den
+bara den behörigheten. Då kan varken den här tokenen eller jobbets egen
+`GITHUB_TOKEN`, som raderna under `permissions` ovan begränsar till att läsa,
+skriva till ditt repo. Ett git-kommando som agenten kör kan alltså inte ändra
+det. I ett repo som en organisation äger rekommenderar GitHub i stället
+[jobbets egen `GITHUB_TOKEN`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions),
+med `copilot-requests: write` under `permissions` och ingen lagrad secret.
 
 {% raw %}
 ```text
@@ -220,9 +237,9 @@ git-kommando som agenten kör kan alltså inte ändra det.
 {% endraw %}
 
 Vi har kontrollerat att varje fil är giltig YAML och att dess inställningar
-finns på verktygets sida, men vi har inte kört jobben. Att köra dem kräver en
-nyckel eller en token för verktyget och ett eget repo, så pröva dem först där
-inget beror på dem.
+finns på leverantörens sida, men vi har inte kört jobben. Att köra dem kräver en
+nyckel eller en token från leverantören och ett eget repo, så pröva dem först
+där inget beror på dem.
 
 I leverantörens moln startar
 [`claude --cloud`](https://code.claude.com/docs/en/claude-code-on-the-web) en
@@ -235,21 +252,21 @@ organisation tillåter det.
 
 ## Kontrollera att den fungerar
 
-Prova prompten i en vanlig chatt först. Tryck sedan på Run workflow, som i
-stegen nedan. När körningen är klar öppnar du den. För Claude Code står svaret
-på körningens sida Summary. För Codex och Copilot öppnar du jobbet `summary` och
+Prova prompten i agenten, i repots mapp, först. Tryck sedan på Run workflow
+(steg 3 nedan) och öppna körningen som startar. För Claude Code står svaret på
+körningens sida Summary. För Codex och Copilot öppnar du jobbet `summary` och
 läser loggen för det sista steget i filen. Svaret ska lista gårdagens commits
-och inga andra. Jämför med det här kommandot, som du kör i repots mapp:
+och inga andra. Jämför med det här kommandot, som du kör i en terminal i repots
+mapp:
 
 ```text
 git log --since="yesterday 00:00" --until="today 00:00" --oneline
 ```
 
-
 ## Vad det kostar
 
 Ett dagligt jobb kostar något varje dag. En körning i CI använder två saker:
-verktygets användning och minuter i GitHub Actions. GitHub räknar Copilots
+agentens användning och minuter i GitHub Actions. GitHub räknar Copilots
 användning i
 [AI credits](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage)
 som du i allmänhet inte kan spåra till en enskild prompt eller session. Efter
@@ -261,8 +278,8 @@ Om inget syns under Actions, kontrollera var filen ligger. GitHub läser
 workflow-filer från mappen `.github/workflows`. Ett schema eller knappen Run
 workflow fungerar bara när filen ligger på default branch, oftast `main`.
 
-Om körningen misslyckas i verktygets steg, öppna det stegets logg. Kontrollera
-att secreten finns och att dess namn stavas exakt som i filen. För Claude Code,
+Om körningen misslyckas i agentens steg, öppna det stegets logg. Kontrollera att
+secreten finns och att dess namn stavas exakt som i filen. För Claude Code,
 kontrollera också raden `id-token: write` och att Claudes GitHub-app är
 installerad i repot.
 
@@ -270,27 +287,10 @@ Om körningen lyckas men svaret är tomt eller fel kan ett verktyg ha nekats.
 Kontrollera vilka verktyg prompten behöver och tillåt exakt dem i filen.
 
 Om körningen startar vid en annan tid än du väntade dig, kom ihåg att tiderna i
-ett schema är UTC. GitHub beskriver också att ett schema kan försenas när många
-workflows startar samtidigt, till exempel vid början av varje timme. GitHub
-rekommenderar en annan tid på timmen. Därför använder filen 09:30.
-
-Om körningen pågår för länge avbryter raden `timeout-minutes` den efter tio
-minuter.
-
-## Avancerat
-
-Grunderna ovan räcker för att börja. Tre saker till senare:
-
-- Jobb som ändrar kod. De lämnar en branch eller en pull request. Du läser den
-  innan ändringen går vidare. I fabriken publiceras en ändring först när den
-  klarat kvalitetsgrindarna ([Därför driver vi en agentdriven
-  mjukvarufabrik](/sv/blog/why-we-run-an-agent-run-factory/)). Del 7 går igenom
-  de behörigheter ett sådant jobb behöver.
-- Inloggning från en workflow utan lagrad nyckel, med workload identity
-  federation, som Claudes action stöder.
-- [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/):
-  automation skriven i markdown, som körs med skrivskyddade behörigheter som
-  standard.
+ett schema är UTC om inte filen anger en `timezone`. GitHub beskriver också att
+ett schema kan försenas när många workflows startar samtidigt, till exempel vid
+början av varje timme. GitHub rekommenderar en annan tid på timmen. Därför
+använder filen 09:30.
 
 ## Börja litet
 
@@ -299,30 +299,55 @@ utan att någon är med, som upprepas och som har ett resultat du kan kontroller
 till exempel sammanfattningen. Ge det ingen möjlighet att skriva. Om ett senare
 jobb måste skriva, lägg till just det verktyget och inget mer.
 
-1. Skapa en fil på den här sökvägen i ett privat repo med några commits från i
-   går, på default branch, oftast `main`:
+1. Gå till ett privat repo med några commits från i går, öppna menyn Add file på
+   GitHub och välj Create new file. Skriv den här sökvägen i filnamnsfältet; ett
+   `/` startar en ny mapp:
 
    ```text
    .github/workflows/daily-summary.yml
    ```
 
-   Fyll den med filen ovan och lägg verktygets steg på platsen för den sista
+   Klistra in filen ovan i textrutan, med agentens steg på platsen för den sista
    raden. För Claude Code lägger du också till `id-token: write` under
-   `permissions`.
+   `permissions`. Tryck på Commit changes och committa till default branch,
+   oftast `main`.
 
-2. Lägg till nyckeln som en secret. Öppna repots Settings, sedan Secrets and
-   variables, sedan Actions och slutligen New repository secret. Ge den det namn
-   som filen använder. Nyckeln hör hemma i secreten, aldrig i filen. För Copilot
-   använder du tokenen som beskrevs ovan. För Claude Code installerar du också
-   [Claudes GitHub-app](https://github.com/apps/claude) i repot.
+2. Spara nyckeln som en secret, som är GitHubs sätt att lagra ett känsligt värde
+   åt sina jobb. För Claude Code är det en API-nyckel för Claude, för Codex en
+   API-nyckel från OpenAI och för Copilot tokenen som beskrevs ovan. Öppna
+   repots Settings, sedan Secrets and variables, sedan Actions och slutligen New
+   repository secret. Ge den det namn som filen använder och klistra in nyckeln
+   som värde. Nyckeln hör hemma i secreten, aldrig i filen. För Claude Code
+   installerar du också [Claudes GitHub-app](https://github.com/apps/claude) i
+   repot.
 
-3. Öppna fliken Actions, välj Daily summary i listan och tryck på Run workflow.
+3. Öppna fliken Actions, välj Daily summary i listan till vänster och tryck på
+   Run workflow ovanför listan med körningar. Välj default branch i rutan som
+   öppnas och tryck på Run workflow igen.
 
-4. När körningen är klar, läs svaret som beskrivits ovan och jämför det med
-   historiken.
+4. Öppna körningen som dyker upp. När den är klar läser du svaret som beskrivits
+   ovan och jämför det med historiken. Om den misslyckades, se Felsökning.
 
-5. Låt schemat stå kvar när svaret stämmer och titta på fliken Actions efter
-   några morgnar.
+5. Låt schemat stå kvar när svaret stämmer. Efter några morgnar tittar du i
+   fliken Actions efter en körning från var och en av dem.
+
+## Avancerat
+
+Grunderna ovan räcker för att börja. Tre saker till senare:
+
+- Ett jobb som ändrar kod bör lämna en branch eller en pull request, så att du
+  läser ändringen innan den gäller. [Del 7](#del-7) går igenom de behörigheter
+  ett sådant jobb behöver.
+- En workflow kan logga in utan en nyckel som är lagrad som secret, med workload
+  identity federation:
+  [Claudes action](https://code.claude.com/docs/en/github-actions#set-up-for-an-organization)
+  växlar in workflowens OpenID Connect-token, som GitHub skapar för varje
+  körning för att identifiera workflowen, mot åtkomst till Claude API.
+- [GitHub Agentic Workflows](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/)
+  är automation som du skriver i markdown. De körs med skrivskyddade
+  behörigheter som standard. GitHub
+  [rekommenderar dem](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions#recommended-approach-github-agentic-workflows)
+  framför att anropa `copilot` i ett eget steg.
 
 ## Vad som kommer härnäst
 

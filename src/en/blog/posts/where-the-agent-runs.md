@@ -21,7 +21,8 @@ yourself and followed its steps in the chat or the editor. That was true even
 after part 5 gave it a way to reach systems outside your files, such as an issue
 tracker. Part 1,
 [From AI chat to agentic work](/blog/what-makes-a-chat-an-ai-agent/), said that
-an agent can run in an editor, in a terminal, in a CI job or on a schedule.
+an agent can run in an editor, in a terminal, on a schedule or in a CI job,
+which runs on a server when something happens in your repository.
 
 ## A summary nobody has to ask for
 
@@ -54,14 +55,19 @@ We would start where you can follow what the agent does, in the editor or the
 terminal. We would move a job out when you ask for the same thing again and
 again and can judge the result by reading it. A job that must run by itself
 every morning belongs on a schedule. The vendor's cloud may still be the easiest
-first try, since you start it from a browser and write no file. Whichever place
-you choose, an agent running unattended should get no more than it needs and
-should not act on text from people you do not know. By default,
+first try, since you start it from a browser and write no file.
+
+Whichever place you choose, an agent running unattended should get no more than
+it needs and should not act on text from people you do not know. By default,
 [Claude Code](https://code.claude.com/docs/en/github-actions#who-can-trigger-runs)
 and [Codex](https://learn.chatgpt.com/docs/github-action#manage-privileges)
 start on GitHub only for people with write access to the repository. But the
 text they read there may still come from an outsider, with instructions to the
-agent in it.
+agent in it. A [2026 study](https://arxiv.org/abs/2606.09935v2) tested agents
+from four vendors in real GitHub workflows that an outsider's contribution can
+start without anyone's approval. Each vendor's agent was open to at least one
+high-severity attack in the set-ups tested, most seriously through an
+instruction file in an unmerged pull request.
 
 ## What goes along to a run in the cloud
 
@@ -89,9 +95,18 @@ cloud tasks, and personal skills from your computer are not synced.
 
 ## When nobody is there
 
-In the editor, you are there to answer when the agent stops and asks. A job that
-starts on a schedule has nobody to answer. By default, an unattended run of
-Claude Code (started with
+In the editor, you are there to answer when the agent stops and asks. In Claude
+Code you are now asked less: since version 2.1.283, an interactive session in
+the terminal or in VS Code starts by default in
+[auto mode](https://code.claude.com/docs/en/permission-modes) on every plan.
+There a classifier model reviews the actions instead of you and blocks the ones
+it judges risky. Earlier versions started in auto mode only on some plans, and
+versions before 2.1.228 never did. Where a session did not start in auto mode,
+it started in Manual mode, in which Claude Code asks before most actions that
+edit files, run commands or reach the network.
+
+A job that starts on a schedule has nobody to answer. By default, an unattended
+run of Claude Code (started with
 [`claude -p`](https://code.claude.com/docs/en/permission-modes)),
 [Codex](https://learn.chatgpt.com/docs/non-interactive-mode) or
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
@@ -107,11 +122,11 @@ through how to set those limits, and what else can answer in your place.
 We checked the facts in December 2026, and some of them may have changed since.
 
 All three can run in
-[GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions).
-A job there is described by a workflow file, a YAML file kept in the
-repository's `.github/workflows` folder. The three jobs below share one file and
-differ in one step, so the file comes first, with a place left for the tool's
-step:
+[GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions),
+GitHub's own service for CI jobs. A job there is described by a workflow file, a
+YAML file kept in the repository's `.github/workflows` folder. The three jobs
+below share one file and differ in one step, so the file comes first, with a
+place left for the agent's step:
 
 ```text
 name: Daily summary
@@ -129,23 +144,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      # the step for your tool goes here
+      # the step for your agent goes here
 ```
 
-Read from the top:
-
-- `name` is what the repository's Actions tab shows for the job.
-- `on` says what starts it. `schedule` starts it at fixed times.
-  [`cron`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
-  sets them: `30 9 * * *` is 09:30 every day, in UTC (10:30 or 11:30 in Sweden).
-  `workflow_dispatch` adds the Run workflow button to GitHub, for starting the
-  job by hand.
-- `runs-on` picks the runner.
-- `timeout-minutes` makes GitHub cancel the job after ten minutes.
-- `permissions` sets what the job's `GITHUB_TOKEN` may do: here, only read the
-  repository.
-- The first step checks the repository out onto the runner. `fetch-depth: 0`
-  fetches the whole history, so that `git log` can see yesterday's commits.
+`schedule` and
+[`cron`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+start the job at 09:30 UTC every day (`30 9 * * *`; 10:30 or 11:30 in Sweden),
+and `workflow_dispatch` adds a Run workflow button to GitHub, for starting it by
+hand. `permissions` limits the job's `GITHUB_TOKEN`, the token that GitHub gives
+each job, to reading the repository, and `timeout-minutes` makes GitHub cancel
+the job after ten minutes. `name` is what the repository's Actions tab shows for
+the job, and `runs-on` picks the runner, the machine that runs it. The first
+step checks the repository out onto the runner, with `fetch-depth: 0` so that
+`git log` can see yesterday's commits.
 
 In **Claude Code**, the
 [GitHub Action](https://code.claude.com/docs/en/github-actions) runs the agent
@@ -202,11 +213,15 @@ exits. This step is adapted from the example on GitHub's
 [page about automating it with Actions](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions):
 we shortened the prompt and let the answer go to the log instead of a file. The
 `--allow-tool` flag allows git commands, and `--no-ask-user` turns off Copilot's
-interactive question prompt. The token is a fine-grained personal access token
-with the "Copilot Requests" permission. Grant it only that permission. Then
-neither this token nor the job's own `GITHUB_TOKEN`, which the `permissions`
-lines above limit to reading, can write to your repository. A git command the
-agent runs therefore cannot change it.
+interactive question prompt. The token is a fine-grained personal access token,
+which you create in your GitHub settings, with the "Copilot Requests"
+permission. Grant it only that permission. Then neither this token nor the job's
+own `GITHUB_TOKEN`, which the `permissions` lines above limit to reading, can
+write to your repository. A git command the agent runs therefore cannot change
+it. In a repository that an organisation owns, GitHub recommends
+[the job's own `GITHUB_TOKEN`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions)
+instead, with `copilot-requests: write` under `permissions` and no stored
+secret.
 
 {% raw %}
 ```text
@@ -219,8 +234,8 @@ agent runs therefore cannot change it.
 {% endraw %}
 
 We have checked that each file is valid YAML and that its settings are on the
-tool's page, but we have not run the jobs. Running them takes a key or a token
-for the tool and a repository of our own, so try them first where nothing
+vendor's page, but we have not run the jobs. Running them takes a key or a token
+from the vendor and a repository of our own, so try them first where nothing
 depends on them.
 
 In the vendor's cloud,
@@ -234,20 +249,20 @@ and your organisation allow it.
 
 ## Check that it works
 
-Try the prompt in an ordinary chat first. Then press Run workflow, as in the
-steps below. When the run is done, open it. For Claude Code, the answer is on
-the run's summary page. For Codex and Copilot, open the job `summary` and read
-the log of the last step in the file. The answer should list yesterday's commits
-and no others. Compare it with this command, run in the repository's folder:
+Try the prompt in the agent, in the repository's folder, first. Then press Run
+workflow (step 3 below) and open the run that starts. For Claude Code, the
+answer is on the run's summary page. For Codex and Copilot, open the job
+`summary` and read the log of the last step in the file. The answer should list
+yesterday's commits and no others. Compare it with this command, which you run
+in a terminal in the repository's folder:
 
 ```text
 git log --since="yesterday 00:00" --until="today 00:00" --oneline
 ```
 
-
 ## What it costs
 
-A daily job costs something every day. A run in CI uses two things: the tool's
+A daily job costs something every day. A run in CI uses two things: the agent's
 usage and GitHub Actions minutes. GitHub counts Copilot's usage as
 [AI credits](https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage),
 which you generally cannot trace to a single prompt or session. After the first
@@ -259,7 +274,7 @@ If nothing appears under Actions, check where the file is. GitHub reads workflow
 files from the `.github/workflows` folder, and a schedule or a Run workflow
 button works only when the file is on the default branch, usually `main`.
 
-If the run fails in your tool's step, open that step's log. Check that the
+If the run fails in the agent's step, open that step's log. Check that the
 secret exists and that its name is spelled exactly as in the file. For Claude
 Code, also check the line `id-token: write` and that the Claude GitHub app is
 installed on the repository.
@@ -269,27 +284,10 @@ refused. Check which tools the prompt needs, and allow exactly those in the
 file.
 
 If the run starts at a different time from the one you expected, remember that
-the times in a schedule are UTC. GitHub also says that a schedule can be delayed
-when many workflows start at once, such as at the start of every hour, and
-advises another time of the hour. That is why the file uses 09:30.
-
-If the run goes on for too long, the `timeout-minutes` line cancels it after ten
-minutes.
-
-## Advanced
-
-The basics above are enough to start. Three things for later:
-
-- Jobs that change code. They leave a branch or a pull request. You read it
-  before it counts. In the factory, a change goes live only once the gates pass
-  ([Why we run an agent-run software
-  factory](/blog/why-we-run-an-agent-run-factory/)). Part 7 covers the
-  permissions such a job needs.
-- Signing in from a workflow without a stored key, through workload identity
-  federation, which Claude's action supports.
-- [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/):
-  automation written in markdown, which runs with read-only permissions by
-  default.
+the times in a schedule are UTC unless the file sets a `timezone`. GitHub also
+says that a schedule can be delayed when many workflows start at once, such as
+at the start of every hour, and advises another time of the hour. That is why
+the file uses 09:30.
 
 ## Start small
 
@@ -297,29 +295,54 @@ For a first job we would choose one that runs unattended, repeats and has a
 result you can check, such as the summary. We would give it no way to write. If
 a later job must write, we would add that one tool and nothing else.
 
-1. In a private repository with some commits from yesterday, create a file at
-   this path, on the default branch, usually `main`:
+1. In a private repository with some commits from yesterday, open the Add file
+   menu on GitHub and choose Create new file. In the file name field, type this
+   path; a `/` starts a new folder:
 
    ```text
    .github/workflows/daily-summary.yml
    ```
 
-   Fill it with the file from above, and put your tool's step in place of the
-   last line. For Claude Code, add `id-token: write` under `permissions`.
+   In the text box, paste the file from above, with the step for your agent in
+   place of its last line. For Claude Code, also add `id-token: write` under
+   `permissions`. Press Commit changes and commit to the default branch, usually
+   `main`.
 
-2. Add the key as a secret. In the repository's Settings, open Secrets and
-   variables, then Actions, then New repository secret. Give it the name the
-   file uses. The key goes in the secret, never in the file. For Copilot, use
-   the token described above. For Claude Code, also install the
+2. Store the key as a secret, which is how GitHub keeps a sensitive value for
+   its jobs. For Claude Code that is a Claude API key, for Codex an OpenAI API
+   key and for Copilot the token described above. In the repository's Settings,
+   open Secrets and variables, then Actions, then New repository secret. Give it
+   the name the file uses and paste the key as its value. The key goes in the
+   secret, never in the file. For Claude Code, also install the
    [Claude GitHub app](https://github.com/apps/claude) on the repository.
 
-3. Open the Actions tab, pick Daily summary in the list and press Run workflow.
+3. Open the Actions tab, pick Daily summary in the list on the left and press
+   Run workflow above the list of runs. Choose the default branch in the box
+   that opens and press Run workflow again.
 
-4. When the run is done, read the answer, as described above, and compare it
-   with the history.
+4. Open the run that appears. When it is done, read the answer, as described
+   above, and compare it with the history. If it failed, see Troubleshooting.
 
-5. Leave the schedule on when the answer is right, and look at the Actions tab
-   after a few mornings.
+5. Leave the schedule on when the answer is right. After a few mornings, look in
+   the Actions tab for a run from each of them.
+
+## Advanced
+
+The basics above are enough to start. Three things for later:
+
+- A job that changes code should leave a branch or a pull request, so that you
+  read the change before it counts. [Part 7](#part-7) covers the permissions
+  such a job needs.
+- A workflow can sign in without a key stored as a secret, through workload
+  identity federation:
+  [Claude's action](https://code.claude.com/docs/en/github-actions#set-up-for-an-organization)
+  exchanges the workflow's GitHub OpenID Connect token, which GitHub generates
+  for each run to identify the workflow, for access to the Claude API.
+- [GitHub Agentic Workflows](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/)
+  are automation that you write in markdown. They run with read-only permissions
+  by default, and GitHub
+  [recommends them](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions#recommended-approach-github-agentic-workflows)
+  over calling `copilot` in a step of your own.
 
 ## What comes next
 
