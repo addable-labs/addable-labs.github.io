@@ -201,9 +201,9 @@
   vendor: Addable Labs
   url: https://addablelabs.se/blog/mcp-reaching-your-systems/
   final_url: https://addablelabs.se/blog/mcp-reaching-your-systems/
-  quote: "reaching other systems, such as an issue tracker, a documentation site or a database. The way in is the Model Context Protocol, MCP for short."
-  retrieved: 2026-12-29
-  last_checked: 2026-12-29
+  quote: "A connection to another system, such as an issue tracker, a documentation site or a database, gives the agent more reach … The way in is the Model Context Protocol, MCP for short"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: C90
   article: what-fills-an-ai-agents-context

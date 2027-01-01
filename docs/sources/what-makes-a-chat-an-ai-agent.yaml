@@ -199,9 +199,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/memory
   final_url: https://code.claude.com/docs/en/memory
-  quote: "Across the directory tree, content is ordered from the filesystem root down to your working directory. … so instructions closer to where you launched Claude are read last."
-  retrieved: 2026-10-30
-  last_checked: 2026-10-30
+  quote: "Across the directory tree, content is ordered from the highest directory down to your working directory, so instructions closer to where you launched Claude are read last."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 - id: A5
   article: what-makes-a-chat-an-ai-agent
   sentence:
@@ -551,9 +551,9 @@
   vendor: Anthropic
   url: https://code.claude.com/docs/en/permission-modes
   final_url: https://code.claude.com/docs/en/permission-modes
-  quote: "In auto mode, a second model, the classifier, reviews actions instead of you"
-  retrieved: 2026-10-12
-  last_checked: 2026-10-12
+  quote: "In auto mode, a classifier model reviews actions instead of you"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 - id: C8-manual
   article: what-makes-a-chat-an-ai-agent
   sentence:
@@ -639,9 +639,9 @@
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-approvals-security
   final_url: https://learn.chatgpt.com/docs/agent-approvals-security
-  quote: "Locally, Codex uses an OS-enforced sandbox that limits what it can touch (typically to the current workspace), plus an approval policy that controls when it must stop and ask you before acting."
-  retrieved: 2026-10-12
-  last_checked: 2026-10-12
+  quote: "Approval policy: When Codex needs approval to run a command, access the network, or act outside the sandbox."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 - id: G1
   article: what-makes-a-chat-an-ai-agent
   sentence:
