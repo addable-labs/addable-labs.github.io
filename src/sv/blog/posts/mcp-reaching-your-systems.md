@@ -286,9 +286,23 @@ agent du använder.
 
 ### I Codex
 
-1. Lägg till den här TOML-tabellen sist i
-   [`~/.codex/config.toml`](https://learn.chatgpt.com/docs/extend/mcp) och
-   behåll det som redan står i filen. Filen gäller för alla dina projekt.
+1. Öppna [`~/.codex/config.toml`](https://learn.chatgpt.com/docs/extend/mcp) och
+   behåll det som redan står i filen. Filen gäller för alla dina projekt. Lägg
+   den här raden allra överst, ovanför den första rubriken inom hakparenteser:
+
+   ```text
+   approvals_reviewer = "user"
+   ```
+
+   Utan den kan
+   [en annan AI-modell svara i ditt ställe](https://learn.chatgpt.com/docs/agent-approvals-security)
+   i en mapp som du har sagt att Codex kan lita på. Så är det som standard i
+   terminalen [från och med version 0.180.0](https://learn.chatgpt.com/docs/changelog)
+   (23 december 2026). Står raden under en sådan rubrik hör den till den
+   [tabellen](https://toml.io/en/v1.0.0#table). Codex 0.180.0 ignorerar den då
+   och ger inget felmeddelande.
+
+   Lägg sedan till den här TOML-tabellen sist i filen:
 
    ```text
    [mcp_servers.github]
@@ -305,12 +319,12 @@ agent du använder.
 3. Skriv
    [`/mcp`](https://learn.chatgpt.com/docs/developer-commands?surface=cli), som
    listar de MCP-servrar och verktyg som Codex kan anropa. Leta efter github och
-   serverns verktyg.
+   serverns verktyg. Skriv sedan [`/status`](https://learn.chatgpt.com/docs/changelog)
+   och tryck på högerpil: vid Permissions ska det stå "Workspace (Ask for
+   approval)", inte "Workspace (Approve for me)".
 
 4. När Codex frågar om ett verktygsanrop kontrollerar du vilket verktyg det
-   gäller innan du svarar. I terminalen
-   [går frågan till dig](https://learn.chatgpt.com/docs/config-file/config-reference)
-   om din konfiguration inte säger något annat. Ctrl+T öppnar
+   gäller innan du svarar. Ctrl+T öppnar
    [transkriptet](https://learn.chatgpt.com/docs/config-file/config-sample), där
    du kan leta upp anropet efteråt.
 

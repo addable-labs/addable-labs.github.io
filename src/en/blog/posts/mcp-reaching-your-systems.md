@@ -281,9 +281,23 @@ yours.
 
 ### In Codex
 
-1. Add this TOML table to the end of
-   [`~/.codex/config.toml`](https://learn.chatgpt.com/docs/extend/mcp), and keep
-   what is already in the file. The file applies to all your projects.
+1. Open [`~/.codex/config.toml`](https://learn.chatgpt.com/docs/extend/mcp) and
+   keep what is already in the file. The file applies to all your projects. Put
+   this line at the very top, above the first heading in square brackets:
+
+   ```text
+   approvals_reviewer = "user"
+   ```
+
+   Without it,
+   [another AI model can answer instead of you](https://learn.chatgpt.com/docs/agent-approvals-security)
+   in a folder you have told Codex to trust. That is the default in the terminal
+   [since version 0.180.0](https://learn.chatgpt.com/docs/changelog)
+   (23 December 2026). Below such a heading the line would belong to that
+   [table](https://toml.io/en/v1.0.0#table): Codex 0.180.0 ignores it there and
+   reports no error.
+
+   Then add this TOML table at the end:
 
    ```text
    [mcp_servers.github]
@@ -299,12 +313,13 @@ yours.
 
 3. Type [`/mcp`](https://learn.chatgpt.com/docs/developer-commands?surface=cli),
    which lists the MCP servers and tools that Codex can call. Look for github
-   and its tools.
+   and its tools. Then type
+   [`/status`](https://learn.chatgpt.com/docs/changelog) and press the right
+   arrow: Permissions should say "Workspace (Ask for approval)", not "Workspace
+   (Approve for me)".
 
 4. When Codex asks about a tool call, check which tool it is before you answer.
-   In the terminal the question
-   [comes to you](https://learn.chatgpt.com/docs/config-file/config-reference)
-   unless your configuration says otherwise. Ctrl+T opens the
+   Ctrl+T opens the
    [transcript](https://learn.chatgpt.com/docs/config-file/config-sample), where
    you can look for the call afterwards.
 
