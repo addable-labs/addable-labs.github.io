@@ -27,14 +27,62 @@
 - id: L-default-codex
   article: set-the-limits-in-advance
   sentence:
-    sv: "bara göra det som tillåtits innan den startade"
-    en: "can do only what was allowed before it started"
+    sv: "Codex startar skrivskyddat i en mapp som du inte har sagt att det kan lita på"
+    en: "Codex starts read-only in a folder you have not told it to trust"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/non-interactive-mode
   final_url: https://learn.chatgpt.com/docs/non-interactive-mode
   quote: "By default, codex exec runs in a read-only sandbox. In automation, set the least permissions needed for the workflow"
   retrieved: 2026-10-31
-  last_checked: 2026-12-31
+  last_checked: 2027-01-01
+
+- id: L-codex-trust
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "Codex startar skrivskyddat i en mapp som du inte har sagt att det kan lita på"
+    en: "Codex starts read-only in a folder you have not told it to trust"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "Codex may also start in `read-only` until you explicitly trust the working directory"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: L-codex-trusted-write
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "I en mapp du litar på får det ändra filer"
+    en: "In a folder you trust, it may change files"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "Codex can read files, make edits, and run commands in the working directory automatically"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: L-codex-reviewer-default
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "en annan AI-modell godkänna mer under körningen"
+    en: "another AI model can approve more while it runs"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: L-codex-exec-reviewer
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "en annan AI-modell godkänna mer under körningen"
+    en: "another AI model can approve more while it runs"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "codex exec honors configured approvals for new chats and inherits the saved policy and reviewer when resuming or forking."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: L-default-copilot
   article: set-the-limits-in-advance
@@ -879,26 +927,62 @@
 - id: T-codex-two
   article: set-the-limits-in-advance
   sentence:
-    sv: "Codex har två reglage. Sandboxen begränsar vad det får röra och godkännandepolicyn (approval policy) säger när det måste fråga dig"
-    en: "Codex has two switches: the sandbox, which limits what it may touch, and the approval policy, which says when it must ask you"
+    sv: "Codex har två reglage. Sandboxen begränsar vad det får röra och godkännandepolicyn (approval policy) säger när det måste fråga"
+    en: "Codex has two switches: the sandbox, which limits what it may touch, and the approval policy, which says when it must ask"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/learn/best-practices
   final_url: https://learn.chatgpt.com/docs/learn/best-practices
   quote: "Codex ships with operating level sandboxing and has two key knobs that you can control."
   retrieved: 2026-12-31
-  last_checked: 2026-12-31
+  last_checked: 2027-01-01
 
 - id: T-codex-vc
   article: set-the-limits-in-advance
   sentence:
-    sv: "Skapa .codex/config.toml i övningsmappen med de inställningar som OpenAI rekommenderar som utgångspunkt för en mapp under versionshantering"
-    en: "create .codex/config.toml with the starting settings that OpenAI recommends for a folder under version control"
+    sv: "Resten är de inställningar som OpenAI rekommenderar som utgångspunkt för en mapp under versionshantering"
+    en: "The rest are the starting settings that OpenAI recommends for a folder under version control"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/agent-approvals-security
   final_url: https://learn.chatgpt.com/docs/agent-approvals-security
   quote: "Version-controlled folders: `Auto` (workspace write + on-request approvals)"
   retrieved: 2026-10-31
-  last_checked: 2026-12-31
+  last_checked: 2027-01-01
+
+- id: T-codex-line
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "Den första raden gör att frågorna kommer till dig"
+    en: "Its first line sends the questions to you"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "To review requests yourself, select Ask for approval beneath the composer or set the reviewer in config.toml. approvals_reviewer = \"user\""
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: T-codex-reviewer-other
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "en annan AI-modell svara i ditt ställe"
+    en: "another AI model can answer instead of you"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/sandboxing/auto-review
+  final_url: https://learn.chatgpt.com/docs/sandboxing/auto-review
+  quote: "A separate AI reviewer checks what a proposed action would do, whether it matches your request, and whether your workspace policy allows it. If the reviewer approves, Codex continues."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: T-codex-reviewer-default
+  article: set-the-limits-in-advance
+  sentence:
+    sv: "Så är det som standard från och med version 0.180.0 (23 december 2026)"
+    en: "That is the default since version 0.180.0 (23 December 2026)"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: T-codex-trust
   article: set-the-limits-in-advance
@@ -927,26 +1011,14 @@
 - id: G-status-cx
   article: set-the-limits-in-advance
   sentence:
-    sv: "I terminalversionen visar /status godkännandepolicyn och arbetsytans mappar"
-    en: "In the command-line version, /status shows the approval policy and the workspace folders"
+    sv: "skriver du /status och trycker på högerpil"
+    en: "type /status and press the right arrow"
   vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/agent-approvals-security
-  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
-  quote: "Use the `/status` command to see which directories are in the workspace"
-  retrieved: 2026-10-31
-  last_checked: 2026-12-31
-
-- id: G-status-cx-policy
-  article: set-the-limits-in-advance
-  sentence:
-    sv: "I terminalversionen visar /status godkännandepolicyn och arbetsytans mappar"
-    en: "In the command-line version, /status shows the approval policy and the workspace folders"
-  vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/developer-commands
-  final_url: https://learn.chatgpt.com/docs/developer-commands
-  quote: "Confirm the active model, approval policy, writable roots, and remaining context capacity."
-  retrieved: 2026-10-31
-  last_checked: 2026-12-31
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "/status opens a tabbed report with live usage, rate limits, and the active chat's confirmed permissions."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: T-codex-leave
   article: set-the-limits-in-advance

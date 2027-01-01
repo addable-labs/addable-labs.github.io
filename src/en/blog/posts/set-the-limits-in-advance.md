@@ -12,11 +12,15 @@ humanReviewed: true              # a person has read it
 ---
 In part 6 the agent ran with nobody there, so the first job could only read. By
 default, an unattended run of Claude Code (started with
-[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) or
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)) or
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
 can do only what was allowed before it started. Claude Code refuses a call that
 would need your approval.
+[Codex starts read-only](https://learn.chatgpt.com/docs/agent-approvals-security)
+in a folder you have not told it to trust. In a folder you trust, it may change
+files, and
+[another AI model can approve more](https://learn.chatgpt.com/docs/changelog)
+while it runs.
 
 A job that has to do more needs its limits set in advance. Permission rules, a
 hook and a sandbox can each decide for you whether the agent may run a command
@@ -272,12 +276,15 @@ without asking, including those that delete files in the project, such as
 
 We have not tried the settings in this section and the next. Codex has two
 switches: the sandbox, which limits what it may touch, and the approval policy,
-which says when it must ask you. In the practice folder, create
-`.codex/config.toml` with the starting settings that OpenAI
+which says when it must ask. In the practice folder, create `.codex/config.toml`.
+Its first line
+[sends the questions to you](https://learn.chatgpt.com/docs/agent-approvals-security).
+The rest are the starting settings that OpenAI
 [recommends](https://learn.chatgpt.com/docs/agent-approvals-security) for a
 folder under version control:
 
 ```text
+approvals_reviewer = "user"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 
@@ -285,10 +292,19 @@ sandbox_mode = "workspace-write"
 network_access = false
 ```
 
+Without the first line,
+[another AI model can answer instead of you](https://learn.chatgpt.com/docs/sandboxing/auto-review).
+That is the default
+[since version 0.180.0](https://learn.chatgpt.com/docs/changelog)
+(23 December 2026). Keep the line above `[sandbox_workspace_write]`: below that
+heading Codex 0.180.0 ignores it and reports no error.
+
 Codex [reads this file](https://learn.chatgpt.com/docs/config-file/config-basic)
 only for a project it trusts, so if it asks whether you trust the folder, say
-yes. In the command-line version, `/status` shows the approval policy and the
-workspace folders. As in step 4, ask Codex to run `touch ~/sandbox-probe` and
+yes. In the command-line version, type
+[`/status`](https://learn.chatgpt.com/docs/changelog) and press the right
+arrow: Permissions should say "Workspace (Ask for approval)". As in step 4, ask
+Codex to run `touch ~/sandbox-probe` and
 answer no if it asks to leave the sandbox. `ls ~/sandbox-probe` in the second
 window should find no such file. Steps 2, 3 and 5 need
 Claude Code's deny rule and hook, so skip them. Rules that forbid a command live

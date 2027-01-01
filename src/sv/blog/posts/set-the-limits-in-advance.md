@@ -12,11 +12,15 @@ humanReviewed: true              # en person har läst den
 ---
 I del 6 arbetade agenten utan att någon var med. Därför fick det första jobbet
 bara läsa. Som standard kan en obevakad körning av Claude Code (startad med
-[`claude -p`](https://code.claude.com/docs/en/permission-modes)),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) eller
+[`claude -p`](https://code.claude.com/docs/en/permission-modes)) eller
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
 bara göra det som tillåtits innan den startade. Claude Code vägrar ett anrop som
 skulle kräva ditt godkännande.
+[Codex startar skrivskyddat](https://learn.chatgpt.com/docs/agent-approvals-security)
+i en mapp som du inte har sagt att det kan lita på. I en mapp du litar på får
+det ändra filer. Där kan också
+[en annan AI-modell godkänna mer](https://learn.chatgpt.com/docs/changelog)
+under körningen.
 
 Ett jobb som ska göra mer behöver sina gränser satta i förväg.
 Behörighetsregler, en hook och en sandbox kan var och en avgöra åt dig om agenten
@@ -289,12 +293,15 @@ utan att fråga, också sådana som raderar filer i projektet, till exempel
 
 Vi har inte prövat inställningarna i det här avsnittet och nästa. Codex har två
 reglage. Sandboxen begränsar vad det får röra och godkännandepolicyn (approval
-policy) säger när det måste fråga dig. Skapa `.codex/config.toml` i
-övningsmappen med de inställningar som OpenAI
+policy) säger när det måste fråga. Skapa `.codex/config.toml` i övningsmappen.
+Den första raden
+[gör att frågorna kommer till dig](https://learn.chatgpt.com/docs/agent-approvals-security).
+Resten är de inställningar som OpenAI
 [rekommenderar](https://learn.chatgpt.com/docs/agent-approvals-security) som
 utgångspunkt för en mapp under versionshantering:
 
 ```text
+approvals_reviewer = "user"
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 
@@ -302,10 +309,19 @@ sandbox_mode = "workspace-write"
 network_access = false
 ```
 
+Utan den första raden kan
+[en annan AI-modell svara i ditt ställe](https://learn.chatgpt.com/docs/sandboxing/auto-review).
+Så är det som standard
+[från och med version 0.180.0](https://learn.chatgpt.com/docs/changelog)
+(23 december 2026). Behåll raden ovanför `[sandbox_workspace_write]`. Under den
+rubriken ignorerar Codex 0.180.0 raden och ger inget felmeddelande.
+
 Codex
 [läser den här filen](https://learn.chatgpt.com/docs/config-file/config-basic)
 bara för ett projekt det litar på. Frågar det om du litar på mappen, svara ja. I
-terminalversionen visar `/status` godkännandepolicyn och arbetsytans mappar. Be
+terminalversionen skriver du
+[`/status`](https://learn.chatgpt.com/docs/changelog) och trycker på högerpil.
+Då ska det stå "Workspace (Ask for approval)" vid Permissions. Be
 Codex köra `touch ~/sandbox-probe` som i steg 4 och svara nej när Codex frågar
 om det får lämna sandboxen. `ls ~/sandbox-probe` i det andra fönstret ska inte
 hitta någon sådan fil. Stegen 2, 3 och 5 kräver Claude Codes nekande regel och
