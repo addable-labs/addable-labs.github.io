@@ -114,11 +114,15 @@ Annars var det Manual mode, där Claude Code frågar innan de flesta åtgärder 
 Ett jobb som startar på schema har ingen som kan svara. Som standard kan en
 obevakad körning av Claude Code (startad med
 [`claude -p`](https://code.claude.com/docs/en/headless), som kör en
-prompt och avslutas),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) eller
+prompt och avslutas) eller
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-bara göra det som tillåtits innan den startade. Claudes action, som kör Claude
-Code i ett CI-jobb, fungerar annorlunda. Den startar i
+bara göra det som tillåtits innan den startade.
+[Codex startar skrivskyddat](https://learn.chatgpt.com/docs/agent-approvals-security)
+i en mapp som du inte har sagt att det kan lita på. I en mapp du litar på får
+det ändra filer. Där kan också
+[en annan AI-modell godkänna mer](https://learn.chatgpt.com/docs/changelog)
+under körningen. Claudes action, som kör Claude Code i ett CI-jobb, fungerar
+också annorlunda. Den startar i
 [auto mode](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode),
 där Claude får ändra filer och en säkerhetsgranskning avgör resten. Filen i
 Börja litet stänger av det. [Del 7](#del-7) går igenom hur du sätter de

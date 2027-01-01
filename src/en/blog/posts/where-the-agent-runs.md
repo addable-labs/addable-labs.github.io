@@ -111,11 +111,15 @@ reach the network.
 A job that starts on a schedule has nobody to answer. By default, an unattended
 run of Claude Code (started with
 [`claude -p`](https://code.claude.com/docs/en/headless), which runs one
-prompt and exits),
-[Codex](https://learn.chatgpt.com/docs/non-interactive-mode) or
+prompt and exits) or
 [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically)
-can do only what was allowed before it started. Claude's action, which runs
-Claude Code in a CI job, is different. It starts in
+can do only what was allowed before it started.
+[Codex starts read-only](https://learn.chatgpt.com/docs/agent-approvals-security)
+in a folder you have not told it to trust. In a folder you trust, it may change
+files, and
+[another AI model can approve more](https://learn.chatgpt.com/docs/changelog)
+while it runs. Claude's action, which runs Claude Code in a CI job, is
+different too. It starts in
 [auto mode](https://github.com/anthropics/claude-code-action/blob/v1/docs/usage.md#permission-mode),
 where Claude may edit files and a safety review decides about the rest. The file
 in Start small turns that off. [Part 7](#part-7) goes through how to set those

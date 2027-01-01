@@ -503,14 +503,62 @@
 - id: P6-codex-exec-readonly
   article: where-the-agent-runs
   sentence:
-    sv: "bara göra det som tillåtits innan den startade"
-    en: "can do only what was allowed before it started"
+    sv: "Codex startar skrivskyddat i en mapp som du inte har sagt att det kan lita på"
+    en: "Codex starts read-only in a folder you have not told it to trust"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/non-interactive-mode
   final_url: https://learn.chatgpt.com/docs/non-interactive-mode
   quote: "By default, codex exec runs in a read-only sandbox. In automation, set the least permissions needed for the workflow"
   retrieved: 2026-10-30
-  last_checked: 2026-12-31
+  last_checked: 2027-01-01
+
+- id: P6-codex-trust
+  article: where-the-agent-runs
+  sentence:
+    sv: "Codex startar skrivskyddat i en mapp som du inte har sagt att det kan lita på"
+    en: "Codex starts read-only in a folder you have not told it to trust"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "Codex may also start in `read-only` until you explicitly trust the working directory"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P6-codex-trusted-write
+  article: where-the-agent-runs
+  sentence:
+    sv: "I en mapp du litar på får det ändra filer"
+    en: "In a folder you trust, it may change files"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "Codex can read files, make edits, and run commands in the working directory automatically"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P6-codex-reviewer-default
+  article: where-the-agent-runs
+  sentence:
+    sv: "en annan AI-modell godkänna mer under körningen"
+    en: "another AI model can approve more while it runs"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P6-codex-exec-reviewer
+  article: where-the-agent-runs
+  sentence:
+    sv: "en annan AI-modell godkänna mer under körningen"
+    en: "another AI model can approve more while it runs"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "codex exec honors configured approvals for new chats and inherits the saved policy and reviewer when resuming or forking."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: P6-copilot-denied
   article: where-the-agent-runs

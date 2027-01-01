@@ -50,7 +50,7 @@
 //   - both seed articles exist in both languages, the seed articles are
 //     300–600 English words of prose and every later article 300–1,500, the
 //     Gaimer article alone 300–1,850 (the founder's call, 26 September 2026)
-//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,820, 300–2,600 and 300–2,200 (his calls of
+//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,820, 300–2,650 and 300–2,200 (his calls of
 //     29–31 October 2026 and 3–5 November 2026, and the article's own length for parts 6 and 7;
 //     the figures' captions and diagram labels are not prose and do not count,
 //     si-55iu, and neither do tables' cells), a draft shows "Draft"/"Utkast" on its page, in the listings
@@ -144,7 +144,8 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // section and a walk-through for a beginner were in (31 December 2026,
 // we-c2nuv), and to 2,600, above its 2,587, once the whole file
 // for Claude Code, where each key is made and the check inside its step
-// were in (31 December 2026, we-uwmi4),
+// were in (31 December 2026, we-uwmi4), and to 2,650, above its 2,621, once the
+// fact checker's order of 1 January 2027 (we-4fioc) on Codex's new default was in,
 // and part 7 (set-the-limits-in-advance; 31 October 2026, we-fq1ll, "up to
 // 3,000 words is fine"), cut to 2,173 words after the pass for developers
 // (we-rz9d0) and to 2,096 in the second round (we-ju8nq; the gate now counts
@@ -180,7 +181,7 @@ const WORD_CEILING = new Map([
   ["agents-with-a-scope-each", 2320],
   ["skills-for-repeatable-work", 3000],
   ["mcp-reaching-your-systems", 3820],
-  ["where-the-agent-runs", 2600],
+  ["where-the-agent-runs", 2650],
   ["set-the-limits-in-advance", 2200],
   ["what-fills-an-ai-agents-context", 3000],
   ["memory-that-outlives-an-ai-agents-session", 3000],

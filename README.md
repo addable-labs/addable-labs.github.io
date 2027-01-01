@@ -359,11 +359,11 @@ Brödtext i Markdown.
   the series on AI agents (`what-makes-a-chat-an-ai-agent`, 1,600,
   `the-instruction-file`, 2,030, `agents-with-a-scope-each`, 2,320,
   `skills-for-repeatable-work`, 3,000, `mcp-reaching-your-systems`,
-  3,820, `where-the-agent-runs`, 2,600, and `set-the-limits-in-advance`,
+  3,820, `where-the-agent-runs`, 2,650, and `set-the-limits-in-advance`,
   2,200), which he allowed in his reviews of
   29–31 October and 3–5 November 2026 (parts 2, 3 and 4 as a 5–10 minute
   read; for part 5 a longer read is fine when a topic needs it; parts 6 and 7
-  get 2,600 and 2,200, each the article's own length, 15 November, 30 and 31 December 2026; the deep dives
+  get 2,650 and 2,200, each the article's own length, 15 November, 30 and 31 December 2026 and 1 January 2027; the deep dives
   `what-fills-an-ai-agents-context` and `memory-that-outlives-an-ai-agents-session`,
   outside the series, get 3,000 each, 21 and 22 November and 29 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
