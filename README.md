@@ -357,7 +357,7 @@ Brödtext i Markdown.
   (`cleaning-up-gaimer`), which the founder allowed 1,850 on 26 September
   2026 so that it can tell the changes its first figure counts, and parts 1, 2, 3, 4, 5, 6 and 7 of
   the series on AI agents (`what-makes-a-chat-an-ai-agent`, 1,600,
-  `the-instruction-file`, 2,030, `agents-with-a-scope-each`, 2,320,
+  `the-instruction-file`, 2,210, `agents-with-a-scope-each`, 2,320,
   `skills-for-repeatable-work`, 3,000, `mcp-reaching-your-systems`,
   3,820, `where-the-agent-runs`, 2,150, and `set-the-limits-in-advance`,
   2,200), which he allowed in his reviews of
