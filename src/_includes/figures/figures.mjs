@@ -2114,8 +2114,8 @@ function agentFile(t, id, figureId) {
 // description, in view from the start, in Codex only the name since its
 // command line's version 0.176.0; the instructions, read when the task needs
 // them) and the scripts folder with the script, which is run when the
-// instructions say so and of which only the output is read. Each part carries
-// its "when" in words, not in a colour alone. File and folder names are the
+// instructions say so and need not be read first. Each part carries its "when"
+// in words, not in a colour alone. File and folder names are the
 // same in both languages (the founder: no Swedish file names).
 function skillFolder(t, id, figureId) {
   const RIGHT = WIDTH - 16;

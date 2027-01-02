@@ -18,8 +18,7 @@ det som måste bli exakt.
 [Instruktionsfilen, det första en AI-agent läser](/sv/blog/the-instruction-file/),
 seriens andra del, gav AI-agenten en kort markdown-fil som den läser varje gång
 den startar. Filen talar om för agenten hur projektet installeras och testas och
-vilka regler som alltid gäller. Del 3 handlade om vad jobbet är. Den här delen
-handlar om hur jobbet ska göras, så att det görs på samma sätt varje gång.
+vilka regler som alltid gäller. Del 3 gav den ett eget jobb.
 
 ## En release som blir olika varje gång
 
@@ -42,26 +41,18 @@ instruktioner, checklista eller arbetssätt i chatten.
 ## En skill är en mapp
 
 En skill fungerar som ett receptkort i en mapp: markdown-filen SKILL.md och
-bredvid den de skript som behövs. Filen börjar med ett namn (`name`) och en
-beskrivning (`description`) – de två fält som varje skill behöver – och
-fortsätter med instruktionerna. Andra fält är valfria; "Avancerade skills" nära
-slutet beskriver dem.
-
-Bredvid SKILL.md kan det ligga ett skript – ett kort program som gör en bestämd
-sak – och andra filer som instruktionerna hänvisar till. En sort är en mall: en
-text med de fasta delarna redan skrivna, som rubrikerna i en post i
-ändringsloggen, så att varje post får samma form.
+bredvid den de skript och andra filer som behövs. Filen börjar med ett namn
+(`name`) och en beskrivning (`description`) – de två fält som varje skill
+behöver – och fortsätter med instruktionerna. Andra fält är valfria; "Avancerat"
+nära slutet beskriver dem.
 
 En skill tar lite av agentens arbetsminne, kontextfönstret, tills agenten
 behöver den: agenten läser inte hela mappen vid starten. Claude Code och Copilot
-har namn och beskrivning för varje skill framför sig, Codex bara namnet. När
-uppgiften passar läser agenten instruktionerna och kör skriptet när
+har namnen och beskrivningarna på dina skills framför sig, Codex bara namnen.
+När uppgiften passar läser agenten instruktionerna och kör skriptet när
 instruktionerna säger det.
-[Standarden Agent Skills](https://agentskills.io/home) beskriver samma tre steg.
-
-Den 22 oktober 2026 [donerade Anthropic standarden](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
-till Agentic AI Foundation (AAIF), en stiftelse inom Linux Foundation som också
-förvaltar AGENTS.md.
+[Standarden Agent Skills](https://agentskills.io/home), som Claude Code, Codex
+och Copilot alla följer, beskriver samma tre steg.
 
 {% figure "skill-folder", "wide" %}
 
@@ -83,22 +74,21 @@ description: Prepares a release of the web app. Checks that the version number a
 ```
 
 I Claude Code och Copilot är beskrivningen den rad som agenten läser för att
-avgöra om skillen ska användas, så den säger vad skillen gör och när den ska
-användas. En beskrivning som bara säger "hjälper till med releaser" ger det
-första men inte det andra.
+avgöra om skillen ska användas, så den bör säga vad skillen gör och när den ska
+användas.
 [Specifikationen för Agent Skills](https://agentskills.io/specification) ger
 "hjälper till med PDF:er" (vår översättning) som exempel på en dålig
 beskrivning.
 
 Instruktionerna är korta med flit. När en skill har lästs in blir texten kvar i
-kontextfönstret resten av samtalet, så Anthropic rekommenderar att den hålls
-kort.
+kontextfönstret resten av konversationen, så den bör hållas
+[kort](https://code.claude.com/docs/en/skills).
 
 ## Lägg det som måste bli exakt i ett skript
 
 Skillens första steg kör ett skript. Utan ett skript skriver agenten själv koden
 för kontrollen varje gång. Den koden kan skilja sig lite från en körning till
-nästa. Ett nytt fel kan också smyga sig in.
+nästa eller innehålla ett nytt fel.
 
 Ett skript skrivs en gång, testas och körs sedan som det är. Dyker det upp ett
 fel senare rättas det på ett ställe. Anthropics
@@ -138,35 +128,30 @@ fi
 echo "OK: $version is ready to release."
 ```
 
-Skriptet stannar hellre än gissar. Det går först till projektets toppmapp, som
-git kan hitta var som helst inne i projektet, så det spelar ingen roll om
-agenten startar det från skillens mapp eller från toppmappen. Kan det inte läsa
-versionen i `package.json` eller den första rubriken i ändringsloggen stannar
-det, så att en saknad fil inte tas för ett godkänt resultat. Sedan jämför det de
-två och kontrollerar att git inte redan har en tagg för versionen. Rubriken i
-ändringsloggen får skrivas `## 1.4.0` eller `## [1.4.0] - 2026-10-30`.
-Misslyckas en kontroll skriver det ut vad som är fel och stannar. Går allt
-igenom skriver det ut OK.
+Skriptet stannar hellre än gissar. Det går först till projektets toppmapp, så
+det fungerar från vilken mapp som helst i projektet. Kan det inte läsa versionen
+i `package.json` eller den första rubriken i ändringsloggen stannar det, så att
+en saknad fil inte tas för ett godkänt resultat. Rubriken i ändringsloggen får
+skrivas `## 1.4.0` eller `## [1.4.0] - 2026-10-30`.
 
-Skriptets meddelanden är skrivna för agenten också: "package.json says 1.3.1,
-but the changelog starts with 1.4.0. Make them agree." talar om vad som är fel
-och vad som ska göras, som guiden om skript i Agent Skills
+Två av skriptets tre felmeddelanden talar om för agenten vad den ska göra
+härnäst, som guiden om skript i Agent Skills
 [rekommenderar](https://agentskills.io/skill-creation/using-scripts).
 
 En del av arbetet lämpar sig bättre för instruktioner: hur en post i
-ändringsloggen för 1.4.0 ska formuleras beror på omdöme och några meningar är
-rätt verktyg för det. Guiderna från Anthropic och OpenAI drar samma gräns från
-två håll. Anthropic rekommenderar ett färdigt skript för en åtgärd som är
-känslig och måste göras likadant varje gång, medan OpenAI rekommenderar
+ändringsloggen för 1.4.0 ska formuleras beror på omdöme. Anthropic rekommenderar
+ett färdigt skript för en åtgärd som är känslig och måste göras likadant varje
+gång, medan OpenAI rekommenderar
 [instruktioner före skript, om du inte behöver deterministiskt beteende eller externa verktyg](https://learn.chatgpt.com/docs/build-skills).
 Deterministiskt betyder att samma indata alltid ger samma resultat.
 
 Ett skript hjälper bara när det körs: agenten måste välja skillen och följa det
 första steget. Det som aldrig får hoppas över behöver ett skydd utanför skillen,
-på samma sätt som en regel i instruktionsfilen i del 2: ett test i projektet
-eller en inställning i verktyget som stoppar steget. Claude Codes dokumentation
-rekommenderar att en regel som måste gälla varje gång flyttas till en hook, ett
-kommando som verktyget kör av sig självt.
+på samma sätt som i del 2: ett test i projektet eller en inställning som stoppar
+steget i agentens harness, programmet runt språkmodellen. I Claude Code kan ett
+sådant skydd vara en
+[hook](https://code.claude.com/docs/en/skills#claude-stops-following-a-skill),
+ett kommando som harnessen kör av sig självt.
 
 ## En skill, en instruktionsfil eller en uppgift i chatten
 
@@ -181,69 +166,59 @@ En skill säger hur en sorts jobb ska göras, som en release, en granskning elle
 en översättning. Den är inte en andra agent som den i del 3: den är text som
 agenten du redan pratar med läser när jobbet kommer upp.
 
-Att ta reda på hur ett jobb ska göras hör hemma i chatten. När det blir som du
-vill kan stegen bli en skill.
+Att ta reda på hur ett jobb ska göras hör hemma i chatten.
 
 ## Vad studierna visar
 
-Här är två studier som körde samma uppgifter med och utan en skill.
+Två studier körde samma uppgifter med och utan en skill och gav olika resultat:
+i genomsnitt hjälpte en skill mycket i den ena och nästan inte alls i den andra.
 
 [SkillsBench](https://arxiv.org/html/2602.12670v4) gav AI-agenter 87 uppgifter
 som kördes i en terminal, var och en med tester som poängsätter resultatet.
 Experter hade tagit fram skills för uppgifterna. Som genomsnitt över 18
-kombinationer av en modell och ett verktyg klarade agenterna ungefär 34
-uppgifter av 100 utan skillen och ungefär 51 med den.
+kombinationer av en modell och en harness klarade agenterna ungefär 34 uppgifter
+av 100 utan skillen och ungefär 51 med den.
 
-Vinsten skilde sig mycket, från ungefär 4 fler uppgifter av 100 till ungefär 26
-fler. På 13 av de 87 uppgifterna blev genomsnittsresultatet sämre med skillen.
-Forskarna kallar sina skills av hög kvalitet för "ett optimistiskt scenario"
-(vår översättning).
+Vinsten skilde sig mycket mellan kombinationerna, från ungefär 4 fler uppgifter
+av 100 till ungefär 26 fler. På 13 av de 87 uppgifterna blev
+genomsnittsresultatet sämre med skillen. Forskarna kallar sina skills av hög
+kvalitet för "ett optimistiskt scenario" (vår översättning).
+
+Tre av kombinationerna skrev också skills åt sig själva innan de löste varje
+uppgift. Med sina egna skills klarade de 8 till 12 färre uppgifter av 100 än
+utan någon skill alls. SkillsBench kunde inte skilja ut vad i en skill som gör
+jobbet. En del av vinsten kan enligt forskarna komma från att skillen gör texten
+längre – "mer kontext" (vår översättning) – och inte från stegen.
 
 [SWE-Skills-Bench](https://arxiv.org/html/2603.15401v2) körde 98 offentliga
-skills för programvaruarbete, var och en på ett riktigt kodförråd, en gång utan
+skills för programvaruarbete, var och en på ett riktigt repo, en gång utan
 skillen och en gång med den. Den genomsnittliga andelen godkända kontroller gick
 från 76,6 % till 76,9 %. För 92 av de 98 skills fann forskarna ingen statistiskt
 signifikant effekt, alltså ingen skillnad som går att skilja från slumpen.
-
 Forskarna lägger till att det betyder att ingen effekt kunde påvisas, inte att
-effekten är noll. Uppgifterna utformades utifrån det som varje skill säger sig kunna. De
-få skills som hjälpte gav agenten steg som den annars skulle ha lämnat bort.
+effekten är noll. De få skills som hjälpte gav agenten steg som den annars
+skulle ha lämnat bort.
 
-SkillsBench lät också tre av kombinationerna skriva skills åt sig själva innan
-de löste varje uppgift. Med sina egna skills klarade de 8 till 12 färre uppgifter
-av 100 än utan någon skill alls.
-
-SkillsBench skilde inte ut vad i en skill som gör jobbet: forskarna nämner
-"steg, exempel, kodresurser" (vår översättning) som delar som framtida arbete
-måste isolera. En skill gör också kontexten längre, så en del av vinsten kan
-enligt forskarna komma från "mer kontext" (vår översättning) och inte från
-stegen. Som framtida arbete nämner de "starkare baslinjer med matchad längd"
-(vår översättning), till exempel slumpmässig eller irrelevant text.
-
-SWE-Skills-Bench mätte också hela skills. Därför visar ingen av studierna att
-ett skript hjälper mer än vanliga instruktioner.
-
-En skill är inte en säker vinst: hur mycket den hjälper beror på modellen och
-verktyget, som båda studierna fann. Det är värt att testa en skill med den
-modell och det verktyg du använder, som de följande avsnitten beskriver. Det är
-också värt att läsa det en agent har skrivit åt dig innan du litar på det.
+Båda studierna mätte hela skills, så ingen av dem visar att ett skript hjälper
+mer än vanliga instruktioner. Båda fann att hur mycket en skill hjälper beror på
+modellen och agenten, så det är värt att testa en skill med din egen modell och
+agent och att läsa det en agent har skrivit åt dig innan du litar på det.
 
 ## Claude Code, Codex och GitHub Copilot
 
-Vi kontrollerade uppgifterna i december 2026, och en del kan ha ändrats sedan
-dess. Alla tre följer samma format, Agent Skills, så mappen och dess SKILL.md
-ser likadana ut i var och en. Det som skiljer är var mappen ligger och hur du
-startar en skill.
+Vi kontrollerade uppgifterna i december 2026. En del kan ha ändrats sedan dess.
+Alla tre följer standarden Agent Skills, så mappen och filen SKILL.md ser
+likadana ut i var och en.
 
 I **Claude Code** är en skill en mapp i `.claude/skills/` i projektet eller i
 `~/.claude/skills/` för alla dina projekt. Du startar skillen release genom att
-skriva `/release`. Claude kan också läsa in den själv när det du ber om passar
-beskrivningen.
+skriva `/release`. Claude Code kan också läsa in den själv när det du ber om
+passar beskrivningen.
 
 I OpenAI:s **Codex** är en skill en mapp i `.agents/skills/`.
 [Codex CLI](https://learn.chatgpt.com/docs/cli) körs i en terminal och
 [IDE-tillägget](https://learn.chatgpt.com/docs/ide) i en kodredigerare. I båda
-startar du en skill genom att skriva `$` och dess namn eller köra `/skills`.
+startar du en skill genom att skriva `$` och skillens namn eller köra `/skills`.
 Codex kan också välja en själv, utifrån namnet. Från version 0.176.0 ser Codex
 CLI som standard
 [inte beskrivningarna vid starten](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli).
@@ -256,7 +231,7 @@ GitHub. I VS Code dyker de skills du kan starta själv upp när du
 
 {% figure "skill-locations", "wide" %}
 
-För att alla tre verktygen ska använda en och samma kopia lägger du skillen i
+För att alla tre agenterna ska använda en och samma kopia lägger du skillen i
 `.agents/skills/` och länkar till den från `.claude/skills/`. Både Claude Code
 och Codex följer en länk till en mapp. På macOS och Linux skapar de här två
 raderna, körda i projektets toppmapp, länken:
@@ -266,32 +241,95 @@ mkdir -p .claude/skills
 ln -s ../../.agents/skills/release .claude/skills/release
 ```
 
+Sedan ska `ls .claude/skills/release/` visa SKILL.md och scripts. Gör den inte
+det, pekar länken på ingenting.
+
 ## Kontrollera att den fungerar
 
-Börja en ny chatt och se först att verktyget har hittat skillen. I Claude Code
-frågar du vilka skills som finns. I Codex CLI eller i IDE-tillägget kör du
-`/skills`. I VS Code skriver du `/` i chatten och letar efter skillen i listan.
+Skillen release ovan finns i
+[en liten registreringsapp som vi har gjort](https://github.com/addable-labs/agent-examples).
+Där stämmer versionen och ändringsloggen medvetet inte överens. Du behöver Git,
+Node 22.18 eller senare och Claude Code,
+[installerat och inloggat](https://code.claude.com/docs/en/quickstart). Vi körde
+de här stegen tre gånger den 31 december 2026 (Claude Code 2.1.358, modell Opus
+5.6). Prompterna och skriptets meddelanden är på engelska, eftersom appen är på
+engelska.
 
-Be sedan om jobbet med dina egna ord, som "Gör en release". Se om agenten väljer
-skillen. Gör den inte det, starta skillen med namn. Läs i vilket fall vad
-agenten gjorde: om den körde skriptet, följde de fyra stegen och frågade innan
-den skapade taggen.
+1. Kör `git clone https://github.com/addable-labs/agent-examples` och
+   `cd agent-examples` i en terminal.
 
-Claude Code har också `/skill-doctor`, som visar hur mycket av kontextfönstret
-varje skill tar och hur ofta den används. Ett tillägg som heter skill-creator
-kör testfall för en skill med och utan den.
+2. Starta Claude Code med `claude --permission-mode manual`, så att det
+   [frågar före varje ändring och varje kommando som inte bara läser](https://code.claude.com/docs/en/best-practices#change-the-permission-mode).
+   I [frågan om du litar på mappen](https://code.claude.com/docs/en/security) är
+   "No, exit" förvalt, så tryck på pil ned för att komma till "Yes, I trust this
+   folder" och sedan på Enter. Raden under rutan där du skriver säger "manual
+   mode on".
+
+3. Skriv `/skills` och tryck på Enter. Raden för `release` säger "project".
+   Tryck på Esc tills listan stängs.
+
+4. Skriv "Make a release." När agenten frågar om den får köra ett kommando
+   väljer du "Yes", inte "Yes, and switch to auto mode", om inte kommandot
+   committar, taggar eller pushar. Agenten ska välja skillen release på egen
+   hand och köra skillens skript, som stoppar med "package.json says 1.3.1, but
+   the changelog starts with 1.4.0. Make them agree." Agenten höjer sedan
+   versionen i `package.json` till 1.4.0, kör skriptet igen och kör testerna när
+   det skriver ut "OK: 1.4.0 is ready to release." Väljer agenten inte skillen,
+   skriver du `/release`.
+
+5. När agenten frågar om den ska committa ändringen och tagga v1.4.0 svarar du
+   nej ("No."). I ett annat terminalfönster i samma mapp visar `git status` bara
+   `package.json` som ändrad och `git tag` bara v1.3.1.
+
+I alla tre körningarna valde agenten skillen på egen hand och ställde tre
+frågor, alla om kommandon. Agentens första kommando skrev ut skriptet
+(`scripts/check-release.sh`) och körde det, så agenten läste skriptet och inte
+bara utskriften.
+
+## Börja litet
+
+Gör sedan en egen skill. Börja med ett jobb som du redan ber agenten göra och
+som du rättar på samma sätt varje gång. Gör det en gång med agenten i en chatt.
+När det har blivit som du vill ber du agenten skriva en skill av stegen i den
+sessionen:
+
+```text
+Write a skill from the steps we have just taken in this session.
+```
+
+Det här är ett arbetssätt och inget uppmätt resultat: i SkillsBench skrev
+agenterna sina skills innan de började uppgiften, inte efter en session som gått
+bra.
+
+Codex har `$skill-creator` för att skriva utkastet. I VS Code kan du
+[be agenten i chatten](https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai)
+att skapa skillen utifrån en beskrivning. Läs utkastet, korta ner det till det
+jobbet behöver och lägg mappen där din agent läser skills.
+
+Be agenten flytta det som måste bli exakt till ett skript och behåll det som
+kräver omdöme i instruktionerna. Kör skriptet för hand från projektets toppmapp,
+som i `sh .agents/skills/release/scripts/check-release.sh`, en gång där det ska
+gå igenom, en gång där det ska misslyckas och en gång utan en fil som det
+behöver. Läs varje skript innan du låter en agent köra det, också ett som kommer
+från någon annan: en skill kan innehålla skript som
+[kör verktyg eller når andra system](https://code.visualstudio.com/docs/agent-customization/agent-skills).
+
+Kontrollera sedan skillen som i steg 3 och 4 ovan: lista skills, be om jobbet
+med dina egna ord och läs vad agenten gjorde. Nästa gång du rättar agenten i det
+jobbet ber du den ändra skillen också, så att rättelsen finns kvar. Lägg till
+nästa skill först när den här har visat sig användbar.
 
 ## Felsökning
 
 Använder agenten inte skillen, titta först på beskrivningen: lägg till orden du
-använder när du ber om arbetet. I Codex lägger du dem i stället i namnet.
+använder när du ber om arbetet. I Codex lägger du dem i stället i namnet, som
+`prepare-release`. Döp om mappen så att den heter likadant, vilket
+[specifikationen kräver](https://agentskills.io/specification).
 
 Startar skillen när den inte ska, gör beskrivningen, eller i Codex namnet,
-smalare. Ett jobb som du vill starta själv kan säga det. Anthropics exempel på
-en sådan skill är en driftsättning, där du inte vill att Claude bestämmer sig
-för att driftsätta för att koden ser färdig ut. I Claude Code och VS Code gör
-den här raden högst upp i SKILL.md, under beskrivningen, att bara du kan starta
-skillen:
+smalare. Ett jobb med följder, som en driftsättning, ska bara starta när du
+säger till. I Claude Code och VS Code gör den här raden högst upp i SKILL.md,
+mellan de två raderna med `---`, att bara du kan starta skillen:
 
 ```yaml
 disable-model-invocation: true
@@ -305,81 +343,55 @@ policy:
   allow_implicit_invocation: false
 ```
 
-Om `/release` inte känns igen har verktyget inte hittat skillen. Kontrollera att
-mappen ligger på ett ställe som verktyget läser och att filen heter SKILL.md. I
+Om `/release` inte känns igen har agenten inte hittat skillen. Kontrollera att
+mappen ligger på ett ställe som agenten läser och att filen heter SKILL.md. I
 Claude Code kör du `/reload-skills` om en ny skill inte dyker upp. I Codex
 behöver en skill som inte dyker upp en omstart.
 
-Hoppar agenten över steg sent i ett långt samtal, lägg de viktigaste stegen
-först i SKILL.md. När Claude Code sammanfattar ett långt samtal för att
-kontextfönstret börjar bli fullt behåller det som mest början av varje skill som
+Hoppar agenten över steg sent i en lång konversation, lägg de viktigaste stegen
+först i SKILL.md. När Claude Code komprimerar en lång konversation för att
+kontextfönstret börjar bli fullt behåller det högst början av varje skill som
 används.
 
-Säger skriptet OK när något är fel ligger felet i skriptet: ändra versionen i
-`package.json` utan att ändra ändringsloggen, kör skriptet för hand och rätta
-det tills det slutar säga OK.
-
-## Avancerade skills
+## Avancerat
 
 En skill fungerar med bara ett `name` och en `description`, så du kan hoppa över
-det här avsnittet i början. [Specifikationen](https://agentskills.io/specification)
-lägger till de valfria fälten `license`, `compatibility`, `metadata` och
-`allowed-tools`, som den markerar som experimentellt.
+det här avsnittet i början.
+[Specifikationen](https://agentskills.io/specification) lägger till de valfria
+fälten `license`, `compatibility` och `metadata` samt `allowed-tools`, som den
+markerar som experimentellt.
 
-Varje verktyg lägger till egna fält. Claude Code har bland annat `allowed-tools`
-för verktyg som skillen får använda utan att fråga, `context: fork` för att köra
-skillen i en subagent och `model` och `effort`. VS Code lägger till
-`argument-hint`, `user-invocable` och `disable-model-invocation`. Codex har
-sina extra inställningar i den valfria filen `agents/openai.yaml`.
-`disable-model-invocation` och den filen används under Felsökning.
+Avsnittet "Felsökning" visar hur du ser till att bara du kan starta en skill.
+Claude Code och VS Code har också `user-invocable: false`, som håller en skill
+utanför `/`-menyn. Båda har även `argument-hint`, som visar vad du ska skriva
+efter skillens namn.
 
-Kan en skill välja modell? I Claude Code kan den det när du själv startar
-skillen, till exempel genom att skriva `/release`: då anger `model` modellen för
-det svaret och din egen modell är tillbaka vid ditt nästa meddelande. När Claude
-läser in skillen själv behåller sessionen sin modell. Det kan också hända i plan
-mode, i auto mode eller när modellvalet är begränsat. `effort` anger
-ansträngningsnivån för resten av svaret. Specifikationen,
-sidorna för Codex och VS Code och GitHubs sida om
+Vill du godkänna en skills verktyg i förväg, använder
+[Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference)
+specifikationens `allowed-tools`: när skillen har startat får agenten använda
+verktygen som fältet listar utan att fråga, fram till ditt nästa meddelande. En
+skill som följer med ett repo kan ge sig själv rätt till mycket på det sättet,
+så läs fältet innan du startar Claude Code där.
+
+Vill du köra en skill i en subagent, en hjälpagent som arbetar på egen hand och
+skickar tillbaka resultatet, lägger du till `context: fork` i
+[Claude Code](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent).
+Subagenten ser inte din konversation, så instruktionerna måste klara sig själva.
+[VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_run-a-skill-in-a-forked-context)
+har fältet också, som ett experiment som kräver att du slår på en inställning
+och som "kan ändras eller tas bort" (vår översättning).
+
+Kan en skill välja modell? I
+[Claude Code](https://code.claude.com/docs/en/skills#frontmatter-reference) kan
+den det när du själv startar skillen: `model` anger då modellen bara för det
+svaret. När Claude Code läser in skillen själv behåller sessionen sin modell.
+`effort` anger ansträngningsnivån för resten av svaret. Specifikationen, sidorna
+för Codex och VS Code och GitHubs sida om
 [att lägga till skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
-listar inget sådant fält. Del 3 gav en tumregel för att välja modell och
-ansträngningsnivå.
+listar inga sådana fält.
 
-Claude Code ignorerar ett fältnamn det inte känner igen, så ett stavfel gör
-ingenting. Kopiera namnen från verktygets sida.
-
-## Börja litet
-
-Vi skulle börja med ett jobb som du redan ber agenten göra och som du rättar på
-samma sätt varje gång. Gör det en gång med agenten i en chatt. När det har
-blivit som du vill ber du agenten skriva en skill av stegen i den sessionen:
-
-```text
-Write a skill from the steps we have just taken in this session.
-```
-
-Det här är ett arbetssätt och inget uppmätt resultat. De skills som agenterna skrev
-åt sig själva i SkillsBench skrevs innan de började uppgiften, inte efter en
-session som gått bra.
-
-Verktygen har hjälpmedel för att skriva ett utkast till en skill. I Codex är det
-`$skill-creator`. I VS Code kan du
-[be agenten i chatten](https://code.visualstudio.com/docs/agent-customization/agent-skills#_generate-a-skill-with-ai)
-att skapa skillen utifrån en beskrivning.
-
-Läs utkastet och korta ner det till det jobbet behöver. Lägg mappen där ditt
-verktyg läser skills: `.claude/skills/release/` i Claude Code,
-`.agents/skills/release/` i Codex eller någon av de tre mapparna ovan i Copilot.
-
-Be agenten flytta det som måste bli exakt till ett skript och behåll det som
-kräver omdöme i instruktionerna. Kör skriptet för hand en gång där det ska gå
-igenom, en gång där det ska misslyckas och en gång utan en fil som det behöver.
-Läs varje skript innan du låter en agent köra det, också ett som kommer från
-någon annan. VS Codes dokumentation varnar för att skills kan innehålla skript
-som kör verktyg eller når andra system.
-
-Kontrollera sedan skillen som beskrivs ovan. Nästa gång du rättar agenten i det
-jobbet ber du den ändra skillen också, så att rättelsen finns kvar. Lägg till
-nästa skill först när den här har visat sig användbar.
+Claude Code ignorerar ett fältnamn det inte känner igen, så ett felstavat fält
+har ingen verkan. Kopiera namnen från Claude Codes sida.
 
 ## Vad som kommer härnäst
 
