@@ -71,7 +71,8 @@ const GITHUB_FILE_URL = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-
     /en/copilot/… (si-mcvo), and the two older ones that send a visitor there
     now, developer. and guides.; its help and support, help. and support.;
     the CLI's manual, cli.github.com/manual/…; and its learning sites,
-    resources., skills., training. and education. (si-b44j). Each answers
+    resources., skills., training. and education. (si-b44j); and its blog and
+    changelog, blog.github.com, where github.blog leads now (we-c2nuv). Each answers
     /<owner>/<name> with 404 but guides., which sends it to the
     documentation's front page: none sends a visitor to the repository.
     githubRepos() reads no repository on these hosts and still reads one on
@@ -83,7 +84,7 @@ const GITHUB_FILE_URL = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-
     learn.github.com, where resources.github.com/learn/… leads now, answers
     every path alike, /<owner>/<name> too. Add a host only once
     /<owner>/<name> on it answers 404. */
-export const NON_REPOSITORY_HOSTS = ["docs.github.com", "developer.github.com", "guides.github.com", "help.github.com", "support.github.com", "cli.github.com", "resources.github.com", "skills.github.com", "training.github.com", "education.github.com"];
+export const NON_REPOSITORY_HOSTS = ["docs.github.com", "developer.github.com", "guides.github.com", "help.github.com", "support.github.com", "cli.github.com", "resources.github.com", "skills.github.com", "training.github.com", "education.github.com", "blog.github.com"];
 
 /** The names GitHub keeps for its own pages at github.com/<name>, which no
     user or organisation can have, so a path on github.com that starts with

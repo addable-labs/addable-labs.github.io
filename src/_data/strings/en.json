@@ -1518,7 +1518,7 @@
         "note": "starts from a copy"
       },
       "staysBehind": "stays behind",
-      "caption": "What a Claude Code cloud session starts from: the three files committed to the repository go along (the MCP file in a session with one repository), what is only on your computer stays behind. Checked in December 2026."
+      "caption": "What a Claude Code cloud session starts from: the instruction file, the skills folder and the MCP file, all committed to the repository, go along (the MCP file in a session with one repository), what is only on your computer stays behind. Checked in December 2026."
     },
     "daily-summary": {
       "title": "Four steps, top to bottom, each with an arrow to the next. A schedule starts a CI job on GitHub Actions at 09:30 UTC every day. The job runs an AI agent that has read-only access to the commit history. The agent writes a summary that waits on a GitHub page to be read later. Under the steps: nobody is there to answer questions.",

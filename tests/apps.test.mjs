@@ -343,6 +343,7 @@ describe("apps data and copy (REQ-011, REQ-025; AC-11, AC-12, AC-30)", () => {
     ["skills.github.com", "/example-org/private-app"],
     ["training.github.com", "/downloads/github-git-cheat-sheet/"],
     ["education.github.com", "/pack/join"],
+    ["blog.github.com", "/changelog/2026-10-28-github-agentic-workflows-generally-available/"],
   ];
   for (const [host, path] of SITES) {
     it(`reads no repository on ${host}, at ${path}, and still refuses the page as a private entry's url, one on a GitHub host (si-b44j)`, () => {
