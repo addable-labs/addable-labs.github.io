@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- The image of "Security when AI agents work on their own", in the style
+       and palette of the other covers. The subject at a glance: an agent, the
+       green circle, inside a dashed wall. From the left a page that a
+       stranger wrote reaches the agent through the wall; one line on it is
+       orange, the instruction nobody sees. From the agent a green line runs
+       out through the wall to a repository outside it: the agent's login,
+       which the wall does not touch. A key, held inside the wall, stands for
+       that login. The subject sits inside the central 630 x 630 square;
+       nothing that matters is within 40 px of an edge. -->
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" y="15">
+      <path d="M0 .5H30M.5 0V30" fill="none" stroke="#242C33"/>
+    </pattern>
+    <radialGradient id="fade" cx="600" cy="315" r="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridmask"><rect width="1200" height="630" fill="url(#fade)"/></mask>
+    <radialGradient id="glow" cx="600" cy="315" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#83F35D" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#83F35D" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="head-orange" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 6L1 11z" fill="#FF6F00"/>
+    </marker>
+    <marker id="head-green" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 6L1 11z" fill="#83F35D"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0B0E10"/>
+  <rect width="1200" height="630" fill="url(#grid)" mask="url(#gridmask)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- The wall: a dashed green outline round the agent. -->
+  <rect x="450" y="170" width="300" height="290" rx="34" fill="#13181C" fill-opacity=".7" stroke="#83F35D" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+  <!-- The agent. -->
+  <circle cx="600" cy="315" r="50" fill="#13181C" stroke="#83F35D" stroke-width="5"/>
+  <circle cx="600" cy="315" r="12" fill="#83F35D"/>
+
+  <!-- The page a stranger wrote: three grey lines and one orange. -->
+  <rect x="285" y="250" width="110" height="140" rx="10" fill="#13181C" stroke="#626E79" stroke-width="3"/>
+  <g stroke-linecap="round" stroke-width="8">
+    <path d="M305 280H373" stroke="#A6B0BA"/>
+    <path d="M305 305H360" stroke="#A6B0BA"/>
+    <path d="M305 330H373" stroke="#FF6F00"/>
+    <path d="M305 355H350" stroke="#A6B0BA"/>
+  </g>
+
+  <!-- The text reaches the agent through the wall. -->
+  <path d="M404 315H536" stroke="#FF6F00" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round" marker-end="url(#head-orange)"/>
+
+  <!-- The login: a green line out through the wall, a key on it, to a repository. -->
+  <path d="M652 315H790" stroke="#83F35D" stroke-width="5" marker-end="url(#head-green)"/>
+  <g fill="none" stroke="#83F35D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="676" cy="258" r="13"/>
+    <path d="M689 258H736M718 258V271M729 258V269"/>
+  </g>
+
+  <!-- The repository outside the wall: a box with a branch. -->
+  <rect x="800" y="260" width="110" height="110" rx="14" fill="#13181C" stroke="#626E79" stroke-width="3"/>
+  <g fill="none" stroke="#ECEFF1" stroke-width="5" stroke-linecap="round">
+    <path d="M840 290V340M840 318C840 306 872 316 872 298"/>
+    <circle cx="840" cy="290" r="8" fill="#13181C"/>
+    <circle cx="840" cy="340" r="8" fill="#13181C"/>
+    <circle cx="872" cy="298" r="8" fill="#13181C"/>
+  </g>
+</svg>

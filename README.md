@@ -364,8 +364,9 @@ Brödtext i Markdown.
   29–31 October and 3–5 November 2026 (parts 2, 3 and 4 as a 5–10 minute
   read; for part 5 a longer read is fine when a topic needs it; parts 6 and 7
   get 2,150 and 2,200, each the article's own length, 15 November and 30 December 2026; the deep dives
-  `what-fills-an-ai-agents-context` and `memory-that-outlives-an-ai-agents-session`,
-  outside the series, get 3,000 each, 21 and 22 November and 29 December 2026). The Swedish
+  `what-fills-an-ai-agents-context`, `memory-that-outlives-an-ai-agents-session` and
+  `security-when-ai-agents-work-on-their-own`, outside the series, get 3,000, 3,000 and 3,700, 21 and 22 November,
+  29, 30 and 31 December 2026). The Swedish
   twin is not counted, and neither are the figures (captions and diagram
   labels) or the tables' cells: they are not prose.
 - **Figures.** An article can carry custom SVG illustrations (REQ-008): put
@@ -374,7 +375,7 @@ Brödtext i Markdown.
   reading measure with its caption beside it from 48 rem, under it below),
   or `{% figure "<id>", "wide" %}` for one that spans the whole container
   with its caption centred underneath. A figure is drawn by `src/_includes/figures/figures.mjs`
-  (`FIGURES` names the fifty-five: `stages`, `gates`, `loop`, `assessment`,
+  (`FIGURES` names the fifty-seven: `stages`, `gates`, `loop`, `assessment`,
   `team`, `harness`, `ledger`, `timeline`, `setup`, `build`, `words`,
   `bilingual`, `gauntlet`, `agents`, `critic`, `fleet`, `sources`, `merges`,
   `logos`, `connection`, `lifecycle`, `price`, `lock`, `break-cost`, `cache-hour`,
@@ -385,7 +386,8 @@ Brödtext i Markdown.
   `context-as-it-fills`, `context-subagent`, `context-compaction`,
   `context-handoff`, `context-choices`, `memory-written-and-loaded`, `memory-file-or-memory`,
   `memory-where-it-lives`, `memory-runner-starts-empty`,
-  `memory-poisoned-entry`, `memory-five-setups`, `plan-first`) and
+  `memory-poisoned-entry`, `memory-five-setups`, `plan-first`,
+  `security-text-and-harm`, `security-three-setups`) and
   every word it shows — panel titles, labels, notes, the caption — comes
   from `figures.<id>` in the two strings files, so one drawing serves both
   languages; a label too long for its slot fails the
