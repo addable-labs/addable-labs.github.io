@@ -50,7 +50,7 @@
 //   - both seed articles exist in both languages, the seed articles are
 //     300–600 English words of prose and every later article 300–1,500, the
 //     Gaimer article alone 300–1,850 (the founder's call, 26 September 2026)
-//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,820, 300–2,150 and 300–2,200 (his calls of
+//     and parts 1, 2, 3, 4, 5, 6 and 7 of the series 300–1,600, 300–2,030, 300–2,320, 300–3,000, 300–3,900, 300–2,150 and 300–2,200 (his calls of
 //     29–31 October 2026 and 3–5 November 2026, and the article's own length for parts 6 and 7;
 //     the figures' captions and diagram labels are not prose and do not count,
 //     si-55iu, and neither do tables' cells), a draft shows "Draft"/"Utkast" on its page, in the listings
@@ -137,7 +137,9 @@ const ARTICLE_SLUG = "how-this-site-was-built-by-agents";
 // ceiling and the items left out for words were added (we-fyhmn), to 3,750,
 // above its 3,746, and, once the founder's comments on review page version 13
 // and the second fact check (5 November 2026, we-q3cjj) had the studies' terms
-// explained and some claims narrowed, to 3,820, above its 3,810,
+// explained and some claims narrowed, to 3,820, above its 3,810, and, once the fact
+// checker's order of 1 January 2027 (we-4fioc) added the line that sends Codex's
+// questions to the reader and the check that it took effect, to 3,900, above its 3,897,
 // and part 6 (where-the-agent-runs; 30 October 2026, we-1nih4, "up to 3,000
 // words is fine"), cut after a fresh read to 2,128 words (31 October 2026,
 // we-9v2mk), again for developers to 2,000 (we-rz9d0) and 2,010 after the
@@ -178,7 +180,7 @@ const WORD_CEILING = new Map([
   ["the-instruction-file", 2030],
   ["agents-with-a-scope-each", 2320],
   ["skills-for-repeatable-work", 3000],
-  ["mcp-reaching-your-systems", 3820],
+  ["mcp-reaching-your-systems", 3900],
   ["where-the-agent-runs", 2150],
   ["set-the-limits-in-advance", 2200],
   ["what-fills-an-ai-agents-context", 3000],

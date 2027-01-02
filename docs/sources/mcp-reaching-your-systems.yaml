@@ -898,14 +898,14 @@
 - id: P5-codex-config
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Lägg till den här TOML-tabellen sist i ~/.codex/config.toml och behåll det som redan står i filen"
-    en: "Add this TOML table to the end of ~/.codex/config.toml, and keep what is already in the file"
+    sv: "Lägg sedan till den här TOML-tabellen sist i filen"
+    en: "Then add this TOML table at the end"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/extend/mcp
   final_url: https://learn.chatgpt.com/docs/extend/mcp
   quote: "Codex stores MCP configuration in `config.toml` alongside other Codex configuration settings."
   retrieved: 2026-10-30
-  last_checked: 2026-12-30
+  last_checked: 2027-01-01
 
 - id: P5-codex-user-file
   article: mcp-reaching-your-systems
@@ -919,17 +919,77 @@
   retrieved: 2026-12-30
   last_checked: 2026-12-30
 
+- id: P5-codex-reviewer-line
+  article: mcp-reaching-your-systems
+  sentence:
+    sv: "Lägg den här raden allra överst, ovanför den första rubriken inom hakparenteser"
+    en: "Put this line at the very top, above the first heading in square brackets"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "To review requests yourself, select Ask for approval beneath the composer or set the reviewer in config.toml. approvals_reviewer = \"user\""
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P5-codex-reviewer-other
+  article: mcp-reaching-your-systems
+  sentence:
+    sv: "en annan AI-modell svara i ditt ställe"
+    en: "another AI model can answer instead of you"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "The reviewer can check requests to run commands outside the sandbox, access the network, or use app and MCP tools."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P5-codex-reviewer-trust
+  article: mcp-reaching-your-systems
+  sentence:
+    sv: "i en mapp som du har sagt att Codex kan lita på"
+    en: "in a folder you have told Codex to trust"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/agent-approvals-security
+  final_url: https://learn.chatgpt.com/docs/agent-approvals-security
+  quote: "Codex may also start in `read-only` until you explicitly trust the working directory"
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P5-codex-reviewer-default
+  article: mcp-reaching-your-systems
+  sentence:
+    sv: "Så är det som standard i terminalen från och med version 0.180.0 (23 december 2026)"
+    en: "That is the default in the terminal since version 0.180.0 (23 December 2026)"
+  vendor: OpenAI
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
+- id: P5-codex-reviewer-toml
+  article: mcp-reaching-your-systems
+  sentence:
+    sv: "Står raden under en sådan rubrik hör den till den tabellen"
+    en: "Below such a heading the line would belong to that table"
+  vendor: TOML
+  url: https://toml.io/en/v1.0.0#table
+  final_url: https://toml.io/en/v1.0.0#table
+  quote: "Under that, and until the next header or EOF, are the key/values of that table."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
+
 - id: P5-codex-path
   article: mcp-reaching-your-systems
   sentence:
-    sv: "Lägg till den här TOML-tabellen sist i ~/.codex/config.toml"
-    en: "Add this TOML table to the end of ~/.codex/config.toml"
+    sv: "Öppna ~/.codex/config.toml"
+    en: "Open ~/.codex/config.toml"
   vendor: OpenAI
   url: https://learn.chatgpt.com/docs/extend/mcp
   final_url: https://learn.chatgpt.com/docs/extend/mcp
   quote: "By default this is `~/.codex/config.toml`"
   retrieved: 2026-10-31
-  last_checked: 2026-12-30
+  last_checked: 2027-01-01
 
 - id: P5-codex-bearer
   article: mcp-reaching-your-systems
@@ -1087,17 +1147,17 @@
   retrieved: 2026-12-30
   last_checked: 2026-12-30
 
-- id: P5-codex-reviewer
+- id: P5-codex-status
   article: mcp-reaching-your-systems
   sentence:
-    sv: "I terminalen går frågan till dig om din konfiguration inte säger något annat"
-    en: "In the terminal the question comes to you unless your configuration says otherwise"
+    sv: "Skriv sedan /status och tryck på högerpil"
+    en: "type /status and press the right arrow"
   vendor: OpenAI
-  url: https://learn.chatgpt.com/docs/config-file/config-reference
-  final_url: https://learn.chatgpt.com/docs/config-file/config-reference
-  quote: "The CLI uses `user` unless configuration or policy overrides it."
-  retrieved: 2026-12-30
-  last_checked: 2026-12-30
+  url: https://learn.chatgpt.com/docs/changelog
+  final_url: https://learn.chatgpt.com/docs/changelog
+  quote: "/status opens a tabbed report with live usage, rate limits, and the active chat's confirmed permissions."
+  retrieved: 2027-01-01
+  last_checked: 2027-01-01
 
 - id: P5-codex-transcript
   article: mcp-reaching-your-systems
